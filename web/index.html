@@ -252,6 +252,36 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #table .w.hx2{text-decoration-color:#3aa76d}
 #table .w.hx3{text-decoration-color:#2d6cdf}
 #table .w.hx4{text-decoration-color:#d9557a}
+/* 잇따라 그은 낱말은 한 덩이(.hxr)로 감싸 빈칸까지 이어 긋는다.
+   감싼 뒤에는 낱말 하나하나에는 긋지 않는다(두 번 겹쳐 그려지지 않게). */
+#table .hxr{text-decoration-line:underline;text-decoration-style:solid;
+  text-decoration-thickness:.17em;text-underline-offset:.18em;
+  text-decoration-skip-ink:none}
+#table .hxr1{text-decoration-color:#e8b020}
+#table .hxr2{text-decoration-color:#3aa76d}
+#table .hxr3{text-decoration-color:#2d6cdf}
+#table .hxr4{text-decoration-color:#d9557a}
+#table .hxr .w.hx{text-decoration-line:none;background:none}
+#table.hlfill .hxr{text-decoration-line:none;border-radius:3px;padding:.05em 0}
+#table.hlfill .hxr1{background:#f7dd92}
+#table.hlfill .hxr2{background:#a8e0c2}
+#table.hlfill .hxr3{background:#b7cff6}
+#table.hlfill .hxr4{background:#f6c0cf}
+:root[data-theme="dark"] #table.hlfill .hxr1{background:#6d5611}
+:root[data-theme="dark"] #table.hlfill .hxr2{background:#15573a}
+:root[data-theme="dark"] #table.hlfill .hxr3{background:#1b3f74}
+:root[data-theme="dark"] #table.hlfill .hxr4{background:#6d2439}
+/* 형광펜 모양 — 밑줄 대신 뒤를 칠한다. 글자가 읽히도록 연한 색을 따로 쓴다. */
+#table.hlfill .w.hx{text-decoration-line:none;border-radius:3px;
+  padding:.05em .08em;margin:0 -.08em}
+#table.hlfill .w.hx1{background:#f7dd92}
+#table.hlfill .w.hx2{background:#a8e0c2}
+#table.hlfill .w.hx3{background:#b7cff6}
+#table.hlfill .w.hx4{background:#f6c0cf}
+:root[data-theme="dark"] #table.hlfill .w.hx1{background:#6d5611}
+:root[data-theme="dark"] #table.hlfill .w.hx2{background:#15573a}
+:root[data-theme="dark"] #table.hlfill .w.hx3{background:#1b3f74}
+:root[data-theme="dark"] #table.hlfill .w.hx4{background:#6d2439}
 /* 원어 열은 글자를 고를 수 없으니(낱말 눌러 풀이) 밑줄도 긋지 않는다 */
 #hlb{position:fixed;z-index:65;display:flex;align-items:center;gap:6px;
   background:var(--paper);border:1px solid var(--line);border-radius:999px;
@@ -524,6 +554,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 .st-help p{margin:0 0 10px}.st-help p:last-child{margin-bottom:0}
 .st-help b{color:var(--rubric);font-weight:600}
 .st-send{display:flex;flex-wrap:wrap;gap:8px}
+.st-send .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cell{padding:10px 14px 12px;min-width:0;border-left:1px solid var(--line);font-size:var(--fs);line-height:1.7;overflow-wrap:anywhere}
 .cell.la{font-family:var(--f-la);font-size:calc(var(--fs) * 1.08)}
 .cell.ko{font-family:var(--f-ko);word-break:keep-all}
@@ -718,7 +749,7 @@ const TL=["la","de","fr","ko","zh","es","it","ru","ja","pt"];
 const NOSP=new Set(["zh","ja"]);
 // 기본 표시: 원어(히브리어·헬라어) + 라틴어 + 영어 + 화면 언어
 const DEFSHOW=(()=>{const d={he:true,gr:true,la:true,en:true,de:false,fr:false,ko:false,zh:false,es:false,it:false,ru:false,ja:false,pt:false};d[window.BP_LANG||"ko"]=true;return d;})();
-const S={b:0,c:1,show:Object.assign({},DEFSHOW),fs:17,align:true,sv:2};
+const S={b:0,c:1,show:Object.assign({},DEFSHOW),fs:17,align:true,sv:2,hlf:false};
 try{const s=JSON.parse(localStorage.getItem("tribiblia")||"{}");const old=!(s.sv>=2);Object.assign(S,s);S.show=old?Object.assign({},DEFSHOW):Object.assign({},DEFSHOW,s.show||{});S.align=s.align!==false;S.sv=2;}catch(e){}
 // 원어 열은 구약에서는 히브리어(he), 신약에서는 헬라어(gr) 설정을 따른다
 if("or" in S.show){const v=S.show.or;delete S.show.or;if(S.show.he==null)S.show.he=v;if(S.show.gr==null)S.show.gr=v;}
@@ -812,7 +843,7 @@ fr:["Gn","Ex","Lv","Nb","Dt","Jos","Jg","Rt","1 S","2 S","1 R","2 R","1 Ch","2 C
 const bookName=i=>UL==="ko"?B[i][0]:(BN[UL][i]||B[i][2]);
 const bookAbbr=i=>UL==="ko"?B[i][1]:(BA[UL][i]||B[i][2]);
 const I18N={
-ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 메모",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"메모",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"메모 백업",setMemoSub:"메모는 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문묵상",mKindW:"단어묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 메모",mTabOpen:"메모 모아보기",memo:"메모",memoOpen:"메모 쓰기",memoShow:n=>n>1?`메모 ${n}개 보기`:"메모 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 메모 · 설교노트",memoChap:"장 전체",mKindC:"장묵상",mGrpC:"장 묵상",chmOpen:"이 장에 메모 쓰기",chmShow:n=>n>1?`이 장 메모 ${n}개`:"이 장 메모",memoHere:n=>`이 절의 메모 ${n}개`,memoPh:"이 절에 대한 메모를 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 메모 (${n})`,memoNone:"아직 메모가 없습니다.",mmData:"자료로 복사",mmRest:"자료로 되살리기",mmRestGo:"되살리기",mmRestPh:"'자료로 복사'한 글을 여기에 붙여넣고 되살리기를 누르세요. 지금 메모와 밑줄에 더해집니다.",mmRestOk:n=>`${n}곳을 되살렸습니다`,mmRestBad:"읽을 수 없는 글입니다",memoCopy:"모두 복사",memoCopied:"메모를 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"메모는 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 메모를 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
+ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 메모",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"메모",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"메모 백업",setMemoSub:"메모는 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문묵상",mKindW:"단어묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 메모",mTabOpen:"메모 모아보기",memo:"메모",memoOpen:"메모 쓰기",memoShow:n=>n>1?`메모 ${n}개 보기`:"메모 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 메모 · 설교노트",setHl:"밑줄 모양",hlLine:"밑줄",hlFill:"형광펜",memoChap:"장 전체",mKindC:"장묵상",mGrpC:"장 묵상",chmOpen:"이 장에 메모 쓰기",chmShow:n=>n>1?`이 장 메모 ${n}개`:"이 장 메모",memoHere:n=>`이 절의 메모 ${n}개`,memoPh:"이 절에 대한 메모를 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 메모 (${n})`,memoNone:"아직 메모가 없습니다.",mmData:"자료로 복사",mmRest:"자료로 되살리기",mmRestGo:"되살리기",mmRestPh:"'자료로 복사'한 글을 여기에 붙여넣고 되살리기를 누르세요. 지금 메모와 밑줄에 더해집니다.",mmRestOk:n=>`${n}곳을 되살렸습니다`,mmRestBad:"읽을 수 없는 글입니다",memoCopy:"모두 복사",memoCopied:"메모를 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"메모는 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 메모를 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
   lxhint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다",hint:"단어를 누르면 다른 언어의 대응 단어가 표시됩니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다",ot:"구약",nt:"신약",
   chOpt:(n,ps)=>n+(ps?"편":"장"),vOpt:n=>n+"절",chTitle:(n,ps)=>n+(ps?"편":"장"),bref:(b,n,ps)=>`${b} ${n}${ps?"편":"장"}`,
   heading:"표제",showHide:"보이기/숨기기",subLA:"라틴어",subKO:"한국어",subHE:"히브리어",setColsSub:"HE는 구약 히브리어, GR은 신약 헬라어 원문입니다. 위쪽 도구의 원어 버튼은 보고 있는 책에 맞춰 바뀝니다.",subGR:"헬라어",
@@ -825,7 +856,7 @@ ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`�
   sShort:"두 글자 이상 입력해 주세요. 한자는 한 글자도 찾을 수 있습니다.",sLoading:n=>`${n} 본문을 불러와 찾는 중…`,sFail:"본문을 불러오지 못했습니다. 연결을 확인하고 다시 검색해 주세요.",
   sMeta:(n,ot,nt)=>`${n}절${ot!=null?` · 구약 ${ot} · 신약 ${nt}`:""}`,sClose:"결과 닫기",sNone:q=>`‘${q}’이(가) 들어간 절이 없습니다. 철자를 바꾸거나 오른쪽 언어 선택을 바꿔 보세요.`,
   sShown:(a,b)=>`${a} / ${b}절 표시`,sMore:"200개 더 보기",sAll:n=>`모두 ${n}절`},
-en:{ccH:n=>`Where this word occurs · ${n.toLocaleString()}`,ccSample:n=>`A common word: ${n} places spread across the Bible are shown.`,ccMore:"Show more",ccLoading:"Looking up…",memoSave:"Save",memoSavedT:"Saved",memoCancel:"Cancel edit",memoPast:"Earlier notes",delConfirm:"Tap again to delete",segTime:"By time",segText:"By passage",segWord:"By word",editing:"Editing",tabRead:"Read",tabMemo:"Notes",tabSet:"Settings",setLang:"Display language",setLangAuto:"Automatic (device language)",setFs:"Text size",setCols:"Translations shown",setGuide:"Guide",setGuideBtn:"Show the guide again",setMemo:"Back up notes",setMemoSub:"Notes are stored on this device only. Copy them all and paste them into a notes app to keep a backup.",setAbout:"About and sources",mKindV:"Verse",mKindW:"Word",mGrpV:"Verse reflections",mGrpW:"Word studies",mEdit:"Edit",mGoto:"Go to verse",wmemoPh:"Your study note on this word",mTabOpen:"Open notes",memo:"Notes",memoOpen:"Write a note",memoShow:n=>n>1?`Show ${n} notes`:"Show note",xrOut:"Quotes the Old Testament",xrIn:"Quoted in the New Testament",xrKd:{d:"Direct quotation",g:"Septuagint",s:"Sense only"},chmHph:"Title (e.g. 29 Nov, Sunday)",chmPh:"Your notes on this chapter",memoChap:"whole chapter",mKindC:"Chapter",mGrpC:"Chapter notes",chmOpen:"Write a note on this chapter",chmShow:n=>n>1?`${n} chapter notes`:"Chapter note",memoHere:n=>`${n} notes on this verse`,memoPh:"Write your note on this verse",memoSaved:"Saved",memoDel:"Delete",memoAll:n=>`All notes (${n})`,memoNone:"No notes yet.",mmData:"Copy as data",mmRest:"Restore from data",mmRestGo:"Restore",mmRestPh:"Paste what 'Copy as data' gave you and tap Restore. It is added to your notes and highlights.",mmRestOk:n=>`${n} restored`,mmRestBad:"Could not read that",memoCopy:"Copy all",memoCopied:"All notes copied.",memoBack:"Back",memoLocal:"Notes are stored on this device only and are removed with the app — use 'Copy all' in Settings now and then to keep a copy.",memoDelQ:"Note deleted.",tbHide:"Hide toolbar",tbShow:"Show toolbar",book:"Book",chap:"Chapter",verse:"Verse",go:"Go",qph:"Search words or phrases",qlabel:"Search text",sl:"Search language",auto:"Auto",all:"All",search:"Search",cols:"Translations to show",fsm:"Smaller text",fsp:"Larger text",fsmT:"A−",fspT:"A+",prevCh:"Previous chapter",nextCh:"Next chapter",
+en:{ccH:n=>`Where this word occurs · ${n.toLocaleString()}`,ccSample:n=>`A common word: ${n} places spread across the Bible are shown.`,ccMore:"Show more",ccLoading:"Looking up…",memoSave:"Save",memoSavedT:"Saved",memoCancel:"Cancel edit",memoPast:"Earlier notes",delConfirm:"Tap again to delete",segTime:"By time",segText:"By passage",segWord:"By word",editing:"Editing",tabRead:"Read",tabMemo:"Notes",tabSet:"Settings",setLang:"Display language",setLangAuto:"Automatic (device language)",setFs:"Text size",setCols:"Translations shown",setGuide:"Guide",setGuideBtn:"Show the guide again",setMemo:"Back up notes",setMemoSub:"Notes are stored on this device only. Copy them all and paste them into a notes app to keep a backup.",setAbout:"About and sources",mKindV:"Verse",mKindW:"Word",mGrpV:"Verse reflections",mGrpW:"Word studies",mEdit:"Edit",mGoto:"Go to verse",wmemoPh:"Your study note on this word",mTabOpen:"Open notes",memo:"Notes",memoOpen:"Write a note",memoShow:n=>n>1?`Show ${n} notes`:"Show note",xrOut:"Quotes the Old Testament",xrIn:"Quoted in the New Testament",xrKd:{d:"Direct quotation",g:"Septuagint",s:"Sense only"},chmHph:"Title (e.g. 29 Nov, Sunday)",chmPh:"Your notes on this chapter",setHl:"Highlight style",hlLine:"Underline",hlFill:"Marker",memoChap:"whole chapter",mKindC:"Chapter",mGrpC:"Chapter notes",chmOpen:"Write a note on this chapter",chmShow:n=>n>1?`${n} chapter notes`:"Chapter note",memoHere:n=>`${n} notes on this verse`,memoPh:"Write your note on this verse",memoSaved:"Saved",memoDel:"Delete",memoAll:n=>`All notes (${n})`,memoNone:"No notes yet.",mmData:"Copy as data",mmRest:"Restore from data",mmRestGo:"Restore",mmRestPh:"Paste what 'Copy as data' gave you and tap Restore. It is added to your notes and highlights.",mmRestOk:n=>`${n} restored`,mmRestBad:"Could not read that",memoCopy:"Copy all",memoCopied:"All notes copied.",memoBack:"Back",memoLocal:"Notes are stored on this device only and are removed with the app — use 'Copy all' in Settings now and then to keep a copy.",memoDelQ:"Note deleted.",tbHide:"Hide toolbar",tbShow:"Show toolbar",book:"Book",chap:"Chapter",verse:"Verse",go:"Go",qph:"Search words or phrases",qlabel:"Search text",sl:"Search language",auto:"Auto",all:"All",search:"Search",cols:"Translations to show",fsm:"Smaller text",fsp:"Larger text",fsmT:"A−",fspT:"A+",prevCh:"Previous chapter",nextCh:"Next chapter",
   lxhint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details",hint:"Tap a word to highlight its matches in other languages · tap a person’s name (purple dots) again for who they are",ot:"Old Testament",nt:"New Testament",
   chOpt:(n,ps)=>(ps?"Ps. ":"Ch. ")+n,vOpt:n=>"Verse "+n,chTitle:(n,ps)=>(ps?"Psalm ":"Chapter ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"title",showHide:"show/hide",subLA:"Latin",subKO:"Korean",subHE:"Hebrew",setColsSub:"HE is the Hebrew Old Testament and GR the Greek New Testament. The original-language button in the toolbar follows the book you are reading.",subGR:"Greek",
@@ -1193,14 +1224,46 @@ let HLSEL=null;
 function hlOf(a){const e=MEMO[memoKey(a)];return (e&&e.hl)||null;}
 // 그린 표에 저장된 밑줄을 칠한다
 function paintHl(){
+  // 앞서 감싼 덩이를 푼다
+  document.querySelectorAll("#table .hxr").forEach(el=>{
+    const pa=el.parentNode;while(el.firstChild)pa.insertBefore(el.firstChild,el);
+    pa.removeChild(el);pa.normalize();
+  });
   document.querySelectorAll("#table .w.hx").forEach(w=>w.classList.remove("hx","hx1","hx2","hx3","hx4"));
   document.querySelectorAll("#table .row[data-a]").forEach(row=>{
     const hl=hlOf(row.dataset.a); if(!hl)return;
-    for(const l in hl)for(const i in hl[l]){
-      const w=row.querySelector(`.w[data-l="${l}"][data-i="${i}"]`);
-      if(w)w.classList.add("hx","hx"+hl[l][i]);
+    for(const l in hl){
+      const m=hl[l];
+      const idx=Object.keys(m).map(Number).sort((a,b)=>a-b);
+      // 낱말마다 표시(덩이로 감싸지 못할 때를 위한 바탕)
+      idx.forEach(i=>{const w=row.querySelector(`.w[data-l="${l}"][data-i="${i}"]`);
+        if(w)w.classList.add("hx","hx"+m[i]);});
+      // 잇따르고 색이 같은 것끼리 묶어 빈칸까지 이어 긋는다
+      let run=[];
+      const flush=()=>{
+        if(run.length>1)wrapRun(row,l,run,m[run[0]]);
+        run=[];
+      };
+      idx.forEach((i,k)=>{
+        if(run.length&&(i!==idx[k-1]+1||m[i]!==m[idx[k-1]]))flush();
+        run.push(i);
+      });
+      flush();
     }
   });
+}
+// 낱말 run[0]..run[끝] 을 빈칸까지 통째로 감싼다. 같은 칸(cell) 안일 때만.
+function wrapRun(row,l,run,c){
+  const a=row.querySelector(`.w[data-l="${l}"][data-i="${run[0]}"]`);
+  const b=row.querySelector(`.w[data-l="${l}"][data-i="${run[run.length-1]}"]`);
+  if(!a||!b||a.parentNode!==b.parentNode)return;
+  try{
+    const r=document.createRange();
+    r.setStartBefore(a);r.setEndAfter(b);
+    const sp=document.createElement("span");
+    sp.className="hxr hxr"+c;
+    r.surroundContents(sp);
+  }catch(e){/* 못 감싸면 낱말 표시만으로 둔다 */}
 }
 // 고른 글자를 낱말 번호로 되돌린다. 열을 넘나들면 고르기가 시작된 열만 쓴다.
 function selWords(){
@@ -2501,6 +2564,7 @@ function drawSettings(){
   $("stBody").innerHTML=
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
     `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${S.fs}</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
+    `<div class="st-sec"><h3>${T.setHl||"밑줄 모양"}</h3><div class="st-row st-send"><button class="btn" id="stHlL" type="button" aria-pressed="${!S.hlf}">${esc(T.hlLine||"밑줄")}</button><button class="btn" id="stHlF" type="button" aria-pressed="${!!S.hlf}">${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
       `<div class="st-pv"><div class="st-pvh" id="stPvH"></div><div id="stPv"></div></div><p class="st-sub">${esc(T.setColsSub)}</p></div>`+
@@ -2513,6 +2577,10 @@ function drawSettings(){
     (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3><div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button></div></div>`:"")+
     `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p></details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
+  const hlPick=v=>{S.hlf=v;save();layout();
+    $("stHlL").setAttribute("aria-pressed",String(!v));
+    $("stHlF").setAttribute("aria-pressed",String(!!v));};
+  $("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);
   $("stFm").onclick=()=>{setFs(S.fs-1);$("stFv").textContent=S.fs;};$("stFp").onclick=()=>{setFs(S.fs+1);$("stFv").textContent=S.fs;};
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
@@ -2701,7 +2769,8 @@ function layout(){const t=$("table");const n=+t.dataset.n||1,w=t.clientWidth;
   // 그래야 세로줄과 머리줄이 생기지 않는다.
   const narrow=n===1||(w-44)/n<210, pair=narrow&&n>=2&&(w-30)/2>=300;
   t.classList.toggle("stack",narrow&&!pair);t.classList.toggle("pair",pair);
-  t.classList.toggle("one",n===1);t.style.setProperty("--h",Math.ceil(n/2));}
+  t.classList.toggle("one",n===1);t.classList.toggle("hlfill",!!S.hlf);
+  t.style.setProperty("--h",Math.ceil(n/2));}
 
 $("book").onchange=e=>{const b=+e.target.value;fillChaps(b);$("chap").value=1;fillVerses(b,1,1);};
 $("chap").onchange=e=>fillVerses(+$("book").value,+e.target.value,1);
