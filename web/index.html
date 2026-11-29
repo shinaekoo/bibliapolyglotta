@@ -243,6 +243,17 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .memo-btn{position:relative}
 .memo-btn .n{position:absolute;top:-1px;right:-4px;min-width:14px;height:14px;padding:0 2px;border-radius:7px;background:var(--rubric);color:var(--paper);font-family:var(--f-ui);font-size:9.5px;line-height:14px;font-weight:700;text-align:center}
 .memo-btn[aria-expanded="true"]{background:var(--bg)}
+/* 장 전체 메모 칸 — 표 맨 위, 평소에는 한 줄만 */
+.chm{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;
+  border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--rubric-soft) 14%,transparent)}
+.chm .chm-t{font-size:13px;color:var(--muted);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.chm .memo-btn{position:static;flex:0 0 auto}
+.mm-h{width:100%;box-sizing:border-box;padding:9px 11px;margin:0 0 7px;font-size:14px;
+  font-weight:600;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink)}
+.mm-kind.c{background:#2d6cdf1a;color:#2d6cdf}
 .mnote{border-top:1px solid var(--line);background:color-mix(in srgb,var(--rubric-soft) 22%,transparent);padding:2px 14px 6px 44px}
 .table.pair .mnote{padding-left:30px}
 .mnote .mn-h{margin:8px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -629,6 +640,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
   <div class="mm-body"><div class="mm-wrap">
     <div id="mmEd"><p class="mm-ref" id="mmRef"></p>
     <blockquote class="mm-quote" id="mmQuote"></blockquote>
+    <input class="mm-h" id="mmH" maxlength="80" autocomplete="off" hidden>
     <div class="mm-in"><textarea class="mm-ta" id="mmTa"></textarea>
     <div class="mm-st"><span id="mmSaved"></span><button class="btn" id="mmCancel" type="button" hidden></button><button class="btn go" id="mmSave" type="button"></button></div>
     <div class="mm-past" id="mmPast"></div></div></div>
@@ -748,8 +760,9 @@ function* rowsOf(k,bi,c){const L=laneOf(k,bi,c);
   for(let i=0;i<L.main.length;i++)if(L.main[i])yield ["v"+(i+1),L.main[i]];
   if(L.extra)for(let j=0;j<L.extra.length;j++)if(L.extra[j])yield ["L"+(j+1),L.extra[j]];}
 // 줄 순서: 불가타에만 있는 L 행은 그 장의 모든 절 뒤에 온다 ("t"는 예전에 저장된 표제 행 메모용)
-function aOrder(a){const n=+a.slice(1)||0;return a==="t"?0:a[0]==="L"?100000+n:n*100;}
-function refLabel(bi,c,a){const b=bookAbbr(bi);if(a==="t")return `${b} ${c} ${T.heading}`;if(a[0]==="L")return `${b} ${c}:${a.slice(1)}ᴸ`;return `${b} ${c}:${a.slice(1)}`;}
+// 주소 c 는 장 전체 메모다 — 장 안에서 맨 앞에 온다.
+function aOrder(a){const n=+a.slice(1)||0;return a==="c"?-1:a==="t"?0:a[0]==="L"?100000+n:n*100;}
+function refLabel(bi,c,a){const b=bookAbbr(bi);if(a==="c")return `${b} ${c} ${CHL()}`;if(a==="t")return `${b} ${c} ${T.heading}`;if(a[0]==="L")return `${b} ${c}:${a.slice(1)}ᴸ`;return `${b} ${c}:${a.slice(1)}`;}
 
 const $=id=>document.getElementById(id);
 // ---- 화면 언어: 시스템 언어가 영어·독일어·프랑스어면 그 언어로, 아니면 한국어 ----
@@ -765,7 +778,7 @@ fr:["Gn","Ex","Lv","Nb","Dt","Jos","Jg","Rt","1 S","2 S","1 R","2 R","1 Ch","2 C
 const bookName=i=>UL==="ko"?B[i][0]:(BN[UL][i]||B[i][2]);
 const bookAbbr=i=>UL==="ko"?B[i][1]:(BA[UL][i]||B[i][2]);
 const I18N={
-ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 메모",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"메모",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"메모 백업",setMemoSub:"메모는 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문묵상",mKindW:"단어묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 메모",mTabOpen:"메모 모아보기",memo:"메모",memoOpen:"메모 쓰기",memoShow:n=>n>1?`메모 ${n}개 보기`:"메모 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},memoHere:n=>`이 절의 메모 ${n}개`,memoPh:"이 절에 대한 메모를 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 메모 (${n})`,memoNone:"아직 메모가 없습니다.",memoCopy:"모두 복사",memoCopied:"메모를 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"메모는 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 메모를 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
+ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 메모",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"메모",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"메모 백업",setMemoSub:"메모는 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문묵상",mKindW:"단어묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 메모",mTabOpen:"메모 모아보기",memo:"메모",memoOpen:"메모 쓰기",memoShow:n=>n>1?`메모 ${n}개 보기`:"메모 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 메모 · 설교노트",memoChap:"장 전체",mKindC:"장묵상",mGrpC:"장 묵상",chmOpen:"이 장에 메모 쓰기",chmShow:n=>n>1?`이 장 메모 ${n}개`:"이 장 메모",memoHere:n=>`이 절의 메모 ${n}개`,memoPh:"이 절에 대한 메모를 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 메모 (${n})`,memoNone:"아직 메모가 없습니다.",memoCopy:"모두 복사",memoCopied:"메모를 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"메모는 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 메모를 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
   lxhint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다",hint:"단어를 누르면 다른 언어의 대응 단어가 표시됩니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다",ot:"구약",nt:"신약",
   chOpt:(n,ps)=>n+(ps?"편":"장"),vOpt:n=>n+"절",chTitle:(n,ps)=>n+(ps?"편":"장"),bref:(b,n,ps)=>`${b} ${n}${ps?"편":"장"}`,
   heading:"표제",showHide:"보이기/숨기기",subLA:"라틴어",subKO:"한국어",subHE:"히브리어",setColsSub:"HE는 구약 히브리어, GR은 신약 헬라어 원문입니다. 위쪽 도구의 원어 버튼은 보고 있는 책에 맞춰 바뀝니다.",subGR:"헬라어",
@@ -778,7 +791,7 @@ ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`�
   sShort:"두 글자 이상 입력해 주세요. 한자는 한 글자도 찾을 수 있습니다.",sLoading:n=>`${n} 본문을 불러와 찾는 중…`,sFail:"본문을 불러오지 못했습니다. 연결을 확인하고 다시 검색해 주세요.",
   sMeta:(n,ot,nt)=>`${n}절${ot!=null?` · 구약 ${ot} · 신약 ${nt}`:""}`,sClose:"결과 닫기",sNone:q=>`‘${q}’이(가) 들어간 절이 없습니다. 철자를 바꾸거나 오른쪽 언어 선택을 바꿔 보세요.`,
   sShown:(a,b)=>`${a} / ${b}절 표시`,sMore:"200개 더 보기",sAll:n=>`모두 ${n}절`},
-en:{ccH:n=>`Where this word occurs · ${n.toLocaleString()}`,ccSample:n=>`A common word: ${n} places spread across the Bible are shown.`,ccMore:"Show more",ccLoading:"Looking up…",memoSave:"Save",memoSavedT:"Saved",memoCancel:"Cancel edit",memoPast:"Earlier notes",delConfirm:"Tap again to delete",segTime:"By time",segText:"By passage",segWord:"By word",editing:"Editing",tabRead:"Read",tabMemo:"Notes",tabSet:"Settings",setLang:"Display language",setLangAuto:"Automatic (device language)",setFs:"Text size",setCols:"Translations shown",setGuide:"Guide",setGuideBtn:"Show the guide again",setMemo:"Back up notes",setMemoSub:"Notes are stored on this device only. Copy them all and paste them into a notes app to keep a backup.",setAbout:"About and sources",mKindV:"Verse",mKindW:"Word",mGrpV:"Verse reflections",mGrpW:"Word studies",mEdit:"Edit",mGoto:"Go to verse",wmemoPh:"Your study note on this word",mTabOpen:"Open notes",memo:"Notes",memoOpen:"Write a note",memoShow:n=>n>1?`Show ${n} notes`:"Show note",xrOut:"Quotes the Old Testament",xrIn:"Quoted in the New Testament",xrKd:{d:"Direct quotation",g:"Septuagint",s:"Sense only"},memoHere:n=>`${n} notes on this verse`,memoPh:"Write your note on this verse",memoSaved:"Saved",memoDel:"Delete",memoAll:n=>`All notes (${n})`,memoNone:"No notes yet.",memoCopy:"Copy all",memoCopied:"All notes copied.",memoBack:"Back",memoLocal:"Notes are stored on this device only and are removed with the app — use 'Copy all' in Settings now and then to keep a copy.",memoDelQ:"Note deleted.",tbHide:"Hide toolbar",tbShow:"Show toolbar",book:"Book",chap:"Chapter",verse:"Verse",go:"Go",qph:"Search words or phrases",qlabel:"Search text",sl:"Search language",auto:"Auto",all:"All",search:"Search",cols:"Translations to show",fsm:"Smaller text",fsp:"Larger text",fsmT:"A−",fspT:"A+",prevCh:"Previous chapter",nextCh:"Next chapter",
+en:{ccH:n=>`Where this word occurs · ${n.toLocaleString()}`,ccSample:n=>`A common word: ${n} places spread across the Bible are shown.`,ccMore:"Show more",ccLoading:"Looking up…",memoSave:"Save",memoSavedT:"Saved",memoCancel:"Cancel edit",memoPast:"Earlier notes",delConfirm:"Tap again to delete",segTime:"By time",segText:"By passage",segWord:"By word",editing:"Editing",tabRead:"Read",tabMemo:"Notes",tabSet:"Settings",setLang:"Display language",setLangAuto:"Automatic (device language)",setFs:"Text size",setCols:"Translations shown",setGuide:"Guide",setGuideBtn:"Show the guide again",setMemo:"Back up notes",setMemoSub:"Notes are stored on this device only. Copy them all and paste them into a notes app to keep a backup.",setAbout:"About and sources",mKindV:"Verse",mKindW:"Word",mGrpV:"Verse reflections",mGrpW:"Word studies",mEdit:"Edit",mGoto:"Go to verse",wmemoPh:"Your study note on this word",mTabOpen:"Open notes",memo:"Notes",memoOpen:"Write a note",memoShow:n=>n>1?`Show ${n} notes`:"Show note",xrOut:"Quotes the Old Testament",xrIn:"Quoted in the New Testament",xrKd:{d:"Direct quotation",g:"Septuagint",s:"Sense only"},chmHph:"Title (e.g. 29 Nov, Sunday)",chmPh:"Your notes on this chapter",memoChap:"whole chapter",mKindC:"Chapter",mGrpC:"Chapter notes",chmOpen:"Write a note on this chapter",chmShow:n=>n>1?`${n} chapter notes`:"Chapter note",memoHere:n=>`${n} notes on this verse`,memoPh:"Write your note on this verse",memoSaved:"Saved",memoDel:"Delete",memoAll:n=>`All notes (${n})`,memoNone:"No notes yet.",memoCopy:"Copy all",memoCopied:"All notes copied.",memoBack:"Back",memoLocal:"Notes are stored on this device only and are removed with the app — use 'Copy all' in Settings now and then to keep a copy.",memoDelQ:"Note deleted.",tbHide:"Hide toolbar",tbShow:"Show toolbar",book:"Book",chap:"Chapter",verse:"Verse",go:"Go",qph:"Search words or phrases",qlabel:"Search text",sl:"Search language",auto:"Auto",all:"All",search:"Search",cols:"Translations to show",fsm:"Smaller text",fsp:"Larger text",fsmT:"A−",fspT:"A+",prevCh:"Previous chapter",nextCh:"Next chapter",
   lxhint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details",hint:"Tap a word to highlight its matches in other languages · tap a person’s name (purple dots) again for who they are",ot:"Old Testament",nt:"New Testament",
   chOpt:(n,ps)=>(ps?"Ps. ":"Ch. ")+n,vOpt:n=>"Verse "+n,chTitle:(n,ps)=>(ps?"Psalm ":"Chapter ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"title",showHide:"show/hide",subLA:"Latin",subKO:"Korean",subHE:"Hebrew",setColsSub:"HE is the Hebrew Old Testament and GR the Greek New Testament. The original-language button in the toolbar follows the book you are reading.",subGR:"Greek",
@@ -1072,6 +1085,10 @@ async function render(){
   if(!cols.length){t.innerHTML='<div class="row" style="--n:1"><div></div><div class="cell empty">'+T.noCols+'</div></div>';return;}
   const hd=document.createElement("div");hd.className="row hd";
   hd.innerHTML="<div></div>"+cols.map(c=>`<div class="cell">${c.name}<span>${c.sub}</span></div>`).join("");t.appendChild(hd);
+  // 장 전체 메모 — 설교노트처럼 긴 글을 위해 장 맨 위에 둔다. 평소에는 접혀 있다.
+  const chm=document.createElement("div");chm.className="chm";chm.dataset.a="c";
+  chm.innerHTML=memoBtn("c")+`<span class="chm-t">${esc(chmTitle())}</span>`;
+  t.appendChild(chm);
   const kn=LN.ko.main.length;
   const over=Math.max(0,...cols.map(c=>LN[c.k].main.length));
   const max=kn||over;
@@ -1897,9 +1914,19 @@ const NICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const memoKey=a=>S.b+":"+S.c+":"+a;
 const isW=k=>k.startsWith("w:");
 const ents=k=>MEMO[k]?MEMO[k].e.slice().sort((x,y)=>y.u-x.u):[];
-function memoBtn(a){const n=(MEMO[memoKey(a)]||{e:[]}).e.length,lb=n?T.memoShow(n):T.memoOpen;
+// 장 메모 칸에 적는 한 줄 — 메모가 있으면 첫 메모의 제목이나 첫 문장, 없으면 안내.
+function chmTitle(){
+  const e=MEMO[memoKey("c")];
+  if(!e||!e.e.length)return T.chmOpen||"이 장에 메모 쓰기";
+  return e.h||firstSentence(ents(memoKey("c"))[0].t);
+}
+function memoBtn(a){const n=(MEMO[memoKey(a)]||{e:[]}).e.length;
+  const lb=a==="c"?(n?(T.chmShow?T.chmShow(n):"장 메모"):(T.chmOpen||"이 장에 메모 쓰기"))
+                  :(n?T.memoShow(n):T.memoOpen);
   return `<button class="memo-btn${n?" has":""}" type="button" data-a="${a}" aria-label="${esc(lb)}" title="${esc(lb)}"${n?' aria-expanded="false"':""}>${n?NICON:MICON}${n>1?`<span class="n">${n}</span>`:""}</button>`;}
-function verseRef(bi,c,a){const v=a[0]==="L"?a.slice(1)+"ᴸ":a[0]==="t"?T.heading:a.slice(1);return `${bookName(bi)} ${c}:${v}`;}
+const CHL=()=>T.memoChap||(UL==="ko"?"장 전체":"whole chapter");
+const isC=k=>!isW(k)&&k.split(":")[2]==="c";
+function verseRef(bi,c,a){if(a==="c")return UL==="ko"?`${bookName(bi)} ${c}장 전체`:`${bookName(bi)} ${c} · ${CHL()}`;const v=a[0]==="L"?a.slice(1)+"ᴸ":a[0]==="t"?T.heading:a.slice(1);return `${bookName(bi)} ${c}:${v}`;}
 const refOfKey=k=>{const[bi,c,a]=k.split(":");return verseRef(+bi,+c,a);};
 function firstSentence(t){t=(t||"").trim();const m=/^.{12,}?[.;:?!。；：？！](?=\s|$|[」』”’])/u.exec(t);let f=m?m[0]:t;if(f.length>140)f=f.slice(0,138).replace(/\s+\S*$/,"")+"…";return f;}
 function quoteFor(a){const tx=ROWTX[a]||{};for(const k of [UL,"ko","en","la","de","fr","zh","es","it","ru","ja","pt"]){if(tx[k])return {k,t:firstSentence(NOSP.has(k)?tx[k].replace(/\s+/g,""):tx[k])};}return {k:"",t:""};}
@@ -1907,7 +1934,8 @@ const pad=n=>String(n).padStart(2,"0");
 function when(u){const d=new Date(u);if(UL==="ko")return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   try{return d.toLocaleString(UL,{dateStyle:"medium",timeStyle:"short"});}catch(e){return d.toLocaleString();}}
 function titleHTML(k){const e=MEMO[k]||{};return esc(memoTitle(k))+(!isW(k)&&e.q?` <span class="pv ${e.ql||""}">${esc(e.q)}</span>`:"");}
-function memoTitle(k){const e=MEMO[k]||{};if(isW(k))return e.d||"";return refOfKey(k);}
+function memoTitle(k){const e=MEMO[k]||{};if(isW(k))return e.d||"";
+  return refOfKey(k)+(isC(k)&&e.h?" — "+e.h:"");}
 const bibleOrder=(x,y)=>{const a=x.split(":"),b=y.split(":");return (+a[0]-+b[0])||(+a[1]-+b[1])||(aOrder(a[2])-aOrder(b[2]));};
 const wordOrder=(x,y)=>(MEMO[x].d||"").localeCompare(MEMO[y].d||"","la");
 let MM=null,SEG="time";
@@ -1930,7 +1958,7 @@ function notesHTML(a){const k=memoKey(a),list=ents(k);
   return `<div class="mnote" data-a="${esc(a)}">${body}<div class="mn-f"><button type="button" data-mn="add">${esc(T.memoOpen)}</button></div></div>`;}
 // 메모 아이콘을 누르면 열고, 같은 줄을 다시 누르면 접는다. 다른 줄을 누르면 먼저 열린 것은 닫힌다.
 function notesToggle(a){
-  const row=document.querySelector(`#table .row[data-a="${CSS.escape(a)}"]`);if(!row)return;
+  const row=document.querySelector(`#table .row[data-a="${CSS.escape(a)}"], #table .chm[data-a="${CSS.escape(a)}"]`);if(!row)return;
   const nx=row.nextElementSibling;
   const already=nx&&nx.classList.contains("mnote");
   document.querySelectorAll("#table .mnote").forEach(n=>n.remove());
@@ -1942,6 +1970,7 @@ function notesToggle(a){
 function refreshMarks(k){if(isW(k))return;const[bi,c,a]=k.split(":");if(+bi!==S.b||+c!==S.c)return;
   const b=document.querySelector(`#table .memo-btn[data-a="${CSS.escape(a)}"]`);if(!b)return;
   const open=b.getAttribute("aria-expanded")==="true";b.outerHTML=memoBtn(a);
+  if(a==="c"){const tt=document.querySelector("#table .chm .chm-t");if(tt)tt.textContent=chmTitle();}
   const box=document.querySelector(`#table .mnote[data-a="${CSS.escape(a)}"]`);if(box)box.remove();
   if(open)notesToggle(a);}
 // ---- 음원 견본 (로마서 8:28) ----
@@ -2054,7 +2083,11 @@ function markXref(){loadXR().then(()=>{
     const h=xrBtn(a);if(!h)return;
     const num=row.querySelector(".num");if(num)num.insertAdjacentHTML("beforeend",h);});
   }).catch(()=>{});}
-function metaOf(){return MM.w?{d:MM.d,g:MM.g,at:MM.at}:{q:MM.q,ql:MM.ql};}
+function metaOf(){
+  if(MM.w)return {d:MM.d,g:MM.g,at:MM.at};
+  if(MM.a==="c")return {h:($("mmH").value||"").trim()};   // 장 메모는 제목만
+  return {q:MM.q,ql:MM.ql};
+}
 let VIEW="read";
 function setView(v,fromPop){
   if(v===VIEW)return;const prev=VIEW;
@@ -2079,14 +2112,22 @@ function memoFill(){
   $("mmEd").hidden=!MM;
   if(MM){const rf=$("mmRef");rf.textContent=MM.title;rf.className="mm-ref"+(MM.w?" la":"");
     const qb=$("mmQuote");qb.textContent=MM.q;qb.className="mm-quote "+(MM.ql||"");qb.hidden=!MM.q;
-    const ta=$("mmTa");ta.placeholder=MM.w?T.wmemoPh:T.memoPh;
+    // 장 메모에는 제목 한 줄을 둔다 — 설교노트 목록에서 알아보기 쉽게
+    const hh=$("mmH"),isCh=!MM.w&&MM.a==="c";
+    hh.hidden=!isCh;
+    if(isCh){hh.placeholder=T.chmHph||(UL==="ko"?"제목 (예: 11/29 주일예배)":"Title (e.g. 29 Nov, Sunday)");
+             hh.value=(MEMO[MM.k]||{}).h||"";}
+    const ta=$("mmTa");ta.placeholder=MM.w?T.wmemoPh:(isCh?(T.chmPh||(UL==="ko"?"이 장에 대한 메모 · 설교노트":"Your notes on this chapter")):T.memoPh);
     if(MM.edit){const it=(MEMO[MM.k]||{e:[]}).e.find(x=>x.u===MM.edit);ta.value=it?it.t:"";$("mmSaved").textContent=T.editing+" · "+when(MM.edit);}
     else{ta.value=DRAFT[MM.k]||"";$("mmSaved").textContent="";}
     $("mmCancel").hidden=!MM.edit;drawPast();}
   memoList();
 }
+// 꼬리표 — 낱말묵상 / 장묵상 / 본문묵상
+const kindCls=k=>isW(k)?" w":isC(k)?" c":"";
+const kindLbl=k=>isW(k)?T.mKindW:isC(k)?(T.mKindC||"장"):T.mKindV;
 function entryHTML(k,it,opts){const w=isW(k);
-  return `<div class="mm-e" data-k="${esc(k)}" data-u="${it.u}"><div class="mm-e-h">${opts.kind?`<span class="mm-kind${w?" w":""}">${w?T.mKindW:T.mKindV}</span>`:""}${opts.title?`<span class="what${w?" la":""}">${esc(memoTitle(k))}</span>`:""}<span class="when">${esc(when(it.u))}</span></div>`+
+  return `<div class="mm-e" data-k="${esc(k)}" data-u="${it.u}"><div class="mm-e-h">${opts.kind?`<span class="mm-kind${kindCls(k)}">${kindLbl(k)}</span>`:""}${opts.title?`<span class="what${w?" la":""}">${esc(memoTitle(k))}</span>`:""}<span class="when">${esc(when(it.u))}</span></div>`+
     `<div class="txt">${esc(it.t)}</div><div class="acts"><button type="button" data-act="edit">${T.mEdit}</button>${opts.go!==false&&(!w||it.at)?`<button type="button" data-act="go">${T.mGoto}</button>`:""}<button type="button" data-act="del">${T.memoDel}</button></div></div>`;}
 function drawPast(){const box=$("mmPast");const list=ents(MM.k).filter(x=>x.u!==MM.edit);
   box.innerHTML=list.length?`<h3>${T.memoPast} <span class="n">${list.length}</span></h3>`+list.map(it=>entryHTML(MM.k,it,{go:!!MM.w})).join(""):"";}
@@ -2095,17 +2136,17 @@ function memoList(){
   if(!keys.length){box.innerHTML=`<p class="mm-empty">${esc(T.memoNone)}</p>`;return;}
   if(SEG==="time"){
     const all=[];for(const k of keys)for(const it of MEMO[k].e)all.push([k,it]);all.sort((x,y)=>y[1].u-x[1].u);
-    box.innerHTML=`<div class="mm-flat">`+all.map(([k,it])=>{const w=isW(k);return `<details class="mm-it" data-k="${esc(k)}" data-u="${it.u}"><summary><span class="mm-kind${w?" w":""}">${w?T.mKindW:T.mKindV}</span><span class="what${w?" la":""}">${titleHTML(k)}</span><span class="when">${esc(when(it.u))}</span></summary>`+
+    box.innerHTML=`<div class="mm-flat">`+all.map(([k,it])=>{const w=isW(k);return `<details class="mm-it" data-k="${esc(k)}" data-u="${it.u}"><summary><span class="mm-kind${kindCls(k)}">${kindLbl(k)}</span><span class="what${w?" la":""}">${titleHTML(k)}</span><span class="when">${esc(when(it.u))}</span></summary>`+
       `<div class="txt">${esc(it.t)}</div><div class="acts"><button type="button" data-act="edit">${T.mEdit}</button>${!w||it.at?`<button type="button" data-act="go">${T.mGoto}</button>`:""}<button type="button" data-act="del">${T.memoDel}</button></div></details>`;}).join("")+`</div>`;
     return;}
   const ks=SEG==="text"?keys.filter(k=>!isW(k)).sort(bibleOrder):keys.filter(isW).sort(wordOrder);
   if(!ks.length){box.innerHTML=`<p class="mm-empty">${esc(T.memoNone)}</p>`;return;}
-  box.innerHTML=ks.map(k=>{const list=ents(k),w=isW(k);return `<details class="mm-grp" data-k="${esc(k)}"${MM&&MM.k===k?" open":""}><summary><span class="mm-kind${w?" w":""}">${w?T.mKindW:T.mKindV}</span><span class="what${w?" la":""}">${titleHTML(k)}</span><span class="n">${list.length}</span><span class="when">${esc(when(list[0].u))}</span></summary>`+
+  box.innerHTML=ks.map(k=>{const list=ents(k),w=isW(k);return `<details class="mm-grp" data-k="${esc(k)}"${MM&&MM.k===k?" open":""}><summary><span class="mm-kind${kindCls(k)}">${kindLbl(k)}</span><span class="what${w?" la":""}">${titleHTML(k)}</span><span class="n">${list.length}</span><span class="when">${esc(when(list[0].u))}</span></summary>`+
     list.map(it=>entryHTML(k,it,{})).join("")+`</details>`;}).join("");
 }
 function memoSaveNow(){if(!MM)return;const ta=$("mmTa");const k=MM.k,u=addEntry(k,metaOf(),ta.value,MM.edit);
   if(!u){ta.focus();return;}
-  delete DRAFT[k];draftSave();ta.value="";ta.blur();MM=null;SEG="time";
+  delete DRAFT[k];draftSave();ta.value="";$("mmH").value="";ta.blur();MM=null;SEG="time";
   $("mmSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.seg==="time"?"true":"false"));
   memoFill();toast(T.memoSavedT);
   const el=[...$("mmAll").querySelectorAll(".mm-it")].find(d=>d.dataset.k===k&&+d.dataset.u===u);
@@ -2351,7 +2392,9 @@ $("table").addEventListener("click",e=>{
   // 펼쳐지려는 참에 본문만 채운다
   const xs=e.target.closest(".xrp .xr-it>summary");
   if(xs){const d=xs.parentNode;if(!d.open)xrFill(d);return;}
-  const b=e.target.closest(".memo-btn");if(!b)return;e.stopPropagation();
+  // 장 메모 칸은 한 줄 아무 곳이나 눌러도 열린다
+  const b=e.target.closest(".memo-btn")||(e.target.closest(".chm")&&document.querySelector("#table .chm .memo-btn"));
+  if(!b)return;e.stopPropagation();
   const a=b.dataset.a;
   if(MEMO[memoKey(a)])notesToggle(a);else memoOpen(a);
 },true);
