@@ -262,13 +262,10 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #hlb .c3{background:#2d6cdf}#hlb .c4{background:#d9557a}
 #hlb .x,#hlb .m{border:1px solid var(--line);background:transparent;color:var(--ink);
   border-radius:999px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
-/* 장 전체 메모 칸 — 표 맨 위, 평소에는 한 줄만 */
-.chm{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;
-  border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--rubric-soft) 14%,transparent)}
-.chm .chm-t{font-size:13px;color:var(--muted);overflow:hidden;
-  text-overflow:ellipsis;white-space:nowrap}
-.chm .memo-btn{position:static;flex:0 0 auto}
+/* 장 전체 메모 — 책·장 제목 앞의 단추 하나 (설교노트) */
+.memo-btn.chm-h{position:static;flex:0 0 auto;margin-right:7px;
+  vertical-align:middle;opacity:.5}
+.memo-btn.chm-h.has{opacity:1}
 .mm-restore{margin:0 14px 8px;font-size:12.5px;color:var(--muted)}
 .mm-restore summary{padding:5px 0;cursor:pointer}
 .mm-restore textarea{width:100%;box-sizing:border-box;height:72px;font-size:12px;
@@ -593,6 +590,9 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 .table.pair .row .cell{border-left:0;padding:4px 14px 6px 4px}
 .table.pair .row .cell:nth-child(n+2){align-self:start}
 .table.pair .cell .tag{display:inline-block;font-family:var(--f-ui);font-size:10px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:2px;font-style:normal;min-width:30px;text-align:center}
+/* 번역이 하나일 때: 쌓기 모양을 쓰되, 가릴 것이 없으니 언어 꼬리표는 숨긴다 */
+.table.one .cell .tag{display:none}
+.table.one.stack .num{grid-row:1}
 /* stacked layout: phones, or when there are too many columns for the width */
 .table.stack .row{grid-template-columns:30px minmax(0,1fr)}
 .table.stack .row.hd{display:none}
@@ -628,7 +628,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 
 <main><div class="wrap">
   <div class="head">
-    <h1 id="title"><span id="tbook">창세기</span><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1><span class="la" id="latitle">Genesis</span>
+    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><span id="tbook">창세기</span><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1><span class="la" id="latitle">Genesis</span>
     <div class="tools">
       <span class="lxhint" id="lxhint" hidden>라틴어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다</span>
       <span class="hint">단어를 누르면 다른 언어의 대응 단어가 표시됩니다</span>
@@ -1092,6 +1092,7 @@ const LXBOOKS={};for(let i=0;i<66;i++)LXBOOKS[i]=true; // 낱말 풀이 자료�
 async function render(){
   const my=++seq; const b=B[S.b]; clearHl();renderCols();
   $("book").value=S.b;fillChaps();$("chap").value=S.c;fillVerses(S.b,S.c,1);
+  chmBtnDraw();
   $("tbook").textContent=bookName(S.b);$("tchap").textContent=T.chTitle(S.c,S.b===PS);$("bref").textContent=T.bref(bookName(S.b),S.c,S.b===PS);
   $("latitle").textContent=LA_NAME[b[4]];
   try{
@@ -1118,10 +1119,6 @@ async function render(){
   if(!cols.length){t.innerHTML='<div class="row" style="--n:1"><div></div><div class="cell empty">'+T.noCols+'</div></div>';return;}
   const hd=document.createElement("div");hd.className="row hd";
   hd.innerHTML="<div></div>"+cols.map(c=>`<div class="cell">${c.name}<span>${c.sub}</span></div>`).join("");t.appendChild(hd);
-  // 장 전체 메모 — 설교노트처럼 긴 글을 위해 장 맨 위에 둔다. 평소에는 접혀 있다.
-  const chm=document.createElement("div");chm.className="chm";chm.dataset.a="c";
-  chm.innerHTML=memoBtn("c")+`<span class="chm-t">${esc(chmTitle())}</span>`;
-  t.appendChild(chm);
   const kn=LN.ko.main.length;
   const over=Math.max(0,...cols.map(c=>LN[c.k].main.length));
   const max=kn||over;
@@ -1249,6 +1246,9 @@ document.addEventListener("selectionchange",()=>{
   },120);
 });
 document.addEventListener("DOMContentLoaded",()=>{
+  const cb=$("chmBtn");
+  if(cb)cb.onclick=()=>{const k=memoKey("c");
+    if(MEMO[k]&&MEMO[k].e.length)memoOpenKey(k);else memoOpen("c");};
   const b=$("hlb"); if(!b)return;
   // 띠를 누를 때 고른 글자가 풀리지 않게
   b.addEventListener("pointerdown",e=>e.preventDefault());
@@ -2031,6 +2031,15 @@ const memoKey=a=>S.b+":"+S.c+":"+a;
 const isW=k=>k.startsWith("w:");
 const ents=k=>MEMO[k]?MEMO[k].e.slice().sort((x,y)=>y.u-x.u):[];
 // 장 메모 칸에 적는 한 줄 — 메모가 있으면 첫 메모의 제목이나 첫 문장, 없으면 안내.
+// 책·장 제목 앞의 장 메모 단추를 다시 그린다
+function chmBtnDraw(){
+  const b=$("chmBtn"); if(!b)return;
+  const n=(MEMO[memoKey("c")]||{e:[]}).e.length;
+  const lb=n?(T.chmShow?T.chmShow(n):"장 메모"):(T.chmOpen||"이 장에 메모 쓰기");
+  b.className="memo-btn chm-h"+(n?" has":"");
+  b.innerHTML=(n?NICON:MICON)+(n>1?`<span class="n">${n}</span>`:"");
+  b.setAttribute("aria-label",lb);b.title=lb;
+}
 function chmTitle(){
   const e=MEMO[memoKey("c")];
   if(!e||!e.e.length)return T.chmOpen||"이 장에 메모 쓰기";
@@ -2084,9 +2093,10 @@ function notesToggle(a){
   row.insertAdjacentHTML("afterend",h);
   const b=row.querySelector(".memo-btn");if(b)b.setAttribute("aria-expanded","true");}
 function refreshMarks(k){if(isW(k))return;const[bi,c,a]=k.split(":");if(+bi!==S.b||+c!==S.c)return;
+  if(a==="c"){chmBtnDraw();return;}   // 장 메모 단추는 제목 줄에 있다
   const b=document.querySelector(`#table .memo-btn[data-a="${CSS.escape(a)}"]`);if(!b)return;
   const open=b.getAttribute("aria-expanded")==="true";b.outerHTML=memoBtn(a);
-  if(a==="c"){const tt=document.querySelector("#table .chm .chm-t");if(tt)tt.textContent=chmTitle();}
+  if(a==="c")chmBtnDraw();
   const box=document.querySelector(`#table .mnote[data-a="${CSS.escape(a)}"]`);if(box)box.remove();
   if(open)notesToggle(a);}
 // ---- 음원 견본 (로마서 8:28) ----
@@ -2673,8 +2683,11 @@ function go(b,c){S.b=b;S.c=c;save();render();window.scrollTo({top:0});}
 function step(d){let b=S.b,c=S.c+d;if(c<1){b=(b-1+NT)%NT;c=chapCount(b);}else if(c>chapCount(b)){b=(b+1)%NT;c=1;}go(b,c);}
 // 넓은 화면은 언어마다 한 열, 좁으면 한 칸에 쌓기. 그 사이(펼친 폴드·태블릿 세로)는 두 칸으로 나눠 왼쪽부터 순서대로 채운다.
 function layout(){const t=$("table");const n=+t.dataset.n||1,w=t.clientWidth;
-  const narrow=(w-44)/n<210, pair=narrow&&n>=2&&(w-30)/2>=300;
-  t.classList.toggle("stack",narrow&&!pair);t.classList.toggle("pair",pair);t.style.setProperty("--h",Math.ceil(n/2));}
+  // 번역이 하나뿐이면 칸을 나눌 까닭이 없다 — 여럿을 볼 때와 같은 쌓기 모양으로.
+  // 그래야 세로줄과 머리줄이 생기지 않는다.
+  const narrow=n===1||(w-44)/n<210, pair=narrow&&n>=2&&(w-30)/2>=300;
+  t.classList.toggle("stack",narrow&&!pair);t.classList.toggle("pair",pair);
+  t.classList.toggle("one",n===1);t.style.setProperty("--h",Math.ceil(n/2));}
 
 $("book").onchange=e=>{const b=+e.target.value;fillChaps(b);$("chap").value=1;fillVerses(b,1,1);};
 $("chap").onchange=e=>fillVerses(+$("book").value,+e.target.value,1);
