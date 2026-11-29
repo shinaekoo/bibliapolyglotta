@@ -185,7 +185,7 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .sp-hd b{font-size:15px}
 .sp-hd .meta{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
 .sp-hd .x{margin-left:auto}
-.sp-list{list-style:none;margin:0;padding:4px 0;overflow-y:auto}
+.sp-list{list-style:none;margin:0;padding:4px 0;overflow-y:auto;overscroll-behavior:contain}
 .sr{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;border:0;background:none;padding:8px 14px;cursor:pointer;border-top:1px solid var(--line)}
 .sp-list li:first-child .sr{border-top:0}
 .sr:hover,.sr:focus-visible{background:var(--bg)}
@@ -2092,7 +2092,46 @@ tb.addEventListener("click",e=>{if(lpFired){e.stopPropagation();e.preventDefault
 // 오른쪽 클릭(PC)이나 안드로이드의 길게 누르기 메뉴 대신 풀이를 연다
 tb.addEventListener("contextmenu",e=>{const w=laW(e.target);if(!w)return;e.preventDefault();lpCancel();
   if($("lxp").hidden||!w.classList.contains("sel"))openSheet(w);});
-document.addEventListener("pointerdown",e=>{const p=$("lxp");if(p.hidden)return;if(e.target.closest("#lxp"))return;closeLx();});
+// 팝업 바깥: 톡 누르면 닫고, 끌면 닫지 않는다(끌기는 팝업 스크롤로 쓴다).
+// pointerup 에서 닫으므로 다른 낱말을 눌렀을 때 '닫기 → 열기' 차례가 지켜진다.
+let lxPD=null;
+document.addEventListener("pointerdown",e=>{
+  const p=$("lxp");
+  if(p.hidden||(e.target.closest&&e.target.closest("#lxp,#hlb"))){lxPD=null;return;}
+  lxPD={x:e.clientX,y:e.clientY};
+});
+document.addEventListener("pointerup",e=>{
+  const d=lxPD;lxPD=null;if(!d)return;
+  if(lpFired)return;                      // 길게 눌러 방금 연 풀이는 닫지 않는다
+  if(Math.abs(e.clientX-d.x)>8||Math.abs(e.clientY-d.y)>8)return;   // 끌었으면 둔다
+  closeLx();
+});
+document.addEventListener("pointercancel",()=>{lxPD=null;});
+
+// ---- 팝업이 열려 있으면 바깥을 만져도 뒤 본문이 아니라 팝업이 움직인다 ----
+// 모바일에서 검색 결과를 넘길 때 뒤 본문이 함께 밀리는 혼선을 없앤다.
+function curSheet(){
+  const p=$("lxp");if(p&&!p.hidden)return {sc:p};
+  const q=$("sp"); if(q&&!q.hidden)return {sc:$("spl")||q};
+  return null;
+}
+const inSheet=t=>!!(t&&t.closest&&t.closest("#lxp,#sp,#sform,#hlb,#mm"));
+addEventListener("wheel",e=>{
+  const o=curSheet();if(!o||inSheet(e.target))return;
+  e.preventDefault();o.sc.scrollTop+=e.deltaY;
+},{passive:false,capture:true});
+let shY=null;
+addEventListener("touchstart",e=>{
+  shY=(curSheet()&&e.touches.length===1&&!inSheet(e.target))?e.touches[0].clientY:null;
+},{passive:true,capture:true});
+addEventListener("touchmove",e=>{
+  if(shY===null||e.touches.length!==1)return;          // 손가락 둘이면 확대이니 둔다
+  const o=curSheet();if(!o){shY=null;return;}
+  const y=e.touches[0].clientY;
+  e.preventDefault();o.sc.scrollTop+=(shY-y);shY=y;
+},{passive:false,capture:true});
+addEventListener("touchend",()=>{shY=null;},{passive:true,capture:true});
+addEventListener("touchcancel",()=>{shY=null;},{passive:true,capture:true});
 
 // ---- 메모: 본문 묵상(절마다)과 단어 묵상(라틴어 기본형마다), 기기에 저장 ----
 // 키: 본문 "책:장:줄" · 단어 "w:낱말번호". 값: {e:[{t,u,at?,m?}], q,ql | d,g} — 저장할 때마다 항목이 하나씩 쌓인다
