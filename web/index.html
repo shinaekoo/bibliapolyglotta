@@ -1694,7 +1694,11 @@ async function personMark(b,c,a,dss){const v=+a.slice(1);const al=await tryLoad(
   const os=[];ow.split(" ").forEach((x,o)=>{if(dss.has(x.split("|")[0]))os.push(o)});const rec=al.v[c-1]&&al.v[c-1][v-1]||{};
   const en=new Set();pairs(rec.or).forEach(([o,e])=>{if(os.includes(o))en.add(e)});const hit={or:os,en:[...en]};
   for(const l of TL){hit[l]=[];pairs(rec[l]).forEach(([x,e])=>{if(en.has(e))hit[l].push(x)});}return l=>hit[l]||null;}
-async function showPerson(pid,w){const sh=await loadPP(pid).catch(()=>null);const e=sh&&sh[pid];if(!e)return false;
+// 인물 팝업을 연 낱말. 조상·후손을 눌러 팝업만 옮겨 다닐 때 자리와 메모 칸을 지킨다.
+let PNW=null;
+async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null);const e=sh&&sh[pid];if(!e)return false;
+  if(!keep)PNW=w||null;
+  w=w||PNW;
   const P=PNT,n=PI.n[pid]||[pid],v=w?+w.dataset.v||0:0,row=w?w.closest(".row"):null;const he=n[5]&&/[֐-׿]/.test(n[5]);
   const box=$("lxp");box.dataset.kind="pn";
   const chips=ids=>(ids||[]).map(x=>`<button type="button" class="pn-c" data-p="${esc(x)}">${esc(pnName(x))}</button>`).join("");
@@ -1722,7 +1726,11 @@ async function showPerson(pid,w){const sh=await loadPP(pid).catch(()=>null);cons
   box.onclick=ev=>{if(ev.target.closest("#lxx")){closeLx();return;}
     const t=ev.target.closest(".orp-def .tog");if(t){t.parentNode.classList.add("open");t.remove();return;}
     const km=ev.target.closest(".pn-km");if(km){km.parentNode.classList.add("open");km.remove();return;}
-    const p=ev.target.closest(".pn-c");if(p){showPerson(p.dataset.p,null);return;}
+    // 조상·후손·가족을 누르면 팝업만 그 인물로 옮긴다. 배경 본문은 건드리지 않는다.
+    const p=ev.target.closest(".pn-c");
+    if(p){ev.preventDefault();ev.stopPropagation();
+      showPerson(p.dataset.p,PNW,true);
+      return;}
     if(ev.target.closest(".peek"))return;
     const r=ev.target.closest("#pncl .cc");if(r){const [b,c,vv]=r.dataset.r.split(",").map(Number);const a="v"+vv;
       peek(r,b,c,a,personMark(b,c,a,dss),false,async()=>{closeLx();if(b!==S.b||c!==S.c){S.b=b;S.c=c;save();await render();}toVerse(a);
@@ -1730,7 +1738,7 @@ async function showPerson(pid,w){const sh=await loadPP(pid).catch(()=>null);cons
         for(const l of ALL)(mk(l)||[]).forEach(i=>{const el=rw.querySelector(`.w[data-l="${l}"][data-i="${i}"]`);if(el)el.classList.add("hl");});});}};
   attachDict("pn",pid,box);
   if(row)lxMemoBind("p:"+pid,{d:pnName(pid),en:e.b||"",ko:e.b||""},pnName(pid),row);
-  if(w)posLx(w);
+  if(w&&!keep)posLx(w);   // 옮겨 다닐 때는 자리를 그대로 둔다
   return true;}
 // ---- 지명 (OpenBible.info 성경 지리 자료, CC BY 4.0) ----
 const PLT={
@@ -1995,7 +2003,7 @@ function unposLx(){
   const d=Math.round(k.row.getBoundingClientRect().top)-k.top;
   if(d)window.scrollBy({top:d,behavior:"auto"});
 }
-function closeLx(){const p=$("lxp");if(!p.hidden){lxMemoFlush();p.hidden=true;clearHl();unposLx();}}
+function closeLx(){const p=$("lxp");if(!p.hidden){lxMemoFlush();p.hidden=true;clearHl();unposLx();}PNW=null;}
 let lpT=null,lpFired=false,lpX=0,lpY=0;
 const tb=$("table");
 const laW=t=>{const w=t&&t.closest?t.closest('.w[data-l="la"],.w[data-l="or"]'):null;return w&&(w.dataset.l==="or"||LXC)?w:null;};
