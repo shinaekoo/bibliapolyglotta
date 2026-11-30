@@ -64,10 +64,10 @@ SWAP = {
          'cap': '아구스도의 얼굴을 새긴 은 데나리온. 기원전 29~27년경으로 복음서보다 앞선다',
          'by': 'The Met', 'lic': 'Public Domain',
          'u': 'https://www.metmuseum.org/art/collection/search/248037'},
-    # 언약궤 — Bernard Lamy, Apparatus Biblicus (리옹, 1723)의 동판화.
-    # 1723년 책이라 저작권은 소멸했다. 그림 파일을 아래 자리에 두면 바뀐다.
+    # 언약궤 — 판 아래에 'CALMET'과 'J. Pine Sculp'가 새겨져 있다. 도판 자체가
+    # 말하는 것만 적는다. 18세기 책이라 저작권은 소멸했다.
     1: {'f': 'tools/atlas_img/ark_lamy.jpg',
-        'cap': '언약궤를 그린 동판화. Bernard Lamy, Apparatus Biblicus (리옹, 1723)',
+        'cap': '언약궤와 그룹, 아론의 지팡이와 만나 항아리. 존 파인(J. Pine)이 새긴 동판화 (Calmet)',
         'by': 'Internet Archive', 'lic': 'Public Domain',
         'u': 'https://archive.org/details/apparatusbiblicu00lamy/page/n127/mode/1up'},
 }
