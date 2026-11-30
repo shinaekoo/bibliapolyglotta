@@ -17,7 +17,7 @@
 /* Layout: sticky reading-desk bar on top; below, one row per verse with three translations side by side (stacked when columns get too narrow). Rubric red marks verse numbers like a manuscript; tapping a word lights its counterparts in gold. */
 :root{
   --bg:#f3f4f1; --paper:#fbfbf9; --ink:#1d2229; --muted:#69707a; --line:#dcdfda;
-  --rubric:#16355c; --rubric-soft:#e2e8f2; --gold:#8a6a1e; --ref:#3d5a73; --hl:#f7e3a1; --hl-ink:#3a2a00; --focus:#2c5aa0; --place:#13706b; --person:#6a4a9c; --land:#f1ece0; --sea:#d5e6ee; --river:#5f93b5;
+  --rubric:#16355c; --rubric-soft:#e2e8f2; --vcur:#e8ecf6; --gold:#8a6a1e; --ref:#3d5a73; --hl:#f7e3a1; --hl-ink:#3a2a00; --focus:#2c5aa0; --place:#13706b; --person:#6a4a9c; --land:#f1ece0; --sea:#d5e6ee; --river:#5f93b5;
   --f-la:"EB Garamond", "Garamond", "Times New Roman", serif;
   --f-ko:"Gowun Batang", "Noto Serif KR", "Batang", serif;
   --f-en:"Source Serif 4", "Georgia", serif;
@@ -30,10 +30,10 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#14171b; --paper:#1b1f24; --ink:#e4e2dc; --muted:#99a0a8; --line:#2d333a;
-  --rubric:#dabe87; --rubric-soft:#2e2718; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}}
+  --rubric:#dabe87; --rubric-soft:#2e2718; --vcur:#222733; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#14171b; --paper:#1b1f24; --ink:#e4e2dc; --muted:#99a0a8; --line:#2d333a;
-  --rubric:#dabe87; --rubric-soft:#2e2718; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}
+  --rubric:#dabe87; --rubric-soft:#2e2718; --vcur:#222733; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
@@ -174,8 +174,8 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
   .cols{margin-left:0}
 }
 .row.flash{animation:flash 1.8s ease-out}
-@keyframes flash{0%,35%{background:var(--hl)}100%{background:transparent}}
-@media (prefers-reduced-motion:reduce){.row.flash{animation:none;background:color-mix(in srgb,var(--hl) 40%,transparent)}}
+@keyframes flash{0%,35%{background:var(--vcur)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.row.flash{animation:none;background:var(--vcur)}}
 .btn.sm{height:28px;width:28px}
 .cols{display:flex;gap:3px;margin-left:auto}
 .lt{height:26px;min-width:28px;padding:0 5px;font-size:12px;font-weight:600;border:1px dashed var(--line);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
@@ -609,7 +609,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 .w:hover{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .w.hl{background:var(--hl);color:var(--hl-ink);box-shadow:0 0 0 2px var(--hl)}
 .w.sel{background:var(--rubric);color:var(--paper);box-shadow:0 0 0 2px var(--rubric)}
-.row.active{background:color-mix(in srgb,var(--hl) 18%,transparent)}
+.row.active{background:var(--vcur)}
 
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:13px;z-index:30;max-width:calc(100% - 32px)}
 
