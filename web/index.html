@@ -9,7 +9,7 @@
   const check=()=>{const ready=document.querySelector("#table .row:not(.hd)");if((ready&&Date.now()-t0>900)||Date.now()-t0>4000)done();else setTimeout(check,120);};
   setTimeout(check,120);})();
 </script>
-<title>Biblia Polyglotta</title>
+<title>Connect Bible</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -17,7 +17,7 @@
 /* Layout: sticky reading-desk bar on top; below, one row per verse with three translations side by side (stacked when columns get too narrow). Rubric red marks verse numbers like a manuscript; tapping a word lights its counterparts in gold. */
 :root{
   --bg:#f3f4f1; --paper:#fbfbf9; --ink:#1d2229; --muted:#69707a; --line:#dcdfda;
-  --rubric:#a3202f; --rubric-soft:#f4e3e4; --gold:#8a6a1e; --ref:#3d5a73; --hl:#f7e3a1; --hl-ink:#3a2a00; --focus:#2c5aa0; --place:#13706b; --person:#6a4a9c; --land:#f1ece0; --sea:#d5e6ee; --river:#5f93b5;
+  --rubric:#16355c; --rubric-soft:#e2e8f2; --gold:#8a6a1e; --ref:#3d5a73; --hl:#f7e3a1; --hl-ink:#3a2a00; --focus:#2c5aa0; --place:#13706b; --person:#6a4a9c; --land:#f1ece0; --sea:#d5e6ee; --river:#5f93b5;
   --f-la:"EB Garamond", "Garamond", "Times New Roman", serif;
   --f-ko:"Gowun Batang", "Noto Serif KR", "Batang", serif;
   --f-en:"Source Serif 4", "Georgia", serif;
@@ -30,10 +30,10 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#14171b; --paper:#1b1f24; --ink:#e4e2dc; --muted:#99a0a8; --line:#2d333a;
-  --rubric:#e0707a; --rubric-soft:#3a2226; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}}
+  --rubric:#dabe87; --rubric-soft:#2e2718; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#14171b; --paper:#1b1f24; --ink:#e4e2dc; --muted:#99a0a8; --line:#2d333a;
-  --rubric:#e0707a; --rubric-soft:#3a2226; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}
+  --rubric:#dabe87; --rubric-soft:#2e2718; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
@@ -45,9 +45,13 @@ button,select,input{font:inherit;color:inherit}
 .bar-in{max-width:1680px;margin:0 auto;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .bar-in::-webkit-scrollbar{display:none}
 .bar-in>*{flex-shrink:0}
-.brand{font-family:var(--f-la);font-size:17px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
-.brand b{color:var(--rubric);font-weight:600}
-@media (max-width:1240px){.brand{display:none}}
+/* 머리줄 로고타입. 그림을 가림막으로 쓰고 색은 포인트 색을 따라가게 한다 —
+   밝은 데서는 네이비, 어두운 데서는 골드로 저절로 바뀐다. 파일은 한 장이면 된다. */
+.brand{display:inline-block;width:124px;height:18px;flex:0 0 auto;background:var(--rubric);
+  -webkit-mask:url(wordmark.png) no-repeat left center/contain;
+  mask:url(wordmark.png) no-repeat left center/contain}
+@media (max-width:1240px){.brand{width:104px;height:15px}}
+@media (max-width:520px){.brand{width:88px;height:13px}}
 select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:0 6px;cursor:pointer}
 .btn:hover{border-color:var(--muted)}
 .btn.icon{width:30px;padding:0;font-size:15px}
@@ -637,7 +641,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 </style>
 
 <div class="bar" id="bar"><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
-  <div class="brand">Biblia <b>Polyglotta</b></div>
+  <span class="brand" role="img" aria-label="Connect Bible"></span>
   <span class="bref" id="bref" hidden></span>
   <div class="nav">
     <select id="book" aria-label="책"></select>

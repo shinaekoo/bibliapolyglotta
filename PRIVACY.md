@@ -1,10 +1,10 @@
 # 개인정보처리방침 · Privacy Policy
 
-**Biblia Polyglotta (다국어 대조 성경)** · 시행일 / Effective date: 2026-10-17
+**Connect Bible (다국어 대조 성경)** · 시행일 / Effective date: 2026-10-17
 
 ## 한국어
 
-Biblia Polyglotta는 개인정보를 수집하지 않습니다.
+Connect Bible는 개인정보를 수집하지 않습니다.
 
 - **계정·로그인 없음.** 이름, 이메일, 전화번호 등 어떤 개인정보도 요구하거나 받지 않습니다.
 - **기기 안에만 저장.** 메모, 화면 언어, 글자 크기, 표시할 번역 같은 설정은 사용자의 기기 안(앱 저장소)에만 저장되며, 개발자나 다른 서버로 전송되지 않습니다. 앱을 삭제하면 함께 삭제됩니다.
@@ -17,7 +17,7 @@ Biblia Polyglotta는 개인정보를 수집하지 않습니다.
 
 ## English
 
-Biblia Polyglotta does not collect personal data.
+Connect Bible does not collect personal data.
 
 - **No accounts or sign-in.** The app never asks for or receives your name, email, phone number or any other personal information.
 - **Stored on your device only.** Notes and settings (display language, text size, translations shown) are kept only in the app's storage on your device. They are never sent to the developer or any server, and they are deleted when you uninstall the app.
