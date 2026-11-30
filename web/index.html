@@ -133,6 +133,11 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .orp-def .t{font-size:13px;white-space:pre-line;max-height:7.5em;overflow:hidden;position:relative}
 .orp-def.open .t{max-height:none}
 .orp-def .tog{border:0;background:none;color:var(--rubric);cursor:pointer;padding:0;font-size:12.5px;margin-top:4px}
+/* 낱말 풀이가 있는 말 — 사람(점선)·지명(실선)·원어(파선)와 겹치지 않게 물결선.
+   데나리온·규빗처럼 한국어만 읽어서는 뜻을 짐작할 수 없는 말에만 붙는다. */
+.w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);
+  text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer;-webkit-touch-callout:none}
+.has-lx .cell.la .w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);text-decoration-thickness:1px}
 .w.pn{text-decoration:underline dotted color-mix(in srgb,var(--person) 70%,transparent);text-underline-offset:4px;text-decoration-thickness:1.5px}
 .w.ot{text-decoration:underline dashed color-mix(in srgb,var(--gold) 70%,transparent);text-underline-offset:4px;text-decoration-thickness:1.5px}
 .has-lx .cell.la .w.ot{text-decoration:underline dashed color-mix(in srgb,var(--gold) 70%,transparent);text-decoration-thickness:1.5px}
@@ -1688,8 +1693,10 @@ const ORT=({ko:{hLemma:"사전형",hRen:"번역에서 옮긴 말 (본문 연결�
   en:{hLemma:"Dictionary form",hRen:"How the translations render it (counted from the word links)",more:"Show more",hGloss:"Meaning",hDef:"Lexicon (based on BDB / Abbott-Smith)",hGram:"Grammar",src:"Original-language data: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteration"},
   de:{hLemma:"Grundform",hRen:"Wiedergabe in den Übersetzungen (aus den Wortverknüpfungen gezählt)",more:"Mehr",hGloss:"Bedeutung",hDef:"Erklärung (Englisch)",hGram:"Grammatik",src:"Ursprachliche Daten: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"Umschrift"},
   fr:{hLemma:"Forme de dictionnaire",hRen:"Rendu dans les traductions (compté d’après les liens entre mots)",more:"Plus",hGloss:"Sens",hDef:"Définition (anglais)",hGram:"Grammaire",src:"Données en langue originale : STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"translittération"},zh:{hLemma:"词典形式",hRen:"各译本的译法（按单词对应统计）",more:"显示更多",hGloss:"词义",hDef:"词典释义（英文，依据 BDB / Abbott-Smith）",hGram:"语法",src:"原文资料：STEPBible.org（Tyndale House）TAHOT、TAGNT、TBESH、TBESG — CC BY 4.0",tr:"转写"},ja:{hLemma:"辞書形",hRen:"各訳での訳語（単語の対応から数えた回数）",more:"もっと見る",hGloss:"語義",hDef:"辞書の解説（英語、BDB / Abbott-Smith による）",hGram:"文法",src:"原語資料：STEPBible.org（Tyndale House）TAHOT・TAGNT・TBESH・TBESG — CC BY 4.0",tr:"音写"},es:{hLemma:"Forma de diccionario",hRen:"Cómo lo traducen las versiones (contado a partir de las correspondencias)",more:"Ver más",hGloss:"Significado",hDef:"Léxico (en inglés, según BDB / Abbott-Smith)",hGram:"Gramática",src:"Datos del original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteración"},pt:{hLemma:"Forma de dicionário",hRen:"Como as traduções vertem (contado pelas correspondências)",more:"Ver mais",hGloss:"Significado",hDef:"Léxico (em inglês, segundo BDB / Abbott-Smith)",hGram:"Gramática",src:"Dados do original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteração"},it:{hLemma:"Forma del dizionario",hRen:"Come la rendono le traduzioni (contato dalle corrispondenze)",more:"Mostra altro",hGloss:"Significato",hDef:"Lessico (in inglese, da BDB / Abbott-Smith)",hGram:"Grammatica",src:"Dati dell’originale: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"traslitterazione"},id:{hLemma:"Bentuk kamus",hRen:"Terjemahannya dalam versi-versi (dihitung dari padanan kata)",more:"Lihat lagi",hGloss:"Arti",hDef:"Leksikon (bahasa Inggris, berdasarkan BDB / Abbott-Smith)",hGram:"Tata bahasa",src:"Data bahasa asli: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliterasi"}})[UL]||null;
-function showOr(w){
-  const v=+w.dataset.v||0,i=+w.dataset.i;if(!AL||!AL.ow||!v)return false;
+// oi: 원어 낱말의 자리. 번역 쪽의 '골라 둔 말'을 눌렀을 때는 그 낱말이
+// 이어진 원어 자리를 밖에서 넘겨준다 (w 는 눌린 번역 낱말이다).
+function showOr(w,oi){
+  const v=+w.dataset.v||0,i=oi==null?+w.dataset.i:oi;if(!AL||!AL.ow||!v)return false;
   const raw=((AL.ow[S.c-1]||[])[v-1]||"").split(" ")[i];if(!raw)return false;
   const [ds,gram,tr]=raw.split("|");const he=S.b<39;const L=(AL.og||{})[ds]||null;
   const row=w.closest(".row");clearHl();w.classList.add("sel");row.classList.add("active");
@@ -1886,6 +1893,10 @@ function loadOO(){if(OOS[0])return Promise.resolve(OOS[0]);return fetch("data/oo
 const oName=pid=>{const n=OI&&OI.n[pid];if(!n)return pid;const k={ko:1,la:2,de:3,fr:4,es:6,pt:7,it:8,id:9,ja:10,zh:11}[UL];return (k&&n[k])||n[0];};
 // 지명·인물 색인: 원어 낱말의 Strong 번호로 찾는다 (gi.json 지명, pi.json 인물)
 let GI=null,GIP=null;const GPS={};
+// 낱말 풀이를 열어 줄 말 (tools/build_terms.py). 51가지뿐이라 2KB 남짓이다.
+// 낱말이 아니라 원어 번호로 고르므로 '데나리온씩'·'세겔을'도 따라온다.
+let TM=null;
+fetch("data/tm.json").then(r=>r.json()).then(d=>{TM=d;}).catch(()=>{});
 function loadGI(){if(GI)return Promise.resolve(GI);if(!GIP)GIP=fetch("data/gi.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>GI=d).catch(e=>{GIP=null;throw e;});return GIP;}
 // 나라 이름표(cc.json)는 24개 나라 × 메뉴 언어 10가지로 4KB 남짓이라
 // 지명 자료와 함께 한 번에 읽는다. 지명마다 이름을 적어 두면 937벌이 되므로
@@ -1918,10 +1929,18 @@ function markEntities(){const key=S.b+":"+S.c;
   const go=()=>{if(S.b+":"+S.c!==key||!AL||!AL.ow)return;const OW=AL.ow[S.c-1]||[];
     document.querySelectorAll("#table .row[data-v]").forEach(row=>{const v=+row.dataset.v;const ow=OW[v-1];if(!ow)return;const O=ow.split(" ");
       const rec=AL.v[S.c-1]&&AL.v[S.c-1][v-1]||{};const cls={};
-      O.forEach((x,o)=>{const p=x.split("|"),d=p[0];if(!isProper(p[1]))return;
+      const dOf={};
+      O.forEach((x,o)=>{const p=x.split("|"),d=p[0];
+        // 골라 둔 말이 먼저다. 데나리온·규빗 같은 보통명사라 isProper 로는 안 걸린다.
+        if(TM&&TM[d]){cls[o]="tm";dOf[o]=o;return;}
+        if(!isProper(p[1]))return;
         if(GI&&GI.d[d])cls[o]="pl";else if(PI&&PI.d[d])cls[o]="pn";else if(OI&&OI.d[d])cls[o]="ot";});
-      const tag=(l,i,c)=>{const el=row.querySelector(`.w[data-l="${l}"][data-i="${i}"]`);if(el&&!(l!=="or"&&!NOSP.has(l)&&l!=="ko"&&el.textContent[0]===el.textContent[0].toLowerCase()))el.classList.add(c);};
-      const en={};for(const o in cls)tag("or",+o,cls[o]);
+      const tag=(l,i,c,o)=>{const el=row.querySelector(`.w[data-l="${l}"][data-i="${i}"]`);if(!el)return;
+        // 번역 쪽에서 소문자로 시작하는 낱말은 고유명사 표시를 받지 않는다.
+        // 골라 둔 말(tm)은 보통명사이므로 그 규칙을 비켜 간다.
+        if(c!=="tm"&&l!=="or"&&!NOSP.has(l)&&l!=="ko"&&el.textContent[0]===el.textContent[0].toLowerCase())return;
+        el.classList.add(c);if(c==="tm"&&o!=null)el.dataset.o=o;};
+      const en={},enO={};for(const o in cls)tag("or",+o,cls[o],dOf[o]);
       // 인물·지명 표시는 뜻을 지닌 영어 낱말을 거쳐서만 번지게 한다. 히브리어 한 낱말이
       // 'of Edom'처럼 기능어까지 받는 일이 있어, 그 기능어에 이어진 번역 낱말(오바댜 1:1의
       // '하는' 같은 것)에 엉뚱하게 표시가 붙었다. 기능어밖에 없으면(대명사 접미사 따위)
@@ -1929,8 +1948,9 @@ function markEntities(){const key=S.b+":"+S.c;
       const byO={};pairs(rec.or).forEach(([o,e])=>{if(cls[o])(byO[o]=byO[o]||[]).push(e)});
       const enTx=e=>{const el=row.querySelector(`.w[data-l="en"][data-i="${e}"]`);return el?el.textContent.toLowerCase():"";};
       for(const o in byO){const es=byO[o],main=es.filter(e=>!ENFUNC.has(enTx(e)));
-        (main.length?main:es).forEach(e=>{en[e]=cls[o]});}
-      for(const e in en)tag("en",+e,en[e]);for(const l of TL)pairs(rec[l]).forEach(([x,e])=>{if(en[e])tag(l,x,en[e])});});};
+        (main.length?main:es).forEach(e=>{en[e]=cls[o];if(dOf[o]!=null)enO[e]=dOf[o];});}
+      for(const e in en)tag("en",+e,en[e],enO[e]);
+      for(const l of TL)pairs(rec[l]).forEach(([x,e])=>{if(en[e])tag(l,x,en[e],enO[e])});});};
   Promise.all([loadGI(),loadPI(),loadOI()]).then(go).catch(()=>{if(GI||PI||OI)go();});}
 // 다른 책의 한 절에서 이 Strong 번호들이 쓰인 낱말을 모든 번역에서 찾는다
 async function dsMark(b,c,a,dss){const v=+a.slice(1);const al=await tryLoad("al",b);const ow=al&&al.ow&&(al.ow[c-1]||[])[v-1];if(!ow)return null;
@@ -2121,8 +2141,10 @@ function unposLx(){
 function closeLx(){const p=$("lxp");if(!p.hidden){lxMemoFlush();p.hidden=true;clearHl();unposLx();}PNW=null;}
 let lpT=null,lpFired=false,lpX=0,lpY=0;
 const tb=$("table");
-const laW=t=>{const w=t&&t.closest?t.closest('.w[data-l="la"],.w[data-l="or"]'):null;return w&&(w.dataset.l==="or"||LXC)?w:null;};
-const openSheet=w=>w.dataset.l==="or"?showOr(w):showLx(w);
+const laW=t=>{const w=t&&t.closest?t.closest('.w[data-l="la"],.w[data-l="or"],.w.tm[data-o]'):null;
+  return w&&(w.dataset.l==="or"||w.classList.contains("tm")||LXC)?w:null;};
+const openSheet=w=>w.dataset.l==="or"?showOr(w)
+  :(w.classList.contains("tm")&&w.dataset.o!=null?showOr(w,+w.dataset.o):showLx(w));
 function lpStart(w,x,y){if(!w)return;lpX=x;lpY=y;clearTimeout(lpT);
   lpT=setTimeout(()=>{lpT=null;if(openSheet(w)){lpFired=true;if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}}},450);}
 const lpCancel=()=>{clearTimeout(lpT);lpT=null;};
@@ -2623,7 +2645,7 @@ const HELPT={
   body:`<p><b>본문</b> — 원어(히브리어 구약·헬라어 신약)와 번역 열한 가지를 나란히 봅니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(번체, 1919), 레이나-발레라(1909), 리베두타(1927), 러시아어 시노드역(1876), 일본어 구어역(1955), 알메이다(포르투갈어). 어느 것을 볼지는 위의 <b>본문 언어</b>에서 고르고, 끌어서 순서도 바꿉니다. 출처와 라이선스는 아래 <b>앱 정보</b>에 적어 두었습니다.</p>
 <p><b>단어 대응</b> — 낱말을 누르면 같은 절에서 뜻이 대응하는 낱말이 금색으로 표시됩니다. 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 <b>가끔 틀리고 빠집니다</b>. 영어를 기준으로 이었으므로 다른 언어끼리의 대응도 킹제임스역을 거쳐 찾습니다. 한국어는 지금 낱말의 4분의 3쯤이 이어져 있습니다. 중국어는 원문에 표시된 낱말 단위로 누를 수 있습니다.</p>
 <p><b>라틴어 낱말풀이</b> — 라틴어 낱말을 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됩니다) 기본형, 어간과 어미, 문법, 뜻이 나옵니다. 형태 분석은 Whitaker's Words 자료로 했고, 앞뒤 낱말을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 80% 정도 맞습니다. 한국어 뜻과 문법 설명은 이 앱에서 붙였습니다.</p>
-<p><b>원어·인물·지명</b> — 히브리어·헬라어 낱말을 누르면 뜻과 문법이, 사람 이름과 땅 이름을 누르면 집안 관계·나오는 구절·오늘날 위치와 지도가 열립니다. 히브리서에서는 인용한 구약 구절을 함께 볼 수 있습니다. 절마다 묵상을 적어 둘 수도 있습니다.</p>
+<p><b>낱말 풀이</b> — 데나리온·규빗·안식일처럼 밑에 물결선이 그어진 말은 길게 누르거나 두 번 누르면 원어 뜻풀이가 열립니다. 돈·도량형·예배·절기와 그 시대의 무리 이름을 골라 두었습니다.</p><p><b>원어·인물·지명</b> — 히브리어·헬라어 낱말을 누르면 뜻과 문법이, 사람 이름과 땅 이름을 누르면 집안 관계·나오는 구절·오늘날 위치와 지도가 열립니다. 히브리서에서는 인용한 구약 구절을 함께 볼 수 있습니다. 절마다 묵상을 적어 둘 수도 있습니다.</p>
 <p><b>찾기</b> — 위쪽 검색창에서 번역 전체를 낱말이나 문장으로 찾습니다. 글자를 보고 언어를 자동으로 고르며(한글→개역한글, 한자→화합본, 로마자→라틴어·영어·독일어·프랑스어 …), 대소문자와 악센트는 구분하지 않습니다. 결과를 누르면 그 장이 열리고 해당 절로 갑니다. 검색창을 다시 누르면 결과 목록이 다시 열립니다.</p>
 <p><b>알아 둘 것</b> — 시편은 불가타가 칠십인역 번호를 따르므로 자동으로 맞추고, 라틴어·독일어가 표제를 절로 센 경우 표제 줄로 따로 뺍니다. 루터역은 요엘·말라기 등 몇몇 곳의 장·절 구분이 달라 줄이 어긋날 수 있습니다. 다니엘 3장에서 불가타에만 있는 24–90절(세 젊은이의 노래)은 ᴸ 표시를 붙여 따로 보여 줍니다.</p>
 <p><b>자판</b> — ← → 로 장을 넘기고, / 로 검색창에 들어가며, Esc 로 표시를 지웁니다.</p>`},
