@@ -403,7 +403,7 @@ body{padding-bottom:var(--tabh)}
 .st-sec h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .st-sec>.st-row,.st-sec>.st-sw,.st-sec>.btn{margin-left:auto}
 .st-sec>.st-sub{flex:1 0 100%;margin:0}
-.st-sec>.cols,.st-sec>ul,.st-sec>.so-list{flex:1 0 100%}
+.st-sec>.cols,.st-sec>ul,.st-sec>.so-list,.st-sec>.st-pv{flex:1 0 100%}
 .st-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .st-row select{height:34px;font-size:14px;min-width:12em}
 .st-row .val{min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
@@ -447,10 +447,6 @@ li.so[data-k="or"] .so-h{order:2}
 .st-line{position:absolute;left:-2px;right:-2px;height:2px;background:var(--rubric);pointer-events:none;z-index:4}
 .st-line::before,.st-line::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--rubric)}.st-line::before{left:-4px}.st-line::after{right:-4px}
 .st-pv{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-/* 설정 맨 위에 붙여 둔다 — 아래쪽에서 글자 크기나 번역을 만져도 눈앞에 남는다 */
-.st-pin{position:sticky;top:0;z-index:4;margin:0 0 12px;background:var(--paper);
-  box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
-.st-pv .ln .w{cursor:default}
 .st-pvh{font-size:12px;color:var(--muted);margin:0 0 6px;font-weight:600}
 .st-pv .ln{display:flex;gap:8px;align-items:baseline;margin:4px 0;font-size:14px;line-height:1.5}
 .st-pv .tg{flex:none;min-width:24px;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;text-align:center;font-family:var(--f-ui)}
@@ -2532,7 +2528,7 @@ function drawOrder(){const ul=$("stOrd");if(!ul)return;let n=0;
   ul.querySelectorAll(".so-h").forEach(h=>{h.addEventListener("pointerdown",dragStart);
     h.onkeydown=e=>{if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const k=h.closest(".so").dataset.k;const i=S.order.indexOf(k),j=i+(e.key==="ArrowUp"?-1:1);
       if(j<0||j>=S.order.length)return;S.order.splice(i,1);S.order.splice(j,0,k);save();drawOrder();renderCols();render();$("stOrd").querySelector(`.so[data-k="${k}"] .so-h`).focus();};});
-  drawPv();}                                  // 미리보기는 고른 번역을 따라간다
+  drawPreview();if($("stApv"))drawAlignPv();}      // 두 미리보기 모두 고른 번역을 따라간다
 // 끌기: 손잡이를 누른 채 움직이면 항목이 따라오고, 놓일 자리에 선이 그어진다
 function dragStart(e){const li=e.currentTarget.closest(".so"),ul=$("stOrd");if(!li||e.button>0)return;e.preventDefault();
   const h=e.currentTarget;h.setPointerCapture(e.pointerId);const y0=e.clientY;li.classList.add("drag");
@@ -2550,25 +2546,30 @@ function dragStart(e){const li=e.currentTarget.closest(".so"),ul=$("stOrd");if(!
 // 설정의 예문 — 요한복음 15:5 "나는 포도나무요 너희는 가지니…"
 // 번역 미리보기와 단어 대응 미리보기가 같이 쓴다.
 const PV_B=42,PV_C=15,PV_V=5;
-// 미리보기 하나로 글자 크기·하이라이트 방식·번역과 그 순서·단어 대응을
-// 한꺼번에 보여 준다. 설정 맨 위에 붙박이로 두어, 아래쪽에서 무엇을 만지든
-// 눈을 떼지 않고 결과를 볼 수 있다.
+// 미리보기: 고른 순서대로 요한복음 15:5 를 보여 준다 (예문은 PV_B/PV_C/PV_V)
 let pvSeq=0;
-async function drawPv(){
-  const box=$("stPv");if(!box)return;const my=++pvSeq;const b=PV_B,c=PV_C;
+async function drawPreview(){const box=$("stPv");if(!box)return;const my=++pvSeq;const b=PV_B,c=PV_C;
   $("stPvH").textContent=`${ST2.pv} · ${bookName(b)} ${c}:${PV_V}`;
-  box.style.fontSize=S.fs+"px";
-  box.classList.toggle("hlfill",!!S.hlf);
-  const leg=$("stLeg");
-  leg.innerHTML=`<span class="lg"><i class="sw sel"></i>${esc(ALT.pvSel)}</span>`
-    +(S.align?`<span class="lg"><i class="sw hl"></i>${esc(ALT.pvHl)}</span>`:"")
-    +`<span class="lg"><i class="sw hx"></i>${esc(ALT.pvHx||"하이라이트")}</span>`;
   const lines=await verseLines(b,c,"v"+PV_V).catch(()=>[]);if(my!==pvSeq)return;
+  const ff={la:"--f-la",ko:"--f-ko",zh:"--f-zh",ja:"--f-ja",or:b<39?"--f-he":"--f-gr"};
+  box.innerHTML=lines.length?lines.map(([x,tx])=>{const t=NOSP.has(x.k)?tx.replace(/[ \t\n]+/g,""):tx;const he=x.k==="or"&&b<39;
+    return `<div class="ln"><span class="tg">${esc(x.short)}</span><span class="tx" style="font-family:var(${ff[x.k]||"--f-en"})"${he?' dir="rtl" lang="he"':""}>${esc(t)}</span></div>`;}).join(""):`<div class="none">${esc(ST2.pvNone)}</div>`;}
+// the word-match preview: verse 1 of the chapter being read, with the word that has the most matches shown as
+// tapped — so the setting is seen on the reader's own text and languages, not on a made-up example
+let apvSeq=0;
+async function drawAlignPv(){
+  // 예문은 요한복음 15:5 로 고정한다. 보고 있던 장의 1절을 쓰면 족보나 숫자만
+  // 있는 절이 걸려 무엇을 보여 주려는 건지 알기 어려웠다.
+  const box=$("stApv");if(!box)return;const my=++apvSeq;const b=PV_B,c=PV_C;
+  $("stApvH").textContent=`${ST2.pv} · ${bookName(b)} ${c}:${PV_V}`;
+  const leg=$("stLeg");
+  leg.innerHTML=`<span class="lg"><i class="sw sel"></i>${esc(ALT.pvSel)}</span>`+(S.align?`<span class="lg"><i class="sw hl"></i>${esc(ALT.pvHl)}</span>`:"");
+  const lines=await verseLines(b,c,"v"+PV_V).catch(()=>[]);if(my!==apvSeq)return;
   if(!lines.length){box.innerHTML=`<div class="none">${esc(ST2.pvNone)}</div>`;return;}
   const ff={la:"--f-la",ko:"--f-ko",zh:"--f-zh",ja:"--f-ja",or:b<39?"--f-he":"--f-gr"};
   const split=lines.map(([x,tx])=>{const d=document.createElement("div");d.innerHTML=wrapWords(tx,x.k,0);return [x,d,[...d.querySelectorAll(".w")]];});
-  // 눌린 것으로 보여 줄 낱말: 화면 언어의 줄에서, 다른 언어와 가장 많이 맞물리고
-  // 그다음으로 긴 낱말 — 'God' 같은 제 뜻을 지닌 말이지 'and'나 'the'가 아니게
+  // the word shown as tapped: the display language's column first, and within it the word matched in the most
+  // other columns, then the longest — a word of its own ("God"), not "and" or "the"
   let pick=null;
   for(const pass of [1,0]){
     for(const [x,,ws] of split){
@@ -2587,20 +2588,6 @@ async function drawPv(){
   for(const [x,,ws] of split){
     if(pick&&x.k===pick.k&&ws[pick.i])ws[pick.i].classList.add("sel");
     if(S.align&&pick&&x.k!==pick.k)(pick.h[x.k]||[]).forEach(i=>ws[i]&&ws[i].classList.add("hl"));
-  }
-  // 하이라이트 보기 — 화면 언어 줄에서 두 낱말에 그어 본다. 눌린 낱말과 겹치면
-  // 그 뒤로 비킨다(한 낱말에 두 표시가 겹쳐 보이지 않게).
-  const row=split.find(([x])=>x.k===UL)||split[0];
-  if(row){
-    const ws=row[2];
-    let st=0;
-    if(pick&&row[0].k===pick.k&&pick.i<2)st=pick.i+1;
-    const en=Math.min(st+1,ws.length-1);
-    if(ws[st]&&ws[en]&&ws[st].parentNode===ws[en].parentNode){
-      const r=document.createRange();r.setStartBefore(ws[st]);r.setEndAfter(ws[en]);
-      const sp=document.createElement("span");sp.className="hxr hxr1";
-      try{r.surroundContents(sp);}catch(_){}
-    }
   }
   box.innerHTML=split.map(([x,d])=>{const he=x.k==="or"&&b<39;
     return `<div class="ln" style="font-family:var(${ff[x.k]||"--f-en"})"${he?' dir="rtl" lang="he"':""}><span class="tg">${esc(x.short)}</span><span class="tx">${d.innerHTML}</span></div>`;}).join("");
@@ -2655,14 +2642,14 @@ function drawSettings(){
   $("stTitle").textContent=T.tabSet;let cur="auto";try{cur=localStorage.getItem("bp_lang")||"auto"}catch(e){}
   const LN=[["auto",T.setLangAuto],["ko","한국어"],["en","English"],["de","Deutsch"],["fr","Français"],["zh","中文"],["ja","日本語"],["es","Español"],["pt","Português"],["it","Italiano"],["id","Bahasa Indonesia"]];
   $("stBody").innerHTML=
-    `<div class="st-pv st-pin"><div class="st-pvh" id="stPvH"></div><div class="hlhost" id="stPv"></div><div class="st-leg" id="stLeg"></div></div>`+
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
     `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${S.fs}</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
     `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv"><b class="pvL">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv"><b class="pvF">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
-      `<p class="st-sub">${esc(T.setColsSub)}</p></div>`+
+      `<div class="st-pv"><div class="st-pvh" id="stPvH"></div><div id="stPv"></div></div><p class="st-sub">${esc(T.setColsSub)}</p></div>`+
     `<div class="st-sec"><h3>${ALT.t}</h3><label class="st-sw"><input type="checkbox" id="stAlign"${S.align?" checked":""}><span class="tr"></span><span>${ALT.lab}</span></label>`+
+      `<div class="st-pv st-apv"><div class="st-pvh" id="stApvH"></div><div id="stApv"></div><div class="st-leg" id="stLeg"></div></div>`+
       `<p class="st-sub">${esc(ALT.sub)}</p></div>`+
     `<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
@@ -2673,14 +2660,13 @@ function drawSettings(){
   const hlPick=v=>{S.hlf=v;save();layout();
     $("stHlL").setAttribute("aria-pressed",String(!v));
     $("stHlF").setAttribute("aria-pressed",String(!!v));
-    const pv=$("stPv");if(pv)pv.classList.toggle("hlfill",!!v);};
+};
   $("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);
-  const fsStep=d=>{setFs(S.fs+d);$("stFv").textContent=S.fs;const pv=$("stPv");if(pv)pv.style.fontSize=S.fs+"px";};
-  $("stFm").onclick=()=>fsStep(-1);$("stFp").onclick=()=>fsStep(1);
+  $("stFm").onclick=()=>{setFs(S.fs-1);$("stFv").textContent=S.fs;};$("stFp").onclick=()=>{setFs(S.fs+1);$("stFv").textContent=S.fs;};
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
-  $("stAlign").onchange=e=>{S.align=e.target.checked;save();setHint();clearHl();drawPv();};
-  drawPv();
+  $("stAlign").onchange=e=>{S.align=e.target.checked;save();setHint();clearHl();drawAlignPv();};
+  drawAlignPv();
   $("stCopy").onclick=()=>$("mmCopy").onclick();
   // 모인 신고 — 복사 / 깃허브로 보내기 / 비우기 (SHOW_REPORT 가 켜졌을 때만)
   if(SHOW_REPORT){
