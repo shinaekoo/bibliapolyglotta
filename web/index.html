@@ -17,7 +17,12 @@
 /* Layout: sticky reading-desk bar on top; below, one row per verse with three translations side by side (stacked when columns get too narrow). Rubric red marks verse numbers like a manuscript; tapping a word lights its counterparts in gold. */
 :root{
   --bg:#f3f4f1; --paper:#fbfbf9; --ink:#1d2229; --muted:#69707a; --line:#dcdfda;
-  --rubric:#16355c; --rubric-soft:#e2e8f2; --vcur:#e8ecf6; --gold:#8a6a1e; --ref:#3d5a73; --hl:#f7e3a1; --hl-ink:#3a2a00; --focus:#2c5aa0; --place:#13706b; --person:#6a4a9c; --land:#f1ece0; --sea:#d5e6ee; --river:#5f93b5;
+  --rubric:#16355c; --rubric-soft:#e2e8f2; --vcur:#e8ecf6;
+  /* 밑줄·형광펜 네 가지. --hN 은 진한 색(밑줄과 고르개 단추),
+     --hNf 는 칠하기용 아주 연한 색. 셋은 차가운 쪽, 넷째만 로고 골드라
+     연하게 칠해도 네 가지가 갈린다. */
+  --h1:#3d9ae0; --h1f:#e3f1fb; --h2:#2f9e8f; --h2f:#ddefec;
+  --h3:#4a53b8; --h3f:#e5e7f8; --h4:#c9a227; --h4f:#f5ecd1; --gold:#8a6a1e; --ref:#3d5a73; --hl:#f7e3a1; --hl-ink:#3a2a00; --focus:#2c5aa0; --place:#13706b; --person:#6a4a9c; --land:#f1ece0; --sea:#d5e6ee; --river:#5f93b5;
   --f-la:"EB Garamond", "Garamond", "Times New Roman", serif;
   --f-ko:"Gowun Batang", "Noto Serif KR", "Batang", serif;
   --f-en:"Source Serif 4", "Georgia", serif;
@@ -30,10 +35,14 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#14171b; --paper:#1b1f24; --ink:#e4e2dc; --muted:#99a0a8; --line:#2d333a;
-  --rubric:#dabe87; --rubric-soft:#2e2718; --vcur:#222733; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}}
+  --rubric:#dabe87; --rubric-soft:#2e2718; --vcur:#222733;
+  --h1:#5fb2ee; --h1f:#17344a; --h2:#3fb5a4; --h2f:#163c37;
+  --h3:#7a84e0; --h3f:#242748; --h4:#d9b445; --h4f:#3d3418; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#14171b; --paper:#1b1f24; --ink:#e4e2dc; --muted:#99a0a8; --line:#2d333a;
-  --rubric:#dabe87; --rubric-soft:#2e2718; --vcur:#222733; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}
+  --rubric:#dabe87; --rubric-soft:#2e2718; --vcur:#222733;
+  --h1:#5fb2ee; --h1f:#17344a; --h2:#3fb5a4; --h2f:#163c37;
+  --h3:#7a84e0; --h3f:#242748; --h4:#d9b445; --h4f:#3d3418; --gold:#d3b26a; --ref:#8fb4cf; --hl:#5a4612; --hl-ink:#fff4d6; --focus:#7aa7ef; --place:#5cc3b8; --person:#b9a2e6; --land:#2f2c26; --sea:#1b2a33; --river:#6fa3c4; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
@@ -252,48 +261,42 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #table .w.hx{text-decoration-line:underline;text-decoration-style:solid;
   text-decoration-thickness:.17em;text-underline-offset:.18em;
   text-decoration-skip-ink:none}
-#table .w.hx1{text-decoration-color:#e8b020}
-#table .w.hx2{text-decoration-color:#3aa76d}
-#table .w.hx3{text-decoration-color:#2d6cdf}
-#table .w.hx4{text-decoration-color:#d9557a}
+#table .w.hx1{text-decoration-color:var(--h1)}
+#table .w.hx2{text-decoration-color:var(--h2)}
+#table .w.hx3{text-decoration-color:var(--h3)}
+#table .w.hx4{text-decoration-color:var(--h4)}
 /* 잇따라 그은 낱말은 한 덩이(.hxr)로 감싸 빈칸까지 이어 긋는다.
    감싼 뒤에는 낱말 하나하나에는 긋지 않는다(두 번 겹쳐 그려지지 않게). */
 #table .hxr{text-decoration-line:underline;text-decoration-style:solid;
   text-decoration-thickness:.17em;text-underline-offset:.18em;
   text-decoration-skip-ink:none}
-#table .hxr1{text-decoration-color:#e8b020}
-#table .hxr2{text-decoration-color:#3aa76d}
-#table .hxr3{text-decoration-color:#2d6cdf}
-#table .hxr4{text-decoration-color:#d9557a}
+#table .hxr1{text-decoration-color:var(--h1)}
+#table .hxr2{text-decoration-color:var(--h2)}
+#table .hxr3{text-decoration-color:var(--h3)}
+#table .hxr4{text-decoration-color:var(--h4)}
 #table .hxr .w.hx{text-decoration-line:none;background:none}
+/* 칠하기는 글자를 가리지 않게 아주 연하게 간다. 그런데 그만큼 연하면 네 색이
+   서로 가까워지므로, 아래쪽에 진한 색 가는 줄을 하나 깔아 어느 색인지 알게 한다. */
 #table.hlfill .hxr{text-decoration-line:none;border-radius:3px;padding:.05em 0}
-#table.hlfill .hxr1{background:#f7dd92}
-#table.hlfill .hxr2{background:#a8e0c2}
-#table.hlfill .hxr3{background:#b7cff6}
-#table.hlfill .hxr4{background:#f6c0cf}
-:root[data-theme="dark"] #table.hlfill .hxr1{background:#6d5611}
-:root[data-theme="dark"] #table.hlfill .hxr2{background:#15573a}
-:root[data-theme="dark"] #table.hlfill .hxr3{background:#1b3f74}
-:root[data-theme="dark"] #table.hlfill .hxr4{background:#6d2439}
+#table.hlfill .hxr1{background:var(--h1f);box-shadow:inset 0 -2px 0 var(--h1)}
+#table.hlfill .hxr2{background:var(--h2f);box-shadow:inset 0 -2px 0 var(--h2)}
+#table.hlfill .hxr3{background:var(--h3f);box-shadow:inset 0 -2px 0 var(--h3)}
+#table.hlfill .hxr4{background:var(--h4f);box-shadow:inset 0 -2px 0 var(--h4)}
 /* 형광펜 모양 — 밑줄 대신 뒤를 칠한다. 글자가 읽히도록 연한 색을 따로 쓴다. */
 #table.hlfill .w.hx{text-decoration-line:none;border-radius:3px;
   padding:.05em .08em;margin:0 -.08em}
-#table.hlfill .w.hx1{background:#f7dd92}
-#table.hlfill .w.hx2{background:#a8e0c2}
-#table.hlfill .w.hx3{background:#b7cff6}
-#table.hlfill .w.hx4{background:#f6c0cf}
-:root[data-theme="dark"] #table.hlfill .w.hx1{background:#6d5611}
-:root[data-theme="dark"] #table.hlfill .w.hx2{background:#15573a}
-:root[data-theme="dark"] #table.hlfill .w.hx3{background:#1b3f74}
-:root[data-theme="dark"] #table.hlfill .w.hx4{background:#6d2439}
+#table.hlfill .w.hx1{background:var(--h1f);box-shadow:inset 0 -2px 0 var(--h1)}
+#table.hlfill .w.hx2{background:var(--h2f);box-shadow:inset 0 -2px 0 var(--h2)}
+#table.hlfill .w.hx3{background:var(--h3f);box-shadow:inset 0 -2px 0 var(--h3)}
+#table.hlfill .w.hx4{background:var(--h4f);box-shadow:inset 0 -2px 0 var(--h4)}
 /* 원어 열은 글자를 고를 수 없으니(낱말 눌러 풀이) 밑줄도 긋지 않는다 */
 #hlb{position:fixed;z-index:65;display:flex;align-items:center;gap:6px;
   background:var(--paper);border:1px solid var(--line);border-radius:999px;
   padding:6px 8px;box-shadow:0 3px 14px rgba(0,0,0,.22)}
 #hlb[hidden]{display:none}
 #hlb .c{width:26px;height:26px;border-radius:50%;border:1px solid #0002;padding:0}
-#hlb .c1{background:#e8b020}#hlb .c2{background:#3aa76d}
-#hlb .c3{background:#2d6cdf}#hlb .c4{background:#d9557a}
+#hlb .c1{background:var(--h1)}#hlb .c2{background:var(--h2)}
+#hlb .c3{background:var(--h3)}#hlb .c4{background:var(--h4)}
 #hlb .x,#hlb .m{border:1px solid var(--line);background:transparent;color:var(--ink);
   border-radius:999px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
 /* 장 전체 메모 — 책·장 제목 앞의 단추 하나 (설교노트) */
@@ -616,7 +619,14 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 /* 출처 글은 설정의 "앱 정보"에서 보여 준다. drawSettings 가 이 글의 내용을 읽어 쓰므로
    지우지 말고 감춰만 둔다. */
 .foot{display:none;margin-top:18px;color:var(--muted);font-size:12.5px;line-height:1.6;max-width:80ch}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+/* 맨 아래 장 넘김 — 가로를 반씩 나눠 꽉 채운다. 한 덩이로 보이게 가운데만
+   선으로 가르고, 바깥 모서리만 둥글린다. 엄지로 누르기 쉬운 높이로. */
+.pager{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;
+  margin-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+.pager .btn{width:100%;height:52px;border-radius:0;font-size:15px}
+.pager .btn:first-child{border-radius:10px 0 0 10px;border-right-width:0}
+.pager .btn:last-child{border-radius:0 10px 10px 0}
+.pager .btn:disabled{opacity:.4}
 
 /* two-column layout (unfolded foldables, tablets in portrait): languages split into two stacks, read top to bottom, left then right */
 .table.pair .row{padding:6px 0;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(var(--h),auto);grid-auto-flow:column}
@@ -676,10 +686,10 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 </div></main>
 <div class="toast" id="toast" hidden></div>
 <div id="hlb" hidden role="toolbar">
-  <button class="c c1" type="button" data-c="1" aria-label="노랑"></button>
-  <button class="c c2" type="button" data-c="2" aria-label="초록"></button>
-  <button class="c c3" type="button" data-c="3" aria-label="파랑"></button>
-  <button class="c c4" type="button" data-c="4" aria-label="분홍"></button>
+  <button class="c c1" type="button" data-c="1" aria-label="하늘"></button>
+  <button class="c c2" type="button" data-c="2" aria-label="청록"></button>
+  <button class="c c3" type="button" data-c="3" aria-label="남색"></button>
+  <button class="c c4" type="button" data-c="4" aria-label="골드"></button>
   <button class="x" type="button" data-c="0"></button>
   <button class="m" type="button" data-c="m"></button>
   <button class="m" type="button" data-c="cp"></button>
