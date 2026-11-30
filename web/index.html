@@ -151,6 +151,15 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .axp figcaption{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:340px}
 .axp figcaption a{display:block;color:var(--muted);text-decoration:underline dotted}
 .axp-d{margin:0;line-height:1.65}
+/* 책 정보 — 제목을 누르면 열린다 */
+.bkinfo{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;
+  border-bottom:1px dotted color-mix(in srgb,currentColor 35%,transparent)}
+.bk-stat{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.bk-none{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.bk-w dd{display:flex;flex-wrap:wrap;gap:5px}
+.bk-p{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px;font-size:12.5px;background:var(--bg)}
+.bk-p i{font-style:normal;font-size:11px;color:var(--muted)}
 /* 덧씌운 인물 안내 */
 .px-note p{margin:0;line-height:1.7}
 .axp-r{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
@@ -725,7 +734,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 
 <main><div class="wrap">
   <div class="head">
-    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><span id="tbook">창세기</span><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1>
+    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><button class="bkinfo" id="tbook" type="button">창세기</button><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1>
   </div>
   <div id="notices"></div>
   <div class="table hlhost" id="table"></div>
@@ -1933,6 +1942,52 @@ fetch("data/tm.json").then(r=>r.json()).then(d=>{TM=d;}).catch(()=>{});
 fetch("data/tx.json").then(r=>r.json()).then(d=>{TX=d;}).catch(()=>{});
 // 인물 덧씌우기(tools/people_notes.py): pp.json 에 없는 가계와 안내.
 // 원본을 고치지 않고 겹쳐 읽어, 인물 자료를 다시 만들어도 여기 더한 것이 남는다.
+// 책별 연대(bc.json)와 세계사(wh.json). 둘 다 작아서 한 번에 읽는다.
+let BC=null,WH=null,BCP=null;
+function loadBook(){if(BCP)return BCP;
+  return BCP=Promise.all([fetch("data/bc.json").then(r=>r.json()),
+                          fetch("data/wh.json").then(r=>r.json())])
+    .then(([a,b])=>{BC=a;WH=b;return true;});}
+// 역사 연도에는 0년이 없다. 길이를 셀 때만 천문 연도로 바꾼다.
+const astro=y=>y<0?y+1:y;
+const fmtY=y=>UL==="ko"?(y<0?`기원전 ${-y}년`:`기원후 ${y}년`):(y<0?`${-y} BCE`:`${y} CE`);
+const fmtR=r=>!r?"":(r[0]===r[1]?fmtY(r[0]):`${fmtY(r[0])} ~ ${fmtY(r[1])}`);
+const lapped=(r,p)=>!!r&&r[0]<=p.e&&r[1]>=p.s;
+function lapScore(r,p){
+  if(!lapped(r,p))return 0;
+  const a=Math.max(astro(r[0]),astro(p.s)),b=Math.min(astro(r[1]),astro(p.e));
+  const tot=astro(r[1])-astro(r[0])+1;
+  return (b-a+1)/tot;}
+// 그 책의 연대와 겹치는 세계사를 찾는다. 보는 이의 권역을 앞세운다.
+function worldCtx(bi,mode,pref){
+  const bk=BC&&BC[bi];if(!bk)return null;
+  const r=bk[mode==="cp"?"cp":"sg"];
+  if(!r)return {bk,r:null,hit:[]};
+  const hit=WH.filter(p=>lapped(r,p)).map(p=>Object.assign({},p,{sc:lapScore(r,p)}))
+    .sort((a,b)=>((b.r===pref)-(a.r===pref))||(b.sc-a.sc)||(a.s-b.s));
+  return {bk,r,hit};}
+// 보는 이의 언어가 속한 권역을 앞세워 보여 준다
+const LGREG={ko:"korea",zh:"china",ja:"japan",
+  hi:"south_asia",bn:"south_asia",ur:"south_asia",
+  en:"europe",de:"europe",fr:"europe",la:"europe",pt:"europe",ru:"europe",
+  es:"europe",it:"europe",el:"europe",
+  ar:"middle_east",he:"middle_east",
+  ig:"west_africa",id:"southeast_asia",tl:"southeast_asia",ceb:"southeast_asia"};
+const BKT=({ko:{au:"전통적 저자",sg:"배경 연대",cp:"기록 연대",world:"같은 때 세계",
+   draft:"연대는 편집용 추정 초안입니다. 견해에 따라 달라질 수 있습니다.",
+   none:"연대가 정해지지 않은 책입니다",
+   size:(c,v)=>`${c}장 ${v}절`,who:(n,m)=>`인물 ${n}명 · 지명 ${m}곳`,
+   reg:{korea:"한반도",china:"중국",japan:"일본",south_asia:"남아시아",europe:"유럽",
+     middle_east:"중동·서아시아",north_africa:"북아프리카·이집트",west_africa:"서아프리카",
+     southeast_asia:"동남아시아",americas:"아메리카"},
+   cert:{established:"",approximate:"어림",traditional:"전승",disputed:"견해 갈림"}}})[UL]
+ ||({au:"Traditional author",sg:"Setting",cp:"Written",world:"The world then",
+   draft:"Dates are a working draft and vary by view.",none:"No date is assigned to this book",
+   size:(c,v)=>`${c} ch · ${v} v`,who:(n,m)=>`${n} people · ${m} places`,
+   reg:{korea:"Korea",china:"China",japan:"Japan",south_asia:"South Asia",europe:"Europe",
+     middle_east:"Middle East",north_africa:"North Africa",west_africa:"West Africa",
+     southeast_asia:"Southeast Asia",americas:"Americas"},
+   cert:{established:"",approximate:"approx.",traditional:"traditional",disputed:"disputed"}});
 let PX=null;
 fetch("data/px.json").then(r=>r.json()).then(d=>{PX=d;}).catch(()=>{});
 // 덧씌운 가계를 원래 것에 합친다. 겹치는 사람은 한 번만.
@@ -2120,6 +2175,50 @@ function attachDict(kind,id,box){loadDict(kind).then(D=>{const e=D[id];if(!e||!b
       const r=ev.target.closest(".dref");if(r){ev.stopPropagation();const [b,c,v]=r.dataset.r.split(",").map(Number);const a="v"+v;
         peek(r,b,c,a,null,kind==="pl",async()=>{closeLx();if(b!==S.b||c!==S.c){S.b=b;S.c=c;save();await render();}toVerse(a);});}});
   }).catch(()=>{});}
+// 책 정보 — 저자·연대와 그 무렵 세계. 장·절 수와 인물·지명 수는 지금 읽고
+// 있는 책의 자료에서 바로 센다(지어낸 값이 없다).
+async function showBook(){
+  await loadBook().catch(()=>null);
+  const bi=S.b,bk=BC&&BC[bi];
+  const box=$("lxp");box.dataset.kind="bk";box.onclick=null;
+  const pref=LGREG[UL]||"middle_east";
+  const line=(k,v,ex)=>v?`<dl class="lxp-al"><dt>${esc(k)}</dt><dd>${esc(v)}${ex||""}</dd></dl>`:"";
+  let body="";
+  if(bk){
+    body+=line(BKT.au,bk.au);
+    body+=line(BKT.sg,fmtR(bk.sg));
+    body+=line(BKT.cp,fmtR(bk.cp));
+    if(!bk.sg&&!bk.cp)body+=`<p class="bk-none">${esc(BKT.none)}</p>`;
+  }
+  // 이 책의 크기와 등장 인물·지명 — 본문 자료에서 센다
+  let ch=0,vs=0,np=0,ng=0;
+  const txt=await tryLoad("ko",bi);
+  if(txt){ch=txt.length;txt.forEach(c=>{vs+=(c||[]).length;});}
+  if(AL&&AL.ow&&S.b===bi){const ps=new Set(),gs=new Set();
+    AL.ow.forEach(c=>(c||[]).forEach(t=>(t||"").split(" ").forEach(x=>{
+      const d=x.split("|")[0];
+      if(PI&&PI.d[d])ps.add(PI.d[d]);else if(GI&&GI.d[d])gs.add(GI.d[d]);})));
+    np=ps.size;ng=gs.size;}
+  const stat=[ch?BKT.size(ch,vs):"",np||ng?BKT.who(np,ng):""].filter(Boolean).join(" · ");
+  if(stat)body+=`<p class="bk-stat">${esc(stat)}</p>`;
+
+  const cx=bk?worldCtx(bi,"sg",pref):null;
+  if(cx&&cx.hit.length){
+    const by={};cx.hit.forEach(h=>{(by[h.r]=by[h.r]||[]).push(h);});
+    const order=Object.keys(by).sort((a,b)=>((b===pref)-(a===pref)));
+    body+=`<div class="lxp-sec"><h4>${esc(BKT.world)}</h4><dl class="lxp-al bk-w">`+
+      order.map(r=>`<dt>${esc(BKT.reg[r]||r)}</dt><dd>`+
+        by[r].map(h=>{const c=BKT.cert[h.c]||"";
+          return `<span class="bk-p">${esc(UL==="ko"?h.ko:h.en)}`+
+            `<i>${esc(fmtR([h.s,h.e]))}${c?" · "+esc(c):""}</i></span>`;}).join("")+
+        `</dd>`).join("")+`</dl></div>`;
+  }
+  box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(bookName(bi))}</div></div>`
+    +`<button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`
+    +body+`<div class="lxp-src">${esc(BKT.draft)}</div>`;
+  box.hidden=false;sheetLock();posLx(null);
+  $("lxx").onclick=closeLx;
+  return true;}
 async function showPlace(pid,w){const sh=await loadGP(pid).catch(()=>null);const e=sh&&sh[pid];if(!e)return false;
   const n=GI.n[pid]||[pid],v=w?+w.dataset.v||0:0,row=w?w.closest(".row"):null;const he=/[֐-׿]/.test(n[5]||"");
   const box=$("lxp");box.dataset.kind="pl";
@@ -2971,6 +3070,7 @@ async function openHit(i){
   toVerse(h.a);
 }
 function markFound(){}
+$("tbook").addEventListener("click",()=>{closeLx();showBook();});
 $("sform").addEventListener("submit",e=>{e.preventDefault();runSearch();});
 // 검색창을 다시 누르면 같은 검색어의 결과 목록을 다시 연다
 $("q").addEventListener("focus",()=>{if(SR&&$("q").value.trim()===SR.q&&$("sp").hidden)drawPanel();});
