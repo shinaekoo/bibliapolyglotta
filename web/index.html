@@ -2017,7 +2017,18 @@ function markEntities(){const key=S.b+":"+S.c;
       for(const o in byO){const es=byO[o],main=es.filter(e=>!ENFUNC.has(enTx(e)));
         (main.length?main:es).forEach(e=>{en[e]=cls[o];if(dOf[o]!=null){enO[e]=dOf[o];enS[e]=stem[o];}});}
       for(const e in en)tag("en",+e,en[e],enO[e],enS[e]);
-      for(const l of TL)pairs(rec[l]).forEach(([x,e])=>{if(en[e])tag(l,x,en[e],enO[e],enS[e])});});};
+      for(const l of TL)pairs(rec[l]).forEach(([x,e])=>{if(en[e])tag(l,x,en[e],enO[e],enS[e])});
+      // 메우기 — 그 절에 그 말의 원어 꼬리표가 있는데도 낱말 연결이 닿지 않아
+      // 표시가 빠지는 자리가 10%쯤 된다('오십 규빗'의 규빗 따위). 꼬리표가 있고
+      // 한국어 낱말이 그 줄기로 시작하면(조사 세 글자까지) 붙여 준다.
+      // 꼬리표를 함께 보므로 '갇힌'·'여호사밧이'·'만나지' 같은 데는 붙지 않는다.
+      const sts=[];for(const o in stem)if(stem[o])sts.push([stem[o],+o]);
+      if(sts.length)row.querySelectorAll('.w[data-l="ko"]').forEach(el=>{
+        if(el.classList.contains("tm"))return;
+        const t=el.textContent;
+        for(const [st,o] of sts)
+          if(t.indexOf(st)===0&&t.length-st.length<=3){el.classList.add("tm");el.dataset.o=o;return;}
+      });});};
   Promise.all([loadGI(),loadPI(),loadOI()]).then(go).catch(()=>{if(GI||PI||OI)go();});}
 // 다른 책의 한 절에서 이 Strong 번호들이 쓰인 낱말을 모든 번역에서 찾는다
 async function dsMark(b,c,a,dss){const v=+a.slice(1);const al=await tryLoad("al",b);const ow=al&&al.ow&&(al.ow[c-1]||[])[v-1];if(!ow)return null;
