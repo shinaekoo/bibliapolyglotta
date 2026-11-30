@@ -9,8 +9,9 @@
 국경 자료는 앱에 싣지 않는다. 여기서 한 번 계산해 gp.json 에 나라 칸만
 적어 넣고 원본은 버린다. 그래서 가장 촘촘한 1:10m 판을 쓴다.
 
-  cty   나라 이름 (영어)
-  cko   나라 이름 (한국어, 내추럴어스의 NAME_KO 칸)
+지명에는 영어 이름(cty)만 적고, 화면 언어별 이름은 web/data/cc.json 에 따로
+모은다. 쓰이는 나라는 24개뿐이라 지명마다 적으면 937벌이 되지만 이름표로
+두면 4KB 로 끝난다. 내추럴어스에 언어별 이름 칸이 다 들어 있다.
 
 내추럴어스는 '실효 지배' 경계를 기본으로 한다 — 실제로 누가 다스리느냐를
 따른다. 그래서 요단강 서안은 'Palestine' 으로 찍힌다. 이것을 어떻게 적을지는
@@ -25,13 +26,19 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 # 요단강 서안·가자를 어떻게 적을지. None 이면 내추럴어스가 주는 대로 둔다
 # (이스라엘과 팔레스타인이 갈린다 — 지금은 이것을 쓴다).
-# 한데 묶으려면 ('Israel', '이스라엘'), 병기하려면
-# ('Israel / Palestine', '이스라엘·팔레스타인') 처럼 적는다.
+# 한데 묶으려면 'Israel', 병기하려면 'Israel / Palestine' 처럼 영어 이름을
+# 적는다 (그 이름의 번역은 cc.json 에서 찾으므로, 새 이름을 쓰면 번역이
+# 없어 영어 그대로 나온다).
 PAL = None
 
 # 자료의 나라 이름을 손보는 곳. 내추럴어스 5.1.1 은 2022년 국호 변경 전
 # 이름을 담고 있다.
 KO_FIX = {'Turkey': '튀르키예'}
+
+# 앱의 화면 언어 → 내추럴어스의 이름 칸
+LANG = {'ko': 'NAME_KO', 'en': 'NAME_EN', 'de': 'NAME_DE', 'fr': 'NAME_FR',
+        'zh': 'NAME_ZH', 'ja': 'NAME_JA', 'es': 'NAME_ES', 'pt': 'NAME_PT',
+        'it': 'NAME_IT', 'id': 'NAME_ID'}
 
 
 # ── dBase (.dbf) ───────────────────────────────────────────────────────
@@ -135,7 +142,7 @@ def main(folder, write):
     if not base:
         print('셰이프파일(.shp)을 찾지 못했습니다:', folder)
         return 1
-    want = {'NAME', 'NAME_EN', 'NAME_KO', 'ISO_A2', 'SOVEREIGNT', 'TYPE'}
+    want = {'NAME', 'ISO_A2', 'SOVEREIGNT', 'TYPE'} | set(LANG.values())
     names, recs = read_dbf(base + '.dbf', want)
     shapes = read_shp(base + '.shp')
     print('나라 %d개 · 도형 %d개' % (len(recs), len(shapes)))
@@ -169,11 +176,9 @@ def main(folder, write):
                 nowhere.append((pid, (mod[0][0] if mod else ''), round(x, 3), round(y, 3)))
                 continue
         en = hit.get('NAME_EN') or hit.get('NAME') or ''
-        ko = hit.get('NAME_KO') or ''
         if PAL and en == 'Palestine':
-            en, ko = PAL
-        ko = KO_FIX.get(en, ko)
-        v['cty'], v['cko'] = en, ko
+            en = PAL
+        v['cty'] = en
         tally[en] = tally.get(en, 0) + 1
         done += 1
         if snapped is not None:
@@ -196,7 +201,18 @@ def main(folder, write):
     if write:
         with open(os.path.join(D, 'web/data/gp.json'), 'w', encoding='utf-8') as f:
             json.dump(gp, f, ensure_ascii=False, separators=(',', ':'))
-        print('\ngp.json 에 적었습니다.')
+        # 쓰이는 나라만 추려 화면 언어별 이름표를 만든다
+        used = {v['cty'] for v in gp.values() if v.get('cty')}
+        cc = {}
+        for r in recs:
+            en = r.get('NAME_EN') or r.get('NAME')
+            if en not in used:
+                continue
+            cc[en] = {lg: (KO_FIX.get(en) if lg == 'ko' else None)
+                          or r.get(fld) or en for lg, fld in LANG.items()}
+        with open(os.path.join(D, 'web/data/cc.json'), 'w', encoding='utf-8') as f:
+            json.dump(cc, f, ensure_ascii=False, separators=(',', ':'))
+        print('\ngp.json 에 적고, cc.json 에 나라 %d개 이름표를 만들었습니다.' % len(cc))
     else:
         print('\n(적지 않았습니다 — 적으려면 --write)')
     return 0
