@@ -69,7 +69,10 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .btn.go{background:var(--rubric);border-color:var(--rubric);color:var(--paper);font-weight:600;padding:0 10px}
 .btn.go:hover{filter:brightness(1.08)}
 .search{display:flex;align-items:center;gap:4px;flex:1 1 200px!important;min-width:170px;max-width:340px;margin:0}
-.search input{flex:1;min-width:0;height:30px;font-size:13px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:0 8px}
+/* 글 쓰는 칸은 16px 아래로 내리지 않는다. iOS 사파리는 글자가 16px 보다 작은
+   입력칸에 커서가 들어가면 읽기 어려울까 봐 화면을 확대해 버린다. 고르는
+   칸(select)과 체크 상자는 제 고르개를 띄우므로 그대로 두어도 된다. */
+.search input{flex:1;min-width:0;height:30px;font-size:16px;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:0 8px}
 .search input:focus{border-color:var(--rubric)}
 .search select{max-width:5.2em}
 .size{display:flex;gap:3px}
@@ -318,7 +321,7 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .memo-btn.chm-h.has{opacity:1}
 .mm-restore{margin:0 14px 8px;font-size:12.5px;color:var(--muted)}
 .mm-restore summary{padding:5px 0;cursor:pointer}
-.mm-restore textarea{width:100%;box-sizing:border-box;height:72px;font-size:12px;
+.mm-restore textarea{width:100%;box-sizing:border-box;height:72px;font-size:16px;
   border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);
   padding:7px;font-family:ui-monospace,monospace}
 .mm-h{width:100%;box-sizing:border-box;padding:9px 11px;margin:0 0 7px;font-size:14px;
@@ -396,7 +399,7 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #rpSheet .rpk button{border:1px solid var(--line);background:transparent;color:var(--ink);
   border-radius:999px;padding:7px 12px;font-size:13px}
 #rpSheet .rpk button[aria-pressed="true"]{background:#2d6cdf;border-color:#2d6cdf;color:#fff}
-#rpSheet input{width:100%;box-sizing:border-box;padding:9px 10px;font-size:14px;
+#rpSheet input{font-size:16px;width:100%;box-sizing:border-box;padding:9px 10px;font-size:14px;
   border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 #rpSheet .rpb{display:flex;gap:8px;margin-top:12px}
 #rpSheet .rpb button{flex:1;padding:11px;font-size:14px;border-radius:9px;
@@ -578,7 +581,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 .mm-it .acts{display:flex;gap:14px;padding:4px 14px 12px}
 .mm-it .acts button{border:0;background:none;padding:4px 0;color:var(--rubric);font:inherit;font-size:13px;cursor:pointer}
 .mm-ref.la{font-family:var(--f-la);font-style:italic;font-size:21px}
-.lxp-memo textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 9px;font:inherit;font-size:14px;line-height:1.5}
+.lxp-memo textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 9px;font:inherit;font-size:16px;line-height:1.5}
 .lxp-memo .st{display:flex;gap:10px;align-items:center;margin-top:3px;font-size:11.5px;color:var(--muted)}
 .lxp-memo .st button{margin-left:auto}
 .st-help{font-size:13.5px;line-height:1.75;color:var(--ink)}
