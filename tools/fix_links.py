@@ -12631,6 +12631,13 @@ FIX = [
     dict(ref=(39, 17, 4), lang='ko', en='one#1', words=['하나는#1']),
     dict(ref=(39, 17, 4), lang='ko', en='one#2', words=['하나는#2']),
     dict(ref=(39, 17, 4), lang='ko', en='one#3', words=['하나는#3']),
+    # 마 17:5 — '구름 속에서' = out of the cloud. cloud 가 절에 두 벌이라
+    # 번호를 붙인다. 앞엣것은 '빛난 구름이'.
+    dict(ref=(39, 17, 5), lang='ko', en='cloud#1', words=['구름이']),
+    dict(ref=(39, 17, 5), lang='ko', en='cloud#2', words=['구름']),
+    dict(ref=(39, 17, 5), lang='ko', en='out', words=['속에서']),
+    dict(ref=(39, 17, 5), lang='ko', en='of', words=['속에서']),
+    dict(ref=(39, 17, 5), lang='ko', en='the', words=['속에서']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
