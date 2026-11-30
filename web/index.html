@@ -252,7 +252,7 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .memo-btn svg{display:block;width:18px;height:18px}
 .memo-btn:hover,.memo-btn:focus-visible{opacity:.85;background:var(--bg)}
 .memo-btn.has{opacity:1;color:var(--rubric)}
-/* 메모가 있는 줄: 노트 모양 + 개수, 누르면 그 절의 메모를 바로 아래에 펼친다 */
+/* 묵상이 있는 줄: 노트 모양 + 개수, 누르면 그 절의 묵상을 바로 아래에 펼친다 */
 .memo-btn{position:relative}
 .memo-btn .n{position:absolute;top:-1px;right:-4px;min-width:14px;height:14px;padding:0 2px;border-radius:7px;background:var(--rubric);color:var(--paper);font-family:var(--f-ui);font-size:9.5px;line-height:14px;font-weight:700;text-align:center}
 .memo-btn[aria-expanded="true"]{background:var(--bg)}
@@ -298,7 +298,7 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #hlb .c3{background:var(--h3)}#hlb .c4{background:var(--h4)}
 #hlb .x,#hlb .m{border:1px solid var(--line);background:transparent;color:var(--ink);
   border-radius:999px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
-/* 장 전체 메모 — 책·장 제목 앞의 단추 하나 (설교노트) */
+/* 장 전체 묵상 — 책·장 제목 앞의 단추 하나 (설교노트) */
 .memo-btn.chm-h{position:static;flex:0 0 auto;margin-right:7px;
   vertical-align:middle;opacity:.5}
 .memo-btn.chm-h.has{opacity:1}
@@ -388,7 +388,7 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #rpSheet .rpb button{flex:1;padding:11px;font-size:14px;border-radius:9px;
   border:1px solid var(--line);background:transparent;color:var(--ink)}
 #rpSheet .rpb button.pri{background:#2d6cdf;border-color:#2d6cdf;color:#fff}
-/* bottom tab bar: 말씀보기 / 메모 / 설정 */
+/* bottom tab bar: 말씀보기 / 묵상 / 설정 */
 :root{--tabh:calc(58px + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:var(--tabh)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;height:var(--tabh);padding:0 max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line)}
@@ -729,7 +729,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span></span></button>
 </nav>
 <section class="mm" id="mm" aria-hidden="true">
-  <div class="mm-bar"><h2 id="mmTitle">메모</h2><button class="btn copy" id="mmData" type="button"></button><button class="btn copy" id="mmCopy" type="button">모두 복사</button></div>
+  <div class="mm-bar"><h2 id="mmTitle">묵상</h2><button class="btn copy" id="mmData" type="button"></button><button class="btn copy" id="mmCopy" type="button">모두 복사</button></div>
   <details class="mm-restore" id="mmRest"><summary></summary><textarea id="mmRestTa" rows="3" spellcheck="false"></textarea><button class="btn" id="mmRestGo" type="button"></button></details>
   <div class="mm-seg" id="mmSeg" role="group"><button type="button" data-seg="time"></button><button type="button" data-seg="text"></button><button type="button" data-seg="word"></button></div>
   <div class="mm-body"><div class="mm-wrap">
@@ -854,8 +854,8 @@ function laneOf(k,bi,c){
 function* rowsOf(k,bi,c){const L=laneOf(k,bi,c);
   for(let i=0;i<L.main.length;i++)if(L.main[i])yield ["v"+(i+1),L.main[i]];
   if(L.extra)for(let j=0;j<L.extra.length;j++)if(L.extra[j])yield ["L"+(j+1),L.extra[j]];}
-// 줄 순서: 불가타에만 있는 L 행은 그 장의 모든 절 뒤에 온다 ("t"는 예전에 저장된 표제 행 메모용)
-// 주소 c 는 장 전체 메모다 — 장 안에서 맨 앞에 온다.
+// 줄 순서: 불가타에만 있는 L 행은 그 장의 모든 절 뒤에 온다 ("t"는 예전에 저장된 표제 행 묵상용)
+// 주소 c 는 장 전체 묵상이다 — 장 안에서 맨 앞에 온다.
 function aOrder(a){const n=+a.slice(1)||0;return a==="c"?-1:a==="t"?0:a[0]==="L"?100000+n:n*100;}
 function refLabel(bi,c,a){const b=bookAbbr(bi);if(a==="c")return `${b} ${c} ${CHL()}`;if(a==="t")return `${b} ${c} ${T.heading}`;if(a[0]==="L")return `${b} ${c}:${a.slice(1)}ᴸ`;return `${b} ${c}:${a.slice(1)}`;}
 
@@ -873,7 +873,7 @@ fr:["Gn","Ex","Lv","Nb","Dt","Jos","Jg","Rt","1 S","2 S","1 R","2 R","1 Ch","2 C
 const bookName=i=>UL==="ko"?B[i][0]:(BN[UL][i]||B[i][2]);
 const bookAbbr=i=>UL==="ko"?B[i][1]:(BA[UL][i]||B[i][2]);
 const I18N={
-ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 메모",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"메모",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"메모 백업",setMemoSub:"메모는 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문묵상",mKindW:"단어묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 메모",mTabOpen:"메모 모아보기",memo:"메모",memoOpen:"메모 쓰기",memoShow:n=>n>1?`메모 ${n}개 보기`:"메모 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 메모 · 설교노트",setHl:"하이라이트 방식",hlLine:"밑줄",hlPv:"포도나무요",hlFill:"형광펜",memoChap:"장 전체",mKindC:"장묵상",mGrpC:"장 묵상",chmOpen:"이 장에 메모 쓰기",chmShow:n=>n>1?`이 장 메모 ${n}개`:"이 장 메모",memoHere:n=>`이 절의 메모 ${n}개`,memoPh:"이 절에 대한 메모를 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 메모 (${n})`,memoNone:"아직 메모가 없습니다.",mmData:"자료로 복사",mmRest:"자료로 되살리기",mmRestGo:"되살리기",mmRestPh:"'자료로 복사'한 글을 여기에 붙여넣고 되살리기를 누르세요. 지금 메모와 밑줄에 더해집니다.",mmRestOk:n=>`${n}곳을 되살렸습니다`,mmRestBad:"읽을 수 없는 글입니다",memoCopy:"모두 복사",memoCopied:"메모를 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"메모는 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 메모를 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
+ko:{ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 묵상",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"묵상",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"묵상 백업",setMemoSub:"묵상은 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문 묵상",mKindW:"단어 묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 묵상",mTabOpen:"묵상 모아보기",memo:"묵상",memoOpen:"묵상 쓰기",memoShow:n=>n>1?`묵상 ${n}개 보기`:"묵상 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 묵상 · 설교노트",setHl:"하이라이트 방식",hlLine:"밑줄",hlPv:"포도나무요",hlFill:"형광펜",memoChap:"장 전체",mKindC:"장 묵상",mGrpC:"장 묵상",chmOpen:"이 장에 묵상 쓰기",chmShow:n=>n>1?`이 장 묵상 ${n}개`:"이 장 묵상",memoHere:n=>`이 절의 묵상 ${n}개`,memoPh:"이 절에 대한 묵상을 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 묵상 (${n})`,memoNone:"아직 묵상이 없습니다.",mmData:"자료로 복사",mmRest:"자료로 되살리기",mmRestGo:"되살리기",mmRestPh:"'자료로 복사'한 글을 여기에 붙여넣고 되살리기를 누르세요. 지금 묵상과 밑줄에 더해집니다.",mmRestOk:n=>`${n}곳을 되살렸습니다`,mmRestBad:"읽을 수 없는 글입니다",memoCopy:"모두 복사",memoCopied:"묵상을 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"묵상은 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 묵상을 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
   lxhint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다",hint:"단어를 누르면 다른 언어의 대응 단어가 표시됩니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다",ot:"구약",nt:"신약",
   chOpt:(n,ps)=>n+(ps?"편":"장"),vOpt:n=>n+"절",chTitle:(n,ps)=>n+(ps?"편":"장"),bref:(b,n,ps)=>`${b} ${n}${ps?"편":"장"}`,
   heading:"표제",showHide:"보이기/숨기기",subLA:"라틴어",subKO:"한국어",subHE:"히브리어",setColsSub:"HE는 구약 히브리어, GR은 신약 헬라어 원문입니다. 위쪽 도구의 원어 버튼은 보고 있는 책에 맞춰 바뀝니다.",subGR:"헬라어",
@@ -1246,7 +1246,7 @@ $("table").addEventListener("click",e=>{
 //   MEMO["61:3:v10"].hl = { ko:{ "1":"1","2":"1" }, en:{ "5":"3" } }
 //                           언어   낱말번호:색
 // 밑줄만 그은 절은 e 가 비어 있어도 MEMO 에 남는다(불러올 때 지우지 않는다).
-const HLT={ko:{x:"지우기",m:"메모",cp:"복사",cpd:"복사했습니다"},
+const HLT={ko:{x:"지우기",m:"묵상",cp:"복사",cpd:"복사했습니다"},
           en:{x:"Clear",m:"Note",cp:"Copy",cpd:"Copied"}};
 const HT=()=>HLT[UL]||HLT.en;
 let HLSEL=null;
@@ -1793,7 +1793,7 @@ async function personMark(b,c,a,dss){const v=+a.slice(1);const al=await tryLoad(
   const os=[];ow.split(" ").forEach((x,o)=>{if(dss.has(x.split("|")[0]))os.push(o)});const rec=al.v[c-1]&&al.v[c-1][v-1]||{};
   const en=new Set();pairs(rec.or).forEach(([o,e])=>{if(os.includes(o))en.add(e)});const hit={or:os,en:[...en]};
   for(const l of TL){hit[l]=[];pairs(rec[l]).forEach(([x,e])=>{if(en.has(e))hit[l].push(x)});}return l=>hit[l]||null;}
-// 인물 팝업을 연 낱말. 조상·후손을 눌러 팝업만 옮겨 다닐 때 자리와 메모 칸을 지킨다.
+// 인물 팝업을 연 낱말. 조상·후손을 눌러 팝업만 옮겨 다닐 때 자리와 묵상 칸을 지킨다.
 let PNW=null;
 async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null);const e=sh&&sh[pid];if(!e)return false;
   if(!keep)PNW=w||null;
@@ -2077,7 +2077,7 @@ async function showThing(pid,w){const sh=await loadOO().catch(()=>null);const e=
 
 // 시트를 열며 올려 둔 화면을 닫을 때 그대로 돌려놓기 위한 기억.
 // 스크롤 값이 아니라 '그 줄이 화면 어디에 있었나'를 적어 둔다 -- 시트가 열리고 닫히는 사이에
-// 본문 높이가 달라져도(글자 크기, 메모가 늘어난 경우) 보고 있던 자리로 정확히 돌아온다.
+// 본문 높이가 달라져도(글자 크기, 묵상이 늘어난 경우) 보고 있던 자리로 정확히 돌아온다.
 let LXP=null;
 function posLx(w){
   if(!w||!w.getBoundingClientRect)return;const p=$("lxp");const rc=w.getBoundingClientRect();
@@ -2163,7 +2163,7 @@ addEventListener("touchmove",e=>{
 addEventListener("touchend",()=>{shY=null;},{passive:true,capture:true});
 addEventListener("touchcancel",()=>{shY=null;},{passive:true,capture:true});
 
-// ---- 메모: 본문 묵상(절마다)과 단어 묵상(라틴어 기본형마다), 기기에 저장 ----
+// ---- 묵상: 본문 묵상(절마다)과 단어 묵상(라틴어 기본형마다), 기기에 저장 ----
 // 키: 본문 "책:장:줄" · 단어 "w:낱말번호". 값: {e:[{t,u,at?,m?}], q,ql | d,g} — 저장할 때마다 항목이 하나씩 쌓인다
 const MKEY="bp_memos",DKEY="bp_memo_draft";let MEMO={},DRAFT={};
 try{MEMO=JSON.parse(localStorage.getItem(MKEY)||"{}")||{};}catch(e){MEMO={};}
@@ -2176,23 +2176,23 @@ const NICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const memoKey=a=>S.b+":"+S.c+":"+a;
 const isW=k=>k.startsWith("w:");
 const ents=k=>MEMO[k]?MEMO[k].e.slice().sort((x,y)=>y.u-x.u):[];
-// 장 메모 칸에 적는 한 줄 — 메모가 있으면 첫 메모의 제목이나 첫 문장, 없으면 안내.
-// 책·장 제목 앞의 장 메모 단추를 다시 그린다
+// 장 묵상 칸에 적는 한 줄 — 묵상이 있으면 첫 묵상의 제목이나 첫 문장, 없으면 안내.
+// 책·장 제목 앞의 장 묵상 단추를 다시 그린다
 function chmBtnDraw(){
   const b=$("chmBtn"); if(!b)return;
   const n=(MEMO[memoKey("c")]||{e:[]}).e.length;
-  const lb=n?(T.chmShow?T.chmShow(n):"장 메모"):(T.chmOpen||"이 장에 메모 쓰기");
+  const lb=n?(T.chmShow?T.chmShow(n):"장 묵상"):(T.chmOpen||"이 장에 묵상 쓰기");
   b.className="memo-btn chm-h"+(n?" has":"");
   b.innerHTML=(n?NICON:MICON)+(n>1?`<span class="n">${n}</span>`:"");
   b.setAttribute("aria-label",lb);b.title=lb;
 }
 function chmTitle(){
   const e=MEMO[memoKey("c")];
-  if(!e||!e.e.length)return T.chmOpen||"이 장에 메모 쓰기";
+  if(!e||!e.e.length)return T.chmOpen||"이 장에 묵상 쓰기";
   return e.h||firstSentence(ents(memoKey("c"))[0].t);
 }
 function memoBtn(a){const n=(MEMO[memoKey(a)]||{e:[]}).e.length;
-  const lb=a==="c"?(n?(T.chmShow?T.chmShow(n):"장 메모"):(T.chmOpen||"이 장에 메모 쓰기"))
+  const lb=a==="c"?(n?(T.chmShow?T.chmShow(n):"장 묵상"):(T.chmOpen||"이 장에 묵상 쓰기"))
                   :(n?T.memoShow(n):T.memoOpen);
   return `<button class="memo-btn${n?" has":""}" type="button" data-a="${a}" aria-label="${esc(lb)}" title="${esc(lb)}"${n?' aria-expanded="false"':""}>${n?NICON:MICON}${n>1?`<span class="n">${n}</span>`:""}</button>`;}
 const CHL=()=>T.memoChap||(UL==="ko"?"장 전체":"whole chapter");
@@ -2220,14 +2220,14 @@ function addEntry(k,meta,t,editU){
   MEMO[k]=cur;memoSave();refreshMarks(k);return u;
 }
 function delEntry(k,u){const cur=MEMO[k];if(!cur)return;cur.e=cur.e.filter(x=>x.u!==u);if(!cur.e.length&&!cur.hl)delete MEMO[k];memoSave();refreshMarks(k);}
-// 본문 줄 바로 아래에 그 절의 메모를 펼친다. 한 개면 그대로 보여 주고, 여럿이면 날짜와 첫 문장만 접어 둔다.
+// 본문 줄 바로 아래에 그 절의 묵상을 펼친다. 한 개면 그대로 보여 주고, 여럿이면 날짜와 첫 문장만 접어 둔다.
 function notesHTML(a){const k=memoKey(a),list=ents(k);
   if(!list.length)return "";
   const body=list.length===1?entryHTML(k,list[0],{go:false})
     :`<div class="mn-h">${esc(T.memoHere(list.length))}</div>`+list.map(it=>
       `<details class="mn-it"><summary><span class="w">${esc(when(it.u))}</span><span class="s">${esc(firstSentence(it.t))}</span></summary>${entryHTML(k,it,{go:false})}</details>`).join("");
   return `<div class="mnote" data-a="${esc(a)}">${body}<div class="mn-f"><button type="button" data-mn="add">${esc(T.memoOpen)}</button></div></div>`;}
-// 메모 아이콘을 누르면 열고, 같은 줄을 다시 누르면 접는다. 다른 줄을 누르면 먼저 열린 것은 닫힌다.
+// 묵상 아이콘을 누르면 열고, 같은 줄을 다시 누르면 접는다. 다른 줄을 누르면 먼저 열린 것은 닫힌다.
 function notesToggle(a){
   const row=document.querySelector(`#table .row[data-a="${CSS.escape(a)}"], #table .chm[data-a="${CSS.escape(a)}"]`);if(!row)return;
   const nx=row.nextElementSibling;
@@ -2239,7 +2239,7 @@ function notesToggle(a){
   row.insertAdjacentHTML("afterend",h);
   const b=row.querySelector(".memo-btn");if(b)b.setAttribute("aria-expanded","true");}
 function refreshMarks(k){if(isW(k))return;const[bi,c,a]=k.split(":");if(+bi!==S.b||+c!==S.c)return;
-  if(a==="c"){chmBtnDraw();return;}   // 장 메모 단추는 제목 줄에 있다
+  if(a==="c"){chmBtnDraw();return;}   // 장 묵상 단추는 제목 줄에 있다
   const b=document.querySelector(`#table .memo-btn[data-a="${CSS.escape(a)}"]`);if(!b)return;
   const open=b.getAttribute("aria-expanded")==="true";b.outerHTML=memoBtn(a);
   if(a==="c")chmBtnDraw();
@@ -2332,7 +2332,7 @@ function xrHTML(a){
   if(out.length)h+=`<div class="xr-h">${esc(T.xrOut)}</div>`+out.map(i=>item(i,"ot")).join("");
   if(inn.length)h+=`<div class="xr-h">${esc(T.xrIn)}</div>`+inn.map(i=>item(i,"nt")).join("");
   return `<div class="xrp" data-a="${esc(a)}">${h}</div>`;}
-// 따옴표 단추를 누르면 그 줄 아래로 펼치고, 다시 누르면 접는다. 메모 칸이 열려 있으면 그 아래에 둔다.
+// 따옴표 단추를 누르면 그 줄 아래로 펼치고, 다시 누르면 접는다. 묵상 칸이 열려 있으면 그 아래에 둔다.
 function xrToggle(a){
   const row=document.querySelector(`#table .row[data-a="${CSS.escape(a)}"]`);if(!row)return;
   const already=!!document.querySelector(`#table .xrp[data-a="${CSS.escape(a)}"]`);
@@ -2357,7 +2357,7 @@ function markXref(){loadXR().then(()=>{
   }).catch(()=>{});}
 function metaOf(){
   if(MM.w)return {d:MM.d,g:MM.g,at:MM.at};
-  if(MM.a==="c")return {h:($("mmH").value||"").trim()};   // 장 메모는 제목만
+  if(MM.a==="c")return {h:($("mmH").value||"").trim()};   // 장 묵상은 제목만
   return {q:MM.q,ql:MM.ql};
 }
 let VIEW="read";
@@ -2372,9 +2372,9 @@ function setView(v,fromPop){
 }
 function mmOpenUI(){$("mmTitle").textContent=T.memo;$("mmCopy").textContent=T.memoCopy;$("mmNote").textContent=T.memoLocal;$("mmSave").textContent=T.memoSave;$("mmCancel").textContent=T.memoCancel;
   $("mmSeg").querySelectorAll("button").forEach(b=>{b.textContent=T[{time:"segTime",text:"segText",word:"segWord"}[b.dataset.seg]];b.setAttribute("aria-pressed",b.dataset.seg===SEG?"true":"false");});setView("memo");}
-// 본문 메모 열기 (현재 장의 줄 a)
+// 본문 묵상 열기 (현재 장의 줄 a)
 function memoOpen(a){const q=quoteFor(a);MM={k:memoKey(a),bi:S.b,c:S.c,a,title:verseRef(S.b,S.c,a),q:q.t,ql:q.k,edit:null};mmOpenUI();memoFill();$("mm").querySelector(".mm-body").scrollTop=0;setTimeout(()=>$("mmTa").focus(),200);}
-// 저장된 메모 열기 (editU가 있으면 그 항목을 고치는 상태로)
+// 저장된 묵상 열기 (editU가 있으면 그 항목을 고치는 상태로)
 function memoOpenKey(k,editU){const e=MEMO[k]||{};
   if(isW(k))MM={k,w:1,title:e.d,q:e.g||"",ql:"",d:e.d,g:e.g,at:(e.e&&e.e.length?e.e[e.e.length-1].at:""),edit:editU||null};
   else{const[bi,c,a]=k.split(":");MM={k,bi:+bi,c:+c,a,title:refOfKey(k),q:e.q||"",ql:e.ql||"",edit:editU||null};}
@@ -2384,12 +2384,12 @@ function memoFill(){
   $("mmEd").hidden=!MM;
   if(MM){const rf=$("mmRef");rf.textContent=MM.title;rf.className="mm-ref"+(MM.w?" la":"");
     const qb=$("mmQuote");qb.textContent=MM.q;qb.className="mm-quote "+(MM.ql||"");qb.hidden=!MM.q;
-    // 장 메모에는 제목 한 줄을 둔다 — 설교노트 목록에서 알아보기 쉽게
+    // 장 묵상에는 제목 한 줄을 둔다 — 설교노트 목록에서 알아보기 쉽게
     const hh=$("mmH"),isCh=!MM.w&&MM.a==="c";
     hh.hidden=!isCh;
     if(isCh){hh.placeholder=T.chmHph||(UL==="ko"?"제목 (예: 11/29 주일예배)":"Title (e.g. 29 Nov, Sunday)");
              hh.value=(MEMO[MM.k]||{}).h||"";}
-    const ta=$("mmTa");ta.placeholder=MM.w?T.wmemoPh:(isCh?(T.chmPh||(UL==="ko"?"이 장에 대한 메모 · 설교노트":"Your notes on this chapter")):T.memoPh);
+    const ta=$("mmTa");ta.placeholder=MM.w?T.wmemoPh:(isCh?(T.chmPh||(UL==="ko"?"이 장에 대한 묵상 · 설교노트":"Your notes on this chapter")):T.memoPh);
     if(MM.edit){const it=(MEMO[MM.k]||{e:[]}).e.find(x=>x.u===MM.edit);ta.value=it?it.t:"";$("mmSaved").textContent=T.editing+" · "+when(MM.edit);}
     else{ta.value=DRAFT[MM.k]||"";$("mmSaved").textContent="";}
     $("mmCancel").hidden=!MM.edit;drawPast();}
@@ -2454,7 +2454,7 @@ $("mmRestGo").onclick=()=>{
   for(const k in d.memo){
     const src=d.memo[k];if(!src||typeof src!=="object")continue;
     const cur=MEMO[k]||{e:[]};
-    // 같은 때(u)의 메모는 한 번만
+    // 같은 때(u)의 묵상은 한 번만
     const have=new Set(cur.e.map(x=>x.u));
     (src.e||[]).forEach(it=>{if(it&&it.t&&!have.has(it.u)){cur.e.push(it);n++;}});
     if(src.hl){cur.hl=cur.hl||{};
@@ -2468,7 +2468,7 @@ $("mmRestGo").onclick=()=>{
 $("mmCopy").onclick=async()=>{memoStore();const vk=Object.keys(MEMO).filter(k=>!isW(k)).sort(bibleOrder),wk=Object.keys(MEMO).filter(isW).sort(wordOrder);
   const txt=[...vk,...wk].map(k=>{const e=MEMO[k],w=isW(k);return `[${w?T.mKindW:T.mKindV}] ${memoTitle(k)}${!w&&e.q?"\n“"+e.q+"”":""}${w&&e.g?"\n"+e.g:""}\n`+ents(k).map(it=>`· ${when(it.u)}\n${it.t}`).join("\n");}).join("\n\n");
   try{await navigator.clipboard.writeText(txt);toast(T.memoCopied);}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(T.memoCopied);}catch(_){}ta.remove();}};
-// 목록·지난 메모의 버튼: 수정 / 본문 보기 / 삭제(두 번 눌러 확인)
+// 목록·지난 묵상의 버튼: 수정 / 본문 보기 / 삭제(두 번 눌러 확인)
 async function entryAct(b){const host=b.closest("[data-u]");const k=host.dataset.k,u=+host.dataset.u;const act=b.dataset.act;
   if(act==="edit"){memoStore();return memoOpenKey(k,u);}
   if(act==="del"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent=T.delConfirm;setTimeout(()=>{if(b.isConnected){b.dataset.armed="";b.textContent=T.memoDel;}},3000);return;}
@@ -2537,18 +2537,19 @@ function dragStart(e){const li=e.currentTarget.closest(".so"),ul=$("stOrd");if(!
     if(to!=null&&to!==from){const k=li.dataset.k;const rest=S.order.filter(x=>x!==k);const others=items.filter(x=>x!==li).map(x=>x.dataset.k);
       const before=others[to];const at=before?rest.indexOf(before):rest.length;rest.splice(at,0,k);S.order=rest;save();drawOrder();renderCols();render();}};
   h.addEventListener("pointermove",move);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up);}
-// 미리보기: 지금 보고 있는 장의 1절을 고른 순서대로
+// 설정의 예문 — 요한복음 15:5 "나는 포도나무요 너희는 가지니…"
+// 번역 미리보기와 단어 대응 미리보기가 같이 쓴다.
+const PV_B=42,PV_C=15,PV_V=5;
+// 미리보기: 고른 순서대로 요한복음 15:5 를 보여 준다 (예문은 PV_B/PV_C/PV_V)
 let pvSeq=0;
-async function drawPreview(){const box=$("stPv");if(!box)return;const my=++pvSeq;const b=S.b,c=S.c;
-  $("stPvH").textContent=`${ST2.pv} · ${bookName(b)} ${c}:1`;
-  const lines=await verseLines(b,c,"v1").catch(()=>[]);if(my!==pvSeq)return;
+async function drawPreview(){const box=$("stPv");if(!box)return;const my=++pvSeq;const b=PV_B,c=PV_C;
+  $("stPvH").textContent=`${ST2.pv} · ${bookName(b)} ${c}:${PV_V}`;
+  const lines=await verseLines(b,c,"v"+PV_V).catch(()=>[]);if(my!==pvSeq)return;
   const ff={la:"--f-la",ko:"--f-ko",zh:"--f-zh",ja:"--f-ja",or:b<39?"--f-he":"--f-gr"};
   box.innerHTML=lines.length?lines.map(([x,tx])=>{const t=NOSP.has(x.k)?tx.replace(/[ \t\n]+/g,""):tx;const he=x.k==="or"&&b<39;
     return `<div class="ln"><span class="tg">${esc(x.short)}</span><span class="tx" style="font-family:var(${ff[x.k]||"--f-en"})"${he?' dir="rtl" lang="he"':""}>${esc(t)}</span></div>`;}).join(""):`<div class="none">${esc(ST2.pvNone)}</div>`;}
 // the word-match preview: verse 1 of the chapter being read, with the word that has the most matches shown as
 // tapped — so the setting is seen on the reader's own text and languages, not on a made-up example
-// 설정의 예문 — 요한복음 15:5 "나는 포도나무요 너희는 가지니…"
-const PV_B=42,PV_C=15,PV_V=5;
 let apvSeq=0;
 async function drawAlignPv(){
   // 예문은 요한복음 15:5 로 고정한다. 보고 있던 장의 1절을 쓰면 족보나 숫자만
@@ -2606,7 +2607,7 @@ const HELPT={
   body:`<p><b>본문</b> — 원어(히브리어 구약·헬라어 신약)와 번역 열한 가지를 나란히 봅니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(번체, 1919), 레이나-발레라(1909), 리베두타(1927), 러시아어 시노드역(1876), 일본어 구어역(1955), 알메이다(포르투갈어). 어느 것을 볼지는 위의 <b>표시할 번역</b>에서 고르고, 끌어서 순서도 바꿉니다. 출처와 라이선스는 아래 <b>앱 정보</b>에 적어 두었습니다.</p>
 <p><b>단어 대응</b> — 낱말을 누르면 같은 절에서 뜻이 대응하는 낱말이 금색으로 표시됩니다. 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 <b>가끔 틀리고 빠집니다</b>. 영어를 기준으로 이었으므로 다른 언어끼리의 대응도 킹제임스역을 거쳐 찾습니다. 한국어는 지금 낱말의 4분의 3쯤이 이어져 있습니다. 중국어는 원문에 표시된 낱말 단위로 누를 수 있습니다.</p>
 <p><b>라틴어 낱말풀이</b> — 라틴어 낱말을 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됩니다) 기본형, 어간과 어미, 문법, 뜻이 나옵니다. 형태 분석은 Whitaker's Words 자료로 했고, 앞뒤 낱말을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 80% 정도 맞습니다. 한국어 뜻과 문법 설명은 이 앱에서 붙였습니다.</p>
-<p><b>원어·인물·지명</b> — 히브리어·헬라어 낱말을 누르면 뜻과 문법이, 사람 이름과 땅 이름을 누르면 집안 관계·나오는 구절·오늘날 위치와 지도가 열립니다. 히브리서에서는 인용한 구약 구절을 함께 볼 수 있습니다. 절마다 메모를 적어 둘 수도 있습니다.</p>
+<p><b>원어·인물·지명</b> — 히브리어·헬라어 낱말을 누르면 뜻과 문법이, 사람 이름과 땅 이름을 누르면 집안 관계·나오는 구절·오늘날 위치와 지도가 열립니다. 히브리서에서는 인용한 구약 구절을 함께 볼 수 있습니다. 절마다 묵상을 적어 둘 수도 있습니다.</p>
 <p><b>찾기</b> — 위쪽 검색창에서 번역 전체를 낱말이나 문장으로 찾습니다. 글자를 보고 언어를 자동으로 고르며(한글→개역한글, 한자→화합본, 로마자→라틴어·영어·독일어·프랑스어 …), 대소문자와 악센트는 구분하지 않습니다. 결과를 누르면 그 장이 열리고 해당 절로 갑니다. 검색창을 다시 누르면 결과 목록이 다시 열립니다.</p>
 <p><b>알아 둘 것</b> — 시편은 불가타가 칠십인역 번호를 따르므로 자동으로 맞추고, 라틴어·독일어가 표제를 절로 센 경우 표제 줄로 따로 뺍니다. 루터역은 요엘·말라기 등 몇몇 곳의 장·절 구분이 달라 줄이 어긋날 수 있습니다. 다니엘 3장에서 불가타에만 있는 24–90절(세 젊은이의 노래)은 ᴸ 표시를 붙여 따로 보여 줍니다.</p>
 <p><b>자판</b> — ← → 로 장을 넘기고, / 로 검색창에 들어가며, Esc 로 표시를 지웁니다.</p>`},
@@ -2637,7 +2638,7 @@ function drawSettings(){
   $("stBody").innerHTML=
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
     `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${S.fs}</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
-    `<div class="st-sec"><h3>${T.setHl||"밑줄 모양"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv"><b class="pvL">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv"><b class="pvF">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
+    `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv"><b class="pvL">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv"><b class="pvF">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
       `<div class="st-pv"><div class="st-pvh" id="stPvH"></div><div id="stPv"></div></div><p class="st-sub">${esc(T.setColsSub)}</p></div>`+
@@ -2705,13 +2706,13 @@ $("table").addEventListener("click",e=>{
   // 펼쳐지려는 참에 본문만 채운다
   const xs=e.target.closest(".xrp .xr-it>summary");
   if(xs){const d=xs.parentNode;if(!d.open)xrFill(d);return;}
-  // 장 메모 칸은 한 줄 아무 곳이나 눌러도 열린다
+  // 장 묵상 칸은 한 줄 아무 곳이나 눌러도 열린다
   const b=e.target.closest(".memo-btn")||(e.target.closest(".chm")&&document.querySelector("#table .chm .memo-btn"));
   if(!b)return;e.stopPropagation();
   const a=b.dataset.a;
   if(MEMO[memoKey(a)])notesToggle(a);else memoOpen(a);
 },true);
-// 낱말 풀이 창 안의 단어 메모: 쓰고 저장하면 단어 묵상에 쌓인다
+// 낱말 풀이 창 안의 단어 묵상: 쓰고 저장하면 단어 묵상에 쌓인다
 let LXM=null;
 function lxMemoHTML(id){const k="w:"+id;const list=ents(k);
   return `<div class="lxp-sec lxp-memo"><h4>${T.memo}</h4><textarea id="lxMemo" rows="2" placeholder="${esc(T.wmemoPh)}">${esc(DRAFT[k]||"")}</textarea>`+
