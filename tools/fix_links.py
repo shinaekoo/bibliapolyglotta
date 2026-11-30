@@ -12613,6 +12613,24 @@ FIX = [
     dict(ref=(8, 17, 21), lang='ko', en='army#1', words=['양군이']),
     dict(ref=(8, 17, 21), lang='ko', en='army#2', words=['양군이']),
     dict(ref=(8, 17, 21), lang='ko', en='against', words=['서로']),
+    # 마 17:2 — '해 같이 빛나며'. the·as 가 절에 두 벌씩 있어 번호를 붙인다.
+    dict(ref=(39, 17, 2), lang='ko', en='shine', words=['빛나며']),
+    dict(ref=(39, 17, 2), lang='ko', en='sun', words=['해']),
+    dict(ref=(39, 17, 2), lang='ko', en='the#1', words=['해']),
+    dict(ref=(39, 17, 2), lang='ko', en='the#2', words=['빛과']),
+    dict(ref=(39, 17, 2), lang='ko', en='light', words=['빛과']),
+    dict(ref=(39, 17, 2), lang='ko', en='as#1', words=['같이#1']),
+    dict(ref=(39, 17, 2), lang='ko', en='as#2', words=['같이#2']),
+    # 마 17:3
+    dict(ref=(39, 17, 3), lang='ko', en='talking', words=['말씀하는']),
+    # 마 17:4 — here 가 두 벌이다. 'three' 앞엣것이 '여기서'.
+    dict(ref=(39, 17, 4), lang='ko', en='here#1', words=['여기']),
+    dict(ref=(39, 17, 4), lang='ko', en='here#2', words=['여기서']),
+    dict(ref=(39, 17, 4), lang='ko', en='tabernacles', words=['초막']),
+    dict(ref=(39, 17, 4), lang='ko', en='make', words=['짓되']),
+    dict(ref=(39, 17, 4), lang='ko', en='one#1', words=['하나는#1']),
+    dict(ref=(39, 17, 4), lang='ko', en='one#2', words=['하나는#2']),
+    dict(ref=(39, 17, 4), lang='ko', en='one#3', words=['하나는#3']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
