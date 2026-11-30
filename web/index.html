@@ -172,7 +172,6 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .dref{border:0;background:none;padding:0;font:inherit;color:var(--rubric);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .lxp a{color:var(--rubric)}
 .lxp-src{margin-top:10px;font-size:11px;color:var(--muted)}
-.lxhint{font-size:12.5px;color:var(--rubric)}
 .lxp-badge{display:inline-block;margin-top:8px;font-size:11px;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
 .lxp-badge.s2{border-color:var(--gold);color:var(--gold)}
 .lxp-badge.s1{border-color:var(--focus);color:var(--focus)}
@@ -216,8 +215,13 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
 .head h1{margin:0;font-family:var(--f-ko);font-size:28px;font-weight:700;text-wrap:balance;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .head h1 .cnav{display:inline-flex;align-items:center;gap:4px}
-.head h1 .cbtn{height:32px;width:32px;padding:0;font-size:18px;line-height:1;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--rubric);cursor:pointer;font-family:var(--f-ui)}
-.head h1 .cbtn:hover{border-color:var(--rubric);background:var(--rubric-soft)}
+/* 장 넘김 화살표 — 테두리 동그라미를 떼고 화살표만 키웠다. 누르는 자리는
+   그대로 32px 라 손가락으로 집기 어렵지 않다. */
+.head h1 .cbtn{height:32px;width:32px;padding:0;font-size:26px;line-height:1;border:0;
+  border-radius:999px;background:transparent;color:var(--rubric);cursor:pointer;
+  font-family:var(--f-ui);display:inline-grid;place-items:center}
+.head h1 .cbtn:hover{background:var(--rubric-soft)}
+.head h1 .cbtn:disabled{opacity:.35;background:transparent}
 .head h1 #tchap{min-width:2.6em;text-align:center;font-variant-numeric:tabular-nums}
 #btog{position:absolute;top:100%;left:0;height:22px;width:46px;padding:0;font-size:13px;line-height:1;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--paper);color:var(--muted);cursor:pointer;z-index:6;box-shadow:0 3px 6px rgba(0,0,0,.06)}
 #btog:hover{color:var(--rubric)}
@@ -697,11 +701,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 
 <main><div class="wrap">
   <div class="head">
-    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><span id="tbook">창세기</span><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1><span class="la" id="latitle">Genesis</span>
-    <div class="tools">
-      <span class="lxhint" id="lxhint" hidden>라틴어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다</span>
-      <span class="hint">단어를 누르면 다른 언어의 대응 단어가 표시됩니다</span>
-    </div>
+    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><span id="tbook">창세기</span><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1>
   </div>
   <div id="notices"></div>
   <div class="table hlhost" id="table"></div>
@@ -1109,10 +1109,8 @@ function applyStatic(){
   const so=$("sl").options;so[0].text=T.auto;so[1].text=T.all;set("sgo","textContent",T.search);attr("cols","aria-label",T.cols);
   set("fsm","textContent",T.fsmT);attr("fsm","aria-label",T.fsm);set("fsp","textContent",T.fspT);attr("fsp","aria-label",T.fsp);
   attr("cprev","aria-label",T.prevCh);attr("cnext","aria-label",T.nextCh);set("prev2","textContent","‹ "+T.prevCh);set("next2","textContent",T.nextCh+" ›");
-  set("lxhint","textContent",T.lxhint);setHint();
   if(FOOT[UL]){const f=document.querySelector(".foot");if(f)f.innerHTML=FOOT[UL];}
 }
-function setHint(){const h=document.querySelector(".head .hint");if(h)h.textContent=S.align?T.hint:ALT.hint;}
 applyStatic();
 const isOT=bi=>(bi==null?S.b:bi)<39;
 const COLS=[
@@ -1164,7 +1162,6 @@ async function render(){
   $("book").value=S.b;fillChaps();$("chap").value=S.c;fillVerses(S.b,S.c,1);
   chmBtnDraw();
   $("tbook").textContent=bookName(S.b);$("tchap").textContent=T.chTitle(S.c,S.b===PS);$("bref").textContent=T.bref(bookName(S.b),S.c,S.b===PS);
-  $("latitle").textContent=LA_NAME[b[4]];
   try{
     // 보이는 언어와 기준이 되는 한국어·영어·화면 언어만 불러온다
     const need=ALL.filter(k=>S.show[k]||k==="ko"||k==="en"||k===UL);
@@ -1209,7 +1206,7 @@ async function render(){
   // 불가타에만 있는 구절은 그 장의 마지막 절 뒤에
   if(danExtra&&S.show.la)danExtra.forEach((tx,i)=>{if(tx)frag.appendChild(mk(`ᴸ${i+1}`,{la:tx},"extra","L"+(i+1),0))});
   t.appendChild(frag);
-  t.classList.toggle("has-lx",!!(LXC&&S.show.la));$("lxhint").hidden=!((LXC&&S.show.la)||S.show.or);closeLx();
+  t.classList.toggle("has-lx",!!(LXC&&S.show.la));closeLx();
   markFound();markEntities();markXref();paintHl();
 }
 
@@ -2678,7 +2675,7 @@ function drawSettings(){
   $("stFm").onclick=()=>{setFs(S.fs-1);$("stFv").textContent=S.fs;};$("stFp").onclick=()=>{setFs(S.fs+1);$("stFv").textContent=S.fs;};
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
-  $("stAlign").onchange=e=>{S.align=e.target.checked;save();setHint();clearHl();drawAlignPv();};
+  $("stAlign").onchange=e=>{S.align=e.target.checked;save();clearHl();drawAlignPv();};
   drawAlignPv();
   $("stCopy").onclick=()=>$("mmCopy").onclick();
   // 모인 신고 — 복사 / 깃허브로 보내기 / 비우기 (SHOW_REPORT 가 켜졌을 때만)

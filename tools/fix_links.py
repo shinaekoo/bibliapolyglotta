@@ -12600,6 +12600,19 @@ FIX = [
     dict(ref=(24, 1, 6), lang='ko', en='strength', words=['힘없이']),
     dict(ref=(65, 1, 16), lang='ko', en='strength', words=['힘있게']),
 
+    # 계 1:11 — 본문의 '빌라멜비아'가 '빌라델비아'의 오타여서 이름이 맞지 않아
+    # 엉뚱하게 Alpha 에 붙어 있었다. 본문을 고치고 제자리로 돌린다.
+    dict(ref=(65, 1, 11), lang='ko', en='Alpha', words=[]),
+    dict(ref=(65, 1, 11), lang='ko', en='Philadelphia', words=['빌라델비아']),
+    # 삼상 17:21 — 본문의 '블레섹'이 '블레셋'의 오타여서 the·battle·army 에
+    # 걸려 있었다. 본문을 고치고 제자리로 돌린다.
+    dict(ref=(8, 17, 21), lang='ko', en='Philistines', words=['블레셋']),
+    dict(ref=(8, 17, 21), lang='ko', en='the#1', words=['사람이']),
+    dict(ref=(8, 17, 21), lang='ko', en='the#2', words=[]),
+    dict(ref=(8, 17, 21), lang='ko', en='battle', words=[]),
+    dict(ref=(8, 17, 21), lang='ko', en='army#1', words=['양군이']),
+    dict(ref=(8, 17, 21), lang='ko', en='army#2', words=['양군이']),
+    dict(ref=(8, 17, 21), lang='ko', en='against', words=['서로']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
