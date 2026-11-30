@@ -12647,6 +12647,21 @@ FIX = [
     # 마 20:3 — '사람들이'에 out 이 잘못 붙어 있었다. others 로 돌리고 out 은 비운다.
     dict(ref=(39, 20, 3), lang='ko', en='out', words=[]),
     dict(ref=(39, 20, 3), lang='ko', en='others', words=['사람들이']),
+    # labourer 계열이 끊겨 있던 나머지. 개역한글이 '품꾼'이 아니라 '일꾼'으로
+    # 옮긴 자리라 품꾼으로 배운 정렬이 잡지 못했다.
+    dict(ref=(39, 9, 37), lang='ko', en='labourers', words=['일꾼은']),
+    dict(ref=(39, 9, 38), lang='ko', en='labourers', words=['일꾼들을']),
+    dict(ref=(41, 10, 2), lang='ko', en='labourers#1', words=['일꾼이']),
+    dict(ref=(41, 10, 2), lang='ko', en='labourers#2', words=['일꾼들을']),
+    # 눅 10:7 — '일꾼이'에 things 가 잘못 붙어 있었다
+    dict(ref=(41, 10, 7), lang='ko', en='things', words=[]),
+    dict(ref=(41, 10, 7), lang='ko', en='labourer', words=['일꾼이']),
+    # 고전 3:9 — '동역자들이요'에 husbandry(밭)가 잘못 붙어 있었다
+    dict(ref=(45, 3, 9), lang='ko', en='husbandry', words=[]),
+    dict(ref=(45, 3, 9), lang='ko', en='labourers', words=['동역자들이요']),
+    dict(ref=(53, 5, 18), lang='ko', en='labourer', words=['일꾼이']),
+    # 약 5:4 — labourers 가 '삯이'(hire)에 붙어 있었다
+    dict(ref=(58, 5, 4), lang='ko', en='labourers', words=['품꾼에게']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
