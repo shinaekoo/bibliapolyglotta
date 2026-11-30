@@ -53,32 +53,57 @@ ALIAS = {'성막 · 회막': '성막', '분봉왕': '분봉', '규빗 · 척': '
          '무교병': '무교', '초막': '초막', '솔로몬 성전': '성전'}
 
 
-def imgfiles():
-    """쪽마다 뽑힌 그림 파일. 투명도만 담은 smask 는 뺀다."""
-    out = {}
+# PDF 의 그림 대신 쓸 것. 더 또렷한 사진을 따로 받았을 때 여기에 적는다.
+# 'u' 를 비워 두면 출처 줄에 링크를 걸지 않는다 — 다른 작품의 링크를 물려받아
+# 엉뚱한 소장품을 가리키느니 아예 걸지 않는 편이 낫다.
+SWAP = {
+    10: {'f': 'tools/atlas_img/denarius.jpg',
+         'cap': '로마 은화 데나리온. 복음서에서 하루 품삯으로 나오는 돈이다',
+         'by': '', 'lic': '', 'u': ''},
+}
+
+
+def imgfiles(pics):
+    """그림 파일을 '쪽과 그 쪽에서 몇 번째'로 짝지어 준다.
+
+    차례만 세면 안 된다 — pdfimages 는 1쪽과 21쪽 그림까지 뽑는데 풀이는
+    2~15쪽만 읽으므로, 그대로 세면 전부 한 칸씩 밀려 데나리온 자리에
+    개구리 저울추가 들어간다.
+    """
     lst = subprocess.run(['pdfimages', '-list', '/tmp/pdfin/doc.pdf'],
                          capture_output=True).stdout.decode()
-    keep = []
+    bypage = {}
     for ln in lst.split('\n')[2:]:
         f = ln.split()
         if len(f) > 3 and f[2] != 'smask':
-            keep.append((int(f[0]), int(f[1])))
-    for n, (pg, num) in enumerate(keep):
-        out[n] = '/tmp/pdfin/img/p-%03d-%03d.png' % (pg, num)
+            pg, num = int(f[0]), int(f[1])
+            bypage.setdefault(pg, []).append('/tmp/pdfin/img/p-%03d-%03d.png' % (pg, num))
+    seen, out = {}, {}
+    for n, c in enumerate(pics):
+        pg = c['p']
+        k = seen.get(pg, 0)
+        seen[pg] = k + 1
+        fs = bypage.get(pg, [])
+        if k < len(fs):
+            out[n] = fs[k]
     return out
 
 
 def main(pdf):
     A = json.load(io.open(os.path.join(D, 'tools/atlas.json'), encoding='utf-8'))
-    files = imgfiles()
+    files = imgfiles(A['pics'])
     outdir = os.path.join(D, 'web/img')
     os.makedirs(outdir, exist_ok=True)
     from PIL import Image
 
     pic = {}
     for n, who, cap in PICS:
-        c = A['pics'][n]
-        src = files.get(n)
+        c = dict(A['pics'][n])
+        sw = SWAP.get(n)
+        if sw:
+            c.update({k: v for k, v in sw.items() if k != 'f'})
+            cap = sw['cap']
+        src = os.path.join(D, sw['f']) if sw else files.get(n)
         if not src or not os.path.exists(src):
             print('그림 없음:', n, who)
             continue
@@ -89,8 +114,10 @@ def main(pdf):
             k = 720 / max(w, h)
             im = im.resize((int(w * k), int(h * k)), Image.LANCZOS)
         im.save(os.path.join(outdir, name), quality=80, optimize=True, progressive=True)
-        pic.setdefault(who, []).append(
-            {'i': name, 'cap': cap, 'by': c['by'], 'lic': c['lic'], 'u': c['u']})
+        e = {'i': name, 'cap': cap}
+        if c.get('by'):
+            e.update({'by': c['by'], 'lic': c['lic'], 'u': c['u']})
+        pic.setdefault(who, []).append(e)
 
     # 사람은 인물 팝업으로 간다. 도감의 올림말이 '헤롯 대왕'처럼 길어
     # 인물 자료의 이름과 그대로 맞지 않으므로 맞출 열쇠를 따로 적는다.
