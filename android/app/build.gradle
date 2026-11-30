@@ -6,11 +6,11 @@ plugins {
 def ks = System.getenv('KEYSTORE_FILE')
 
 android {
-    namespace 'kr.bible.polyglotta'
+    namespace 'kr.bible.connect'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'kr.bible.polyglotta'
+        applicationId 'kr.bible.connect'
         minSdk 24
         targetSdk 36
         versionCode((System.getenv('VERSION_CODE') ?: '1') as int)

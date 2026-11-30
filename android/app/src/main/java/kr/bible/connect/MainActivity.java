@@ -1,4 +1,4 @@
-package kr.bible.polyglotta;
+package kr.bible.connect;
 
 import android.app.Activity;
 import android.content.Intent;

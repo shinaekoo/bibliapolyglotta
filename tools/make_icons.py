@@ -6,11 +6,11 @@
 넣는 그림은 흰 바탕에 그린 통짜 로고다(글자 + 책 그림). 흰 바탕은 투명하게
 바꾸고, 쓰임에 따라 두 가지로 자른다.
 
-  통짜      web/logo.png, drawable-*/launch_logo.png  — 띄움 화면
-  책 그림만  mipmap-*/ic_launcher*.png                 — 앱 아이콘
+  통짜    web/logo.png, drawable-*/launch_logo.png  — 띄움 화면
+  글자만  mipmap-*/ic_launcher*.png                 — 앱 아이콘
 
-아이콘에 통짜를 쓰면 작은 크기에서 글자가 뭉개진다. 그래서 책 그림만 따로
-잘라 쓴다. 적응형 아이콘은 바깥 테두리가 잘려 나가므로, 안쪽 66% 안에만
+아이콘에는 글자(connect BIBLE)만 쓴다. 책 그림은 선이 가늘어 48dp 에서
+흐려지지만 글자는 작아도 읽힌다. 적응형 아이콘은 바깥 테두리가 잘려 나가므로, 안쪽 66% 안에만
 그림이 들어가게 여백을 둔다.
 
   foreground / monochrome  108dp  투명 바탕 (바탕색은 colors.xml 의 icon_bg)
@@ -62,8 +62,8 @@ def rows_of_ink(im):
     return [y for y in range(h) if any(px[x, y] > 24 for x in range(0, w, 2))]
 
 
-def split_mark(im):
-    """통짜 로고에서 아래쪽 그림(책)만 떼어 낸다. 가장 넓은 빈 줄에서 자른다."""
+def split_logo(im):
+    """통짜 로고를 위쪽 글자와 아래쪽 그림(책)으로 가른다. 가장 넓은 빈 줄에서."""
     ink = set(rows_of_ink(im))
     h = im.size[1]
     runs, s = [], None
@@ -75,9 +75,9 @@ def split_mark(im):
             runs.append((s, y)); s = None
     body = [r for r in runs if r[0] > h * 0.35 and r[1] < h * 0.95]
     if not body:
-        return im
+        return im, im
     a, b = max(body, key=lambda r: r[1] - r[0])
-    return trim(im.crop((0, b, im.size[0], h)))
+    return trim(im.crop((0, 0, im.size[0], a))), trim(im.crop((0, b, im.size[0], h)))
 
 
 def book_crop(im):
@@ -95,6 +95,18 @@ def book_crop(im):
     if not keep:
         return im
     return trim(im.crop((keep[0], 0, keep[-1] + 1, h)))
+
+
+def fit_round(src, box, d=0.66):
+    """지름 d 인 동그라미 안에 모서리까지 들어가게 넣는다.
+
+    적응형 아이콘은 바깥이 깎여 나가고 어떤 기기는 동그랗게 자른다. 가로로
+    긴 글자 덩이는 가로만 재면 양 끝 모서리가 잘리므로 대각선으로 잰다.
+    """
+    bw = box if isinstance(box, int) else box[0]
+    sw, sh = src.size
+    diag = (sw * sw + sh * sh) ** 0.5
+    return fit(src, box, ratio=d * sw / diag) if sw >= sh else fit(src, box, d)
 
 
 def fit(src, box, ratio=1.0):
@@ -133,18 +145,18 @@ def save(im, path):
 
 def main(src_path):
     full = trim(unwhite(Image.open(src_path)))
-    mark = book_crop(split_mark(full))
-    print('통짜', full.size, '· 아이콘에 쓸 책', mark.size)
+    word, _book = split_logo(full)
+    print('통짜', full.size, '· 아이콘에 쓸 글자', word.size)
 
-    print('앱 아이콘 (책 그림)')
+    print('앱 아이콘 (글자)')
     for dpi, n in FG.items():
-        fg = fit(mark, n, 0.74)            # 적응형: 안쪽 66% 테두리 밖으로 안 나가게
+        fg = fit_round(word, n, SAFE)      # 적응형: 깎여도 글자가 안 잘리게
         save(fg, f'{RES}/mipmap-{dpi}/ic_launcher_foreground.png')
         save(mono(fg), f'{RES}/mipmap-{dpi}/ic_launcher_monochrome.png')
     for dpi, n in LEG.items():
-        sq = on_bg(fit(mark, n, 0.84))     # 옛 아이콘: 바탕색을 깔고
+        sq = on_bg(fit(word, n, 0.90))     # 옛 아이콘: 안 깎이니 꽉 채운다
         save(sq, f'{RES}/mipmap-{dpi}/ic_launcher.png')
-        save(on_bg(fit(mark, n, 0.76), True), f'{RES}/mipmap-{dpi}/ic_launcher_round.png')
+        save(on_bg(fit_round(word, n, 0.80), True), f'{RES}/mipmap-{dpi}/ic_launcher_round.png')
 
     print('띄움 그림 (통짜)')
     for dpi, box in LAUNCH.items():
