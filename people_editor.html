@@ -1,0 +1,69 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인물 검토기</title><style>
+:root{--ink:#1a1a1a;--muted:#6b6b6b;--line:#e2e0da;--paper:#fff;--bg:#faf8f3;--navy:#16355c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:16px;color:var(--navy)}.sp{flex:1}
+button{font:inherit;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer}
+button.go{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:16px;max-width:780px;margin:0 auto 70px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px;opacity:.5}
+.card.on{opacity:1;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset}
+.hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.w{font-weight:700;font-size:17px}.id{font-size:11px;color:var(--muted)}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.was{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+textarea{width:100%;font:inherit;font-size:14px;line-height:1.6;border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;background:var(--bg);resize:vertical}
+.lab{font-size:11.5px;color:var(--muted);margin:8px 0 3px}
+.rel{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.row{margin-top:10px;font-size:13px}
+label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#out{position:fixed;inset:auto 0 0 0;background:var(--paper);border-top:1px solid var(--line);
+  padding:10px 16px;display:flex;gap:10px;align-items:center}
+#msg{font-size:13px;color:var(--muted)}
+</style></head><body>
+<header><h1>인물 검토기 — 헤롯 집안</h1>
+  <button id="allon" type="button">전부 넣기</button>
+  <button id="alloff" type="button">전부 빼기</button>
+  <span class="sp"></span><span id="cnt"></span></header>
+<main id="list"></main>
+<div id="out"><button class="go" id="copy" type="button">고른 것 복사</button>
+  <span id="msg">고친 것은 이 브라우저에 저장됩니다</span></div>
+<script>
+const DATA=[{"k": "G1409", "w": "드루실라", "was": "Jewish wife of Felix, the Roman governor / 배우자 벨릭스", "rel": "부모 +헤롯 · 형제자매 +아그립바·버니게", "n": "아그립바 1세의 딸. 총독 벨릭스와 혼인했고, 바울이 벨릭스에게 말할 때 함께 있었다."}, {"k": "G0959", "w": "버니게", "was": "Jewish princess, sister of King Agrippa II", "rel": "부모 +헤롯 · 형제자매 +아그립바·드루실라", "n": "아그립바 1세의 딸이자 아그립바 2세의 누이. 바울의 변론 자리에 함께 있었다."}, {"k": "G5376I", "w": "빌립", "was": "Tetrarch of Iturea and Traconitis / 부모 헤롯 · 형제자매 아켈라오·헤롯·빌립", "rel": "", "n": "헤롯 대왕의 아들 빌립 2세. 이두래·드라고닛·아우라니티스의 분봉왕으로 기원전 4년부터 기원후 33/34년까지 다스렸다."}, {"k": "G5376H", "w": "빌립", "was": "Herod Antipas' brother, first husband of Herodias / 부모 헤롯 · 형제자매 아켈라오·헤롯·빌립 · 배우자 헤로디아", "rel": "", "n": "헤롯 대왕의 아들 빌립 1세. 헤로디아의 첫 남편이다. 사도 빌립·집사 빌립과는 다른 사람이다."}, {"k": "G0067", "w": "아그립바", "was": "Tetrarch who heard Paul's defense in Caesarea / 부모 헤롯", "rel": "형제자매 +버니게·드루실라", "n": "아그립바 1세의 아들 아그립바 2세. 기원후 50년 이후 갈릴리를 중심으로 일부 지역을 다스렸고, 로마–유대 전쟁에서 로마 편에 섰다. 바울의 변론을 들었다."}, {"k": "G0745", "w": "아켈라오", "was": "Son of Herod the Great, Ethnarch of Judea / 부모 헤롯 · 형제자매 헤롯·빌립·빌립", "rel": "", "n": "헤롯 대왕의 아들 아켈라오. 유대·사마리아·이두매를 다스렸으나(기원전 4~기원후 6) 가울로 추방되었다. 요셉이 그를 두려워해 갈릴리로 간다."}, {"k": "G2266G", "w": "헤로디아", "was": "Wife of Herod Antipas who had John beheaded. / 형제자매 헤롯 · 배우자 헤롯·빌립", "rel": "", "n": "헤롯 대왕의 손녀이자 아그립바 1세의 누이. 빌립 1세와 혼인했다가 안티파스에게 갔다."}, {"k": "G2264I", "w": "헤롯", "was": "A Tetrarch who persecuted the early church. / 형제자매 헤로디아 · 자녀 아그립바", "rel": "자녀 +버니게·드루실라", "n": "헤롯 대왕의 손자 아그립바 1세. 기원후 41년부터 44년까지 유대와 사마리아를 다스렸다. 야고보를 죽이고 베드로를 가두었다."}, {"k": "G2264G", "w": "헤롯", "was": "The Great, Roman-appointed king of Judea during Jesus' birth. / 자녀 아켈라오·헤롯·빌립·빌립", "rel": "", "n": "헤롯 집안의 첫 왕. 로마가 세운 유대 왕으로 기원전 40년부터 4년까지 다스렸다. 동방 박사에게 새로 태어난 왕을 물은 사람이고, 이어 베들레헴 아이들을 죽이라 명했다."}, {"k": "G2264H", "w": "헤롯", "was": "Tetrarch of Galilee during Jesus' ministry. / 부모 헤롯 · 형제자매 아켈라오·빌립·빌립 · 배우자 헤로디아", "rel": "", "n": "헤롯 대왕의 아들 안티파스. 갈릴리와 베레아의 분봉왕으로 기원전 4년부터 기원후 39년까지 다스렸다. 세례 요한을 죽였고, 빌라도가 보낸 예수를 심문했다."}], KEY="people_edit_v1";
+let E={};try{E=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){E={};}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const st=k=>E[k]||(E[k]={});
+function count(){$("cnt").textContent=`${DATA.length}개 중 ${DATA.filter(x=>st(x.k).on).length}개 넣음`;}
+function save(){localStorage.setItem(KEY,JSON.stringify(E));count();}
+function draw(){
+  $("list").innerHTML=DATA.map(x=>{const e=st(x.k);const n=e.n!=null?e.n:x.n;
+    return `<section class="card${e.on?" on":""}" data-k="${esc(x.k)}">
+      <div class="hd"><span class="w">${esc(x.w)}</span><span class="id">${esc(x.k)}</span>
+        <span class="tag">${x.rel&&x.n?"가계 + 안내":x.rel?"가계":"안내"}</span></div>
+      <div class="was">지금: ${esc(x.was)}</div>
+      ${x.rel?`<div class="lab">더할 가계</div><div class="rel">${x.rel}</div>`:""}
+      ${x.n!=null?`<div class="lab">안내 글</div><textarea rows="3" data-f="n">${esc(n)}</textarea>`:""}
+      <div class="row"><label><b><input type="checkbox" data-f="on"${e.on?" checked":""}> 넣기</b></label></div>
+    </section>`;}).join("");
+  count();}
+$("list").addEventListener("input",ev=>{const c=ev.target.closest(".card");if(!c)return;
+  st(c.dataset.k).n=ev.target.value;save();});
+$("list").addEventListener("change",ev=>{const t=ev.target,c=t.closest(".card");if(!c)return;
+  if(t.type==="checkbox"){st(c.dataset.k).on=t.checked;c.classList.toggle("on",t.checked);save();}});
+$("allon").onclick=()=>{DATA.forEach(x=>{st(x.k).on=true;});save();draw();};
+$("alloff").onclick=()=>{E={};save();draw();};
+$("copy").onclick=async()=>{const o={};
+  for(const x of DATA){const e=E[x.k];if(!e||!e.on)continue;
+    const v={on:1};if(e.n!=null&&e.n!==x.n)v.n=e.n;o[x.k]=v;}
+  const s=JSON.stringify(o,null,1);
+  try{await navigator.clipboard.writeText(s);$("msg").textContent="복사했습니다 — people_picks.json 에 붙여 넣으세요";}
+  catch(err){const t=document.createElement("textarea");t.value=s;document.body.appendChild(t);
+    t.select();document.execCommand("copy");t.remove();$("msg").textContent="복사했습니다";}};
+draw();
+</script></body></html>

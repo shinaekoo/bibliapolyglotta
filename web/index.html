@@ -151,6 +151,8 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .axp figcaption{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:340px}
 .axp figcaption a{display:block;color:var(--muted);text-decoration:underline dotted}
 .axp-d{margin:0;line-height:1.65}
+/* 덧씌운 인물 안내 */
+.px-note p{margin:0;line-height:1.7}
 .axp-r{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 .w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);
   text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer;-webkit-touch-callout:none}
@@ -1794,9 +1796,9 @@ async function ccMark(b,c,a,i,src="la"){const only=l=>l===src?[i]:null;if((b===P
   const hit={[src]:[i],en:[...en]};for(const k of ["or",...TL]){if(k===src)continue;hit[k]=[];pairs(rec[k]).forEach(([x,y])=>{if(en.has(y))hit[k].push(x)});}
   return l=>hit[l]||null;}
 // ---- 인물 (STEPBible TIPNR, CC BY 4.0): 어느 언어든 인물 이름을 한 번 더 누르면 연다 ----
-const PNT=({ko:{male:"남성",female:"여성",par:"부모",sib:"형제자매",pt:"배우자",off:"자녀",tr:"지파·시대",names:"성경 속 이름",refs:n=>`성경에 나오는 곳 · ${n}절`,about:"STEPBible 요약 (영어)",more:"더 보기",
+const PNT=({ko:{who:"누구인가",male:"남성",female:"여성",par:"부모",sib:"형제자매",pt:"배우자",off:"자녀",tr:"지파·시대",names:"성경 속 이름",refs:n=>`성경에 나오는 곳 · ${n}절`,about:"STEPBible 요약 (영어)",more:"더 보기",
    src:"인물 자료: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · 설명은 STEPBible이 AI 초안을 다듬은 것이며, 한국어 이름은 본문 연결로 찾은 것입니다."},
-  en:{male:"Male",female:"Female",par:"Parents",sib:"Siblings",pt:"Spouse",off:"Children",tr:"Tribe · period",names:"Names in the Bible",refs:n=>`Mentioned in ${n} verse${n>1?"s":""}`,about:"STEPBible summary",more:"Show more",
+  en:{who:"Who is this",male:"Male",female:"Female",par:"Parents",sib:"Siblings",pt:"Spouse",off:"Children",tr:"Tribe · period",names:"Names in the Bible",refs:n=>`Mentioned in ${n} verse${n>1?"s":""}`,about:"STEPBible summary",more:"Show more",
    src:"People data: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descriptions edited by STEPBible from AI drafts."},
   de:{male:"männlich",female:"weiblich",par:"Eltern",sib:"Geschwister",pt:"Ehepartner",off:"Kinder",tr:"Stamm · Zeit",names:"Namen in der Bibel",refs:n=>`Erwähnt in ${n} Versen`,about:"Beschreibung (Englisch)",more:"Mehr",
    src:"Personendaten: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · Beschreibungen von STEPBible aus KI-Entwürfen bearbeitet."},
@@ -1829,7 +1831,8 @@ async function personMark(b,c,a,dss){const v=+a.slice(1);const al=await tryLoad(
   for(const l of TL){hit[l]=[];pairs(rec[l]).forEach(([x,e])=>{if(en.has(e))hit[l].push(x)});}return l=>hit[l]||null;}
 // 인물 팝업을 연 낱말. 조상·후손을 눌러 팝업만 옮겨 다닐 때 자리와 묵상 칸을 지킨다.
 let PNW=null;
-async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null);const e=sh&&sh[pid];if(!e)return false;
+async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null);const e0=sh&&sh[pid];if(!e0)return false;
+  const e=pxMerge(e0,pid);   // 덧씌운 가계를 합쳐서 그린다
   if(!keep)PNW=w||null;
   w=w||PNW;
   const P=PNT,n=PI.n[pid]||[pid],v=w?+w.dataset.v||0:0,row=w?w.closest(".row"):null;const he=n[5]&&/[֐-׿]/.test(n[5]);
@@ -1844,13 +1847,16 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
   const more=(e.s||e.a)?`<div class="lxp-sec orp-def${(e.a||"").length>300?"":" open"}"><h4>${P.about}</h4><div class="t">${esc([e.s,e.a].filter(Boolean).join("\n\n"))}</div>${(e.a||"").length>300?`<button class="tog" type="button">${P.more}</button>`:""}</div>`:"";
   // 도감에 초상이 있는 인물이면 붙인다. 이름으로 맞춘다 — 아구스도·디베료·헤롯·안티파스
   const axp=atlasPn(pnName(pid)||"");
+  // 덧씌운 안내 — 복음서의 '헤롯'이 저마다 다른 사람임을 밝힌다
+  const pxn=pxNote(pid);
+  const pxh=pxn?`<div class="lxp-sec px-note"><h4>${esc(PNT.who||"누구인가")}</h4><p>${esc(pxn)}</p></div>`:"";
   box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(pnName(pid))}${UL!=="en"&&pnName(pid)!==n[0]?`<small>${esc(n[0])}</small>`:""}</div>`+
     `<div class="pn-orig" style="font-family:${he?"var(--f-he)":"var(--f-gr)"}">${esc(n[5]||"")}</div><span class="plp-type pn-type">${e.t==="Female"?P.female:P.male}</span></div><button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`+
     `<div class="lxp-ko lxp-mean" style="margin-top:8px">${esc(e.b||e.ds||"")}</div>${e.b&&e.ds?`<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(e.ds)}</div>`:""}<div class="dict-mean"></div>`+
     (fam?`<div class="lxp-sec"><dl class="lxp-al pn-fam">${fam}</dl></div>`:"")+
     (names?`<div class="lxp-sec"><h4>${P.names}</h4><div class="pn-names">${names}</div></div>`:"")+
     `<div class="lxp-sec lxp-cc"><h4>${P.refs(tot)}</h4><div class="cc-list" id="pncl"></div>${tot>cnt?`<div class="sub">${esc(T.ccSample(cnt))}</div>`:""}<button class="tog" id="pnm" type="button" hidden>${T.ccMore}</button></div>`+
-    (row?lxMemoHTML("p:"+pid):"")+`<div class="lxp-sec dict-sec"></div>`+axp+more+`<div class="lxp-src">${P.src}</div>`;
+    (row?lxMemoHTML("p:"+pid):"")+`<div class="lxp-sec dict-sec"></div>`+pxh+axp+more+`<div class="lxp-src">${P.src}</div>`;
   box.hidden=false;box.scrollTop=0;
   const dss=new Set((e.nm||[]).map(x=>x[2]));let shown=0;
   const draw=()=>{const end=Math.min(cnt,shown+(shown?80:40));let h="";
@@ -1925,6 +1931,18 @@ let TM=null,TX=null;
 fetch("data/tm.json").then(r=>r.json()).then(d=>{TM=d;}).catch(()=>{});
 // 도감(tools/build_atlas.py): 용어의 한국어 풀이·구절·그림과 소장처.
 fetch("data/tx.json").then(r=>r.json()).then(d=>{TX=d;}).catch(()=>{});
+// 인물 덧씌우기(tools/people_notes.py): pp.json 에 없는 가계와 안내.
+// 원본을 고치지 않고 겹쳐 읽어, 인물 자료를 다시 만들어도 여기 더한 것이 남는다.
+let PX=null;
+fetch("data/px.json").then(r=>r.json()).then(d=>{PX=d;}).catch(()=>{});
+// 덧씌운 가계를 원래 것에 합친다. 겹치는 사람은 한 번만.
+function pxMerge(e,pid){
+  if(!PX||!PX[pid]||!e)return e;
+  const o=PX[pid];const r=Object.assign({},e);
+  for(const f of ["par","sib","off","pt"])
+    if(o[f])r[f]=[...new Set([...(e[f]||[]),...o[f]])];
+  return r;}
+const pxNote=pid=>(PX&&PX[pid]&&PX[pid].n)||"";
 // 그림 한 장과 그 출처. 소장처 이름을 누르면 작품 기록으로 간다.
 function picHtml(ps){return (ps||[]).map(x=>
   `<figure class="axp"><img src="img/${esc(x.i)}" alt="${esc(x.cap)}" loading="lazy">`
