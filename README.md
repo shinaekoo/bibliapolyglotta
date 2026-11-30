@@ -43,7 +43,7 @@
 - 절 번호: 모든 번역을 KJV 번호에 맞춥니다. 라틴어 불가타는 그리스어 성경식으로 세고(불가타 9편 = 히브리 9+10편, 시편 표제가 한 절, 다니엘 3장에 세 젊은이의 노래 67절, 에스더 10장이 13절), 루터 1912는 히브리식으로 세어 시편 63편이 한 절씩 밀립니다. BibleNLP/ebible의 vul.vrs·eng.vrs로 빌드 때 본문 자체를 옮깁니다 — tools/verse_map.py. 단 vul.vrs는 우리가 쓰는 클레멘스 본문의 번호를 설명해 주지 않아(대부분의 책에서 영어와 같은 번호를 쓰는데, 클레멘스 본문은 요나 2장은 히브리식·요엘 3장은 KJV식으로 섞여 있음) 장마다 고유명사·숫자를 그 자리의 영어 절과 옮길 자리의 영어 절에 맞춰 보고 더 맞는 쪽을 택합니다. 시편·다니엘·에스더는 불가타 번호가 확실하고 맞춰 볼 이름이 없는 절이 많아 파일을 그대로 따릅니다. KJV에 자리가 없는 절(세 젊은이의 노래, 수산나, 벨, 에스더 추가분)은 그 장의 KJV 절 뒤에 ᴸ 표시로 붙습니다.
 - 라틴어 형태 분석: William Whitaker's WORDS (모든 용도로 자유 사용 허용). 여러 분석 가운데 앞뒤 낱말과, 대응하는 히브리어·헬라어 단어의 문법(STEPBible)을 보고 고름 — tools/build_latin.py. 창세기 1장은 손으로 검토함. 낱말 풀이 창의 사전 내용은 Whitaker 영어 뜻과 STEPBible 원어 사전.
 - 단어 대응: STEPBible이 히브리어·헬라어 단어마다 붙인 영어 번역어(TAHOT·TAGNT)를 KJV 단어와 맞추고(tools/orig_glosses.py → tools/align_original.py, NOSTRONG 모드), 성경 전체 통계(fast_align)로 보충해 KJV를 원어에 잇고, 다른 번역은 모두 이 연결과 원어를 거쳐 정렬함. 번역본의 스트롱 번호 태깅은 쓰지 않음.
-- 화면 언어의 뜻: 원어·라틴어 단어마다 화면 언어의 번역(개역한글·KJV·루터·스공)에서 연결된 말을 성경 전체에서 세어 사전형으로 묶은 것(사랑하는·사랑하면 → 사랑하다, loved → love) — tools/meanings.py, data/ox*.json의 "m"과 data/lxL.json 여섯째 칸. tools/build_orig_lex.py와 tools/build_latin_meanings.py(build_latin.py 다음)가 만듦.
+- 메뉴 언어의 뜻: 원어·라틴어 단어마다 메뉴 언어의 번역(개역한글·KJV·루터·스공)에서 연결된 말을 성경 전체에서 세어 사전형으로 묶은 것(사랑하는·사랑하면 → 사랑하다, loved → love) — tools/meanings.py, data/ox*.json의 "m"과 data/lxL.json 여섯째 칸. tools/build_orig_lex.py와 tools/build_latin_meanings.py(build_latin.py 다음)가 만듦.
 - 영어 동의어: Princeton WordNet 3.0 — STEPBible의 현대 영어 번역어와 KJV 단어를 맞출 때("emptiness" ~ "void"), 라틴어 분석에서 Whitaker 뜻과 원어 뜻을 비교할 때 씀(빌드 때만 쓰고 앱에는 넣지 않음). WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. 받은 곳: nltk_data(corpora/wordnet.zip). 환경 변수 WN_DIR.
 - 일본어 기본형: UniDic (unidic-mecab, © UniDic Consortium, GPL/LGPL/BSD 중 BSD로 이용) — "愛して下さった" → 愛する처럼 어절의 기본형으로 같은 단어를 묶음(빌드 때만 씀). 받은 곳: siikamiika/unidic-mecab-translate의 lex.csv-original.gz. 환경 변수 UNIDIC_LEX. 둘 다 tools/lexres.py.
 
@@ -249,7 +249,7 @@ dBase 는 꼴이 단순해 **파이썬 기본 기능만으로** 읽는다 — �
 국경 자료는 앱에 싣지 않는다. 한 번 계산해 넣고 원본은 버리므로, 용량을
 아낄 까닭이 없어 가장 촘촘한 1:10m 을 쓴다.
 
-  * 지명에는 영어 이름(`cty`)만 적고, 화면 언어별 이름은 `web/data/cc.json`
+  * 지명에는 영어 이름(`cty`)만 적고, 메뉴 언어별 이름은 `web/data/cc.json`
     이름표에 따로 모은다. 쓰이는 나라는 24개뿐이라 지명마다 적으면 937벌이
     되지만 이름표로 두면 4KB 로 끝난다. 내추럴어스에 `NAME_KO`·`NAME_JA`
     같은 언어별 칸이 다 들어 있어 번역을 따로 만들 필요가 없다.

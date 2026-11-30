@@ -695,7 +695,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
     </select>
     <button class="btn go" id="sgo" type="submit">검색</button>
   </form>
-  <div class="cols" id="cols" role="group" aria-label="표시할 번역"></div>
+  <div class="cols" id="cols" role="group" aria-label="본문 언어"></div>
     <div class="size"><button class="btn" id="fsm" type="button" aria-label="글자 작게">가−</button><button class="btn" id="fsp" type="button" aria-label="글자 크게">가+</button></div>
 </div></div>
 
@@ -785,13 +785,13 @@ function brgOf(b,c){return BRG[b+":"+c]||null;}
 const TL=["la","de","fr","ko","zh","es","it","ru","ja","pt"];
 // 띄어쓰기 없이 쓰는 언어: 낱말 사이 공백은 경계로만 쓰고 화면에서는 지운다
 const NOSP=new Set(["zh","ja"]);
-// 기본 표시: 원어(히브리어·헬라어) + 라틴어 + 영어 + 화면 언어
+// 기본 표시: 원어(히브리어·헬라어) + 라틴어 + 영어 + 메뉴 언어
 const DEFSHOW=(()=>{const d={he:true,gr:true,la:true,en:true,de:false,fr:false,ko:false,zh:false,es:false,it:false,ru:false,ja:false,pt:false};d[window.BP_LANG||"ko"]=true;return d;})();
 const S={b:0,c:1,show:Object.assign({},DEFSHOW),fs:17,align:true,sv:2,hlf:false};
 try{const s=JSON.parse(localStorage.getItem("tribiblia")||"{}");const old=!(s.sv>=2);Object.assign(S,s);S.show=old?Object.assign({},DEFSHOW):Object.assign({},DEFSHOW,s.show||{});S.align=s.align!==false;S.sv=2;}catch(e){}
 // 원어 열은 구약에서는 히브리어(he), 신약에서는 헬라어(gr) 설정을 따른다
 if("or" in S.show){const v=S.show.or;delete S.show.or;if(S.show.he==null)S.show.he=v;if(S.show.gr==null)S.show.gr=v;}
-// 열 순서(우선순위): 원어 · 라틴어 · 영어 · 화면 언어, 그다음 나머지
+// 열 순서(우선순위): 원어 · 라틴어 · 영어 · 메뉴 언어, 그다음 나머지
 const DEFORDER=()=>{const o=["or","la","en"];const u=window.BP_LANG||"ko";if(!o.includes(u))o.push(u);for(const k of ALL)if(!o.includes(k))o.push(k);return o;};
 S.order=(Array.isArray(S.order)?S.order.filter((k,i,a)=>ALL.includes(k)&&a.indexOf(k)===i):[]);for(const k of DEFORDER())if(!S.order.includes(k))S.order.push(k);
 Object.defineProperty(S.show,"or",{get(){return S.b<39?this.he!==false:this.gr!==false},set(x){if(S.b<39)this.he=!!x;else this.gr=!!x},enumerable:false,configurable:true});
@@ -868,7 +868,7 @@ function aOrder(a){const n=+a.slice(1)||0;return a==="c"?-1:a==="t"?0:a[0]==="L"
 function refLabel(bi,c,a){const b=bookAbbr(bi);if(a==="c")return `${b} ${c} ${CHL()}`;if(a==="t")return `${b} ${c} ${T.heading}`;if(a[0]==="L")return `${b} ${c}:${a.slice(1)}ᴸ`;return `${b} ${c}:${a.slice(1)}`;}
 
 const $=id=>document.getElementById(id);
-// ---- 화면 언어: 시스템 언어가 영어·독일어·프랑스어면 그 언어로, 아니면 한국어 ----
+// ---- 메뉴 언어: 시스템 언어가 영어·독일어·프랑스어면 그 언어로, 아니면 한국어 ----
 const UL=window.BP_LANG||"ko";
 const BN={
 en:["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Songs","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"],
@@ -881,7 +881,7 @@ fr:["Gn","Ex","Lv","Nb","Dt","Jos","Jg","Rt","1 S","2 S","1 R","2 R","1 Ch","2 C
 const bookName=i=>UL==="ko"?B[i][0]:(BN[UL][i]||B[i][2]);
 const bookAbbr=i=>UL==="ko"?B[i][1]:(BA[UL][i]||B[i][2]);
 const I18N={
-ko:{hlPv0:"나는 ",hlPv:"포도나무요",ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 묵상",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"묵상",tabSet:"설정",setLang:"화면 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"표시할 번역",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"묵상 백업",setMemoSub:"묵상은 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문 묵상",mKindW:"단어 묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 묵상",mTabOpen:"묵상 모아보기",memo:"묵상",memoOpen:"묵상 쓰기",memoShow:n=>n>1?`묵상 ${n}개 보기`:"묵상 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 묵상 · 설교노트",setHl:"하이라이트 방식",hlLine:"밑줄",hlPv:"포도나무요",hlFill:"형광펜",memoChap:"장 전체",mKindC:"장 묵상",mGrpC:"장 묵상",chmOpen:"이 장에 묵상 쓰기",chmShow:n=>n>1?`이 장 묵상 ${n}개`:"이 장 묵상",memoHere:n=>`이 절의 묵상 ${n}개`,memoPh:"이 절에 대한 묵상을 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 묵상 (${n})`,memoNone:"아직 묵상이 없습니다.",mmData:"자료로 복사",mmRest:"자료로 되살리기",mmRestGo:"되살리기",mmRestPh:"'자료로 복사'한 글을 여기에 붙여넣고 되살리기를 누르세요. 지금 묵상과 밑줄에 더해집니다.",mmRestOk:n=>`${n}곳을 되살렸습니다`,mmRestBad:"읽을 수 없는 글입니다",memoCopy:"모두 복사",memoCopied:"묵상을 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"묵상은 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 묵상을 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"표시할 번역",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
+ko:{hlPv0:"나는 ",hlPv:"포도나무요",ccH:n=>`이 단어가 쓰인 곳 · ${n.toLocaleString()}회`,ccSample:n=>`자주 쓰는 말이라 성경 전체에서 고르게 ${n}곳을 골라 보여 줍니다.`,ccMore:"더 보기",ccLoading:"찾는 중…",memoSave:"저장",memoSavedT:"저장했습니다",memoCancel:"수정 취소",memoPast:"지난 묵상",delConfirm:"한 번 더 누르면 삭제",segTime:"시간순",segText:"본문순",segWord:"단어순",editing:"수정 중",tabRead:"말씀보기",tabMemo:"묵상",tabSet:"설정",setLang:"메뉴 언어",setLangAuto:"자동 (기기 언어)",setFs:"글자 크기",setCols:"본문 언어",setGuide:"사용 안내",setGuideBtn:"사용 안내 다시 보기",setMemo:"묵상 백업",setMemoSub:"묵상은 이 기기에만 저장됩니다. 모두 복사해서 메모 앱 등에 붙여 두면 백업이 됩니다.",setAbout:"정보와 출처",mKindV:"본문 묵상",mKindW:"단어 묵상",mGrpV:"본문 묵상",mGrpW:"단어 묵상",mEdit:"수정",mGoto:"본문 보기",wmemoPh:"이 단어에 대한 연구 묵상",mTabOpen:"묵상 모아보기",memo:"묵상",memoOpen:"묵상 쓰기",memoShow:n=>n>1?`묵상 ${n}개 보기`:"묵상 보기",xrOut:"구약 인용",xrIn:"신약에 인용됨",xrKd:{d:"직접 인용",g:"칠십인역",s:"뜻만 인용"},chmHph:"제목 (예: 11/29 주일예배)",chmPh:"이 장에 대한 묵상 · 설교노트",setHl:"하이라이트 방식",hlLine:"밑줄",hlPv:"포도나무요",hlFill:"형광펜",memoChap:"장 전체",mKindC:"장 묵상",mGrpC:"장 묵상",chmOpen:"이 장에 묵상 쓰기",chmShow:n=>n>1?`이 장 묵상 ${n}개`:"이 장 묵상",memoHere:n=>`이 절의 묵상 ${n}개`,memoPh:"이 절에 대한 묵상을 적어 보세요",memoSaved:"저장됨",memoDel:"삭제",memoAll:n=>`모든 묵상 (${n})`,memoNone:"아직 묵상이 없습니다.",mmData:"자료로 복사",mmRest:"자료로 되살리기",mmRestGo:"되살리기",mmRestPh:"'자료로 복사'한 글을 여기에 붙여넣고 되살리기를 누르세요. 지금 묵상과 밑줄에 더해집니다.",mmRestOk:n=>`${n}곳을 되살렸습니다`,mmRestBad:"읽을 수 없는 글입니다",memoCopy:"모두 복사",memoCopied:"묵상을 모두 복사했습니다.",memoBack:"뒤로",memoLocal:"묵상은 이 기기에만 저장됩니다. 앱을 지우면 함께 지워지니 가끔 설정의 '모두 복사'로 옮겨 두세요.",memoDelQ:"이 묵상을 지웠습니다.",tbHide:"도구 접기",tbShow:"도구 펼치기",book:"책",chap:"장",verse:"절",go:"이동",qph:"단어·문장 검색",qlabel:"검색어",sl:"검색할 언어",auto:"자동",all:"전체",search:"검색",cols:"본문 언어",fsm:"글자 작게",fsp:"글자 크게",fsmT:"가−",fspT:"가+",prevCh:"이전 장",nextCh:"다음 장",
   lxhint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다",hint:"단어를 누르면 다른 언어의 대응 단어가 표시됩니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다",ot:"구약",nt:"신약",
   chOpt:(n,ps)=>n+(ps?"편":"장"),vOpt:n=>n+"절",chTitle:(n,ps)=>n+(ps?"편":"장"),bref:(b,n,ps)=>`${b} ${n}${ps?"편":"장"}`,
   heading:"표제",showHide:"보이기/숨기기",subLA:"라틴어",subKO:"한국어",subHE:"히브리어",setColsSub:"HE는 구약 히브리어, GR은 신약 헬라어 원문입니다. 위쪽 도구의 원어 버튼은 보고 있는 책에 맞춰 바뀝니다.",subGR:"헬라어",
@@ -894,7 +894,7 @@ ko:{hlPv0:"나는 ",hlPv:"포도나무요",ccH:n=>`이 단어가 쓰인 곳 · $
   sShort:"두 글자 이상 입력해 주세요. 한자는 한 글자도 찾을 수 있습니다.",sLoading:n=>`${n} 본문을 불러와 찾는 중…`,sFail:"본문을 불러오지 못했습니다. 연결을 확인하고 다시 검색해 주세요.",
   sMeta:(n,ot,nt)=>`${n}절${ot!=null?` · 구약 ${ot} · 신약 ${nt}`:""}`,sClose:"결과 닫기",sNone:q=>`‘${q}’이(가) 들어간 절이 없습니다. 철자를 바꾸거나 오른쪽 언어 선택을 바꿔 보세요.`,
   sShown:(a,b)=>`${a} / ${b}절 표시`,sMore:"200개 더 보기",sAll:n=>`모두 ${n}절`},
-en:{hlPv0:"I am the ",hlPv:"vine",ccH:n=>`Where this word occurs · ${n.toLocaleString()}`,ccSample:n=>`A common word: ${n} places spread across the Bible are shown.`,ccMore:"Show more",ccLoading:"Looking up…",memoSave:"Save",memoSavedT:"Saved",memoCancel:"Cancel edit",memoPast:"Earlier notes",delConfirm:"Tap again to delete",segTime:"By time",segText:"By passage",segWord:"By word",editing:"Editing",tabRead:"Read",tabMemo:"Notes",tabSet:"Settings",setLang:"Display language",setLangAuto:"Automatic (device language)",setFs:"Text size",setCols:"Translations shown",setGuide:"Guide",setGuideBtn:"Show the guide again",setMemo:"Back up notes",setMemoSub:"Notes are stored on this device only. Copy them all and paste them into a notes app to keep a backup.",setAbout:"About and sources",mKindV:"Verse",mKindW:"Word",mGrpV:"Verse reflections",mGrpW:"Word studies",mEdit:"Edit",mGoto:"Go to verse",wmemoPh:"Your study note on this word",mTabOpen:"Open notes",memo:"Notes",memoOpen:"Write a note",memoShow:n=>n>1?`Show ${n} notes`:"Show note",xrOut:"Quotes the Old Testament",xrIn:"Quoted in the New Testament",xrKd:{d:"Direct quotation",g:"Septuagint",s:"Sense only"},chmHph:"Title (e.g. 29 Nov, Sunday)",chmPh:"Your notes on this chapter",setHl:"Highlight style",hlLine:"Underline",hlPv:"vine",hlFill:"Marker",memoChap:"whole chapter",mKindC:"Chapter",mGrpC:"Chapter notes",chmOpen:"Write a note on this chapter",chmShow:n=>n>1?`${n} chapter notes`:"Chapter note",memoHere:n=>`${n} notes on this verse`,memoPh:"Write your note on this verse",memoSaved:"Saved",memoDel:"Delete",memoAll:n=>`All notes (${n})`,memoNone:"No notes yet.",mmData:"Copy as data",mmRest:"Restore from data",mmRestGo:"Restore",mmRestPh:"Paste what 'Copy as data' gave you and tap Restore. It is added to your notes and highlights.",mmRestOk:n=>`${n} restored`,mmRestBad:"Could not read that",memoCopy:"Copy all",memoCopied:"All notes copied.",memoBack:"Back",memoLocal:"Notes are stored on this device only and are removed with the app — use 'Copy all' in Settings now and then to keep a copy.",memoDelQ:"Note deleted.",tbHide:"Hide toolbar",tbShow:"Show toolbar",book:"Book",chap:"Chapter",verse:"Verse",go:"Go",qph:"Search words or phrases",qlabel:"Search text",sl:"Search language",auto:"Auto",all:"All",search:"Search",cols:"Translations to show",fsm:"Smaller text",fsp:"Larger text",fsmT:"A−",fspT:"A+",prevCh:"Previous chapter",nextCh:"Next chapter",
+en:{hlPv0:"I am the ",hlPv:"vine",ccH:n=>`Where this word occurs · ${n.toLocaleString()}`,ccSample:n=>`A common word: ${n} places spread across the Bible are shown.`,ccMore:"Show more",ccLoading:"Looking up…",memoSave:"Save",memoSavedT:"Saved",memoCancel:"Cancel edit",memoPast:"Earlier notes",delConfirm:"Tap again to delete",segTime:"By time",segText:"By passage",segWord:"By word",editing:"Editing",tabRead:"Read",tabMemo:"Notes",tabSet:"Settings",setLang:"Menu language",setLangAuto:"Automatic (device language)",setFs:"Text size",setCols:"Text language",setGuide:"Guide",setGuideBtn:"Show the guide again",setMemo:"Back up notes",setMemoSub:"Notes are stored on this device only. Copy them all and paste them into a notes app to keep a backup.",setAbout:"About and sources",mKindV:"Verse",mKindW:"Word",mGrpV:"Verse reflections",mGrpW:"Word studies",mEdit:"Edit",mGoto:"Go to verse",wmemoPh:"Your study note on this word",mTabOpen:"Open notes",memo:"Notes",memoOpen:"Write a note",memoShow:n=>n>1?`Show ${n} notes`:"Show note",xrOut:"Quotes the Old Testament",xrIn:"Quoted in the New Testament",xrKd:{d:"Direct quotation",g:"Septuagint",s:"Sense only"},chmHph:"Title (e.g. 29 Nov, Sunday)",chmPh:"Your notes on this chapter",setHl:"Highlight style",hlLine:"Underline",hlPv:"vine",hlFill:"Marker",memoChap:"whole chapter",mKindC:"Chapter",mGrpC:"Chapter notes",chmOpen:"Write a note on this chapter",chmShow:n=>n>1?`${n} chapter notes`:"Chapter note",memoHere:n=>`${n} notes on this verse`,memoPh:"Write your note on this verse",memoSaved:"Saved",memoDel:"Delete",memoAll:n=>`All notes (${n})`,memoNone:"No notes yet.",mmData:"Copy as data",mmRest:"Restore from data",mmRestGo:"Restore",mmRestPh:"Paste what 'Copy as data' gave you and tap Restore. It is added to your notes and highlights.",mmRestOk:n=>`${n} restored`,mmRestBad:"Could not read that",memoCopy:"Copy all",memoCopied:"All notes copied.",memoBack:"Back",memoLocal:"Notes are stored on this device only and are removed with the app — use 'Copy all' in Settings now and then to keep a copy.",memoDelQ:"Note deleted.",tbHide:"Hide toolbar",tbShow:"Show toolbar",book:"Book",chap:"Chapter",verse:"Verse",go:"Go",qph:"Search words or phrases",qlabel:"Search text",sl:"Search language",auto:"Auto",all:"All",search:"Search",cols:"Translations to show",fsm:"Smaller text",fsp:"Larger text",fsmT:"A−",fspT:"A+",prevCh:"Previous chapter",nextCh:"Next chapter",
   lxhint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details",hint:"Tap a word to highlight its matches in other languages · tap a person’s name (purple dots) again for who they are",ot:"Old Testament",nt:"New Testament",
   chOpt:(n,ps)=>(ps?"Ps. ":"Ch. ")+n,vOpt:n=>"Verse "+n,chTitle:(n,ps)=>(ps?"Psalm ":"Chapter ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"title",showHide:"show/hide",subLA:"Latin",subKO:"Korean",subHE:"Hebrew",setColsSub:"HE is the Hebrew Old Testament and GR the Greek New Testament. The original-language button in the toolbar follows the book you are reading.",subGR:"Greek",
@@ -1137,7 +1137,7 @@ let vseq=0;
 async function fillVerses(bi,c,sel){const my=++vseq;let n=0;try{const d=await load("ko",bi);n=(d[c-1]||[]).length;}catch(e){}
   if(my!==vseq)return;const s=$("verse");s.innerHTML="";for(let i=1;i<=Math.max(n,1);i++)s.appendChild(new Option(T.vOpt(i),i));s.value=sel||1;}
 function renderCols(){const box=$("cols");box.innerHTML="";
-  // 도구 막대: 원어·라틴어·영어·화면 언어(와 설정에서 켠 언어)만, 그다음 + 버튼 → 설정의 '표시할 번역'
+  // 도구 막대: 원어·라틴어·영어·메뉴 언어(와 설정에서 켠 언어)만, 그다음 + 버튼 → 설정의 '본문 언어'
   const quick=new Set(["or","la","en",UL]);
   ordCols().filter(c=>quick.has(c.k)||S.show[c.k]).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="lt";b.textContent=c.short;b.title=`${c.name} (${c.sub}) ${T.showHide}`;
     b.setAttribute("aria-pressed",S.show[c.k]?"true":"false");
@@ -1163,7 +1163,7 @@ async function render(){
   chmBtnDraw();
   $("tbook").textContent=bookName(S.b);$("tchap").textContent=T.chTitle(S.c,S.b===PS);$("bref").textContent=T.bref(bookName(S.b),S.c,S.b===PS);
   try{
-    // 보이는 언어와 기준이 되는 한국어·영어·화면 언어만 불러온다
+    // 보이는 언어와 기준이 되는 한국어·영어·메뉴 언어만 불러온다
     const need=ALL.filter(k=>S.show[k]||k==="ko"||k==="en"||k===UL);
     const al=await Promise.all([...need.flatMap(k=>needFiles(k,S.b).map(([p,i])=>load(p,i))),tryLoad("al",S.b)]);
     AL=al[al.length-1];LXC=AL&&AL.lx&&AL.lx[String(S.c)]||null;if(LXC)loadLXL().catch(()=>{});
@@ -1473,7 +1473,7 @@ const L2=(k,ko)=>G2?G2[k]:ko;
 if(G2){Object.assign(KCASE,G2.case);Object.assign(KNUM,G2.num);Object.assign(KGEN,G2.gen);Object.assign(KTENSE,G2.tense);Object.assign(KVOICE,G2.voice);Object.assign(KMOOD,G2.mood);Object.assign(KPOS,G2.pos);Object.assign(CASEFN,G2.fn);Object.assign(STEMK,G2.stemk);SRCL.splice(0,3,...G2.srcl);
   for(const o of [TMA,TMP,TMS,PERS,PREPKO])for(const k in o)delete o[k];}
 function lemOf(id){const r=LXL&&LXL[id];return r?{d:r[0],ko:r[1],en:r[2],pos:r[3],m:r[5]||{},id}:{d:"",ko:"",en:"",pos:"X",m:{},id};}
-// 번역 연결로 센 뜻: 화면 언어의 번역(개역한글·KJV·루터·스공)에서 이 낱말을 주로 옮긴 말
+// 번역 연결로 센 뜻: 메뉴 언어의 번역(개역한글·KJV·루터·스공)에서 이 낱말을 주로 옮긴 말
 const MEANT={ko:"개역한글에서 옮긴 말",en:"As the KJV renders it",de:"So übersetzt Luther",fr:"Traduit par Segond",zh:"和合本的译法",ja:"口語訳での訳語",es:"Cómo lo traduce la Reina-Valera",pt:"Como a Almeida traduz",it:"Come traduce la Riveduta",id:"Terjemahan dalam AYT"};
 function meanHTML(m){const a=m&&m[UL];if(!a||!a.length)return "";return `<div class="lxp-um"><b>${esc(a.join(" · "))}</b><small>${esc(MEANT[UL]||MEANT.ko)}</small></div>`;}
 function gloss(L){return (((G2?L.en:L.ko)||L.en||L.ko||"").split(/[,;·]/)[0]||"").trim();}
@@ -1887,7 +1887,7 @@ const oName=pid=>{const n=OI&&OI.n[pid];if(!n)return pid;const k={ko:1,la:2,de:3
 // 지명·인물 색인: 원어 낱말의 Strong 번호로 찾는다 (gi.json 지명, pi.json 인물)
 let GI=null,GIP=null;const GPS={};
 function loadGI(){if(GI)return Promise.resolve(GI);if(!GIP)GIP=fetch("data/gi.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>GI=d).catch(e=>{GIP=null;throw e;});return GIP;}
-// 나라 이름표(cc.json)는 24개 나라 × 화면 언어 10가지로 4KB 남짓이라
+// 나라 이름표(cc.json)는 24개 나라 × 메뉴 언어 10가지로 4KB 남짓이라
 // 지명 자료와 함께 한 번에 읽는다. 지명마다 이름을 적어 두면 937벌이 되므로
 // 지명에는 영어 이름만 두고 번역은 여기서 찾는다.
 let CC=null;
@@ -2497,9 +2497,9 @@ window.addEventListener("popstate",()=>{const t=history.state&&history.state.tab
 document.querySelectorAll("#tabs button").forEach(b=>{b.querySelector("span").textContent=T[{read:"tabRead",memo:"tabMemo",set:"tabSet"}[b.dataset.tab]];
   b.onclick=()=>{const t=b.dataset.tab;if(t==="memo"){if(VIEW!=="memo")memoList_();}else setView(t);};});
 // ---- 설정 ----
-// ---- 설정 · 표시할 번역: 언어 이름 체크 상자, 끌어서 순서 바꾸기, 미리보기 ----
+// ---- 설정 · 본문 언어: 언어 이름 체크 상자, 끌어서 순서 바꾸기, 미리보기 ----
 const ST2=({
- ko:{add:"번역 추가·순서",reset:"초기화",resetT:"표시할 번역과 순서를 처음 설정으로 되돌립니다",resetDone:"표시할 번역을 처음 설정으로 되돌렸습니다",hint:"보고 싶은 번역을 고르고, 손잡이(＝)를 끌어 순서를 바꾸세요. 위에 있을수록 말씀보기에서 먼저 나옵니다.",
+ ko:{add:"번역 추가·순서",reset:"초기화",resetT:"본문 언어와 순서를 처음 설정으로 되돌립니다",resetDone:"본문 언어를 처음 설정으로 되돌렸습니다",hint:"보고 싶은 번역을 고르고, 손잡이(＝)를 끌어 순서를 바꾸세요. 위에 있을수록 말씀보기에서 먼저 나옵니다.",
    drag:"끌어서 순서 바꾸기 (위·아래 화살표 키도 됨)",pv:"미리보기",pvNone:"고른 번역이 없습니다",
    n:{or:"원어",he:"히브리어 · 구약",gr:"헬라어 · 신약",la:"라틴어",en:"영어",de:"독일어",fr:"프랑스어",ko:"한국어",zh:"중국어",es:"스페인어",it:"이탈리아어",ru:"러시아어",ja:"일본어",pt:"포르투갈어"}},
  en:{add:"Add translations · order",reset:"Reset",resetT:"Restore the default translations and order",resetDone:"Translations reset to the defaults",hint:"Tick the translations you want and drag the handle (＝) to reorder them. Higher ones come first when reading.",
@@ -2603,7 +2603,7 @@ async function drawAlignPv(){
     return `<div class="ln" style="font-family:var(${ff[x.k]||"--f-en"})"${he?' dir="rtl" lang="he"':""}><span class="tg">${esc(x.short)}</span><span class="tx">${d.innerHTML}</span></div>`;}).join("");
 }
 // ---- 설정 안의 사용법 안내와 보내기 단추 ----
-// 안내문은 한국어·영어만 두고, 다른 화면 언어에서는 영어로 보여 준다.
+// 안내문은 한국어·영어만 두고, 다른 메뉴 언어에서는 영어로 보여 준다.
 // 후원 주소가 정해지면 DONATE 한 줄만 채우면 단추가 살아난다.
 // 받는 곳이 아직 없어 신고·의견·후원 칸은 꺼 둔다.
 // 도메인이나 받는 프로그램이 생기면 아래 셋을 켜면 그대로 살아난다.
@@ -2620,7 +2620,7 @@ const HELPT={
   bugT:"[오류] ",ideaT:"[의견] ",
   bugB:"어디서 (책·장·절):\n무엇이 잘못되었나:\n어떻게 되어야 하나:\n\n기기·앱 판: ",
   ideaB:"바라는 것:\n왜 필요한가:\n\n기기·앱 판: ",
-  body:`<p><b>본문</b> — 원어(히브리어 구약·헬라어 신약)와 번역 열한 가지를 나란히 봅니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(번체, 1919), 레이나-발레라(1909), 리베두타(1927), 러시아어 시노드역(1876), 일본어 구어역(1955), 알메이다(포르투갈어). 어느 것을 볼지는 위의 <b>표시할 번역</b>에서 고르고, 끌어서 순서도 바꿉니다. 출처와 라이선스는 아래 <b>앱 정보</b>에 적어 두었습니다.</p>
+  body:`<p><b>본문</b> — 원어(히브리어 구약·헬라어 신약)와 번역 열한 가지를 나란히 봅니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(번체, 1919), 레이나-발레라(1909), 리베두타(1927), 러시아어 시노드역(1876), 일본어 구어역(1955), 알메이다(포르투갈어). 어느 것을 볼지는 위의 <b>본문 언어</b>에서 고르고, 끌어서 순서도 바꿉니다. 출처와 라이선스는 아래 <b>앱 정보</b>에 적어 두었습니다.</p>
 <p><b>단어 대응</b> — 낱말을 누르면 같은 절에서 뜻이 대응하는 낱말이 금색으로 표시됩니다. 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 <b>가끔 틀리고 빠집니다</b>. 영어를 기준으로 이었으므로 다른 언어끼리의 대응도 킹제임스역을 거쳐 찾습니다. 한국어는 지금 낱말의 4분의 3쯤이 이어져 있습니다. 중국어는 원문에 표시된 낱말 단위로 누를 수 있습니다.</p>
 <p><b>라틴어 낱말풀이</b> — 라틴어 낱말을 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됩니다) 기본형, 어간과 어미, 문법, 뜻이 나옵니다. 형태 분석은 Whitaker's Words 자료로 했고, 앞뒤 낱말을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 80% 정도 맞습니다. 한국어 뜻과 문법 설명은 이 앱에서 붙였습니다.</p>
 <p><b>원어·인물·지명</b> — 히브리어·헬라어 낱말을 누르면 뜻과 문법이, 사람 이름과 땅 이름을 누르면 집안 관계·나오는 구절·오늘날 위치와 지도가 열립니다. 히브리서에서는 인용한 구약 구절을 함께 볼 수 있습니다. 절마다 묵상을 적어 둘 수도 있습니다.</p>
