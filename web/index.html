@@ -143,6 +143,15 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .sheet-open main,.sheet-open .head{touch-action:none}
 .sheet-open #lxp,.sheet-open #sp,.sheet-open #sform,.sheet-open #mm,.sheet-open #hlb{touch-action:auto}
 #sp,#lxp{overscroll-behavior:contain}
+/* 도감 — 한국어 풀이와 공개 소장품 그림. 그림마다 소장처·라이선스가 따라붙고
+   누르면 그 작품 기록으로 간다. */
+.axp{margin:8px 0 0;padding:0}
+.axp img{display:block;width:100%;max-width:340px;height:auto;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg)}
+.axp figcaption{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:340px}
+.axp figcaption a{display:block;color:var(--muted);text-decoration:underline dotted}
+.axp-d{margin:0;line-height:1.65}
+.axp-r{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 .w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);
   text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer;-webkit-touch-callout:none}
 .has-lx .cell.la .w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);text-decoration-thickness:1px}
@@ -1697,8 +1706,8 @@ function heGram(code){const lang=code[0]==="A"?GM.aram:"";const segs=code.slice(
     let dt=det.filter(Boolean).join(" ");if((t==="T"||(t==="R"&&r[0]==="d"))&&dt){d=t==="R"?d+"+"+dt:dt;dt="";}const mi=segs.findIndex(x=>/^[VNAP]/.test(x));const isMain=ix===(mi<0?segs.length-1:mi);
     if(isMain&&!pos){pos=d;if(dt)out.push(dt);}else if(!pos)out.push(d+(dt?" "+dt:"")+" +");else out.push("+ "+d+(dt?" "+dt:""));});
   return {pos:(lang?lang+" ":"")+(pos||""),parts:out.length?[out.join(" ")]:[]};}
-const ORT=({ko:{hLemma:"사전형",hRen:"번역에서 옮긴 말 (본문 연결로 센 횟수)",more:"더 보기",hGloss:"뜻",hDef:"사전 풀이 (영어 · BDB / Abbott-Smith 바탕)",hGram:"문법",src:"원어 자료: STEPBible.org (Tyndale House) TAHOT·TAGNT·TBESH·TBESG, CC BY 4.0",tr:"음역"},
-  en:{hLemma:"Dictionary form",hRen:"How the translations render it (counted from the word links)",more:"Show more",hGloss:"Meaning",hDef:"Lexicon (based on BDB / Abbott-Smith)",hGram:"Grammar",src:"Original-language data: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteration"},
+const ORT=({ko:{hAtlas:"도감",hLemma:"사전형",hRen:"번역에서 옮긴 말 (본문 연결로 센 횟수)",more:"더 보기",hGloss:"뜻",hDef:"사전 풀이 (영어 · BDB / Abbott-Smith 바탕)",hGram:"문법",src:"원어 자료: STEPBible.org (Tyndale House) TAHOT·TAGNT·TBESH·TBESG, CC BY 4.0",tr:"음역"},
+  en:{hAtlas:"Illustrated",hLemma:"Dictionary form",hRen:"How the translations render it (counted from the word links)",more:"Show more",hGloss:"Meaning",hDef:"Lexicon (based on BDB / Abbott-Smith)",hGram:"Grammar",src:"Original-language data: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteration"},
   de:{hLemma:"Grundform",hRen:"Wiedergabe in den Übersetzungen (aus den Wortverknüpfungen gezählt)",more:"Mehr",hGloss:"Bedeutung",hDef:"Erklärung (Englisch)",hGram:"Grammatik",src:"Ursprachliche Daten: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"Umschrift"},
   fr:{hLemma:"Forme de dictionnaire",hRen:"Rendu dans les traductions (compté d’après les liens entre mots)",more:"Plus",hGloss:"Sens",hDef:"Définition (anglais)",hGram:"Grammaire",src:"Données en langue originale : STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"translittération"},zh:{hLemma:"词典形式",hRen:"各译本的译法（按单词对应统计）",more:"显示更多",hGloss:"词义",hDef:"词典释义（英文，依据 BDB / Abbott-Smith）",hGram:"语法",src:"原文资料：STEPBible.org（Tyndale House）TAHOT、TAGNT、TBESH、TBESG — CC BY 4.0",tr:"转写"},ja:{hLemma:"辞書形",hRen:"各訳での訳語（単語の対応から数えた回数）",more:"もっと見る",hGloss:"語義",hDef:"辞書の解説（英語、BDB / Abbott-Smith による）",hGram:"文法",src:"原語資料：STEPBible.org（Tyndale House）TAHOT・TAGNT・TBESH・TBESG — CC BY 4.0",tr:"音写"},es:{hLemma:"Forma de diccionario",hRen:"Cómo lo traducen las versiones (contado a partir de las correspondencias)",more:"Ver más",hGloss:"Significado",hDef:"Léxico (en inglés, según BDB / Abbott-Smith)",hGram:"Gramática",src:"Datos del original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteración"},pt:{hLemma:"Forma de dicionário",hRen:"Como as traduções vertem (contado pelas correspondências)",more:"Ver mais",hGloss:"Significado",hDef:"Léxico (em inglês, segundo BDB / Abbott-Smith)",hGram:"Gramática",src:"Dados do original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteração"},it:{hLemma:"Forma del dizionario",hRen:"Come la rendono le traduzioni (contato dalle corrispondenze)",more:"Mostra altro",hGloss:"Significato",hDef:"Lessico (in inglese, da BDB / Abbott-Smith)",hGram:"Grammatica",src:"Dati dell’originale: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"traslitterazione"},id:{hLemma:"Bentuk kamus",hRen:"Terjemahannya dalam versi-versi (dihitung dari padanan kata)",more:"Lihat lagi",hGloss:"Arti",hDef:"Leksikon (bahasa Inggris, berdasarkan BDB / Abbott-Smith)",hGram:"Tata bahasa",src:"Data bahasa asli: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliterasi"}})[UL]||null;
 // oi: 원어 낱말의 자리. 번역 쪽의 '골라 둔 말'을 눌렀을 때는 그 낱말이
@@ -1717,7 +1726,12 @@ function showOr(w,oi){
   const sn=(ds||"").replace(/^([HG])0*(\d+)([A-Z]?)$/,"$1$2$3");
   const f=he?"var(--f-he)":"var(--f-gr)";
   const p=$("lxp");p.dataset.kind="or";p.onclick=null;
-  p.innerHTML=`<div class="lxp-hd"><div><div class="orp-w" style="font-family:${f}"${he?' dir="rtl"':""}>${esc(w.textContent)}<span id="auslot"></span></div><div class="orp-tr">${esc((tr||"").replace(/[\/]/g,""))}</div></div><button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`+
+  // 번역 쪽 낱말을 눌러 열었으면 머리말은 그 자리의 원어 낱말로 보여 준다.
+  // 그대로 두면 '데나리온'이 헬라어 글꼴로 찍힌다.
+  const owEl=oi==null?null:row.querySelector(`.w[data-l="or"][data-i="${i}"]`);
+  const hw=owEl?owEl.textContent:(oi==null?w.textContent:(L?L[0]:w.textContent));
+  const ax=atlasHtml(TM&&TM[ds]?TM[ds][1]:null);
+  p.innerHTML=`<div class="lxp-hd"><div><div class="orp-w" style="font-family:${f}"${he?' dir="rtl"':""}>${esc(hw)}<span id="auslot"></span></div><div class="orp-tr">${esc((tr||"").replace(/[\/]/g,""))}</div></div><button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`+ax+
     (L?`<div class="lxp-sec"><h4>${ORT.hLemma}</h4><div class="orp-lem"><span style="font-family:${f};font-size:20px"${he?' dir="rtl"':""}>${esc(L[0])}</span> <span class="orp-tr">${esc(L[1])}</span> <a class="orp-sn" href="https://www.blueletterbible.org/lexicon/${esc(sn.replace(/[A-Z]$/,"").toLowerCase())}/kjv/${he?"wlc":"tr"}/0-1/" target="_blank" rel="noopener">${esc(sn)}</a></div>`+
       (L[2]?`<div class="lxp-ko lxp-mean" style="margin-top:4px">${esc(L[2])}</div>`:"")+`<div id="ormean"></div></div>`:`<div id="ormean"></div>`)+
     (G.parts.length||G.pos?`<div class="lxp-sec"><h4>${ORT.hGram}</h4><div class="lxp-gram" style="margin-top:0">${G.pos?`<span class="pos">${esc(G.pos)}</span>`:""}<span>${esc(G.parts.join(" · "))}</span><span class="orp-code">${esc(gram)}</span></div></div>`:"")+
@@ -1828,13 +1842,15 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
   const names=(e.nm||[]).map(([en,f])=>`<span class="pn-n">${esc(en)} <span class="f" ${/[֐-׿]/.test(f)?'dir="rtl"':''}>${esc(f)}</span></span>`).join("");
   const [tot,packed]=e.cc||[0,""];const cnt=packed.length/6;
   const more=(e.s||e.a)?`<div class="lxp-sec orp-def${(e.a||"").length>300?"":" open"}"><h4>${P.about}</h4><div class="t">${esc([e.s,e.a].filter(Boolean).join("\n\n"))}</div>${(e.a||"").length>300?`<button class="tog" type="button">${P.more}</button>`:""}</div>`:"";
+  // 도감에 초상이 있는 인물이면 붙인다. 이름으로 맞춘다 — 아구스도·디베료·헤롯·안티파스
+  const axp=atlasPn(pnName(pid)||"");
   box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(pnName(pid))}${UL!=="en"&&pnName(pid)!==n[0]?`<small>${esc(n[0])}</small>`:""}</div>`+
     `<div class="pn-orig" style="font-family:${he?"var(--f-he)":"var(--f-gr)"}">${esc(n[5]||"")}</div><span class="plp-type pn-type">${e.t==="Female"?P.female:P.male}</span></div><button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`+
     `<div class="lxp-ko lxp-mean" style="margin-top:8px">${esc(e.b||e.ds||"")}</div>${e.b&&e.ds?`<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(e.ds)}</div>`:""}<div class="dict-mean"></div>`+
     (fam?`<div class="lxp-sec"><dl class="lxp-al pn-fam">${fam}</dl></div>`:"")+
     (names?`<div class="lxp-sec"><h4>${P.names}</h4><div class="pn-names">${names}</div></div>`:"")+
     `<div class="lxp-sec lxp-cc"><h4>${P.refs(tot)}</h4><div class="cc-list" id="pncl"></div>${tot>cnt?`<div class="sub">${esc(T.ccSample(cnt))}</div>`:""}<button class="tog" id="pnm" type="button" hidden>${T.ccMore}</button></div>`+
-    (row?lxMemoHTML("p:"+pid):"")+`<div class="lxp-sec dict-sec"></div>`+more+`<div class="lxp-src">${P.src}</div>`;
+    (row?lxMemoHTML("p:"+pid):"")+`<div class="lxp-sec dict-sec"></div>`+axp+more+`<div class="lxp-src">${P.src}</div>`;
   box.hidden=false;box.scrollTop=0;
   const dss=new Set((e.nm||[]).map(x=>x[2]));let shown=0;
   const draw=()=>{const end=Math.min(cnt,shown+(shown?80:40));let h="";
@@ -1905,8 +1921,28 @@ let GI=null,GIP=null;const GPS={};
 // 번호만 보면 정렬이 낱말 하나하나까지 정확하지 않아 '열조'의 번호가
 // '가로되'에도 번진다. 그래서 본문 낱말이 그 줄기를 품을 때만 표시한다 —
 // '제사장들'·'데나리온씩'은 따라오고 '거민과'는 빠진다.
-let TM=null;
+let TM=null,TX=null;
 fetch("data/tm.json").then(r=>r.json()).then(d=>{TM=d;}).catch(()=>{});
+// 도감(tools/build_atlas.py): 용어의 한국어 풀이·구절·그림과 소장처.
+fetch("data/tx.json").then(r=>r.json()).then(d=>{TX=d;}).catch(()=>{});
+// 그림 한 장과 그 출처. 소장처 이름을 누르면 작품 기록으로 간다.
+function picHtml(ps){return (ps||[]).map(x=>
+  `<figure class="axp"><img src="img/${esc(x.i)}" alt="${esc(x.cap)}" loading="lazy">`
+ +`<figcaption>${esc(x.cap)}<a href="${esc(x.u)}" target="_blank" rel="noopener">`
+ +`${esc(x.by)} · ${esc(x.lic)}</a></figcaption></figure>`).join("");}
+// 도감 풀이 한 덩이. 설명·구절·그림이 있는 것만 보여 준다.
+function atlasBox(e){
+  if(!e)return "";
+  const d=e.d?`<p class="axp-d">${esc(e.d)}</p>`:"";
+  const r=e.r?`<p class="axp-r">${esc(e.r)}</p>`:"";
+  if(!d&&!r&&!e.p)return "";
+  return `<div class="lxp-sec axp-sec"><h4>${esc(ORT.hAtlas||"도감")}</h4>${d}${r}${picHtml(e.p)}</div>`;}
+function atlasHtml(stem){return (TX&&stem&&TX.t)?atlasBox(TX.t[stem]):"";}
+// 사람은 이름으로 맞춘다 — 도감의 '헤롯 대왕'을 '헤롯'으로 적어 두었다
+function atlasPn(nm){
+  if(!TX||!TX.pn||!nm)return "";
+  const k=Object.keys(TX.pn).find(x=>nm.includes(x));
+  return k?atlasBox(TX.pn[k]):"";}
 function loadGI(){if(GI)return Promise.resolve(GI);if(!GIP)GIP=fetch("data/gi.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>GI=d).catch(e=>{GIP=null;throw e;});return GIP;}
 // 나라 이름표(cc.json)는 24개 나라 × 메뉴 언어 10가지로 4KB 남짓이라
 // 지명 자료와 함께 한 번에 읽는다. 지명마다 이름을 적어 두면 937벌이 되므로
