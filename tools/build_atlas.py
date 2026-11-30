@@ -64,6 +64,12 @@ SWAP = {
          'cap': '아구스도의 얼굴을 새긴 은 데나리온. 기원전 29~27년경으로 복음서보다 앞선다',
          'by': 'The Met', 'lic': 'Public Domain',
          'u': 'https://www.metmuseum.org/art/collection/search/248037'},
+    # 언약궤 — Bernard Lamy, Apparatus Biblicus (리옹, 1723)의 동판화.
+    # 1723년 책이라 저작권은 소멸했다. 그림 파일을 아래 자리에 두면 바뀐다.
+    1: {'f': 'tools/atlas_img/ark_lamy.jpg',
+        'cap': '언약궤를 그린 동판화. Bernard Lamy, Apparatus Biblicus (리옹, 1723)',
+        'by': 'Internet Archive', 'lic': 'Public Domain',
+        'u': 'https://archive.org/details/apparatusbiblicu00lamy/page/n127/mode/1up'},
 }
 
 
@@ -107,7 +113,14 @@ def main(pdf):
         if sw:
             c.update({k: v for k, v in sw.items() if k != 'f'})
             cap = sw['cap']
-        src = os.path.join(D, sw['f']) if sw else files.get(n)
+        # 바꿔 넣을 그림이 아직 없으면 PDF 의 것을 그대로 쓴다. 자리만 잡아 두고
+        # 파일을 나중에 받을 때가 있어서다.
+        src = os.path.join(D, sw['f']) if sw else None
+        if src and not os.path.exists(src):
+            print('아직 없음 — PDF 그림을 그대로 둔다:', sw['f'])
+            c, cap, src = dict(A['pics'][n]), PICS[[x[0] for x in PICS].index(n)][2], None
+        if src is None:
+            src = files.get(n)
         if not src or not os.path.exists(src):
             print('그림 없음:', n, who)
             continue
