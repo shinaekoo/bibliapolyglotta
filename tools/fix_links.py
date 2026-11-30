@@ -12640,6 +12640,13 @@ FIX = [
     dict(ref=(39, 17, 5), lang='ko', en='the', words=['속에서']),
     # 마 17:5 — '나서'는 my 와 아무 상관이 없다. 자리는 비워 둔다.
     dict(ref=(39, 17, 5), lang='ko', en='my', words=[]),
+    # 마 20:1 — labourers-품꾼. 자동 정렬이 놓친 까닭은 차례가 너무 멀어서다.
+    # 한국어는 '품꾼을'이 앞쪽(17%)에 오는데 KJV 는 labourers 가 뒤쪽(88%)이다.
+    # 20:2(차이 0.11)·20:8(0.26)은 가까워서 저절로 붙었다.
+    dict(ref=(39, 20, 1), lang='ko', en='labourers', words=['품꾼을']),
+    # 마 20:3 — '사람들이'에 out 이 잘못 붙어 있었다. others 로 돌리고 out 은 비운다.
+    dict(ref=(39, 20, 3), lang='ko', en='out', words=[]),
+    dict(ref=(39, 20, 3), lang='ko', en='others', words=['사람들이']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
