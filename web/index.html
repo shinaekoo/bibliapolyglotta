@@ -611,6 +611,10 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 .plp-mod b{font-size:15px}.plp-mod .or{color:var(--muted);font-size:12.5px;margin-left:6px}
 .plp-conf{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;color:var(--muted)}
 .plp-conf.c3{border-color:var(--place);color:var(--place)}
+/* 오늘날 어느 나라인지 — 지명 옆에 붙이는 작은 쪽지 */
+.plp-cty{display:inline-block;margin-left:7px;font-size:11.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-family:var(--f-ui);
+  vertical-align:1px;white-space:nowrap}
 .plp-alt{font-size:12.5px;color:var(--muted);margin-top:3px}
 .plp-map{display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:32px;padding:0 12px;border-radius:8px;background:var(--place);color:var(--paper)!important;text-decoration:none;font-size:13.5px;font-weight:600}
 .plp-nav{display:flex;gap:6px;margin:4px 0 6px}
@@ -2018,11 +2022,14 @@ async function showPlace(pid,w){const sh=await loadGP(pid).catch(()=>null);const
      (nt.refs&&nt.refs.length?`<div class="cc-list" style="margin-top:6px">${nt.refs.map(r=>refChip(...r,false)).join("")}</div>`:""):""}<div class="gp-names">${names}</div></div>`;
   // 오늘날 위치: OpenBible 판정, 없으면 TIPNR 지도 좌표
   const md=e.mod||[];const mk=x=>(UL==="ko"&&e.mko&&e.mko[x])||x;let mod;
+  // 나라 이름 — 내추럴어스 국경에 좌표를 찍어 미리 넣어 둔 값(tools/geo_country.py)
+  const cty=(UL==="ko"&&e.cko)||e.cty||"";
+  const ctyH=cty?`<span class="plp-cty">${esc(cty)}</span>`:"";
   if(md.length){const [nm0,lo,la,sc]=md[0];const kn=mk(nm0);
-    mod=`<div class="lxp-sec plp-mod"><h4>${PT.hMod}</h4><div><b>${esc(kn)}</b>${kn!==nm0?`<span class="or">${esc(nm0)}</span>`:""}<span class="plp-conf${sc>=800?" c3":""}">${PT.conf(sc)}</span></div>`+
+    mod=`<div class="lxp-sec plp-mod"><h4>${PT.hMod}</h4><div><b>${esc(kn)}</b>${kn!==nm0?`<span class="or">${esc(nm0)}</span>`:""}${ctyH}<span class="plp-conf${sc>=800?" c3":""}">${PT.conf(sc)}</span></div>`+
       (md.length>1?`<div class="plp-alt">${PT.alt}: ${md.slice(1).map(x=>esc(mk(x[0]))).join(", ")}</div>`:"")+
       `<div class="gmap" id="gmap"></div><a class="plp-gl" href="https://www.google.com/maps/search/?api=1&query=${la},${lo}" target="_blank" rel="noopener">${PT.map} ↗</a></div>`;}
-  else if(e.ll)mod=`<div class="lxp-sec plp-mod"><h4>${PT.hMod}</h4><div class="plp-alt">${PT.approx}</div><div class="gmap" id="gmap"></div><a class="plp-gl" href="https://www.google.com/maps/search/?api=1&query=${e.ll[0]},${e.ll[1]}" target="_blank" rel="noopener">${PT.map} ↗</a></div>`;
+  else if(e.ll)mod=`<div class="lxp-sec plp-mod"><h4>${PT.hMod}</h4><div class="plp-alt">${PT.approx}${ctyH}</div><div class="gmap" id="gmap"></div><a class="plp-gl" href="https://www.google.com/maps/search/?api=1&query=${e.ll[0]},${e.ll[1]}" target="_blank" rel="noopener">${PT.map} ↗</a></div>`;
   else mod=`<div class="lxp-sec plp-mod"><h4>${PT.hMod}</h4><div class="plp-alt">${PT.noMod}</div></div>`;
   const [tot,packed]=e.cc||[0,""];const cnt=packed.length/6;
   const about=(e.s||e.a)?`<div class="lxp-sec orp-def${(e.a||"").length>300?"":" open"}"><h4>${PT.about}</h4><div class="t">${esc([e.s,e.a].filter(Boolean).join("\n\n"))}</div>${(e.a||"").length>300?`<button class="tog" type="button">${PT.more}</button>`:""}</div>`:"";
