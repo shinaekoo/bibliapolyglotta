@@ -135,6 +135,11 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .orp-def .tog{border:0;background:none;color:var(--rubric);cursor:pointer;padding:0;font-size:12.5px;margin-top:4px}
 /* 낱말 풀이가 있는 말 — 사람(점선)·지명(실선)·원어(파선)와 겹치지 않게 물결선.
    데나리온·규빗처럼 한국어만 읽어서는 뜻을 짐작할 수 없는 말에만 붙는다. */
+/* 덮개가 열린 동안 뒤 본문을 손가락으로 못 밀게 한다 — 미는 일은 우리가 돌린다.
+   덮개 자신과 검색창은 제 스크롤과 글자 입력이 있어야 하므로 비켜 둔다. */
+.sheet-open main,.sheet-open .head{touch-action:none}
+.sheet-open #lxp,.sheet-open #sp,.sheet-open #sform,.sheet-open #mm,.sheet-open #hlb{touch-action:auto}
+#sp,#lxp{overscroll-behavior:contain}
 .w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);
   text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer;-webkit-touch-callout:none}
 .has-lx .cell.la .w.tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 55%,transparent);text-decoration-thickness:1px}
@@ -1544,7 +1549,7 @@ function showLx(w){
   const nWords=row.querySelectorAll('.cell.la .w').length;
   if(toks.length!==nWords){toast(T.lxShift);return false;}
   const tok=toks[i];if(!tok)return false;
-  if(!LXL){const p=$("lxp");p.innerHTML='<div class="lxp-src">'+T.lxLoading+'</div>';p.hidden=false;posLx(w);loadLXL().then(()=>{if(!$("lxp").hidden)showLx(w);}).catch(()=>{p.innerHTML='<div class="lxp-src">'+T.lxFail+'</div>';});return true;}
+  if(!LXL){const p=$("lxp");p.innerHTML='<div class="lxp-src">'+T.lxLoading+'</div>';p.hidden=false;sheetLock();posLx(w);loadLXL().then(()=>{if(!$("lxp").hidden)showLx(w);}).catch(()=>{p.innerHTML='<div class="lxp-src">'+T.lxFail+'</div>';});return true;}
   const L=lemOf(tok[0]);const G=gramInfo(tok[3],L);const word=w.textContent;
   const prep=prepContext(row,i,toks);
   const ex=explainParts(word,tok,L,G,prep);
@@ -1593,7 +1598,7 @@ function ewFind(word){
 }
 function showEn(w){
   const word=w.textContent;const row=w.closest(".row");const p=$("lxp");
-  if(!EW){p.innerHTML='<div class="lxp-src">'+T.ewLoad+'</div>';p.hidden=false;posLx(w);
+  if(!EW){p.innerHTML='<div class="lxp-src">'+T.ewLoad+'</div>';p.hidden=false;sheetLock();posLx(w);
     loadEW().then(()=>{if(!$("lxp").hidden)showEn(w);})
       .catch(()=>{p.innerHTML='<div class="lxp-src">'+T.ewFail+'</div>';});
     return true;}
@@ -2142,7 +2147,7 @@ function unposLx(){
   const d=Math.round(k.row.getBoundingClientRect().top)-k.top;
   if(d)window.scrollBy({top:d,behavior:"auto"});
 }
-function closeLx(){const p=$("lxp");if(!p.hidden){lxMemoFlush();p.hidden=true;clearHl();unposLx();}PNW=null;}
+function closeLx(){const p=$("lxp");if(!p.hidden){lxMemoFlush();p.hidden=true;clearHl();unposLx();}PNW=null;sheetLock();}
 let lpT=null,lpFired=false,lpX=0,lpY=0;
 const tb=$("table");
 const laW=t=>{const w=t&&t.closest?t.closest('.w[data-l="la"],.w[data-l="or"],.w.tm[data-o]'):null;
@@ -2182,6 +2187,14 @@ document.addEventListener("pointercancel",()=>{lxPD=null;});
 
 // ---- 팝업이 열려 있으면 바깥을 만져도 뒤 본문이 아니라 팝업이 움직인다 ----
 // 모바일에서 검색 결과를 넘길 때 뒤 본문이 함께 밀리는 혼선을 없앤다.
+// 덮개가 열려 있는 동안 뒤 본문이 저절로 밀리지 않게 한다. 손가락을 바깥에
+// 대면 브라우저가 먼저 본문을 밀기 시작해서, 그다음에 touchmove 를 막아도
+// 늦는다. touch-action 으로 아예 본문을 못 밀게 해 두고 우리가 돌린다.
+function sheetLock(){
+  const on=!!curSheet();
+  document.documentElement.classList.toggle("sheet-open",on);
+  return on;
+}
 function curSheet(){
   const p=$("lxp");if(p&&!p.hidden)return {sc:p};
   const q=$("sp"); if(q&&!q.hidden)return {sc:$("spl")||q};
@@ -2193,8 +2206,14 @@ addEventListener("wheel",e=>{
   e.preventDefault();o.sc.scrollTop+=e.deltaY;
 },{passive:false,capture:true});
 let shY=null;
+// 글쇠판이 떠 있으면 화면이 좁아져 어디를 밀어도 어수선하다. 결과를 밀기
+// 시작하면 글쇠판부터 내린다.
+function dropKeys(){const a=document.activeElement;
+  if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!a.closest("#mm"))a.blur();}
 addEventListener("touchstart",e=>{
-  shY=(curSheet()&&e.touches.length===1&&!inSheet(e.target))?e.touches[0].clientY:null;
+  const o=curSheet();
+  shY=(o&&e.touches.length===1&&!inSheet(e.target))?e.touches[0].clientY:null;
+  if(shY!==null)dropKeys();
 },{passive:true,capture:true});
 addEventListener("touchmove",e=>{
   if(shY===null||e.touches.length!==1)return;          // 손가락 둘이면 확대이니 둔다
@@ -2825,7 +2844,7 @@ async function runSearch(){
   const langs=scope==="auto"?detect(q):scope==="all"?ALL.filter(k=>k!=="or"):[scope];
   const nq=Object.fromEntries(langs.map(k=>[k,nzStr(q,k).trim()]));
   const short=langs.every(k=>{const n=nq[k];return !n||(n.length<2&&!/\p{Script=Han}/u.test(n));});
-  const sp=$("sp");sp.hidden=false;
+  const sp=$("sp");sp.hidden=false;sheetLock();
   if(short){sp.innerHTML=`<div class="sp-empty">${T.sShort}</div>`;return;}
   const my=++srun;
   sp.innerHTML=`<div class="sp-empty">${T.sLoading(langs.map(k=>CN[k].name).join("·"))}</div>`;
@@ -2840,7 +2859,7 @@ async function runSearch(){
   drawPanel();
 }
 function drawPanel(){
-  const sp=$("sp");sp.hidden=false;
+  const sp=$("sp");sp.hidden=false;sheetLock();
   if(!SR)return;
   const {q,langs,hits}=SR;
   const ot=hits.filter(h=>h.bi<39).length,nt=hits.length-ot;
@@ -2864,7 +2883,7 @@ function moreResults(){
   const m=$("spm");if(m)m.onclick=moreResults;
 }
 $("sp").addEventListener("click",e=>{const b=e.target.closest(".sr");if(!b)return;openHit(+b.dataset.i);});
-function closePanel(){$("sp").hidden=true;}
+function closePanel(){$("sp").hidden=true;sheetLock();}
 async function openHit(i){
   if(!SR||!SR.hits.length)return;
   SR.cur=i;const h=SR.hits[i];
