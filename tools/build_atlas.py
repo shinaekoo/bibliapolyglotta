@@ -162,6 +162,47 @@ def main(pdf):
             tx.setdefault(who, {'d': '', 'r': ''})['p'] = ps
     tx = {k: v for k, v in tx.items() if v.get('d') or v.get('p')}
 
+    # 거르기 전의 모든 것. 검토기(atlas_editor.py)가 이것을 읽는다.
+    io.open(os.path.join(D, 'tools/atlas_all.json'), 'w', encoding='utf-8').write(
+        json.dumps({'t': tx, 'pn': pn}, ensure_ascii=False, indent=1))
+
+    # 무엇을 넣을지는 사람이 고른다 (tools/atlas_editor.py 로 만든 검토기).
+    # **고른 것만 들어간다** — 자동으로 뽑은 글에는 쪽 맨 아래 주석까지 섞여
+    # 들어오므로, 기본을 '안 넣음'으로 두고 하나씩 넣는 편이 안전하다.
+    # 열쇠는 't:규빗' · 'pn:헤롯' · 't:궤#2'(둘째 그림) 꼴이다.
+    ed = {}
+    fe = os.path.join(D, 'tools/atlas_edits.json')
+    if os.path.exists(fe):
+        ed = json.load(io.open(fe, encoding='utf-8'))
+    # 먼저 고친 글을 반영하고, 그림 차례를 가리키는 열쇠를 처리한다
+    for key, o in ed.items():
+        g, _, w = key.partition(':')
+        w, _, idx = w.partition('#')
+        e = (tx if g == 't' else pn).get(w)
+        if not e or idx:
+            continue
+        if 'd' in o:
+            e['d'] = o['d']
+        if 'r' in o:
+            e['r'] = o['r']
+
+    def picked(g, w, n):
+        o = ed.get('%s:%s' % (g, w)) if n == 1 else ed.get('%s:%s#%d' % (g, w, n))
+        return bool(o and o.get('on'))
+
+    for g, box in (('t', tx), ('pn', pn)):
+        for w in list(box):
+            e = box[w]
+            e['p'] = [x for n, x in enumerate(e.get('p') or [], 1) if picked(g, w, n)]
+            keep = bool(ed.get('%s:%s' % (g, w), {}).get('on'))
+            if not keep:
+                e.pop('d', None); e.pop('r', None)
+            if not e.get('p') and not e.get('d'):
+                box.pop(w)
+            elif not e.get('p'):
+                e.pop('p', None)
+    print('넣기로 고른 것 — 용어 %d개 · 인물 %d명' % (len(tx), len(pn)))
+
     f = os.path.join(D, 'web/data/tx.json')
     io.open(f, 'w', encoding='utf-8').write(
         json.dumps({'t': tx, 'pn': pn}, ensure_ascii=False, separators=(',', ':')))
