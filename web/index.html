@@ -258,36 +258,36 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .memo-btn[aria-expanded="true"]{background:var(--bg)}
 /* 밑줄 — 글자를 골라 색으로 긋는다. 열이 여러 개라 배경칠 대신 밑줄로 둔다. */
 /* 라틴어 열은 낱말풀이 표시로 이미 점선 밑줄을 쓰므로, 더 센 가리킴으로 눌러쓴다 */
-#table .w.hx{text-decoration-line:underline;text-decoration-style:solid;
+.hlhost .w.hx{text-decoration-line:underline;text-decoration-style:solid;
   text-decoration-thickness:.17em;text-underline-offset:.18em;
   text-decoration-skip-ink:none}
-#table .w.hx1{text-decoration-color:var(--h1)}
-#table .w.hx2{text-decoration-color:var(--h2)}
-#table .w.hx3{text-decoration-color:var(--h3)}
-#table .w.hx4{text-decoration-color:var(--h4)}
+.hlhost .w.hx1{text-decoration-color:var(--h1)}
+.hlhost .w.hx2{text-decoration-color:var(--h2)}
+.hlhost .w.hx3{text-decoration-color:var(--h3)}
+.hlhost .w.hx4{text-decoration-color:var(--h4)}
 /* 잇따라 그은 낱말은 한 덩이(.hxr)로 감싸 빈칸까지 이어 긋는다.
    감싼 뒤에는 낱말 하나하나에는 긋지 않는다(두 번 겹쳐 그려지지 않게). */
-#table .hxr{text-decoration-line:underline;text-decoration-style:solid;
+.hlhost .hxr{text-decoration-line:underline;text-decoration-style:solid;
   text-decoration-thickness:.17em;text-underline-offset:.18em;
   text-decoration-skip-ink:none}
-#table .hxr1{text-decoration-color:var(--h1)}
-#table .hxr2{text-decoration-color:var(--h2)}
-#table .hxr3{text-decoration-color:var(--h3)}
-#table .hxr4{text-decoration-color:var(--h4)}
-#table .hxr .w.hx{text-decoration-line:none;background:none}
+.hlhost .hxr1{text-decoration-color:var(--h1)}
+.hlhost .hxr2{text-decoration-color:var(--h2)}
+.hlhost .hxr3{text-decoration-color:var(--h3)}
+.hlhost .hxr4{text-decoration-color:var(--h4)}
+.hlhost .hxr .w.hx{text-decoration-line:none;background:none}
 /* 칠하기는 글자를 가리지 않게 아주 연하게 간다. */
-#table.hlfill .hxr{text-decoration-line:none;border-radius:3px;padding:.05em 0}
-#table.hlfill .hxr1{background:var(--h1f)}
-#table.hlfill .hxr2{background:var(--h2f)}
-#table.hlfill .hxr3{background:var(--h3f)}
-#table.hlfill .hxr4{background:var(--h4f)}
+.hlhost.hlfill .hxr{text-decoration-line:none;border-radius:3px;padding:.05em 0}
+.hlhost.hlfill .hxr1{background:var(--h1f)}
+.hlhost.hlfill .hxr2{background:var(--h2f)}
+.hlhost.hlfill .hxr3{background:var(--h3f)}
+.hlhost.hlfill .hxr4{background:var(--h4f)}
 /* 형광펜 모양 — 밑줄 대신 뒤를 칠한다. 글자가 읽히도록 연한 색을 따로 쓴다. */
-#table.hlfill .w.hx{text-decoration-line:none;border-radius:3px;
+.hlhost.hlfill .w.hx{text-decoration-line:none;border-radius:3px;
   padding:.05em .08em;margin:0 -.08em}
-#table.hlfill .w.hx1{background:var(--h1f)}
-#table.hlfill .w.hx2{background:var(--h2f)}
-#table.hlfill .w.hx3{background:var(--h3f)}
-#table.hlfill .w.hx4{background:var(--h4f)}
+.hlhost.hlfill .w.hx1{background:var(--h1f)}
+.hlhost.hlfill .w.hx2{background:var(--h2f)}
+.hlhost.hlfill .w.hx3{background:var(--h3f)}
+.hlhost.hlfill .w.hx4{background:var(--h4f)}
 /* 원어 열은 글자를 고를 수 없으니(낱말 눌러 풀이) 밑줄도 긋지 않는다 */
 #hlb{position:fixed;z-index:65;display:flex;align-items:center;gap:6px;
   background:var(--paper);border:1px solid var(--line);border-radius:999px;
@@ -422,7 +422,7 @@ body{padding-bottom:var(--tabh)}
 .st-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:var(--muted)}
 .st-leg .lg{display:inline-flex;align-items:center;gap:5px}
 .st-leg .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.st-leg .sw.sel{background:var(--rubric)}.st-leg .sw.hl{background:var(--hl)}
+.st-leg .sw.sel{background:var(--rubric)}.st-leg .sw.hl{background:var(--hl)}.st-leg .sw.hx{background:var(--h1)}
 .st-langs{display:flex;flex-wrap:wrap;gap:6px}
 .lt-add{border:1px solid var(--line);color:var(--rubric);font-size:17px;line-height:1;font-weight:500}
 .st-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}.st-hd h3{margin:0}
@@ -447,6 +447,10 @@ li.so[data-k="or"] .so-h{order:2}
 .st-line{position:absolute;left:-2px;right:-2px;height:2px;background:var(--rubric);pointer-events:none;z-index:4}
 .st-line::before,.st-line::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--rubric)}.st-line::before{left:-4px}.st-line::after{right:-4px}
 .st-pv{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+/* 설정 맨 위에 붙여 둔다 — 아래쪽에서 글자 크기나 번역을 만져도 눈앞에 남는다 */
+.st-pin{position:sticky;top:0;z-index:4;margin:0 0 12px;background:var(--paper);
+  box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+.st-pv .ln .w{cursor:default}
 .st-pvh{font-size:12px;color:var(--muted);margin:0 0 6px;font-weight:600}
 .st-pv .ln{display:flex;gap:8px;align-items:baseline;margin:4px 0;font-size:14px;line-height:1.5}
 .st-pv .tg{flex:none;min-width:24px;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;text-align:center;font-family:var(--f-ui)}
@@ -696,7 +700,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
     </div>
   </div>
   <div id="notices"></div>
-  <div class="table" id="table"></div>
+  <div class="table hlhost" id="table"></div>
   <div class="pager"><button class="btn" id="prev2">‹ 이전 장</button><button class="btn" id="next2">다음 장 ›</button></div>
   <p class="foot">원어 본문: 히브리어 구약(레닌그라드 사본, WLC)과 헬라어 신약(공인본문 Textus Receptus, 스크리브너 1894)은 STEPBible.org(Tyndale House)의 TAHOT·TAGNT 자료(CC BY 4.0)를 썼으며, 히브리어 악센트 기호는 읽기 쉽게 뺐습니다. 다음 번역은 퍼블릭 도메인입니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(KJV, 1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(和合本 번체, 1919), 스페인어 레이나-발레라(1909), 이탈리아어 리베두타(1927), 러시아어 시노달역(1876), 일본어 구어역(口語訳, 1955), 포르투갈어 주앙 페헤이라 지 알메이다역. 번역마다 본문 자료에 들어 있지 않은 절이 조금씩 있어 그 줄은 비워 둡니다. 스페인어·이탈리아어·러시아어·일본어 본문은 open-bibles·eBible에서 받아 KJV 장절 체계에 맞췄고, 단어 대응은 STEPBible이 원어 단어마다 붙인 영어 번역어와 통계 정렬로 만들었습니다(스트롱 번호 태깅은 쓰지 않음). 영어 동의어는 Princeton WordNet 3.0(WordNet 3.0 © 2006 Princeton University), 일본어 기본형은 UniDic(© UniDic Consortium, BSD 라이선스)으로 맞췄습니다. 단어를 누르면 같은 절에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 영어 단어를 두 번 누르면 그 낱말의 뜻이 나옵니다. 웹스터 개정 무삭제판(Webster’s Revised Unabridged Dictionary, 1913, 노아 포터 편, 퍼블릭 도메인)에서 KJV에 쓰인 낱말만 뽑았고, KJV의 옛 어미와 철자(publisheth, morter, honour)는 표제어로 되돌려 찾습니다.  이 대응은 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 가끔 틀리고, 영어를 기준으로 연결하므로 다른 언어끼리의 대응도 KJV를 거쳐 찾습니다. 중국어는 원문에 표시된 낱말 단위로, 일본어는 형태소 분석(janome)으로 나눈 어절 단위로 누를 수 있습니다. 불가타는 시편을 칠십인역 번호로, 루터역은 히브리어 번호로 세기 때문에, 두 본문은 만들 때 KJV 절 번호로 옮겨 둡니다. 판본마다 한 절을 나누는 자리가 조금씩 달라, 라틴어·독일어에서는 두 절이 한 줄에 함께 들어가거나 KJV 절 옆이 비는 자리가 생기기도 합니다. 불가타에만 있는 절(다니엘 3장의 세 젊은이의 노래, 수산나, 벨, 에스더 추가분)은 그 장의 KJV 절 뒤에 ᴸ 표시로 붙입니다. 라틴어 단어를 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됨) 낱말 풀이(기본형, 어간과 어미, 문법, 뜻)가 나옵니다. 형태 분석은 Whitaker's Words(William Whitaker, 자유 이용) 자료로 했습니다. 창세기 1장은 문맥을 직접 확인했고, 나머지는 Whitaker's Words가 내놓는 분석 가운데 앞뒤 낱말과, 그 라틴어 단어에 대응하는 히브리어·헬라어 단어의 문법(STEPBible)을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 90% 정도 맞습니다(신약 기준). 낱말 풀이 창에는 Whitaker의 영어 뜻과, 그 절에서 이어진 원어 단어의 STEPBible 사전 뜻이 나옵니다. 한국어 뜻과 문법 설명은 이 도구에서 붙였습니다. 위쪽 검색창에서 모든 번역을 단어나 문장으로 찾을 수 있습니다. 글자를 보고 언어를 자동으로 고르며(한글→개역한글, 한자→화합본, 로마자→라틴어·영어·독일어·프랑스어), 대소문자와 악센트는 구분하지 않습니다. 결과를 누르면 그 장이 열리고 해당 절로 이동합니다. 검색창을 다시 누르면 결과 목록이 다시 열립니다. ← → 키로 장을 넘기고, / 키로 검색창에 들어가며, Esc로 표시를 지웁니다.</p>
 </div></main>
@@ -1000,7 +1004,7 @@ fr:{ccH:n=>`Occurrences de ce mot · ${n.toLocaleString()}`,ccSample:n=>`Mot fr�
 const T=I18N[UL]||I18N.ko;
 // the word-match highlight can be turned off in Settings: the links are made automatically and some readers
 // would rather not see them (the word study and the people and places sheets stay)
-const ALT=({ko:{pvSel:"누른 단어",pvHl:"대응 단어",lab:"대응 단어를 금색으로 표시",t:"단어 대응 표시",sub:"단어를 누르면 다른 언어에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 이 대응은 자동으로 만든 것이라 가끔 틀리니, 꺼 두면 누른 단어만 표시됩니다. 낱말 풀이와 인물·지명 정보는 그대로 열립니다.",hint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다"},en:{pvSel:"the word you tap",pvHl:"its matches",lab:"Light up matching words in gold",t:"Show word matches",sub:"Tapping a word lights up the words with the same meaning in the other languages in gold. These matches are made automatically and are sometimes wrong; turned off, only the word you tap is marked. Word studies and people and places still open.",hint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details · tap a person’s name (purple dots) again for who they are"},de:{pvSel:"angetipptes Wort",pvHl:"Entsprechungen",lab:"Entsprechungen golden hervorheben",t:"Wortentsprechungen zeigen",sub:"Beim Antippen eines Wortes leuchten die bedeutungsgleichen Wörter der anderen Sprachen golden auf. Diese Entsprechungen entstehen automatisch und sind manchmal falsch; ausgeschaltet wird nur das angetippte Wort markiert. Wortstudien sowie Personen und Orte öffnen sich weiterhin.",hint:"Lateinisches, hebräisches oder griechisches Wort lange drücken oder doppelt tippen für Details · Namen von Personen (violett gepunktet) erneut antippen"},fr:{pvSel:"mot touché",pvHl:"ses correspondances",lab:"Éclairer les correspondances en doré",t:"Afficher les correspondances",sub:"En touchant un mot, les mots de même sens dans les autres langues s’éclairent en doré. Ces correspondances sont établies automatiquement et se trompent parfois ; désactivées, seul le mot touché est marqué. L’étude de mot et les notices de personnes et de lieux restent accessibles.",hint:"Appui long ou double appui sur un mot latin, hébreu ou grec pour le détail · touchez de nouveau un nom de personne (pointillés violets)"},zh:{pvSel:"点的词",pvHl:"对应的词",lab:"用金色标出对应的词",t:"显示单词对应",sub:"点一个词时，其他语言里意思对应的词会以金色亮起。这些对应是自动生成的，有时会出错；关闭后只标出你点的那个词。词义详解和人物、地名资料照常打开。",hint:"长按或连点拉丁文、希伯来文或希腊文单词可查看详解 · 再点一次人名（紫色虚线）可看人物资料"},ja:{pvSel:"押した語",pvHl:"対応する語",lab:"対応する語を金色で示す",t:"語の対応を表示",sub:"単語を押すと、他の言語で意味が対応する語が金色に光ります。この対応は自動で作ったもので、ときどき誤ります。切っておくと、押した語だけが示されます。語の解説と人物・地名の情報はそのまま開きます。",hint:"ラテン語・ヘブライ語・ギリシア語の単語を長押しかダブルタップすると語の解説が出ます · 人名（紫の点線）をもう一度押すと人物の情報"},es:{pvSel:"palabra tocada",pvHl:"sus correspondencias",lab:"Resaltar en dorado las correspondencias",t:"Mostrar correspondencias",sub:"Al tocar una palabra se iluminan en dorado las palabras con el mismo sentido en los demás idiomas. Estas correspondencias se hacen automáticamente y a veces fallan; desactivadas, solo se marca la palabra que tocas. El estudio de palabras y las fichas de personas y lugares siguen abriéndose.",hint:"Mantén pulsada o toca dos veces una palabra latina, hebrea o griega para ver su estudio · toca otra vez un nombre de persona (puntos morados) para saber quién es"},pt:{pvSel:"palavra tocada",pvHl:"as correspondentes",lab:"Destacar as correspondências em dourado",t:"Mostrar correspondências",sub:"Ao tocar numa palavra, as palavras com o mesmo sentido nos outros idiomas acendem em dourado. Estas correspondências são feitas automaticamente e às vezes erram; desligadas, só a palavra tocada fica marcada. O estudo de palavras e as fichas de pessoas e lugares continuam a abrir.",hint:"Mantenha pressionada ou toque duas vezes uma palavra latina, hebraica ou grega para ver o estudo · toque de novo num nome de pessoa (pontos roxos) para saber quem é"},it:{pvSel:"parola toccata",pvHl:"le corrispondenti",lab:"Evidenziare in oro le corrispondenze",t:"Mostra le corrispondenze",sub:"Toccando una parola si illuminano in oro le parole di pari significato nelle altre lingue. Queste corrispondenze sono create automaticamente e a volte sbagliano; disattivate, viene segnata solo la parola toccata. Lo studio delle parole e le schede di persone e luoghi si aprono come sempre.",hint:"Tieni premuta o tocca due volte una parola latina, ebraica o greca per lo studio della parola · tocca di nuovo il nome di una persona (puntini viola) per sapere chi è"},id:{pvSel:"kata yang diketuk",pvHl:"padanannya",lab:"Sorot padanan kata dengan warna emas",t:"Tampilkan padanan kata",sub:"Saat sebuah kata diketuk, kata yang sepadan maknanya dalam bahasa lain menyala keemasan. Padanan ini dibuat otomatis dan kadang keliru; bila dimatikan, hanya kata yang diketuk yang ditandai. Studi kata serta data tokoh dan tempat tetap terbuka.",hint:"Tekan lama atau ketuk dua kali kata Latin, Ibrani, atau Yunani untuk melihat studi katanya · ketuk lagi nama orang (titik ungu) untuk tahu siapa dia"}})[UL]||{"pvSel":"the word you tap","pvHl":"its matches","lab":"Light up matching words in gold","t": "Show word matches", "sub": "Tapping a word lights up the words with the same meaning in the other languages in gold. These matches are made automatically and are sometimes wrong; turned off, only the word you tap is marked. Word studies and people and places still open.", "hint": "Press and hold or double-tap a Latin, Hebrew or Greek word for details · tap a person’s name (purple dots) again for who they are"};
+const ALT=({ko:{pvSel:"누른 단어",pvHl:"대응 단어",pvHx:"하이라이트",lab:"대응 단어를 금색으로 표시",t:"단어 대응 표시",sub:"단어를 누르면 다른 언어에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 이 대응은 자동으로 만든 것이라 가끔 틀리니, 꺼 두면 누른 단어만 표시됩니다. 낱말 풀이와 인물·지명 정보는 그대로 열립니다.",hint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다"},en:{pvSel:"the word you tap",pvHl:"its matches",pvHx:"highlight",lab:"Light up matching words in gold",t:"Show word matches",sub:"Tapping a word lights up the words with the same meaning in the other languages in gold. These matches are made automatically and are sometimes wrong; turned off, only the word you tap is marked. Word studies and people and places still open.",hint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details · tap a person’s name (purple dots) again for who they are"},de:{pvSel:"angetipptes Wort",pvHl:"Entsprechungen",pvHx:"Markierung",lab:"Entsprechungen golden hervorheben",t:"Wortentsprechungen zeigen",sub:"Beim Antippen eines Wortes leuchten die bedeutungsgleichen Wörter der anderen Sprachen golden auf. Diese Entsprechungen entstehen automatisch und sind manchmal falsch; ausgeschaltet wird nur das angetippte Wort markiert. Wortstudien sowie Personen und Orte öffnen sich weiterhin.",hint:"Lateinisches, hebräisches oder griechisches Wort lange drücken oder doppelt tippen für Details · Namen von Personen (violett gepunktet) erneut antippen"},fr:{pvSel:"mot touché",pvHl:"ses correspondances",pvHx:"surlignage",lab:"Éclairer les correspondances en doré",t:"Afficher les correspondances",sub:"En touchant un mot, les mots de même sens dans les autres langues s’éclairent en doré. Ces correspondances sont établies automatiquement et se trompent parfois ; désactivées, seul le mot touché est marqué. L’étude de mot et les notices de personnes et de lieux restent accessibles.",hint:"Appui long ou double appui sur un mot latin, hébreu ou grec pour le détail · touchez de nouveau un nom de personne (pointillés violets)"},zh:{pvSel:"点的词",pvHl:"对应的词",pvHx:"高亮",lab:"用金色标出对应的词",t:"显示单词对应",sub:"点一个词时，其他语言里意思对应的词会以金色亮起。这些对应是自动生成的，有时会出错；关闭后只标出你点的那个词。词义详解和人物、地名资料照常打开。",hint:"长按或连点拉丁文、希伯来文或希腊文单词可查看详解 · 再点一次人名（紫色虚线）可看人物资料"},ja:{pvSel:"押した語",pvHl:"対応する語",pvHx:"ハイライト",lab:"対応する語を金色で示す",t:"語の対応を表示",sub:"単語を押すと、他の言語で意味が対応する語が金色に光ります。この対応は自動で作ったもので、ときどき誤ります。切っておくと、押した語だけが示されます。語の解説と人物・地名の情報はそのまま開きます。",hint:"ラテン語・ヘブライ語・ギリシア語の単語を長押しかダブルタップすると語の解説が出ます · 人名（紫の点線）をもう一度押すと人物の情報"},es:{pvSel:"palabra tocada",pvHl:"sus correspondencias",pvHx:"resaltado",lab:"Resaltar en dorado las correspondencias",t:"Mostrar correspondencias",sub:"Al tocar una palabra se iluminan en dorado las palabras con el mismo sentido en los demás idiomas. Estas correspondencias se hacen automáticamente y a veces fallan; desactivadas, solo se marca la palabra que tocas. El estudio de palabras y las fichas de personas y lugares siguen abriéndose.",hint:"Mantén pulsada o toca dos veces una palabra latina, hebrea o griega para ver su estudio · toca otra vez un nombre de persona (puntos morados) para saber quién es"},pt:{pvSel:"palavra tocada",pvHl:"as correspondentes",pvHx:"destaque",lab:"Destacar as correspondências em dourado",t:"Mostrar correspondências",sub:"Ao tocar numa palavra, as palavras com o mesmo sentido nos outros idiomas acendem em dourado. Estas correspondências são feitas automaticamente e às vezes erram; desligadas, só a palavra tocada fica marcada. O estudo de palavras e as fichas de pessoas e lugares continuam a abrir.",hint:"Mantenha pressionada ou toque duas vezes uma palavra latina, hebraica ou grega para ver o estudo · toque de novo num nome de pessoa (pontos roxos) para saber quem é"},it:{pvSel:"parola toccata",pvHl:"le corrispondenti",pvHx:"evidenziazione",lab:"Evidenziare in oro le corrispondenze",t:"Mostra le corrispondenze",sub:"Toccando una parola si illuminano in oro le parole di pari significato nelle altre lingue. Queste corrispondenze sono create automaticamente e a volte sbagliano; disattivate, viene segnata solo la parola toccata. Lo studio delle parole e le schede di persone e luoghi si aprono come sempre.",hint:"Tieni premuta o tocca due volte una parola latina, ebraica o greca per lo studio della parola · tocca di nuovo il nome di una persona (puntini viola) per sapere chi è"},id:{pvSel:"kata yang diketuk",pvHl:"padanannya",pvHx:"sorotan",lab:"Sorot padanan kata dengan warna emas",t:"Tampilkan padanan kata",sub:"Saat sebuah kata diketuk, kata yang sepadan maknanya dalam bahasa lain menyala keemasan. Padanan ini dibuat otomatis dan kadang keliru; bila dimatikan, hanya kata yang diketuk yang ditandai. Studi kata serta data tokoh dan tempat tetap terbuka.",hint:"Tekan lama atau ketuk dua kali kata Latin, Ibrani, atau Yunani untuk melihat studi katanya · ketuk lagi nama orang (titik ungu) untuk tahu siapa dia"}})[UL]||{"pvSel":"the word you tap","pvHl":"its matches","lab":"Light up matching words in gold","t": "Show word matches", "sub": "Tapping a word lights up the words with the same meaning in the other languages in gold. These matches are made automatically and are sometimes wrong; turned off, only the word you tap is marked. Word studies and people and places still open.", "hint": "Press and hold or double-tap a Latin, Hebrew or Greek word for details · tap a person’s name (purple dots) again for who they are"};
 
 // 라틴어 낱말 풀이 용어
 const GR={
@@ -1255,11 +1259,11 @@ function hlOf(a){const e=MEMO[memoKey(a)];return (e&&e.hl)||null;}
 // 그린 표에 저장된 밑줄을 칠한다
 function paintHl(){
   // 앞서 감싼 덩이를 푼다
-  document.querySelectorAll("#table .hxr").forEach(el=>{
+  document.querySelectorAll(".hlhost .hxr").forEach(el=>{
     const pa=el.parentNode;while(el.firstChild)pa.insertBefore(el.firstChild,el);
     pa.removeChild(el);pa.normalize();
   });
-  document.querySelectorAll("#table .w.hx").forEach(w=>w.classList.remove("hx","hx1","hx2","hx3","hx4"));
+  document.querySelectorAll(".hlhost .w.hx").forEach(w=>w.classList.remove("hx","hx1","hx2","hx3","hx4"));
   document.querySelectorAll("#table .row[data-a]").forEach(row=>{
     const hl=hlOf(row.dataset.a); if(!hl)return;
     for(const l in hl){
@@ -2522,7 +2526,7 @@ function drawOrder(){const ul=$("stOrd");if(!ul)return;let n=0;
   ul.querySelectorAll(".so-h").forEach(h=>{h.addEventListener("pointerdown",dragStart);
     h.onkeydown=e=>{if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const k=h.closest(".so").dataset.k;const i=S.order.indexOf(k),j=i+(e.key==="ArrowUp"?-1:1);
       if(j<0||j>=S.order.length)return;S.order.splice(i,1);S.order.splice(j,0,k);save();drawOrder();renderCols();render();$("stOrd").querySelector(`.so[data-k="${k}"] .so-h`).focus();};});
-  drawPreview();if($("stApv"))drawAlignPv();}      // both previews follow the chosen translations
+  drawPv();}                                  // 미리보기는 고른 번역을 따라간다
 // 끌기: 손잡이를 누른 채 움직이면 항목이 따라오고, 놓일 자리에 선이 그어진다
 function dragStart(e){const li=e.currentTarget.closest(".so"),ul=$("stOrd");if(!li||e.button>0)return;e.preventDefault();
   const h=e.currentTarget;h.setPointerCapture(e.pointerId);const y0=e.clientY;li.classList.add("drag");
@@ -2540,30 +2544,25 @@ function dragStart(e){const li=e.currentTarget.closest(".so"),ul=$("stOrd");if(!
 // 설정의 예문 — 요한복음 15:5 "나는 포도나무요 너희는 가지니…"
 // 번역 미리보기와 단어 대응 미리보기가 같이 쓴다.
 const PV_B=42,PV_C=15,PV_V=5;
-// 미리보기: 고른 순서대로 요한복음 15:5 를 보여 준다 (예문은 PV_B/PV_C/PV_V)
+// 미리보기 하나로 글자 크기·하이라이트 방식·번역과 그 순서·단어 대응을
+// 한꺼번에 보여 준다. 설정 맨 위에 붙박이로 두어, 아래쪽에서 무엇을 만지든
+// 눈을 떼지 않고 결과를 볼 수 있다.
 let pvSeq=0;
-async function drawPreview(){const box=$("stPv");if(!box)return;const my=++pvSeq;const b=PV_B,c=PV_C;
+async function drawPv(){
+  const box=$("stPv");if(!box)return;const my=++pvSeq;const b=PV_B,c=PV_C;
   $("stPvH").textContent=`${ST2.pv} · ${bookName(b)} ${c}:${PV_V}`;
-  const lines=await verseLines(b,c,"v"+PV_V).catch(()=>[]);if(my!==pvSeq)return;
-  const ff={la:"--f-la",ko:"--f-ko",zh:"--f-zh",ja:"--f-ja",or:b<39?"--f-he":"--f-gr"};
-  box.innerHTML=lines.length?lines.map(([x,tx])=>{const t=NOSP.has(x.k)?tx.replace(/[ \t\n]+/g,""):tx;const he=x.k==="or"&&b<39;
-    return `<div class="ln"><span class="tg">${esc(x.short)}</span><span class="tx" style="font-family:var(${ff[x.k]||"--f-en"})"${he?' dir="rtl" lang="he"':""}>${esc(t)}</span></div>`;}).join(""):`<div class="none">${esc(ST2.pvNone)}</div>`;}
-// the word-match preview: verse 1 of the chapter being read, with the word that has the most matches shown as
-// tapped — so the setting is seen on the reader's own text and languages, not on a made-up example
-let apvSeq=0;
-async function drawAlignPv(){
-  // 예문은 요한복음 15:5 로 고정한다. 보고 있던 장의 1절을 쓰면 족보나 숫자만
-  // 있는 절이 걸려 무엇을 보여 주려는 건지 알기 어려웠다.
-  const box=$("stApv");if(!box)return;const my=++apvSeq;const b=PV_B,c=PV_C;
-  $("stApvH").textContent=`${ST2.pv} · ${bookName(b)} ${c}:${PV_V}`;
+  box.style.fontSize=S.fs+"px";
+  box.classList.toggle("hlfill",!!S.hlf);
   const leg=$("stLeg");
-  leg.innerHTML=`<span class="lg"><i class="sw sel"></i>${esc(ALT.pvSel)}</span>`+(S.align?`<span class="lg"><i class="sw hl"></i>${esc(ALT.pvHl)}</span>`:"");
-  const lines=await verseLines(b,c,"v"+PV_V).catch(()=>[]);if(my!==apvSeq)return;
+  leg.innerHTML=`<span class="lg"><i class="sw sel"></i>${esc(ALT.pvSel)}</span>`
+    +(S.align?`<span class="lg"><i class="sw hl"></i>${esc(ALT.pvHl)}</span>`:"")
+    +`<span class="lg"><i class="sw hx"></i>${esc(ALT.pvHx||"하이라이트")}</span>`;
+  const lines=await verseLines(b,c,"v"+PV_V).catch(()=>[]);if(my!==pvSeq)return;
   if(!lines.length){box.innerHTML=`<div class="none">${esc(ST2.pvNone)}</div>`;return;}
   const ff={la:"--f-la",ko:"--f-ko",zh:"--f-zh",ja:"--f-ja",or:b<39?"--f-he":"--f-gr"};
   const split=lines.map(([x,tx])=>{const d=document.createElement("div");d.innerHTML=wrapWords(tx,x.k,0);return [x,d,[...d.querySelectorAll(".w")]];});
-  // the word shown as tapped: the display language's column first, and within it the word matched in the most
-  // other columns, then the longest — a word of its own ("God"), not "and" or "the"
+  // 눌린 것으로 보여 줄 낱말: 화면 언어의 줄에서, 다른 언어와 가장 많이 맞물리고
+  // 그다음으로 긴 낱말 — 'God' 같은 제 뜻을 지닌 말이지 'and'나 'the'가 아니게
   let pick=null;
   for(const pass of [1,0]){
     for(const [x,,ws] of split){
@@ -2582,6 +2581,20 @@ async function drawAlignPv(){
   for(const [x,,ws] of split){
     if(pick&&x.k===pick.k&&ws[pick.i])ws[pick.i].classList.add("sel");
     if(S.align&&pick&&x.k!==pick.k)(pick.h[x.k]||[]).forEach(i=>ws[i]&&ws[i].classList.add("hl"));
+  }
+  // 하이라이트 보기 — 화면 언어 줄에서 두 낱말에 그어 본다. 눌린 낱말과 겹치면
+  // 그 뒤로 비킨다(한 낱말에 두 표시가 겹쳐 보이지 않게).
+  const row=split.find(([x])=>x.k===UL)||split[0];
+  if(row){
+    const ws=row[2];
+    let st=0;
+    if(pick&&row[0].k===pick.k&&pick.i<2)st=pick.i+1;
+    const en=Math.min(st+1,ws.length-1);
+    if(ws[st]&&ws[en]&&ws[st].parentNode===ws[en].parentNode){
+      const r=document.createRange();r.setStartBefore(ws[st]);r.setEndAfter(ws[en]);
+      const sp=document.createElement("span");sp.className="hxr hxr1";
+      try{r.surroundContents(sp);}catch(_){}
+    }
   }
   box.innerHTML=split.map(([x,d])=>{const he=x.k==="or"&&b<39;
     return `<div class="ln" style="font-family:var(${ff[x.k]||"--f-en"})"${he?' dir="rtl" lang="he"':""}><span class="tg">${esc(x.short)}</span><span class="tx">${d.innerHTML}</span></div>`;}).join("");
@@ -2636,14 +2649,14 @@ function drawSettings(){
   $("stTitle").textContent=T.tabSet;let cur="auto";try{cur=localStorage.getItem("bp_lang")||"auto"}catch(e){}
   const LN=[["auto",T.setLangAuto],["ko","한국어"],["en","English"],["de","Deutsch"],["fr","Français"],["zh","中文"],["ja","日本語"],["es","Español"],["pt","Português"],["it","Italiano"],["id","Bahasa Indonesia"]];
   $("stBody").innerHTML=
+    `<div class="st-pv st-pin"><div class="st-pvh" id="stPvH"></div><div class="hlhost" id="stPv"></div><div class="st-leg" id="stLeg"></div></div>`+
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
     `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${S.fs}</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
     `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv"><b class="pvL">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv"><b class="pvF">${esc(T.hlPv||"말씀")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
-      `<div class="st-pv"><div class="st-pvh" id="stPvH"></div><div id="stPv"></div></div><p class="st-sub">${esc(T.setColsSub)}</p></div>`+
+      `<p class="st-sub">${esc(T.setColsSub)}</p></div>`+
     `<div class="st-sec"><h3>${ALT.t}</h3><label class="st-sw"><input type="checkbox" id="stAlign"${S.align?" checked":""}><span class="tr"></span><span>${ALT.lab}</span></label>`+
-      `<div class="st-pv st-apv"><div class="st-pvh" id="stApvH"></div><div id="stApv"></div><div class="st-leg" id="stLeg"></div></div>`+
       `<p class="st-sub">${esc(ALT.sub)}</p></div>`+
     `<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
@@ -2653,13 +2666,15 @@ function drawSettings(){
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
     $("stHlL").setAttribute("aria-pressed",String(!v));
-    $("stHlF").setAttribute("aria-pressed",String(!!v));};
+    $("stHlF").setAttribute("aria-pressed",String(!!v));
+    const pv=$("stPv");if(pv)pv.classList.toggle("hlfill",!!v);};
   $("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);
-  $("stFm").onclick=()=>{setFs(S.fs-1);$("stFv").textContent=S.fs;};$("stFp").onclick=()=>{setFs(S.fs+1);$("stFv").textContent=S.fs;};
+  const fsStep=d=>{setFs(S.fs+d);$("stFv").textContent=S.fs;const pv=$("stPv");if(pv)pv.style.fontSize=S.fs+"px";};
+  $("stFm").onclick=()=>fsStep(-1);$("stFp").onclick=()=>fsStep(1);
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
-  $("stAlign").onchange=e=>{S.align=e.target.checked;save();setHint();clearHl();drawAlignPv();};
-  drawAlignPv();
+  $("stAlign").onchange=e=>{S.align=e.target.checked;save();setHint();clearHl();drawPv();};
+  drawPv();
   $("stCopy").onclick=()=>$("mmCopy").onclick();
   // 모인 신고 — 복사 / 깃허브로 보내기 / 비우기 (SHOW_REPORT 가 켜졌을 때만)
   if(SHOW_REPORT){
