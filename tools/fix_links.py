@@ -12638,6 +12638,8 @@ FIX = [
     dict(ref=(39, 17, 5), lang='ko', en='out', words=['속에서']),
     dict(ref=(39, 17, 5), lang='ko', en='of', words=['속에서']),
     dict(ref=(39, 17, 5), lang='ko', en='the', words=['속에서']),
+    # 마 17:5 — '나서'는 my 와 아무 상관이 없다. 자리는 비워 둔다.
+    dict(ref=(39, 17, 5), lang='ko', en='my', words=[]),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
