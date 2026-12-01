@@ -152,8 +152,11 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .axp figcaption a{display:block;color:var(--muted);text-decoration:underline dotted}
 .axp-d{margin:0;line-height:1.65}
 /* 책 정보 — 제목을 누르면 열린다 */
-.bkinfo{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;
-  border-bottom:1px dotted color-mix(in srgb,currentColor 35%,transparent)}
+.bkbulb{background:none;border:0;padding:0 2px;margin-left:5px;cursor:pointer;
+  line-height:0;vertical-align:middle;color:var(--muted)}
+.bkbulb svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round}
+.bkbulb:active{color:var(--rubric)}
 .bk-stat{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .bk-none{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .bk-w dd{display:flex;flex-wrap:wrap;gap:5px}
@@ -734,7 +737,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 
 <main><div class="wrap">
   <div class="head">
-    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><button class="bkinfo" id="tbook" type="button">창세기</button><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1>
+    <h1 id="title"><button class="memo-btn chm-h" id="chmBtn" type="button" data-a="c"></button><span id="tbook">창세기</span><button class="bkbulb" id="bkb" type="button" aria-label="책 정보"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/><path d="M9.7 19.3h4.6M10.4 21.5h3.2"/></svg></button><span class="cnav"><button class="cbtn" id="cprev" type="button" aria-label="이전 장">‹</button><span id="tchap">1장</span><button class="cbtn" id="cnext" type="button" aria-label="다음 장">›</button></span></h1>
   </div>
   <div id="notices"></div>
   <div class="table hlhost" id="table"></div>
@@ -3070,7 +3073,7 @@ async function openHit(i){
   toVerse(h.a);
 }
 function markFound(){}
-$("tbook").addEventListener("click",()=>{closeLx();showBook();});
+$("bkb").addEventListener("click",()=>{closeLx();showBook();});
 $("sform").addEventListener("submit",e=>{e.preventDefault();runSearch();});
 // 검색창을 다시 누르면 같은 검색어의 결과 목록을 다시 연다
 $("q").addEventListener("focus",()=>{if(SR&&$("q").value.trim()===SR.q&&$("sp").hidden)drawPanel();});
