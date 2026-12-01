@@ -2299,6 +2299,7 @@ async function showBook(){
     body+=line(BKT.sg,fmtR(bk.sg));
     body+=line(BKT.cp,fmtR(bk.cp));
     if(!bk.sg&&!bk.cp)body+=`<p class="bk-none">${esc(BKT.none)}</p>`;
+    body+="<!--sib-->";   // '같은 때 성경'이 들어올 자리
   }
   // 이 책의 크기와 등장 인물·지명 — 본문 자료에서 센다
   let ch=0,vs=0,np=0,ng=0;
@@ -2309,19 +2310,19 @@ async function showBook(){
       const d=x.split("|")[0];
       if(PI&&PI.d[d])ps.add(PI.d[d]);else if(GI&&GI.d[d])gs.add(GI.d[d]);})));
     np=ps.size;ng=gs.size;}
+  const stat=[ch?BKT.size(ch,vs):"",np||ng?BKT.who(np,ng):""].filter(Boolean).join(" · ");
+  if(stat)body+=`<p class="bk-stat">${esc(stat)}</p>`;
+
+  const md=(bk&&!bk.sg&&bk.cp)?"cp":(S.bkMode||"sg");
+  const cx=bk?worldCtx(bi,md,pref):null;
   // 같은 때의 다른 성경. 축과 **같은 기준**으로만 고른다 — 배경 연대 축에
   // 기록 연대로 고른 책을 얹으면 그림이 거짓말을 한다.
   if(bk&&cx&&cx.r){
     const f=md==="cp"?"cp":"sg";
     const sib=BC.filter(x=>x.i!==bi&&x[f]&&x[f][0]<=cx.r[1]&&x[f][1]>=cx.r[0])
       .sort((x,z)=>x.i-z.i);
-    if(sib.length)body+=line(UL==="ko"?"같은 때 성경":"Same time",
-      sib.map(x=>x.ko).join(", "));}
-  const stat=[ch?BKT.size(ch,vs):"",np||ng?BKT.who(np,ng):""].filter(Boolean).join(" · ");
-  if(stat)body+=`<p class="bk-stat">${esc(stat)}</p>`;
-
-  const md=(bk&&!bk.sg&&bk.cp)?"cp":(S.bkMode||"sg");
-  const cx=bk?worldCtx(bi,md,pref):null;
+    if(sib.length)body=body.replace("<!--sib-->",
+      line(UL==="ko"?"같은 때 성경":"Same time",sib.map(x=>x.ko).join(", ")));}
   if(bk&&(bk.sg||bk.cp)){
     const tb=(k,lb)=>`<button class="bc-md${md===k?" on":""}" type="button" data-md="${k}"`
       +`${bk[k]?"":" disabled"}>${esc(lb)}</button>`;

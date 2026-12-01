@@ -3,7 +3,10 @@
 - 답변은 한국어로.
 - 코드 주석도 한국어로.
 - 커밋 메시지는 한국어로, 무엇을 왜 바꿨는지 적는다.
-- `web/index.html` 을 고친 뒤에는 반드시 `node --check` 로 문법을 확인한다.
+- `web/index.html` 을 고친 뒤에는 반드시 `node --check` 로 문법을 확인하고,
+  이어서 `python3 tools/smoke.py` 로 **실제로 띄워 본다**. `node --check` 는
+  문법만 본다 — 선언하기도 전에 쓴 변수처럼 돌려 봐야 드러나는 것은 못 잡는다.
+  그런 일로 책 정보 팝업이 통째로 열리지 않은 적이 있다.
 - `web/data/al*.json` 이나 `text/` 를 고친 뒤에는 `python3 tools/selfcheck.py` 를 돌린다.
 - `text/` 의 본문을 고쳤으면 `python3 tools/pack_texts.py` 도 돌린다. 앱은 `text/` 가
   아니라 `web/data/{언어}_{묶음}.json` 을 읽으므로, 안 돌리면 고친 것이 앱에 보이지 않는다.
