@@ -13,26 +13,7 @@ import json, os, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, '..', 'web', 'data') + '/'
 TX = os.path.join(HERE, '..', 'text') + '/'
-def toks(s):
-    r"""앱(web/index.html의 WORD)과 똑같이 낱말을 가른다.
-
-    글자·결합기호가 이어진 덩어리를 한 낱말로 보되, 글자 사이에 낀 엔대시(–)는
-    낱말 속 글자로 친다. KJV가 고유명사를 엔대시로 잇고(Beth–el, Beer–sheba),
-    러시아어도 что–нибудь처럼 쓰기 때문이다. 파이썬 re에는 \p{}가 없고
-    [^\W\d_]는 결합 기호를 빼므로, 그걸 쓰면 니쿠드가 찍힌 히브리어가
-    글자 하나하나로 쪼개져 자리가 어긋난다."""
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '\u2013' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)        # 낱말 속 엔대시 — Beth–el, Abed–nego, что–нибудь
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 # 라틴어 본문 파일은 불가타 책 번호를 쓴다 (tools/verse_map.py와 같은 표)
 VULG = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 26, 27, 28, 30, 31,
         32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57,
@@ -632,7 +613,7 @@ FIX = [
     dict(ref=(33, 2, 11), lang='ko', en='old', words=['암사자가']),
     dict(ref=(33, 2, 11), lang='ko', en='lion#2', words=['암사자가']),
     dict(ref=(33, 2, 11), lang='ko', en='whelp', words=['새끼']),
-    dict(ref=(33, 2, 11), lang='ko', en='lion#3', words=['사자와']),
+    dict(ref=(33, 2, 11), lang='ko', en='lion’s', words=['사자와']),
     dict(ref=(33, 2, 11), lang='ko', en='made', words=['할']),
     dict(ref=(33, 2, 11), lang='ko', en='even', words=['전에는']),
     # 나훔 2:12 — '충분히'가 enough. filled 하나가 '채웠고'와 '채웠었도다' 둘을 받는다.
@@ -1035,7 +1016,7 @@ FIX = [
     dict(ref=(34, 2, 16), lang='ko', en='filled', words=['가득한즉']),
     dict(ref=(34, 2, 16), lang='ko', en='with', words=['가득한즉']),
     dict(ref=(34, 2, 16), lang='ko', en='the#2', words=['여호와의']),
-    dict(ref=(34, 2, 16), lang='ko', en='Lord', words=['여호와의']),
+    dict(ref=(34, 2, 16), lang='ko', en='Lord’s', words=['여호와의']),
     dict(ref=(34, 2, 16), lang='ko', en='unto', words=['네게로']),
     dict(ref=(34, 2, 16), lang='ko', en='thee', words=['네게로']),
     dict(ref=(34, 2, 16), lang='ko', en='shameful', words=['더러운']),
@@ -1047,7 +1028,7 @@ FIX = [
     dict(ref=(34, 2, 16), lang='ko', en='thy#2', words=['네']),
     dict(ref=(34, 2, 16), lang='ko', en='glory#2', words=['영광을']),
     dict(ref=(34, 2, 16), lang='la', en='thou', words=['tu']),
-    dict(ref=(34, 2, 16), lang='la', en='Lord', words=['Domini']),
+    dict(ref=(34, 2, 16), lang='la', en='Lord’s', words=['Domini']),
     dict(ref=(34, 2, 16), lang='la', en='let', words=['consopire']),
     dict(ref=(34, 2, 16), lang='la', en='foreskin', words=['consopire']),
     dict(ref=(34, 2, 16), lang='la', en='be#1', words=['consopire']),
@@ -1835,7 +1816,7 @@ FIX = [
     dict(ref=(42, 1, 40), lang='ko', en='followed', words=['좇는']),
     dict(ref=(42, 1, 40), lang='ko', en='him', words=['예수를']),
     dict(ref=(42, 1, 40), lang='ko', en='was', words=['안드레라']),
-    dict(ref=(42, 1, 40), lang='ko', en='s', words=['베드로의']),
+    dict(ref=(42, 1, 40), lang='ko', en='Peter’s', words=['베드로의']),
 
     dict(ref=(42, 1, 41), lang='ko', en='He', words=['그가']),
     dict(ref=(42, 1, 41), lang='ko', en='his', words=['자기의']),
@@ -2132,7 +2113,7 @@ FIX = [
     dict(ref=(42, 2, 16), lang='ko', en='them', words=['사람들에게']),
     dict(ref=(42, 2, 16), lang='ko', en='that', words=['사람들에게']),
     dict(ref=(42, 2, 16), lang='ko', en='make', words=['만들지']),
-    dict(ref=(42, 2, 16), lang='ko', en='s', words=['아버지의']),
+    dict(ref=(42, 2, 16), lang='ko', en='Father’s', words=['아버지의']),
     dict(ref=(42, 2, 16), lang='ko', en='an', words=['집을']),
     dict(ref=(42, 2, 16), lang='ko', en='house#2', words=['집을']),
     dict(ref=(42, 2, 16), lang='ko', en='of', words=['장사하는']),
@@ -2294,7 +2275,7 @@ FIX = [
     dict(ref=(42, 3, 4), lang='ko', en='time', words=['두번째']),
     dict(ref=(42, 3, 4), lang='ko', en='into', words=['모태에']),
     dict(ref=(42, 3, 4), lang='ko', en='his', words=['모태에']),
-    dict(ref=(42, 3, 4), lang='ko', en='s', words=['모태에']),
+    dict(ref=(42, 3, 4), lang='ko', en='mother’s', words=['모태에']),
     dict(ref=(42, 3, 4), lang='ko', en='be#2', words=['날#2']),
     dict(ref=(42, 3, 4), lang='ko', en='born#2', words=['날#2']),
 
@@ -2476,8 +2457,7 @@ FIX = [
     dict(ref=(42, 3, 29), lang='ko', en='because', words=['기뻐하나니']),
     dict(ref=(42, 3, 29), lang='ko', en='of#2', words=['신랑의']),
     dict(ref=(42, 3, 29), lang='ko', en='the#5', words=['신랑의']),
-    dict(ref=(42, 3, 29), lang='ko', en='bridegroom#3', words=['신랑의']),
-    dict(ref=(42, 3, 29), lang='ko', en='s', words=['신랑의']),
+    dict(ref=(42, 3, 29), lang='ko', en='bridegroom’s', words=['신랑의']),
     dict(ref=(42, 3, 29), lang='ko', en='joy', words=['기쁨이']),
     dict(ref=(42, 3, 29), lang='ko', en='therefore', words=['충만하였노라']),
     dict(ref=(42, 3, 29), lang='ko', en='is#2', words=['충만하였노라']),
@@ -4125,7 +4105,7 @@ FIX = [
     dict(ref=(1, 35, 19), lang='ko', en='service#2', words=['섬기기']),
     dict(ref=(1, 35, 19), lang='ko', en='place', words=['성소에서']),
     dict(ref=(1, 35, 19), lang='ko', en='minister', words=['행할', '입는']),
-    dict(ref=(1, 35, 19), lang='ko', en='priest#2', words=['제사']),
+    dict(ref=(1, 35, 19), lang='ko', en='priest’s', words=['제사']),
     dict(ref=(1, 35, 19), lang='ko', en='office', words=['직분을']),
     dict(ref=(1, 35, 19), lang='ko', en='priest#1', words=['제사장']),
     dict(ref=(1, 35, 19), lang='ko', en='garments#1', words=['옷과']),
@@ -4137,19 +4117,19 @@ FIX = [
     dict(ref=(1, 39, 41), lang='ko', en='garments#1', words=['옷과']),
     dict(ref=(1, 39, 41), lang='ko', en='garments#2', words=['옷이라']),
     dict(ref=(1, 39, 41), lang='ko', en='minister', words=['입는']),
-    dict(ref=(1, 39, 41), lang='ko', en='priest#2', words=['제사']),
+    dict(ref=(1, 39, 41), lang='ko', en='priest’s', words=['제사']),
     dict(ref=(1, 39, 41), lang='ko', en='office', words=['직분을']),
 
     dict(ref=(2, 16, 32), lang='ko', en='priest#1', words=['제사장은']),
     dict(ref=(2, 16, 32), lang='ko', en='minister', words=['행하는']),
-    dict(ref=(2, 16, 32), lang='ko', en='priest#2', words=['제사장의']),
+    dict(ref=(2, 16, 32), lang='ko', en='priest’s', words=['제사장의']),
     dict(ref=(2, 16, 32), lang='ko', en='office', words=['직분을']),
 
     dict(ref=(3, 3, 3), lang='ko', en='priests', words=['제사장들이라']),
     dict(ref=(3, 3, 3), lang='ko', en='anointed', words=['기름을', '발리우고']),
     dict(ref=(3, 3, 3), lang='ko', en='consecrated', words=['거룩히', '구별되어']),
     dict(ref=(3, 3, 3), lang='ko', en='minister', words=['위임받은']),
-    dict(ref=(3, 3, 3), lang='ko', en='priest', words=['제사장']),
+    dict(ref=(3, 3, 3), lang='ko', en='priest’s', words=['제사장']),
     dict(ref=(3, 3, 3), lang='ko', en='office', words=['직분을']),
 
     # ---- 뒤틀림 교정 2차: 기도·하나님·소망·진리·빛 ----
@@ -4216,7 +4196,7 @@ FIX = [
     # 소망 / hope
     dict(ref=(43, 26, 7), lang='ko', en='hope#1', words=['바라는']),
     dict(ref=(43, 26, 7), lang='ko', en='come', words=['얻기를']),
-    dict(ref=(43, 26, 7), lang='ko', en='hope#2', words=['소망을']),
+    dict(ref=(43, 26, 7), lang='ko', en='hope’s', words=['소망을']),
 
     dict(ref=(44, 8, 24), lang='ko', en='hope#1', words=['소망으로']),
     dict(ref=(44, 8, 24), lang='ko', en='hope#2', words=['소망이#1']),
@@ -4574,7 +4554,7 @@ FIX = [
     dict(ref=(57, 11, 23), lang='ko', en='proper', words=['아름다운']),
     dict(ref=(57, 11, 23), lang='ko', en='child', words=['아이임을']),
     dict(ref=(57, 11, 23), lang='ko', en='the', words=['임금의']),
-    dict(ref=(57, 11, 23), lang='ko', en='s', words=['임금의']),
+    dict(ref=(57, 11, 23), lang='ko', en='king’s', words=['임금의']),
 
     # ---- 히브리서 11:24 ----
     dict(ref=(57, 11, 24), lang='ko', en='come', words=['장성하여']),
@@ -5481,7 +5461,7 @@ FIX = [
     dict(ref=(1, 30, 37), lang='ko', en='Lord', words=['여호와를']),   # 출애굽기 30:37 여호와 / LORD
     dict(ref=(1, 30, 38), lang='ko', en='people', words=['백성']),   # 출애굽기 30:38 백성 / people
     dict(ref=(1, 32, 7), lang='ko', en='Lord', words=['여호와께서']),   # 출애굽기 32:7 여호와 / LORD
-    dict(ref=(1, 32, 26), lang='ko', en='Lord', words=['여호와의']),   # 출애굽기 32:26 여호와 / LORD
+    dict(ref=(1, 32, 26), lang='ko', en='Lord’s', words=['여호와의']),   # 출애굽기 32:26 여호와 / LORD
     dict(ref=(1, 32, 29), lang='ko', en='Lord', words=['여호와께']),   # 출애굽기 32:29 여호와 / LORD
     dict(ref=(1, 33, 1), lang='ko', en='Lord', words=['여호와께서']),   # 출애굽기 33:1 여호와 / LORD
     dict(ref=(1, 33, 5), lang='ko', en='children', words=['자손에게']),   # 출애굽기 33:5 자손 / children·seed
@@ -5489,7 +5469,7 @@ FIX = [
     dict(ref=(1, 34, 4), lang='ko', en='Lord', words=['여호와의']),   # 출애굽기 34:4 여호와 / LORD
     dict(ref=(1, 34, 23), lang='ko', en='Lord', words=['주', '여호와']),   # 출애굽기 34:23 여호와 / LORD
     dict(ref=(1, 34, 32), lang='ko', en='Lord', words=['여호와께서']),   # 출애굽기 34:32 여호와 / LORD
-    dict(ref=(1, 35, 24), lang='ko', en='Lord', words=['무릇#1', '여호와께']),   # 출애굽기 35:24 여호와 / LORD
+    dict(ref=(1, 35, 24), lang='ko', en='Lord’s', words=['무릇#1', '여호와께']),   # 출애굽기 35:24 여호와 / LORD
     dict(ref=(1, 36, 2), lang='ko', en='Lord', words=['여호와께로']),   # 출애굽기 36:2 여호와 / LORD
     dict(ref=(1, 39, 21), lang='ko', en='Lord', words=['여호와께서']),   # 출애굽기 39:21 여호와 / LORD
     dict(ref=(1, 39, 43), lang='ko', en='Lord', words=['여호와께서']),   # 출애굽기 39:43 여호와 / LORD
@@ -5503,7 +5483,7 @@ FIX = [
     dict(ref=(2, 2, 10), lang='ko', en='Lord', words=['여호와의']),   # 레위기 2:10 여호와 / LORD
     dict(ref=(2, 3, 7), lang='ko', en='Lord', words=['여호와']),   # 레위기 3:7 여호와 / LORD
     dict(ref=(2, 3, 12), lang='ko', en='Lord', words=['여호와']),   # 레위기 3:12 여호와 / LORD
-    dict(ref=(2, 3, 16), lang='ko', en='Lord', words=['여호와의']),   # 레위기 3:16 여호와 / LORD
+    dict(ref=(2, 3, 16), lang='ko', en='Lord’s', words=['여호와의']),   # 레위기 3:16 여호와 / LORD
     dict(ref=(2, 4, 2), lang='ko', en='Lord', words=['여호와의']),   # 레위기 4:2 여호와 / LORD
     dict(ref=(2, 4, 3), lang='ko', en='Lord', words=['여호와께']),   # 레위기 4:3 여호와 / LORD
     dict(ref=(2, 4, 22), lang='ko', en='Lord', words=['여호와의']),   # 레위기 4:22 여호와 / LORD
@@ -5542,7 +5522,7 @@ FIX = [
     dict(ref=(2, 22, 24), lang='ko', en='Lord', words=['여호와께']),   # 레위기 22:24 여호와 / LORD
     dict(ref=(2, 22, 27), lang='ko', en='Lord', words=['나거든', '여호와께']),   # 레위기 22:27 여호와 / LORD
     dict(ref=(2, 22, 29), lang='ko', en='Lord', words=['여호와께']),   # 레위기 22:29 여호와 / LORD
-    dict(ref=(2, 23, 5), lang='ko', en='Lord', words=['여호와의']),   # 레위기 23:5 여호와 / LORD
+    dict(ref=(2, 23, 5), lang='ko', en='Lord’s', words=['여호와의']),   # 레위기 23:5 여호와 / LORD
     dict(ref=(2, 23, 8), lang='ko', en='Lord', words=['여호와께']),   # 레위기 23:8 여호와 / LORD
     dict(ref=(2, 23, 13), lang='ko', en='Lord', words=['그', '여호와께']),   # 레위기 23:13 여호와 / LORD
     dict(ref=(2, 23, 16), lang='ko', en='Lord', words=['여호와께']),   # 레위기 23:16 여호와 / LORD
@@ -5643,7 +5623,7 @@ FIX = [
     dict(ref=(3, 30, 8), lang='ko', en='Lord', words=['여호와께서']),   # 민수기 30:8 여호와 / LORD
     dict(ref=(3, 31, 3), lang='ko', en='Lord', words=['여호와의']),   # 민수기 31:3 여호와 / LORD
     dict(ref=(3, 31, 7), lang='ko', en='Lord', words=['여호와께서']),   # 민수기 31:7 여호와 / LORD
-    dict(ref=(3, 31, 38), lang='ko', en='Lord', words=['여호와께']),   # 민수기 31:38 여호와 / LORD
+    dict(ref=(3, 31, 38), lang='ko', en='Lord’s', words=['여호와께']),   # 민수기 31:38 여호와 / LORD
     dict(ref=(3, 32, 20), lang='ko', en='Lord', words=['여호와']),   # 민수기 32:20 여호와 / LORD
     dict(ref=(3, 32, 23), lang='ko', en='Lord', words=['여호와께']),   # 민수기 32:23 여호와 / LORD
     dict(ref=(3, 32, 31), lang='ko', en='Lord', words=['대로', '여호와께서']),   # 민수기 32:31 여호와 / LORD
@@ -5688,7 +5668,7 @@ FIX = [
     dict(ref=(4, 9, 6), lang='ko', en='Lord', words=['여호와께서']),   # 신명기 9:6 여호와 / LORD
     dict(ref=(4, 9, 23), lang='ko', en='saying', words=['이르시를', '말씀을']),   # 신명기 9:23 말씀 / word
     dict(ref=(4, 9, 28), lang='ko', en='Lord', words=['여호와께서']),   # 신명기 9:28 여호와 / LORD
-    dict(ref=(4, 10, 14), lang='ko', en='Lord', words=['여호와께']),   # 신명기 10:14 여호와 / LORD
+    dict(ref=(4, 10, 14), lang='ko', en='Lord’s', words=['여호와께']),   # 신명기 10:14 여호와 / LORD
     dict(ref=(4, 11, 6), lang='ko', en='sons', words=['아들', '자손']),   # 신명기 11:6 자손 / children·seed
     dict(ref=(4, 11, 23), lang='ko', en='Lord', words=['여호와께서']),   # 신명기 11:23 여호와 / LORD
     dict(ref=(4, 11, 28), lang='ko', en='Lord', words=['여호와의']),   # 신명기 11:28 여호와 / LORD
@@ -5702,7 +5682,7 @@ FIX = [
     dict(ref=(4, 13, 10), lang='ko', en='Lord', words=['여호와에게서']),   # 신명기 13:10 여호와 / LORD
     dict(ref=(4, 14, 25), lang='ko', en='Lord', words=['여호와의']),   # 신명기 14:25 여호와 / LORD
     dict(ref=(4, 14, 29), lang='ko', en='Lord', words=['여호와께서']),   # 신명기 14:29 여호와 / LORD
-    dict(ref=(4, 15, 2), lang='ko', en='Lord', words=['여호와의']),   # 신명기 15:2 여호와 / LORD
+    dict(ref=(4, 15, 2), lang='ko', en='Lord’s', words=['여호와의']),   # 신명기 15:2 여호와 / LORD
     dict(ref=(4, 15, 9), lang='ko', en='Lord', words=['너는', '여호와께']),   # 신명기 15:9 여호와 / LORD
     dict(ref=(4, 15, 10), lang='ko', en='Lord', words=['여호와께서']),   # 신명기 15:10 여호와 / LORD
     dict(ref=(4, 15, 21), lang='ko', en='Lord', words=['여호와께']),   # 신명기 15:21 여호와 / LORD
@@ -5814,7 +5794,7 @@ FIX = [
     dict(ref=(6, 9, 3), lang='ko', en='words', words=['말을']),   # 사사기 9:3 말 / word
     dict(ref=(6, 10, 18), lang='ko', en='children', words=['자손과']),   # 사사기 10:18 자손 / children·seed
     dict(ref=(6, 11, 24), lang='ko', en='Lord', words=['여호와께서']),   # 사사기 11:24 여호와 / LORD
-    dict(ref=(6, 11, 31), lang='ko', en='Lord', words=['여호와께']),   # 사사기 11:31 여호와 / LORD
+    dict(ref=(6, 11, 31), lang='ko', en='Lord’s', words=['여호와께']),   # 사사기 11:31 여호와 / LORD
     dict(ref=(6, 11, 35), lang='ko', en='Lord', words=['여호와를']),   # 사사기 11:35 여호와 / LORD
     dict(ref=(6, 12, 2), lang='ko', en='children', words=['자손과']),   # 사사기 12:2 자손 / children·seed
     dict(ref=(6, 13, 17), lang='ko', en='sayings', words=['말씀이']),   # 사사기 13:17 말씀 / word
@@ -5868,7 +5848,7 @@ FIX = [
     dict(ref=(8, 16, 9), lang='ko', en='Lord', words=['이도', '여호와께서']),   # 사무엘상 16:9 여호와 / LORD
     dict(ref=(8, 16, 18), lang='ko', en='Lord', words=['알고', '여호와께서']),   # 사무엘상 16:18 여호와 / LORD
     dict(ref=(8, 17, 23), lang='ko', en='words', words=['말을']),   # 사무엘상 17:23 말 / word
-    dict(ref=(8, 18, 17), lang='ko', en='Lord', words=['여호와의']),   # 사무엘상 18:17 여호와 / LORD
+    dict(ref=(8, 18, 17), lang='ko', en='Lord’s', words=['여호와의']),   # 사무엘상 18:17 여호와 / LORD
     dict(ref=(8, 20, 8), lang='ko', en='Lord', words=['여호와']),   # 사무엘상 20:8 여호와 / LORD
     dict(ref=(8, 20, 14), lang='ko', en='Lord', words=['여호와의']),   # 사무엘상 20:14 여호와 / LORD
     dict(ref=(8, 20, 21), lang='ko', en='Lord', words=['여호와께서']),   # 사무엘상 20:21 여호와 / LORD
@@ -6137,7 +6117,7 @@ FIX = [
     dict(ref=(13, 22, 10), lang='ko', en='house', words=['집의']),   # 역대하 22:10 집 / house
     dict(ref=(13, 23, 3), lang='ko', en='sons', words=['자손에게']),   # 역대하 23:3 자손 / children·seed
     dict(ref=(13, 23, 14), lang='ko', en='Lord', words=['여호와의']),   # 역대하 23:14 여호와 / LORD
-    dict(ref=(13, 23, 16), lang='ko', en='Lord', words=['자기와', '여호와의']),   # 역대하 23:16 여호와 / LORD
+    dict(ref=(13, 23, 16), lang='ko', en='Lord’s', words=['자기와', '여호와의']),   # 역대하 23:16 여호와 / LORD
     dict(ref=(13, 23, 20), lang='ko', en='Lord', words=['여호와의']),   # 역대하 23:20 여호와 / LORD
     dict(ref=(13, 24, 6), lang='ko', en='Lord', words=['여호와의']),   # 역대하 24:6 여호와 / LORD
     dict(ref=(13, 24, 8), lang='ko', en='Lord', words=['하고', '여호와의']),   # 역대하 24:8 여호와 / LORD
@@ -6181,7 +6161,7 @@ FIX = [
     dict(ref=(14, 3, 3), lang='ko', en='Lord', words=['여호와께']),   # 에스라 3:3 여호와 / LORD
     dict(ref=(14, 4, 3), lang='ko', en='Lord', words=['여호와를']),   # 에스라 4:3 여호와 / LORD
     dict(ref=(14, 4, 15), lang='ko', en='kings', words=['열왕과', '왕은']),   # 에스라 4:15 왕 / king
-    dict(ref=(14, 6, 8), lang='ko', en='king', words=['왕의']),   # 에스라 6:8 왕 / king
+    dict(ref=(14, 6, 8), lang='ko', en='king’s', words=['왕의']),   # 에스라 6:8 왕 / king
     dict(ref=(14, 7, 28), lang='ko', en='Lord', words=['여호와의']),   # 에스라 7:28 여호와 / LORD
     dict(ref=(14, 8, 4), lang='ko', en='sons', words=['아들', '자손']),   # 에스라 8:4 자손 / children·seed
     dict(ref=(14, 8, 5), lang='ko', en='sons', words=['아들이니', '자손']),   # 에스라 8:5 자손 / children·seed
@@ -6208,7 +6188,7 @@ FIX = [
     dict(ref=(15, 12, 23), lang='ko', en='sons', words=['아들', '자손의']),   # 느헤미야 12:23 자손 / children·seed
     dict(ref=(15, 13, 16), lang='ko', en='men', words=['사람이']),   # 느헤미야 13:16 사람 / man
     dict(ref=(15, 13, 24), lang='ko', en='speech', words=['말이']),   # 느헤미야 13:24 말 / word
-    dict(ref=(16, 1, 18), lang='ko', en='king', words=['왕후의', '왕의']),   # 에스더 1:18 왕 / king
+    dict(ref=(16, 1, 18), lang='ko', en='king’s', words=['왕후의', '왕의']),   # 에스더 1:18 왕 / king
     dict(ref=(17, 1, 6), lang='ko', en='Lord', words=['여호와']),   # 욥기 1:6 여호와 / LORD
     dict(ref=(17, 1, 9), lang='ko', en='Lord', words=['여호와께']),   # 욥기 1:9 여호와 / LORD
     dict(ref=(17, 2, 13), lang='ko', en='word', words=['말도']),   # 욥기 2:13 말 / word
@@ -6256,7 +6236,7 @@ FIX = [
     dict(ref=(18, 19, 14), lang='ko', en='Lord', words=['앞에', '여호와여']),   # 시편 19:14 여호와 / LORD
     dict(ref=(18, 22, 8), lang='ko', en='Lord', words=['여호와께']),   # 시편 22:8 여호와 / LORD
     dict(ref=(18, 22, 19), lang='ko', en='Lord', words=['여호와여']),   # 시편 22:19 여호와 / LORD
-    dict(ref=(18, 24, 1), lang='ko', en='Lord', words=['여호와의']),   # 시편 24:1 여호와 / LORD
+    dict(ref=(18, 24, 1), lang='ko', en='Lord’s', words=['여호와의']),   # 시편 24:1 여호와 / LORD
     dict(ref=(18, 25, 4), lang='ko', en='Lord', words=['여호와여']),   # 시편 25:4 여호와 / LORD
     dict(ref=(18, 25, 11), lang='ko', en='Lord', words=['여호와여']),   # 시편 25:11 여호와 / LORD
     dict(ref=(18, 26, 6), lang='ko', en='Lord', words=['여호와여']),   # 시편 26:6 여호와 / LORD
@@ -6312,7 +6292,7 @@ FIX = [
     dict(ref=(18, 105, 21), lang='ko', en='house', words=['집의']),   # 시편 105:21 집 / house
     dict(ref=(18, 106, 34), lang='ko', en='Lord', words=['여호와의']),   # 시편 106:34 여호와 / LORD
     dict(ref=(18, 113, 2), lang='ko', en='Lord', words=['여호와의']),   # 시편 113:2 여호와 / LORD
-    dict(ref=(18, 113, 3), lang='ko', en='Lord', words=['여호와의']),   # 시편 113:3 여호와 / LORD
+    dict(ref=(18, 113, 3), lang='ko', en='Lord’s', words=['여호와의']),   # 시편 113:3 여호와 / LORD
     dict(ref=(18, 115, 1), lang='ko', en='Lord', words=['여호와여']),   # 시편 115:1 여호와 / LORD
     dict(ref=(18, 115, 15), lang='ko', en='Lord', words=['지으신', '여호와께']),   # 시편 115:15 여호와 / LORD
     dict(ref=(18, 116, 1), lang='ko', en='Lord', words=['여호와께서']),   # 시편 116:1 여호와 / LORD
@@ -6345,7 +6325,7 @@ FIX = [
     dict(ref=(18, 145, 1), lang='ko', en='king', words=['왕이신']),   # 시편 145:1 왕 / king
     dict(ref=(19, 4, 10), lang='ko', en='sayings', words=['말을']),   # 잠언 4:10 말 / word
     dict(ref=(19, 5, 7), lang='ko', en='words', words=['입의', '말을']),   # 잠언 5:7 말 / word
-    dict(ref=(19, 16, 11), lang='ko', en='Lord', words=['여호와의']),   # 잠언 16:11 여호와 / LORD
+    dict(ref=(19, 16, 11), lang='ko', en='Lord’s', words=['여호와의']),   # 잠언 16:11 여호와 / LORD
     dict(ref=(19, 17, 7), lang='ko', en='speech', words=['말을']),   # 잠언 17:7 말 / word
     dict(ref=(19, 19, 3), lang='ko', en='Lord', words=['여호와를']),   # 잠언 19:3 여호와 / LORD
     dict(ref=(19, 21, 30), lang='ko', en='Lord', words=['여호와를']),   # 잠언 21:30 여호와 / LORD
@@ -6413,15 +6393,15 @@ FIX = [
     dict(ref=(22, 36, 20), lang='ko', en='Lord', words=['여호와가']),   # 이사야 36:20 여호와 / LORD
     dict(ref=(22, 37, 6), lang='ko', en='words', words=['말씀하시되', '말을']),   # 이사야 37:6 말 / word
     dict(ref=(22, 37, 9), lang='ko', en='saying', words=['말을']),   # 이사야 37:9 말 / word
-    dict(ref=(22, 37, 19), lang='ko', en='men', words=['손으로', '사람의']),   # 이사야 37:19 사람 / man
+    dict(ref=(22, 37, 19), lang='ko', en='men’s', words=['손으로', '사람의']),   # 이사야 37:19 사람 / man
     dict(ref=(22, 38, 2), lang='ko', en='Lord', words=['여호와께']),   # 이사야 38:2 여호와 / LORD
     dict(ref=(22, 38, 3), lang='ko', en='Lord', words=['여호와여']),   # 이사야 38:3 여호와 / LORD
     dict(ref=(22, 39, 6), lang='ko', en='Lord', words=['말이니라', '여호와의']),   # 이사야 39:6 여호와 / LORD
-    dict(ref=(22, 40, 2), lang='ko', en='Lord', words=['여호와의']),   # 이사야 40:2 여호와 / LORD
+    dict(ref=(22, 40, 2), lang='ko', en='Lord’s', words=['여호와의']),   # 이사야 40:2 여호와 / LORD
     dict(ref=(22, 40, 7), lang='ko', en='Lord', words=['여호와의']),   # 이사야 40:7 여호와 / LORD
     dict(ref=(22, 41, 8), lang='ko', en='seed', words=['자손아']),   # 이사야 41:8 자손 / children·seed
     dict(ref=(22, 41, 20), lang='ko', en='Lord', words=['여호와의']),   # 이사야 41:20 여호와 / LORD
-    dict(ref=(22, 42, 19), lang='ko', en='Lord', words=['같이#1', '여호와의']),   # 이사야 42:19 여호와 / LORD
+    dict(ref=(22, 42, 19), lang='ko', en='Lord’s', words=['같이#1', '여호와의']),   # 이사야 42:19 여호와 / LORD
     dict(ref=(22, 44, 3), lang='ko', en='seed', words=['후손에게', '자손에게']),   # 이사야 44:3 자손 / children·seed
     dict(ref=(22, 44, 15), lang='ko', en='man', words=['사람이']),   # 이사야 44:15 사람 / man
     dict(ref=(22, 45, 8), lang='ko', en='Lord', words=['여호와가']),   # 이사야 45:8 여호와 / LORD
@@ -6454,7 +6434,7 @@ FIX = [
     dict(ref=(23, 2, 37), lang='ko', en='Lord', words=['이는', '여호와가']),   # 예레미야 2:37 여호와 / LORD
     dict(ref=(23, 3, 10), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 3:10 여호와 / LORD
     dict(ref=(23, 4, 17), lang='ko', en='Lord', words=['같이', '여호와의']),   # 예레미야 4:17 여호와 / LORD
-    dict(ref=(23, 5, 10), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 5:10 여호와 / LORD
+    dict(ref=(23, 5, 10), lang='ko', en='Lord’s', words=['여호와의']),   # 예레미야 5:10 여호와 / LORD
     dict(ref=(23, 5, 13), lang='ko', en='word', words=['말씀이']),   # 예레미야 5:13 말씀 / word
     dict(ref=(23, 5, 16), lang='ko', en='men', words=['사람들은']),   # 예레미야 5:16 사람 / man
     dict(ref=(23, 6, 15), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 6:15 여호와 / LORD
@@ -6479,7 +6459,7 @@ FIX = [
     dict(ref=(23, 13, 11), lang='ko', en='Lord', words=['같이', '여호와가']),   # 예레미야 13:11 여호와 / LORD
     dict(ref=(23, 13, 12), lang='ko', en='word', words=['말씀에', '말로']),   # 예레미야 13:12 말 / word
     dict(ref=(23, 13, 14), lang='ko', en='Lord', words=['하라', '여호와의']),   # 예레미야 13:14 여호와 / LORD
-    dict(ref=(23, 13, 17), lang='ko', en='Lord', words=['인하여#1', '여호와의']),   # 예레미야 13:17 여호와 / LORD
+    dict(ref=(23, 13, 17), lang='ko', en='Lord’s', words=['인하여#1', '여호와의']),   # 예레미야 13:17 여호와 / LORD
     dict(ref=(23, 14, 7), lang='ko', en='Lord', words=['여호와여']),   # 예레미야 14:7 여호와 / LORD
     dict(ref=(23, 14, 9), lang='ko', en='Lord', words=['같으시며', '여호와여']),   # 예레미야 14:9 여호와 / LORD
     dict(ref=(23, 14, 9), lang='ko', en='name', words=['일컬음을', '이름으로']),   # 예레미야 14:9 이름 / name
@@ -6518,7 +6498,7 @@ FIX = [
     dict(ref=(23, 26, 16), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 26:16 여호와 / LORD
     dict(ref=(23, 27, 13), lang='ko', en='Lord', words=['같이', '여호와께서']),   # 예레미야 27:13 여호와 / LORD
     dict(ref=(23, 27, 22), lang='ko', en='Lord', words=['후에', '여호와의']),   # 예레미야 27:22 여호와 / LORD
-    dict(ref=(23, 28, 3), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 28:3 여호와 / LORD
+    dict(ref=(23, 28, 3), lang='ko', en='Lord’s', words=['여호와의']),   # 예레미야 28:3 여호와 / LORD
     dict(ref=(23, 28, 4), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 28:4 여호와 / LORD
     dict(ref=(23, 28, 13), lang='ko', en='Lord', words=['이르기를', '여호와의']),   # 예레미야 28:13 여호와 / LORD
     dict(ref=(23, 28, 13), lang='ko', en='saying', words=['이르기를', '말씀에']),   # 예레미야 28:13 말씀 / word
@@ -6574,7 +6554,7 @@ FIX = [
     dict(ref=(23, 50, 24), lang='ko', en='Lord', words=['깨닫지', '여호와와']),   # 예레미야 50:24 여호와 / LORD
     dict(ref=(23, 50, 40), lang='ko', en='Lord', words=['같이', '여호와가']),   # 예레미야 50:40 여호와 / LORD
     dict(ref=(23, 51, 43), lang='ko', en='son', words=['되었으니', '인자가']),   # 예레미야 51:43 인자 / son of man
-    dict(ref=(23, 51, 51), lang='ko', en='Lord', words=['여호와의']),   # 예레미야 51:51 여호와 / LORD
+    dict(ref=(23, 51, 51), lang='ko', en='Lord’s', words=['여호와의']),   # 예레미야 51:51 여호와 / LORD
     dict(ref=(23, 51, 52), lang='ko', en='Lord', words=['여호와께서']),   # 예레미야 51:52 여호와 / LORD
     dict(ref=(23, 51, 55), lang='ko', en='Lord', words=['여호와께서']),   # 예레미야 51:55 여호와 / LORD
     dict(ref=(23, 51, 55), lang='ko', en='waters', words=['물의']),   # 예레미야 51:55 물 / water
@@ -6585,7 +6565,7 @@ FIX = [
     dict(ref=(24, 1, 17), lang='ko', en='Lord', words=['여호와께서']),   # 예레미야애가 1:17 여호와 / LORD
     dict(ref=(24, 1, 20), lang='ko', en='Lord', words=['여호와여']),   # 예레미야애가 1:20 여호와 / LORD
     dict(ref=(24, 2, 6), lang='ko', en='Lord', words=['같이', '여호와께서']),   # 예레미야애가 2:6 여호와 / LORD
-    dict(ref=(24, 2, 22), lang='ko', en='Lord', words=['같이', '여호와께서']),   # 예레미야애가 2:22 여호와 / LORD
+    dict(ref=(24, 2, 22), lang='ko', en='Lord’s', words=['같이', '여호와께서']),   # 예레미야애가 2:22 여호와 / LORD
     dict(ref=(24, 5, 1), lang='ko', en='Lord', words=['것을', '여호와여']),   # 예레미야애가 5:1 여호와 / LORD
     dict(ref=(24, 5, 19), lang='ko', en='Lord', words=['여호와여']),   # 예레미야애가 5:19 여호와 / LORD
     dict(ref=(24, 5, 21), lang='ko', en='Lord', words=['여호와여']),   # 예레미야애가 5:21 여호와 / LORD
@@ -6699,9 +6679,9 @@ FIX = [
     dict(ref=(25, 48, 10), lang='ko', en='Lord', words=['여호와의']),   # 에스겔 48:10 여호와 / LORD
     dict(ref=(26, 1, 2), lang='ko', en='hand', words=['손에']),   # 다니엘 1:2 손 / hand
     dict(ref=(26, 3, 20), lang='ko', en='men', words=['사람을']),   # 다니엘 3:20 사람 / man
-    dict(ref=(26, 3, 22), lang='ko', en='king', words=['왕의']),   # 다니엘 3:22 왕 / king
-    dict(ref=(26, 3, 27), lang='ko', en='king', words=['왕의']),   # 다니엘 3:27 왕 / king
-    dict(ref=(26, 3, 28), lang='ko', en='king', words=['왕의']),   # 다니엘 3:28 왕 / king
+    dict(ref=(26, 3, 22), lang='ko', en='king’s', words=['왕의']),   # 다니엘 3:22 왕 / king
+    dict(ref=(26, 3, 27), lang='ko', en='king’s', words=['왕의']),   # 다니엘 3:27 왕 / king
+    dict(ref=(26, 3, 28), lang='ko', en='king’s', words=['왕의']),   # 다니엘 3:28 왕 / king
     dict(ref=(26, 5, 22), lang='ko', en='heart', words=['마음을']),   # 다니엘 5:22 마음 / heart
     dict(ref=(26, 5, 23), lang='ko', en='God', words=['하나님께는']),   # 다니엘 5:23 하나님 / God
     dict(ref=(26, 6, 10), lang='ko', en='God', words=['하나님께']),   # 다니엘 6:10 하나님 / God
@@ -6731,12 +6711,12 @@ FIX = [
     dict(ref=(29, 4, 8), lang='ko', en='Lord', words=['여호와의']),   # 아모스 4:8 여호와 / LORD
     dict(ref=(29, 5, 14), lang='ko', en='Lord', words=['여호와께서']),   # 아모스 5:14 여호와 / LORD
     dict(ref=(29, 6, 10), lang='ko', en='Lord', words=['여호와의']),   # 아모스 6:10 여호와 / LORD
-    dict(ref=(29, 6, 10), lang='ko', en='man', words=['사람의']),   # 아모스 6:10 사람 / man
+    dict(ref=(29, 6, 10), lang='ko', en='man’s', words=['사람의']),   # 아모스 6:10 사람 / man
     dict(ref=(29, 6, 14), lang='ko', en='Lord', words=['여호와께서']),   # 아모스 6:14 여호와 / LORD
     dict(ref=(29, 9, 7), lang='ko', en='Lord', words=['같지', '여호와께서']),   # 아모스 9:7 여호와 / LORD
     dict(ref=(29, 9, 15), lang='ko', en='Lord', words=['여호와의']),   # 아모스 9:15 여호와 / LORD
     dict(ref=(30, 1, 18), lang='ko', en='Lord', words=['여호와께서']),   # 오바댜 1:18 여호와 / LORD
-    dict(ref=(30, 1, 21), lang='ko', en='Lord', words=['여호와께']),   # 오바댜 1:21 여호와 / LORD
+    dict(ref=(30, 1, 21), lang='ko', en='Lord’s', words=['여호와께']),   # 오바댜 1:21 여호와 / LORD
     dict(ref=(31, 1, 10), lang='ko', en='Lord', words=['여호와의']),   # 요나 1:10 여호와 / LORD
     dict(ref=(31, 4, 2), lang='ko', en='God', words=['하나님이신']),   # 요나 4:2 하나님 / God
     dict(ref=(32, 1, 14), lang='ko', en='houses', words=['집들이']),   # 미가 1:14 집 / house
@@ -6759,7 +6739,7 @@ FIX = [
     dict(ref=(36, 1, 9), lang='ko', en='Lord', words=['여호와가']),   # 학개 1:9 여호와 / LORD
     dict(ref=(36, 2, 14), lang='ko', en='Lord', words=['여호와의']),   # 학개 2:14 여호와 / LORD
     dict(ref=(36, 2, 15), lang='ko', en='Lord', words=['여호와의']),   # 학개 2:15 여호와 / LORD
-    dict(ref=(36, 2, 18), lang='ko', en='Lord', words=['너희는', '여호와의']),   # 학개 2:18 여호와 / LORD
+    dict(ref=(36, 2, 18), lang='ko', en='Lord’s', words=['너희는', '여호와의']),   # 학개 2:18 여호와 / LORD
     dict(ref=(37, 1, 14), lang='ko', en='Lord', words=['여호와의']),   # 스가랴 1:14 여호와 / LORD
     dict(ref=(37, 1, 14), lang='ko', en='saying', words=['말씀에']),   # 스가랴 1:14 말씀 / word
     dict(ref=(37, 1, 17), lang='ko', en='saying', words=['이르기를', '말씀에']),   # 스가랴 1:17 말씀 / word
@@ -6879,7 +6859,7 @@ FIX = [
     dict(ref=(46, 12, 4), lang='ko', en='words', words=['말을']),   # 고린도후서 12:4 말 / word
     dict(ref=(46, 13, 5), lang='ko', en='Christ', words=['그리스도께서']),   # 고린도후서 13:5 그리스도 / Christ
     dict(ref=(47, 3, 14), lang='ko', en='Christ', words=['그리스도']),   # 갈라디아서 3:14 그리스도 / Christ
-    dict(ref=(47, 3, 29), lang='ko', en='Christ', words=['그리스도께']),   # 갈라디아서 3:29 그리스도 / Christ
+    dict(ref=(47, 3, 29), lang='ko', en='Christ’s', words=['그리스도께']),   # 갈라디아서 3:29 그리스도 / Christ
     dict(ref=(47, 5, 6), lang='ko', en='Christ', words=['그리스도']),   # 갈라디아서 5:6 그리스도 / Christ
     dict(ref=(48, 5, 20), lang='ko', en='God', words=['하나님께']),   # 에베소서 5:20 하나님 / God
     dict(ref=(48, 6, 5), lang='ko', en='Christ', words=['그리스도께']),   # 에베소서 6:5 그리스도 / Christ
@@ -7995,7 +7975,7 @@ FIX = [
     dict(ref=(34, 2, 16), lang='or', en='uncovered', words=['וְהֵעָרֵל']),
     dict(ref=(34, 2, 16), lang='or', en='shameful', words=['וְקִיקָלוֹן']),
     dict(ref=(34, 2, 16), lang='or', en='spewing', words=['וְקִיקָלוֹן']),
-    dict(ref=(34, 2, 16), lang='or', en='Lord', words=['יְהוָה']),
+    dict(ref=(34, 2, 16), lang='or', en='Lord’s', words=['יְהוָה']),
     dict(ref=(34, 2, 17), lang='ko', en='afraid', words=['두렵게하여']),
     dict(ref=(34, 2, 17), lang='ko', en='shall', words=[]),
     dict(ref=(34, 2, 18), lang='ko', en='maker#1', words=['만든#1', '자에게']),
@@ -8624,7 +8604,7 @@ FIX = [
     dict(ref=(10, 17, 20), lang='ko', en='Lord#1', words=['여호와께']),
     dict(ref=(10, 17, 20), lang='ko', en='Lord#2', words=['여호와여']),
     dict(ref=(10, 17, 21), lang='ko', en='child#1', words=['아이']),
-    dict(ref=(10, 17, 21), lang='ko', en='child#2', words=['아이의']),
+    dict(ref=(10, 17, 21), lang='ko', en='child’s', words=['아이의']),
     dict(ref=(10, 17, 21), lang='ko', en='Lord#1', words=['여호와께']),
     dict(ref=(10, 17, 21), lang='ko', en='Lord#2', words=['여호와여']),
     dict(ref=(10, 18, 13), lang='ko', en='prophets#1', words=['선지자들을']),
@@ -8798,7 +8778,7 @@ FIX = [
     dict(ref=(18, 7, 8), lang='ko', en='Lord#1', words=['여호와께서']),
     dict(ref=(18, 7, 8), lang='ko', en='Lord#2', words=['여호와여']),
     dict(ref=(18, 11, 4), lang='ko', en='Lord#1', words=['여호와께서']),
-    dict(ref=(18, 11, 4), lang='ko', en='Lord#2', words=['여호와의']),
+    dict(ref=(18, 11, 4), lang='ko', en='Lord’s', words=['여호와의']),
     dict(ref=(18, 19, 9), lang='ko', en='Lord#1', words=['여호와를']),
     dict(ref=(18, 19, 9), lang='ko', en='Lord#2', words=['여호와의']),
     dict(ref=(18, 22, 4), lang='ko', en='trusted#1', words=['의뢰하였고']),
@@ -8824,7 +8804,7 @@ FIX = [
     dict(ref=(18, 103, 17), lang='ko', en='everlasting#1', words=['영원부터']),
     dict(ref=(18, 103, 17), lang='ko', en='everlasting#2', words=['영원까지']),
     dict(ref=(18, 103, 17), lang='ko', en='children#1', words=['자손의']),
-    dict(ref=(18, 103, 17), lang='ko', en='children#2', words=['자손에게']),
+    dict(ref=(18, 103, 17), lang='ko', en='children’s', words=['자손에게']),
     dict(ref=(18, 103, 22), lang='ko', en='Lord#1', words=['여호와의']),
     dict(ref=(18, 103, 22), lang='ko', en='Lord#2', words=['여호와를#1']),
     dict(ref=(18, 104, 1), lang='ko', en='Lord#1', words=['여호와를']),
@@ -8838,7 +8818,7 @@ FIX = [
     dict(ref=(18, 121, 5), lang='ko', en='Lord#1', words=['여호와는']),
     dict(ref=(18, 121, 5), lang='ko', en='Lord#2', words=['여호와께서']),
     dict(ref=(18, 128, 6), lang='ko', en='children#1', words=['자식의']),
-    dict(ref=(18, 128, 6), lang='ko', en='children#2', words=['자식을']),
+    dict(ref=(18, 128, 6), lang='ko', en='children’s', words=['자식을']),
     dict(ref=(18, 130, 2), lang='ko', en='voice#1', words=['소리를']),
     dict(ref=(18, 130, 2), lang='ko', en='voice#2', words=['소리에']),
     dict(ref=(18, 135, 3), lang='ko', en='Lord#1', words=['여호와를']),
@@ -8940,13 +8920,13 @@ FIX = [
     dict(ref=(23, 24, 1), lang='ko', en='Lord#1', words=['여호와의']),
     dict(ref=(23, 24, 1), lang='ko', en='Lord#2', words=['여호와께서']),
     dict(ref=(23, 25, 17), lang='ko', en='Lord#1', words=['여호와의']),
-    dict(ref=(23, 25, 17), lang='ko', en='Lord#2', words=['여호와께서']),
+    dict(ref=(23, 25, 17), lang='ko', en='Lord’s', words=['여호와께서']),
     dict(ref=(23, 25, 32), lang='ko', en='nation#1', words=['나라에서']),
     dict(ref=(23, 25, 32), lang='ko', en='nation#2', words=['나라에']),
     dict(ref=(23, 26, 13), lang='ko', en='Lord#1', words=['여호와의']),
     dict(ref=(23, 26, 13), lang='ko', en='Lord#2', words=['여호와께서']),
     dict(ref=(23, 27, 16), lang='ko', en='Lord#1', words=['여호와께서']),
-    dict(ref=(23, 27, 16), lang='ko', en='Lord#2', words=['여호와의']),
+    dict(ref=(23, 27, 16), lang='ko', en='Lord’s', words=['여호와의']),
     dict(ref=(23, 29, 11), lang='ko', en='thoughts#1', words=['생각이라']),
     dict(ref=(23, 29, 11), lang='ko', en='thoughts#2', words=['생각은']),
     dict(ref=(23, 29, 14), lang='ko', en='Lord#1', words=['여호와가']),
@@ -8990,7 +8970,7 @@ FIX = [
     dict(ref=(25, 7, 26), lang='ko', en='rumour#1', words=['소문에']),
     dict(ref=(25, 7, 26), lang='ko', en='rumour#2', words=['소문이']),
     dict(ref=(25, 16, 45), lang='ko', en='mother#1', words=['어미의']),
-    dict(ref=(25, 16, 45), lang='ko', en='mother#2', words=['어미는']),
+    dict(ref=(25, 16, 45), lang='ko', en='mother’s', words=['어미는']),
     dict(ref=(25, 18, 20), lang='ko', en='father#1', words=['아비의']),
     dict(ref=(25, 18, 20), lang='ko', en='father#2', words=['아비는']),
     dict(ref=(25, 28, 6), lang='ko', en='heart#1', words=['마음이']),
@@ -9026,7 +9006,7 @@ FIX = [
     dict(ref=(27, 13, 14), lang='ko', en='death#1', words=['사망에서']),
     dict(ref=(27, 13, 14), lang='ko', en='death#2', words=['사망아']),
     dict(ref=(28, 1, 9), lang='ko', en='Lord#1', words=['여호와의']),
-    dict(ref=(28, 1, 9), lang='ko', en='Lord#2', words=['여호와께']),
+    dict(ref=(28, 1, 9), lang='ko', en='Lord’s', words=['여호와께']),
     dict(ref=(28, 1, 13), lang='ko', en='God#1', words=['하나님께']),
     dict(ref=(28, 1, 13), lang='ko', en='God#2', words=['하나님의']),
     dict(ref=(28, 1, 14), lang='ko', en='Lord#1', words=['여호와께']),
@@ -9040,7 +9020,7 @@ FIX = [
     dict(ref=(29, 2, 4), lang='ko', en='Lord#1', words=['여호와께서']),
     dict(ref=(29, 2, 4), lang='ko', en='Lord#2', words=['여호와의']),
     dict(ref=(29, 7, 14), lang='ko', en='prophet#1', words=['선지자가']),
-    dict(ref=(29, 7, 14), lang='ko', en='prophet#2', words=['선지자의']),
+    dict(ref=(29, 7, 14), lang='ko', en='prophet’s', words=['선지자의']),
     dict(ref=(29, 8, 12), lang='ko', en='sea#1', words=['바다에서']),
     dict(ref=(29, 8, 12), lang='ko', en='sea#2', words=['바다까지']),
     dict(ref=(31, 1, 6), lang='ko', en='God#1', words=['하나님께']),
@@ -9048,13 +9028,13 @@ FIX = [
     dict(ref=(32, 1, 11), lang='ko', en='inhabitant#1', words=['거민아']),
     dict(ref=(32, 1, 11), lang='ko', en='inhabitant#2', words=['거민은']),
     dict(ref=(32, 6, 2), lang='ko', en='Lord#1', words=['여호와의']),
-    dict(ref=(32, 6, 2), lang='ko', en='Lord#2', words=['여호와께서']),
+    dict(ref=(32, 6, 2), lang='ko', en='Lord’s', words=['여호와께서']),
     dict(ref=(35, 1, 5), lang='ko', en='worship#1', words=['경배하는']),
     dict(ref=(35, 1, 5), lang='ko', en='worship#2', words=['경배하며']),
     dict(ref=(35, 2, 3), lang='ko', en='Lord#1', words=['여호와의#1']),
-    dict(ref=(35, 2, 3), lang='ko', en='Lord#2', words=['여호와를']),
+    dict(ref=(35, 2, 3), lang='ko', en='Lord’s', words=['여호와를']),
     dict(ref=(36, 1, 2), lang='ko', en='Lord#1', words=['여호와가']),
-    dict(ref=(36, 1, 2), lang='ko', en='Lord#2', words=['여호와의']),
+    dict(ref=(36, 1, 2), lang='ko', en='Lord’s', words=['여호와의']),
     dict(ref=(37, 1, 16), lang='ko', en='Lord#1', words=['여호와의']),
     dict(ref=(37, 1, 16), lang='ko', en='Lord#2', words=['여호와가']),
     dict(ref=(37, 1, 17), lang='ko', en='Lord#1', words=['여호와의']),
@@ -11879,8 +11859,7 @@ FIX = [
 
     # ---- 잠언 25:17 ----
     dict(ref=(19, 25, 17), lang='ko', en='thy#2', words=['이웃집에']),
-    dict(ref=(19, 25, 17), lang='ko', en='neighbour', words=['이웃집에']),
-    dict(ref=(19, 25, 17), lang='ko', en='s', words=['이웃집에']),
+    dict(ref=(19, 25, 17), lang='ko', en='neighbour’s', words=['이웃집에']),
     dict(ref=(19, 25, 17), lang='ko', en='house', words=['이웃집에']),
     dict(ref=(19, 25, 17), lang='ko', en='lest', words=[]),
     dict(ref=(19, 25, 17), lang='ko', en='he', words=['그가']),
@@ -12127,10 +12106,10 @@ FIX = [
     # 신약 12곳은 Lord 가 아무것도 안 쥔 채 '주'가 비어 있던 깨끗한 1:1.
     # 구약 5곳은 Lord 가 엉뚱한 낱말을 쥐고 '여호와'가 비어 있던 자리.
     dict(ref=(39, 21, 3), lang='ko', en='Lord', words=['주가']),  # 마태복음 21:3
-    dict(ref=(39, 21, 42), lang='ko', en='Lord', words=['주로']),  # 마태복음 21:42
+    dict(ref=(39, 21, 42), lang='ko', en='Lord’s', words=['주로']),  # 마태복음 21:42
     dict(ref=(39, 24, 42), lang='ko', en='Lord', words=['주가']),  # 마태복음 24:42
     dict(ref=(40, 11, 3), lang='ko', en='Lord', words=['주가']),  # 마가복음 11:3
-    dict(ref=(40, 12, 11), lang='ko', en='Lord', words=['주로']),  # 마가복음 12:11
+    dict(ref=(40, 12, 11), lang='ko', en='Lord’s', words=['주로']),  # 마가복음 12:11
     dict(ref=(41, 19, 31), lang='ko', en='Lord', words=['주가']),  # 누가복음 19:31
     dict(ref=(44, 10, 9), lang='ko', en='Lord', words=['주로']),  # 로마서 10:9
     dict(ref=(44, 14, 9), lang='ko', en='Lord', words=['주가']),  # 로마서 14:9
@@ -12528,7 +12507,7 @@ FIX = [
     dict(ref=(12, 20, 3), lang='ko', en='to', words=['예루살렘으로']),
 
     # ---- 열왕기상 4:30 ----  wisdom 세 벌을 지혜가·지혜와·지혜보다에 하나씩
-    dict(ref=(10, 4, 30), lang='ko', en='s', words=['솔로몬의']),
+    dict(ref=(10, 4, 30), lang='ko', en='Solomon’s', words=['솔로몬의']),
     dict(ref=(10, 4, 30), lang='ko', en='excelled', words=['뛰어난지라']),
     dict(ref=(10, 4, 30), lang='ko', en='wisdom#2', words=['지혜와']),
     dict(ref=(10, 4, 30), lang='ko', en='the#2', words=['사람의']),

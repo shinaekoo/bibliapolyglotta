@@ -25,21 +25,7 @@ D = os.path.join(HERE, '..', 'web', 'data') + '/'
 TX = os.path.join(HERE, '..', 'text') + '/'
 
 
-def toks(s):
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)        # 낱말 속 엔대시 — Beth–el, Abed–nego
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
-
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 def names():
     """영어 이름 -> 한국어 이름. 영어는 대문자로 시작하는 것만, 한국어는 두 글자 이상."""
     out = {}

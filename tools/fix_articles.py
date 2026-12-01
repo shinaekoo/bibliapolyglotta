@@ -26,21 +26,7 @@ LAIDX = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,19,20,21,22,23,26,27,28,30,31,
 ALL = ['or', 'la', 'de', 'fr', 'ko', 'zh', 'es', 'it', 'ru', 'ja', 'pt']
 
 
-def toks(s):
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
-
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 def main():
     dry = '--dry' in sys.argv
     langs = ALL

@@ -1,13 +1,6 @@
 # -*- coding: utf-8 -*-
 import json, io, os, unicodedata, collections, sys
-def toks(s):
-    out,cur=[],[]; s=s or ''
-    for i,ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L','M'): cur.append(ch)
-        elif (ch=='–' and cur and i+1<len(s) and unicodedata.category(s[i+1])[0] in ('L','M')): cur.append(ch)
-        elif cur: out.append(''.join(cur)); cur=[]
-    if cur: out.append(''.join(cur))
-    return out
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 TARGET=set(sys.argv[1].split(','))
 rows=[]; tot=0; linked=0
 for bb in range(66):

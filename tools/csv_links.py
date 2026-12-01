@@ -34,21 +34,7 @@ BK = ['창세기','출애굽기','레위기','민수기','신명기','여호수�
 NO = {'-', '–', '없음', '없다', '필요없음', 'x', 'X'}
 
 
-def toks(s):
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
-
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 def nth(words):
     """같은 낱말이 여러 번 나오면 #번호를 붙인 이름표를 돌려준다."""
     cnt = collections.Counter(words)

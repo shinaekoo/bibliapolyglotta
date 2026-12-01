@@ -1,14 +1,7 @@
 # -*- coding: utf-8 -*-
 # 한 절에 영어 낱말도 한 번, 한국어 낱말도 한 번만 나오는데 안 걸린 자리를 찾는다.
 import json, io, os, unicodedata, collections, sys
-def toks(s):
-    out,cur=[],[]; s=s or ''
-    for i,ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L','M'): cur.append(ch)
-        elif (ch=='–' and cur and i+1<len(s) and unicodedata.category(s[i+1])[0] in ('L','M')): cur.append(ch)
-        elif cur: out.append(''.join(cur)); cur=[]
-    if cur: out.append(''.join(cur))
-    return out
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 JOSA=set(['','은','는','이','가','을','를','의','에','에서','에게','에게서','에는','에도','에게는',
  '와','과','도','로','으로','로서','으로서','만','까지','부터','께','께서','께로','께는','께서는',
  '이라','이요','이며','이니','이신','이시니','이시며','아','야','여','이여','이시여',

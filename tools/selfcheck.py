@@ -47,24 +47,7 @@ have has had not no nor so then there here all any every some such unto into upo
 o yea verily also even now when where while if because therefore thus one two'''.split())
 
 
-def toks(s):
-    """앱·fix_links 와 같은 낱말 끊기."""
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur))
-            cur = []
-    if cur:
-        out.append(''.join(cur))
-    return out
-
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 LAIDX = ([i for i in range(16)] + [18, 19, 20, 21, 22, 23, 26, 27, 28]
          + list(range(30, 44)) + list(range(46, 73)))
 

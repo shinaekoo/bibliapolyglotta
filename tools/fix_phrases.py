@@ -47,22 +47,7 @@ PHRASES = [
 ]
 
 
-def toks(s):
-    """앱·fix_links 와 똑같이 끊는다 (엔대시는 낱말 속 글자)."""
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
-
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 def text(lang, b):
     p = '%s%s%02d.json' % (TX, lang, b)
     return json.load(io.open(p, encoding='utf-8')) if os.path.exists(p) else None

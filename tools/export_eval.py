@@ -25,22 +25,7 @@ BK = ['창세기','출애굽기','레위기','민수기','신명기','여호수�
       '베드로전서','베드로후서','요한일서','요한이서','요한삼서','유다서','요한계시록']
 
 
-def toks(s):
-    # 앱·다른 도구와 같은 낱말 나누기 (csv_links.py 와 같다)
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
-
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 _cache = {}
 def book(b):
     if b not in _cache:

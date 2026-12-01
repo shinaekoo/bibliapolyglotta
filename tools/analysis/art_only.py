@@ -15,20 +15,9 @@ ART = {'the', 'a', 'an'}
 LANG = (sys.argv[1] if len(sys.argv) > 1 else 'ko')
 
 
-def toks(s):
-    out, cur = [], []
-    for i, ch in enumerate(s or ''):
-        if unicodedata.category(ch)[0] in ('L', 'M'):
-            cur.append(ch)
-        elif (ch == '–' and cur and i + 1 < len(s)
-              and unicodedata.category(s[i + 1])[0] in ('L', 'M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur)); cur = []
-    if cur: out.append(''.join(cur))
-    return out
-
-
+import os as _o, sys as _s
+_s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..'))
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 def load(lang, b):
     p = '%s%s%02d.json' % (TX, lang, b)
     return json.load(io.open(p, encoding='utf-8')) if os.path.exists(p) else None

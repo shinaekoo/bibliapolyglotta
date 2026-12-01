@@ -1209,7 +1209,7 @@ function renderCols(){const box=$("cols");box.innerHTML="";
   add.onclick=()=>{setView("set");setTimeout(()=>{const e=$("stCols");if(e)e.scrollIntoView({block:"start",behavior:"smooth"});},60);};box.appendChild(add);
   if(typeof posTab==="function")try{posTab()}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
-const WORD=/[\p{L}\p{M}]+(?:\u2013[\p{L}\p{M}]+)*/gu;   // 낱말 속 엔대시(Beth–el)는 한 낱말
+const WORD=/[\p{L}\p{M}]+(?:\u2013[\p{L}\p{M}]+)*(?:\u2019s(?![\p{L}\p{M}]))?/gu;   // 낱말 속 엔대시(Beth–el)와 낱말 끝의 ’s(Pharaoh’s)를 낱말에 붙인다
 function wrapWords(text,lang,v){
   // 중국어 본문의 단어 구분 공백은 화면에서 지운다(단어 경계로만 쓴다)
   const sep=s=>NOSP.has(lang)?s.replace(/[ \t\n]+/g,""):s;

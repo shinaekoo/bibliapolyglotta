@@ -3,20 +3,7 @@
 # 쥐고 있고 다른 벌은 아무것도 쥐지 않은 곳 — 되풀이되는 뒤틀림의 기계적 흔적.
 import json, io, os, sys, unicodedata, collections
 
-def toks(s):
-    out, cur = [], []
-    s = s or ''
-    for i, ch in enumerate(s):
-        if unicodedata.category(ch)[0] in ('L','M'):
-            cur.append(ch)
-        elif (ch=='–' and cur and i+1<len(s)
-              and unicodedata.category(s[i+1])[0] in ('L','M')):
-            cur.append(ch)
-        elif cur:
-            out.append(''.join(cur)); cur=[]
-    if cur: out.append(''.join(cur))
-    return out
-
+from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 BOOKS=json.load(io.open('text/books.json',encoding='utf-8')) if os.path.exists('text/books.json') else None
 hits=[]
 for bb in range(66):
