@@ -159,6 +159,23 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .bkbulb:active{color:var(--rubric)}
 .bk-stat{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .bk-none{margin:6px 0 0;font-size:13px;color:var(--muted)}
+/* 띠 그림 */
+.bc-sv{width:100%;height:auto;margin:6px 0 2px;overflow:visible}
+.bc-sv text{font-family:inherit;dominant-baseline:middle}
+.bc-lab{font-size:9px;fill:var(--muted);text-anchor:end}
+.bc-lab-b{font-size:10.5px;fill:var(--fg);font-weight:600}
+.bc-t{font-size:8px;fill:#fff;text-anchor:middle;pointer-events:none}
+.bc-t-b{font-size:12px;font-weight:600}
+.bc-yr{font-size:8.5px;fill:var(--muted);text-anchor:middle}
+.bc-gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.bc-bk{fill:var(--rubric)}
+.bc-w{fill:#8a8f5e}  /* 모르는 권역도 검게 나오지 않도록 바탕색 */
+.bc-w.c0{fill:#6e8f6b}.bc-w.c1{fill:#b4824f}.bc-w.c2{fill:#8d7fae}
+.bc-w.c3{fill:#a9778c}.bc-w.c4{fill:#5f9490}.bc-w.c5{fill:#6f85a6}
+.bc-w.c6{fill:#a8954f}.bc-w.c7{fill:#9c6f63}.bc-w.c8{fill:#7d8a9c}
+.bc-w.c9{fill:#8a8f5e}
+.bc-w.soft{opacity:.58}
+.bk-key{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
 .bk-w dd{display:flex;flex-wrap:wrap;gap:5px}
 .bk-p{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);
   border-radius:999px;padding:2px 9px;font-size:12.5px;background:var(--bg)}
@@ -2180,6 +2197,73 @@ function attachDict(kind,id,box){loadDict(kind).then(D=>{const e=D[id];if(!e||!b
   }).catch(()=>{});}
 // 책 정보 — 저자·연대와 그 무렵 세계. 장·절 수와 인물·지명 수는 지금 읽고
 // 있는 책의 자료에서 바로 센다(지어낸 값이 없다).
+// 띠 그림. 가로 창은 **이 책의 연대**가 잡는다 — 성경이 맨 위에 가장 길게
+// 놓이고, 세계의 시대는 창 밖으로 나가는 만큼 잘린다. 조몬 시대처럼 만 년을
+// 가는 시대에 창을 맞추면 정작 성경이 실오라기가 된다.
+const BCREG={korea:"한반도",china:"중국",japan:"일본",south_asia:"남아시아",
+  europe:"유럽",middle_east:"중동",north_africa:"이집트",west_africa:"서아프리카",
+  southeast_asia:"동남아",americas:"아메리카"};
+// 왼쪽/오른쪽 모서리를 따로 둥글리는 띠
+function barD(x,y,w,h,rl,rr){
+  const l=Math.min(rl,w/2),r=Math.min(rr,w/2);
+  return `M${x+l} ${y}H${x+w-r}${r?`a${r} ${r} 0 0 1 ${r} ${r}`:""}V${y+h-r}`
+   +`${r?`a${r} ${r} 0 0 1 ${-r} ${r}`:""}H${x+l}`
+   +`${l?`a${l} ${l} 0 0 1 ${-l} ${-l}`:""}V${y+l}${l?`a${l} ${l} 0 0 1 ${l} ${-l}`:""}Z`;}
+// 권역 색은 책이 바뀌어도 고정한다
+const BCORD=["korea","china","japan","south_asia","southeast_asia","europe",
+  "middle_east","north_africa","west_africa","americas"];
+function bkChart(cx,pref){
+  const W=320,L=46,R=4,IW=W-L-R;
+  const r0=astro(cx.r[0]),r1=astro(cx.r[1]);
+  const pad=Math.max(2,Math.round((r1-r0)*.16));
+  const a=r0-pad,b=r1+pad;
+  const X=y=>L+(astro(y)-a)/(b-a)*IW;
+  const clamp=v=>Math.max(L,Math.min(L+IW,v));
+  const by={};cx.hit.forEach(h=>{(by[h.r]=by[h.r]||[]).push(h);});
+  const order=Object.keys(by).sort((x,y)=>((y===pref)-(x===pref)));
+  const BH=26,SH=13,GAP=4,TOP=20;
+  let y=TOP,rows="";
+  // 맨 위: 이 책
+  const bx=X(cx.r[0]),bw=Math.max(3,X(cx.r[1])-bx);
+  rows+=`<text class="bc-lab bc-lab-b" x="${L-7}" y="${y+BH/2}">${esc(UL==="ko"?"성경":"Bible")}</text>`
+   +`<rect class="bc-bk" x="${bx}" y="${y}" width="${bw}" height="${BH}" rx="4"/>`
+   +(bw>50?`<text class="bc-t bc-t-b" x="${bx+bw/2}" y="${y+BH/2}">${esc(cx.bk.ko)}</text>`:"");
+  const bTop=y,H0=y+BH+GAP+3;y=H0;
+  // 아래: 권역마다 한 줄. 창 밖은 자른다.
+  order.forEach(rg=>{
+    const c=Math.max(0,BCORD.indexOf(rg));
+    // 겹치는 시대는 포개지 말고 줄을 나눈다 (베다 시대와 인더스 문명처럼)
+    const lanes=[];
+    by[rg].slice().sort((a,b)=>a.s-b.s).forEach(h=>{
+      let k=lanes.findIndex(L2=>L2[L2.length-1].e<h.s);
+      if(k<0){k=lanes.length;lanes.push([]);}
+      lanes[k].push(h);});
+    rows+=`<text class="bc-lab" x="${L-7}" y="${y+(lanes.length*(SH+2)-2)/2}">`
+      +`${esc(BCREG[rg]||rg)}</text>`;
+    lanes.forEach(lane=>{
+      lane.forEach(h=>{
+        const xs=X(h.s),xe=X(h.e),x0=clamp(xs),w=Math.max(2,clamp(xe)-x0);
+        // 창 밖으로 이어지는 쪽은 모서리를 각지게 — 거기서 끝난 게 아니다
+        const cutL=xs<L,cutR=xe>L+IW,nm=UL==="ko"?h.ko:h.en;
+        const ct=BKT.cert[h.c]||"";
+        rows+=`<g><title>${esc(nm)} · ${esc(fmtR([h.s,h.e]))}`
+         +`${ct?" · "+esc(ct):""}</title>`
+         +`<path class="bc-w c${c}${h.c==="established"?"":" soft"}" `
+         +`d="${barD(x0,y,w,SH,cutL?0:3,cutR?0:3)}"/>`
+         +(w>nm.length*6.4?`<text class="bc-t" x="${x0+w/2}" y="${y+SH/2}">${esc(nm)}</text>`:"")
+         +`</g>`;});
+      y+=SH+2;});
+    y+=GAP-2;});
+  const H=y+2;
+  // 책의 시작과 끝을 내리는 세로선. 글자는 바깥쪽으로 밀어 겹치지 않게.
+  const gl=[[cx.r[0],"start"],[cx.r[1],"end"]].map(([v,an])=>
+    `<line class="bc-gl" x1="${X(v)}" y1="${bTop}" x2="${X(v)}" y2="${H}"/>`
+    +`<text class="bc-yr" style="text-anchor:${an}" x="${X(v)}" y="${bTop-7}">${esc(fmtY(v))}</text>`
+   ).join("");
+  return `<div class="lxp-sec"><h4>${esc(BKT.world)}</h4>`
+   +`<svg class="bc-sv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">`
+   +gl+rows+`</svg></div>`;}
+
 async function showBook(){
   await loadBook().catch(()=>null);
   const bi=S.b,bk=BC&&BC[bi];
@@ -2206,16 +2290,11 @@ async function showBook(){
   if(stat)body+=`<p class="bk-stat">${esc(stat)}</p>`;
 
   const cx=bk?worldCtx(bi,"sg",pref):null;
-  if(cx&&cx.hit.length){
-    const by={};cx.hit.forEach(h=>{(by[h.r]=by[h.r]||[]).push(h);});
-    const order=Object.keys(by).sort((a,b)=>((b===pref)-(a===pref)));
-    body+=`<div class="lxp-sec"><h4>${esc(BKT.world)}</h4><dl class="lxp-al bk-w">`+
-      order.map(r=>`<dt>${esc(BKT.reg[r]||r)}</dt><dd>`+
-        by[r].map(h=>{const c=BKT.cert[h.c]||"";
-          return `<span class="bk-p">${esc(UL==="ko"?h.ko:h.en)}`+
-            `<i>${esc(fmtR([h.s,h.e]))}${c?" · "+esc(c):""}</i></span>`;}).join("")+
-        `</dd>`).join("")+`</dl></div>`;
-  }
+  if(cx&&cx.r&&cx.hit.length)body+=bkChart(cx,pref);
+  if(cx&&cx.r&&cx.hit.length)
+    body+=`<p class="bk-key">${esc(UL==="ko"
+      ?"연한 띠는 어림·전승 연대입니다. 띠를 길게 누르면 이름과 연대가 보입니다."
+      :"Pale bars are approximate or traditional dates.")}</p>`;
   box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(bookName(bi))}</div></div>`
     +`<button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`
     +body+`<div class="lxp-src">${esc(BKT.draft)}</div>`;
