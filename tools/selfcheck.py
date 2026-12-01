@@ -17,6 +17,9 @@
     bad_range   짝 번호가 낱말 수를 넘음
     bad_parse   al*.json 을 못 읽음
     bad_shape   장·절 수가 본문과 어긋남
+    bad_orig    원어 본문(or)의 낱말 수와 낱말 정보(ow) 수가 다름, 또는 원어 연결 번호가 넘침
+    tr_miss     공인본문(스크리브너 1894) 대표 읽기가 빠짐 — 요 1:18 '아들(υἱὸς)' 같은 것.
+                NA28 낱말이 다시 섞여 들어오면 여기서 잡힌다 (tools/fix_tr.py)
 품질(늘거나 줄기를 지켜보는 것)
     ko_empty    짝이 없는 한국어 낱말 수
     en_zero     성경 전체에서 한 번도 안 걸린 영어 낱말 가지 수
@@ -35,6 +38,15 @@ import unicodedata
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BASE = os.path.join(D, 'tools/selfcheck.json')
 # 품질 숫자가 이만큼 넘게 나빠지면 알린다(낱말 몇 개 손보다 생기는 흔들림은 넘긴다)
+# 공인본문이 NA28 과 갈리는 대표 자리 — (책 번호 0부터, 장, 절, 그 절에 있어야 할 말)
+TR_MUST = [
+    (42, 1, 18, 'μονογενὴς υἱὸς'),        # 요 1:18 — NA28 은 θεὸς
+    (53, 3, 16, 'θεὸς ἐφανερώθη'),        # 딤전 3:16 — NA28 은 ὃς
+    (40, 1, 2, 'ἐν τοῖς προφήταις'),      # 막 1:2 — NA28 은 ἐν τῷ Ἠσαΐᾳ
+    (41, 2, 14, 'εὐδοκία.'),               # 눅 2:14 — NA28 은 εὐδοκίας
+    (65, 22, 14, 'ποιοῦντες τὰς ἐντολὰς'),  # 계 22:14 — NA28 은 πλύνοντες τὰς στολὰς
+    (39, 5, 48, 'ὁ ἐν τοῖς οὐρανοῖς'),     # 마 5:48 — NA28 은 ὁ οὐράνιος
+]
 SLACK = {'ko_empty': 200, 'en_zero': 20, 'low30': 3, 'twin': 50, 'neg': 20}
 ENEG = {'not', 'neither', 'nor', 'never', 'cannot'}
 KNEG = re.compile(r'(아니하|아니할|아니함|아니|않|못하|못할|않으|없으|없거|없나|없느|없어|없음'
@@ -71,6 +83,35 @@ def run():
             notes.append('al%02d.json 을 못 읽음: %s' % (bb, e))
             continue
         V = al.get('v') or []
+        # 원어 본문과 낱말 정보가 한 낱말씩 맞는지, 원어 연결 번호가 넘지 않는지
+        OR, OW = al.get('or') or [], al.get('ow') or []
+        for ci, ch in enumerate(OR):
+            for vi, txt in enumerate(ch or []):
+                n = len(toks(txt))
+                w = len(OW[ci][vi].split()) if ci < len(OW) and vi < len(OW[ci]) and OW[ci][vi] else 0
+                if n != w:
+                    m['bad_orig'] += 1
+                    if len(notes) < 40:
+                        notes.append('al%02d %d:%d 원어 낱말 %d개, 낱말 정보 %d개' % (bb, ci + 1, vi + 1, n, w))
+                try:
+                    pr = V[ci][vi].get('or') or []
+                except (IndexError, AttributeError):
+                    pr = []
+                if any(pr[j] >= n for j in range(0, len(pr), 2)):
+                    m['bad_orig'] += 1
+                    if len(notes) < 40:
+                        notes.append('al%02d %d:%d 원어 연결 번호가 낱말 수를 넘음' % (bb, ci + 1, vi + 1))
+        for b2, c2, v2, must in TR_MUST:
+            if b2 == bb:
+                try:
+                    # 악센트 글자가 옥시아/토노스 두 가지로 적히므로 NFC 로 맞춰 견준다
+                    nf = lambda t: unicodedata.normalize('NFC', t)
+                    ok = nf(must) in nf(OR[c2 - 1][v2 - 1])
+                except IndexError:
+                    ok = False
+                if not ok:
+                    m['tr_miss'] += 1
+                    notes.append('al%02d %d:%d 공인본문 읽기 %s 가 없음' % (bb, c2, v2, must))
         if len(V) != len(en):
             m['bad_shape'] += 1
             notes.append('al%d: 장 수 %d, 영어 본문 %d' % (bb, len(V), len(en)))
@@ -136,7 +177,7 @@ def run():
 
 def main(argv):
     cur, notes = run()
-    order = ['bad_parse', 'bad_shape', 'bad_range',
+    order = ['bad_parse', 'bad_shape', 'bad_range', 'bad_orig', 'tr_miss',
              'ko_empty', 'en_zero', 'low30', 'twin', 'neg']
     if '--json' in argv:
         print(json.dumps({k: cur.get(k, 0) for k in order}, ensure_ascii=False, indent=1))
@@ -152,7 +193,7 @@ def main(argv):
                   io.open(BASE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('기준선을 지금 숫자로 삼았습니다 → tools/selfcheck.json')
 
-    broke = sum(cur.get(k, 0) for k in ('bad_parse', 'bad_shape', 'bad_range'))
+    broke = sum(cur.get(k, 0) for k in ('bad_parse', 'bad_shape', 'bad_range', 'bad_orig', 'tr_miss'))
     worse = []
     print('%-12s %10s %10s  %s' % ('항목', '지금', '기준선', '견줌'))
     for k in order:

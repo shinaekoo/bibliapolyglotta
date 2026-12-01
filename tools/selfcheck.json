@@ -2,6 +2,8 @@
  "bad_parse": 0,
  "bad_shape": 0,
  "bad_range": 0,
+ "bad_orig": 0,
+ "tr_miss": 0,
  "ko_empty": 114530,
  "en_zero": 2364,
  "low30": 18,
