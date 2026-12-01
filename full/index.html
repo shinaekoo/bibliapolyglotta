@@ -864,7 +864,7 @@ const save=()=>{try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e)
 // 신고를 바로 보내지 않고 이 기기에 쌓아 둔다. 설정에서 한꺼번에 복사·보내기.
 // 앱이 네트워크를 쓰지 않으므로, 보내는 일은 사용자의 브라우저가 한다.
 // BPVER 은 빌드할 때 .github/workflows/build.yml 이 갈아 넣는다.
-const BPVER=(()=>{const v="full-8588c2a";return v.indexOf("__")===0?"dev":v;})();
+const BPVER=(()=>{const v="full-1926abae";return v.indexOf("__")===0?"dev":v;})();
 const RKEY="bp_reports", RCAP=300;
 let RPT=[];try{RPT=JSON.parse(localStorage.getItem(RKEY)||"[]")||[];}catch(e){RPT=[];}
 if(!Array.isArray(RPT))RPT=[];
