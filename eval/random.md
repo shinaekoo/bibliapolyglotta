@@ -343,7 +343,7 @@
 | 3 | 지어 | parable |
 | 4 | 가로되 | said |
 | 5 | 발락이여 | Balak |
-| 6 | 일어나 | Rise |
+| 6 | 일어나 | Rise up |
 | 7 | 들을지어다 | — |
 | 8 | 십볼의 | Zippor |
 | 9 | 아들이여 | son |
@@ -351,7 +351,7 @@
 | 11 | 자세히 | — |
 | 12 | 들으라 | hear |
 
-연결 안 된 영어 낱말: And, he, took, up, his, and, up, and, hearken, unto, thou, of
+연결 안 된 영어 낱말: And, he, took, up, his, and, and, hearken, unto, thou, of
 
 ### 신명기 2:13
 
@@ -362,7 +362,7 @@
 |---|---|---|
 | 1 | 이제 | Now |
 | 2 | 너희는 | you |
-| 3 | 일어나서 | rise |
+| 3 | 일어나서 | rise up |
 | 4 | 세렛 | Zered |
 | 5 | 시내를 | the brook |
 | 6 | 건너가라 | over |
@@ -372,7 +372,7 @@
 | 10 | 시내를 | the brook |
 | 11 | 건넜으니 | over went |
 
-연결 안 된 영어 낱말: up, said, I, and, get, And, over
+연결 안 된 영어 낱말: said, I, and, get, And, over
 
 ### 신명기 2:31
 

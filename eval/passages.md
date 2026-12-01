@@ -1285,12 +1285,12 @@
 | 2 | 무리를 | the multitudes |
 | 3 | 보시고 | seeing |
 | 4 | 산에 | a mountain |
-| 5 | 올라가 | — |
+| 5 | 올라가 | went up |
 | 6 | 앉으시니 | when |
 | 7 | 제자들이 | disciples |
 | 8 | 나아온지라 | a mountain |
 
-연결 안 된 영어 낱말: And, he, went, up, into, and, he, was, set, his, came, him
+연결 안 된 영어 낱말: And, he, into, and, he, was, set, his, came, him
 
 ### 마태복음 5:2
 
