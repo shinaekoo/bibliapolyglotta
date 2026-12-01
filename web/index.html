@@ -152,8 +152,10 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .axp figcaption a{display:block;color:var(--muted);text-decoration:underline dotted}
 .axp-d{margin:0;line-height:1.65}
 /* 책 정보 — 제목을 누르면 열린다 */
-.bkbulb{background:none;border:0;padding:0 2px;margin-left:5px;cursor:pointer;
-  line-height:0;vertical-align:middle;color:var(--muted)}
+.bkbulb{background:none;border:0;padding:0;cursor:pointer;color:var(--muted);
+  width:40px;height:40px;display:inline-grid;place-items:center;
+  margin:-4px 0 -4px 1px;border-radius:999px}
+.bkbulb:hover{background:var(--rubric-soft)}
 .bkbulb svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;
   stroke-width:1.7;stroke-linecap:round}
 .bkbulb:active{color:var(--rubric)}
@@ -273,8 +275,8 @@ mark{background:var(--hl);color:var(--hl-ink);border-radius:2px;padding:0 1px}
 main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1680px;margin:0 auto}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
-.head h1{margin:0;font-family:var(--f-ko);font-size:28px;font-weight:700;text-wrap:balance;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.head h1 .cnav{display:inline-flex;align-items:center;gap:4px}
+.head h1{margin:0;font-family:var(--f-ko);font-size:28px;font-weight:700;text-wrap:balance;display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.head h1 .cnav{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
 /* 장 넘김 화살표 — 테두리 동그라미를 떼고 화살표만 키웠다. 누르는 자리는
    그대로 32px 라 손가락으로 집기 어렵지 않다. */
 .head h1 .cbtn{height:32px;width:32px;padding:0;font-size:26px;line-height:1;border:0;
@@ -363,8 +365,9 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 #hlb .x,#hlb .m{border:1px solid var(--line);background:transparent;color:var(--ink);
   border-radius:999px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
 /* 장 전체 묵상 — 책·장 제목 앞의 단추 하나 (설교노트) */
-.memo-btn.chm-h{position:static;flex:0 0 auto;margin-right:7px;
-  vertical-align:middle;opacity:.5}
+.memo-btn.chm-h{position:static;flex:0 0 auto;
+  margin-left:calc(var(--numw,30px)/2 - max(16px,env(safe-area-inset-left,0px)) - 12px);
+  margin-right:7px;vertical-align:middle;opacity:.5}
 .memo-btn.chm-h.has{opacity:1}
 .mm-restore{margin:0 14px 8px;font-size:12.5px;color:var(--muted)}
 .mm-restore summary{padding:5px 0;cursor:pointer}
@@ -3206,7 +3209,9 @@ function layout(){const t=$("table");const n=+t.dataset.n||1,w=t.clientWidth;
   const narrow=n===1||(w-44)/n<210, pair=narrow&&n>=2&&(w-30)/2>=300;
   t.classList.toggle("stack",narrow&&!pair);t.classList.toggle("pair",pair);
   t.classList.toggle("one",n===1);t.classList.toggle("hlfill",!!S.hlf);
-  t.style.setProperty("--h",Math.ceil(n/2));}
+  t.style.setProperty("--h",Math.ceil(n/2));
+  // 번호 칸 너비를 밖으로 알린다 — 머리의 연필이 이 칸 가운데에 맞춰 선다
+  document.documentElement.style.setProperty("--numw",(narrow||pair)?"30px":"44px");}
 
 $("book").onchange=e=>{const b=+e.target.value;fillChaps(b);$("chap").value=1;fillVerses(b,1,1);};
 $("chap").onchange=e=>fillVerses(+$("book").value,+e.target.value,1);
