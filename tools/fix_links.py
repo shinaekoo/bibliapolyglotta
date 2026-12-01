@@ -8835,8 +8835,10 @@ FIX = [
     dict(ref=(19, 6, 3), lang='ko', en='friend#2', words=['이웃에게']),
     dict(ref=(19, 13, 4), lang='ko', en='soul#1', words=['마음으로']),
     dict(ref=(19, 13, 4), lang='ko', en='soul#2', words=['마음은']),
-    dict(ref=(19, 22, 29), lang='ko', en='before#1', words=['앞에#2']),
-    dict(ref=(19, 22, 29), lang='ko', en='before#2', words=['앞에#1']),
+    # 잠 22:29 — 'stand before kings'(before#1)는 '왕 앞에'(앞에#1), 'before mean men'은 '천한 자 앞에'(앞에#2).
+    # 전에는 둘이 엇갈려 적혀 있어서 '왕 앞에'를 누르면 '천한 자' 쪽 before 가 켜졌다 (ChatGPT 검토).
+    dict(ref=(19, 22, 29), lang='ko', en='before#1', words=['앞에#1']),
+    dict(ref=(19, 22, 29), lang='ko', en='before#2', words=['앞에#2']),
     dict(ref=(20, 1, 18), lang='ko', en='much#1', words=['많으면']),
     dict(ref=(20, 1, 18), lang='ko', en='much#2', words=['많으니']),
     dict(ref=(20, 1, 18), lang='ko', en='increaseth#1', words=['더하느니라']),

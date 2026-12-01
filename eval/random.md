@@ -70,12 +70,12 @@
 | 18 | 얻을까 | obtain |
 | 19 | 하노라 | to |
 | 20 | 하매 | may |
-| 21 | 아브람이 | — |
-| 22 | 사래의 | — |
+| 21 | 아브람이 | Abram |
+| 22 | 사래의 | Sarai |
 | 23 | 말을 | hearkened |
 | 24 | 들으니라 | hearkened |
 
-연결 안 된 영어 낱말: And, said, Behold, now, hath, restrained, me, from, thee, go, in, unto, it, be, that, may, And, Abram, the, voice, of, Sarai
+연결 안 된 영어 낱말: And, said, Behold, now, hath, restrained, me, from, thee, go, in, unto, it, be, that, may, And, the, voice, of
 
 ### 창세기 40:11
 
@@ -86,7 +86,7 @@
 |---|---|---|
 | 1 | 내 | my |
 | 2 | 손에 | hand |
-| 3 | 바로의 | Pharaoh |
+| 3 | 바로의 | Pharaoh’s |
 | 4 | 잔이 | cup |
 | 5 | 있기로 | was in |
 | 6 | 내가 | — |
@@ -94,16 +94,16 @@
 | 8 | 따서 | — |
 | 9 | 그 | them |
 | 10 | 즙을 | — |
-| 11 | 바로의 | Pharaoh |
-| 12 | 잔에 | — |
+| 11 | 바로의 | Pharaoh’s |
+| 12 | 잔에 | cup |
 | 13 | 짜서 | — |
 | 14 | 그 | — |
-| 15 | 잔을 | — |
-| 16 | 바로의 | Pharaoh |
+| 15 | 잔을 | cup |
+| 16 | 바로의 | Pharaoh’s |
 | 17 | 손에 | hand |
 | 18 | 드렸노라 | gave |
 
-연결 안 된 영어 낱말: And, s, and, I, took, and, pressed, into, s, cup, and, I, the, cup, into, s
+연결 안 된 영어 낱말: And, and, I, took, and, pressed, into, and, I, the, into
 
 ### 출애굽기 24:9
 
@@ -135,10 +135,10 @@
 | 2 | 산에 | the mount |
 | 3 | 오르매 | went up |
 | 4 | 구름이 | a cloud |
-| 5 | 산을 | — |
+| 5 | 산을 | mount |
 | 6 | 가리며 | covered |
 
-연결 안 된 영어 낱말: And, into, and, the, mount
+연결 안 된 영어 낱말: And, into, and, the
 
 ### 출애굽기 32:15
 
@@ -159,14 +159,14 @@
 | 10 | 손에 | hand |
 | 11 | 있고 | were in |
 | 12 | 그 | — |
-| 13 | 판의 | — |
+| 13 | 판의 | tables |
 | 14 | 양면 | — |
 | 15 | 이편 | side |
 | 16 | 저편에 | sides side |
 | 17 | 글자가 | — |
 | 18 | 있으니 | were |
 
-연결 안 된 영어 낱말: And, and, and, of, the, tables, were, written, on, both, their, on, the, one, and, on, the, other, were, they, written
+연결 안 된 영어 낱말: And, and, and, of, the, were, written, on, both, their, on, the, one, and, on, the, other, were, they, written
 
 ### 출애굽기 36:12
 
@@ -185,18 +185,18 @@
 | 8 | 다른 | — |
 | 9 | 연락할 | — |
 | 10 | 한 | — |
-| 11 | 폭의 | — |
+| 11 | 폭의 | curtain |
 | 12 | 가에도 | — |
 | 13 | 고 | — |
 | 14 | 오십을 | fifty |
-| 15 | 달아 | — |
+| 15 | 달아 | loops |
 | 16 | 그 | — |
 | 17 | 고들이 | — |
 | 18 | 서로 | another |
 | 19 | 대하게 | — |
 | 20 | 하고 | — |
 
-연결 안 된 영어 낱말: made, in, and, loops, made, he, in, the, edge, of, the, curtain, which, was, in, of, the, second, the, loops, held, one, curtain, to
+연결 안 된 영어 낱말: made, in, and, made, he, in, the, edge, of, the, which, was, in, of, the, second, the, loops, held, one, curtain, to
 
 ### 레위기 18:4
 
@@ -228,7 +228,7 @@
 
 | # | 한국어 낱말 | 연결된 영어 낱말 |
 |---|---|---|
-| 1 | 이스라엘의 | Israel |
+| 1 | 이스라엘의 | Israel’s |
 | 2 | 장자 | eldest |
 | 3 | 르우벤의 | Reuben |
 | 4 | 아들들에게서 | the children |
@@ -250,7 +250,7 @@
 | 20 | 다 | every all |
 | 21 | 계수하니 | the number |
 
-연결 안 된 영어 낱말: And, of, s, son, by, after, their, by, of, their, to, of, the, names, by, their, polls, from, old, and, were, able, to, go, forth, to
+연결 안 된 영어 낱말: And, of, son, by, after, their, by, of, their, to, of, the, names, by, their, polls, from, old, and, were, able, to, go, forth, to
 
 ### 민수기 3:17
 
@@ -435,7 +435,7 @@
 |---|---|---|
 | 1 | 처녀를 | the damsel |
 | 2 | 그 | her |
-| 3 | 아비 | father |
+| 3 | 아비 | father’s |
 | 4 | 집 | house |
 | 5 | 문에서 | the door |
 | 6 | 끌어내고 | — |
@@ -449,7 +449,7 @@
 | 14 | 이는 | shall because |
 | 15 | 그가 | — |
 | 16 | 그 | — |
-| 17 | 아비 | father |
+| 17 | 아비 | father’s |
 | 18 | 집에서 | — |
 | 19 | 창기의 | play the whore |
 | 20 | 행동을 | — |
@@ -467,7 +467,7 @@
 | 32 | 악을 | evil |
 | 33 | 제할지니라 | away |
 
-연결 안 된 영어 낱말: Then, they, bring, out, to, of, s, and, of, her, shall, stone, her, that, she, hath, wrought, folly, to, in, her, s, house, put, you
+연결 안 된 영어 낱말: Then, they, bring, out, to, of, and, of, her, shall, stone, her, that, she, hath, wrought, folly, to, in, her, house, put, you
 
 ### 신명기 29:23
 
@@ -843,7 +843,7 @@
 
 | # | 한국어 낱말 | 연결된 영어 낱말 |
 |---|---|---|
-| 1 | 솔로몬의 | Solomon |
+| 1 | 솔로몬의 | Solomon’s |
 | 2 | 신복 | servant |
 | 3 | 느밧의 | Nebat |
 | 4 | 아들 | the son |
@@ -859,12 +859,12 @@
 | 14 | 스레다 | Zereda |
 | 15 | 사람이요 | of |
 | 16 | 그 | he |
-| 17 | 어미의 | mother |
+| 17 | 어미의 | mother’s |
 | 18 | 이름은 | name |
 | 19 | 스루아니 | Zeruah |
 | 20 | 과부더라 | a widow |
 
-연결 안 된 영어 낱말: And, an, Ephrathite, of, s, whose, s, was, woman, even, up, his
+연결 안 된 영어 낱말: And, an, Ephrathite, of, whose, was, woman, even, up, his
 
 ### 열왕기상 22:18
 
@@ -956,7 +956,7 @@
 | # | 한국어 낱말 | 연결된 영어 낱말 |
 |---|---|---|
 | 1 | 유다 | Judah |
-| 2 | 각 | a man |
+| 2 | 각 | a man’s |
 | 3 | 성읍에서 | the cities |
 | 4 | 모든 | all |
 | 5 | 제사장을 | the priests |
@@ -985,7 +985,7 @@
 | 28 | 왼편에 | left |
 | 29 | 있었더라 | where |
 
-연결 안 된 영어 낱말: he, brought, out, of, of, and, the, priests, burned, from, to, and, brake, down, the, high, places, of, the, gates, that, were, in, in, of, of, the, governor, of, the, city, were, on, s, hand, at, the, gate, of, the, city
+연결 안 된 영어 낱말: he, brought, out, of, of, and, the, priests, burned, from, to, and, brake, down, the, high, places, of, the, gates, that, were, in, in, of, of, the, governor, of, the, city, were, on, hand, at, the, gate, of, the, city
 
 ### 열왕기하 23:14
 
@@ -1034,7 +1034,7 @@
 | 17 | 육천 | six |
 | 18 | 인이었더라 | thousand |
 
-연결 안 된 영어 낱말: were, of, of, father, s, house, choice, and, of, chief, of, And, throughout, of, them, were, apt, to, the, war, and, to, battle, was, twenty, and, men
+연결 안 된 영어 낱말: were, of, of, father’s, house, choice, and, of, chief, of, And, throughout, of, them, were, apt, to, the, war, and, to, battle, was, twenty, and, men
 
 ### 역대상 15:4
 
@@ -1086,7 +1086,7 @@
 
 | # | 한국어 낱말 | 연결된 영어 낱말 |
 |---|---|---|
-| 1 | 왕의 | the king |
+| 1 | 왕의 | the king’s |
 | 2 | 명령이 | — |
 | 3 | 요압을 | Joab |
 | 4 | 재촉한지라 | — |
@@ -1100,7 +1100,7 @@
 | 12 | 예루살렘으로 | Jerusalem |
 | 13 | 돌아와서 | came |
 
-연결 안 된 영어 낱말: Nevertheless, s, word, prevailed, against, Wherefore, Joab, and, all, and, to
+연결 안 된 영어 낱말: Nevertheless, word, prevailed, against, Wherefore, Joab, and, all, and, to
 
 ### 역대하 11:13
 
@@ -1141,10 +1141,10 @@
 | 10 | 세라 | — |
 | 11 | 예루살렘에서 | Jerusalem |
 | 12 | 이십오 | twenty |
-| 13 | 년을 | years s |
+| 13 | 년을 | years mother’s |
 | 14 | 치리하니라 | reigned |
 | 15 | 그 | his |
-| 16 | 모친의 | mother |
+| 16 | 모친의 | mother’s |
 | 17 | 이름은 | name |
 | 18 | 아수바라 | Azubah |
 | 19 | 실히의 | Shilhi |
@@ -1188,7 +1188,7 @@
 | 4 | 성 | the wall |
 | 5 | 굽이 | — |
 | 6 | 맞은편과 | over against |
-| 7 | 왕의 | the king |
+| 7 | 왕의 | the king’s |
 | 8 | 윗 | high |
 | 9 | 궁에서 | — |
 | 10 | 내어민 | lieth |
@@ -1206,7 +1206,7 @@
 | 22 | 브다야가 | Pedaiah |
 | 23 | 중수하였고 | — |
 
-연결 안 된 영어 낱말: of, the, turning, of, and, out, from, s, house, that, was, by, the, court, of, the, prison, of
+연결 안 된 영어 낱말: of, the, turning, of, and, out, from, house, that, was, by, the, court, of, the, prison, of
 
 ### 느헤미야 3:26
 
@@ -1532,7 +1532,7 @@
 | 11 | 기울이사 | — |
 | 12 | 내가 | I |
 | 13 | 부르짖는 | when I call |
-| 14 | 날에 | the day the day |
+| 14 | 날에 | the the day |
 | 15 | 속히 | speedily |
 | 16 | 내게 | me |
 | 17 | 응답하소서 | answer |
@@ -2246,7 +2246,7 @@
 
 | # | 한국어 낱말 | 연결된 영어 낱말 |
 |---|---|---|
-| 1 | 헤롯의 | Herod |
+| 1 | 헤롯의 | Herod’s |
 | 2 | 관할에 | — |
 | 3 | 속한 | belonged |
 | 4 | 줄을 | that |
@@ -2258,7 +2258,7 @@
 | 10 | 예루살렘에 | Jerusalem |
 | 11 | 있더라 | he |
 
-연결 안 된 영어 낱말: And, as, soon, as, he, unto, s, jurisdiction, he, him, to, who, himself, also, was, at, at, that
+연결 안 된 영어 낱말: And, as, soon, as, he, unto, jurisdiction, he, him, to, who, himself, also, was, at, at, that
 
 ### 요한복음 4:44
 
@@ -2344,7 +2344,7 @@
 |---|---|---|
 | 1 | 믿음이 | faith |
 | 2 | 없어 | — |
-| 3 | 하나님의 | — |
+| 3 | 하나님의 | God |
 | 4 | 약속을 | the promise |
 | 5 | 의심치 | — |
 | 6 | 않고 | not |
@@ -2354,7 +2354,7 @@
 | 10 | 영광을 | glory |
 | 11 | 돌리며 | glory |
 
-연결 안 된 영어 낱말: He, at, of, through, unbelief, but, was, strong, in, giving, to, God
+연결 안 된 영어 낱말: He, at, of, through, unbelief, but, was, strong, in, giving, to
 
 ### 고린도전서 1:31
 

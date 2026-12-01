@@ -4,9 +4,9 @@
  "bad_range": 0,
  "bad_orig": 0,
  "tr_miss": 0,
- "ko_empty": 114530,
- "en_zero": 2364,
- "low30": 18,
- "twin": 1800,
+ "ko_empty": 113307,
+ "en_zero": 2363,
+ "low30": 16,
+ "twin": 1461,
  "neg": 52
 }

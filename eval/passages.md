@@ -78,12 +78,12 @@
 | 3 | 하나님의 | God |
 | 4 | 보시기에 | saw |
 | 5 | 좋았더라 | good |
-| 6 | 하나님이 | — |
-| 7 | 빛과 | — |
+| 6 | 하나님이 | God |
+| 7 | 빛과 | light |
 | 8 | 어두움을 | the darkness |
 | 9 | 나누사 | — |
 
-연결 안 된 영어 낱말: And, that, it, and, God, divided, the, light, from
+연결 안 된 영어 낱말: And, that, it, and, divided, the, from
 
 ### 창세기 1:5
 
@@ -121,13 +121,13 @@
 | 4 | 가운데 | in the midst |
 | 5 | 궁창이 | a firmament |
 | 6 | 있어 | Let be |
-| 7 | 물과 | — |
-| 8 | 물로 | — |
+| 7 | 물과 | waters |
+| 8 | 물로 | waters |
 | 9 | 나뉘게 | — |
 | 10 | 하리라 | — |
 | 11 | 하시고 | — |
 
-연결 안 된 영어 낱말: And, there, of, and, let, it, divide, the, waters, from, the, waters
+연결 안 된 영어 낱말: And, there, of, and, let, it, divide, the, from, the
 
 ### 창세기 1:7
 
@@ -139,18 +139,18 @@
 | 1 | 하나님이 | God |
 | 2 | 궁창을 | the firmament |
 | 3 | 만드사 | — |
-| 4 | 궁창 | — |
+| 4 | 궁창 | firmament |
 | 5 | 아래의 | under |
 | 6 | 물과 | the waters |
-| 7 | 궁창 | — |
+| 7 | 궁창 | firmament |
 | 8 | 위의 | — |
-| 9 | 물로 | — |
+| 9 | 물로 | waters |
 | 10 | 나뉘게 | divided |
 | 11 | 하시매 | — |
 | 12 | 그대로 | so |
 | 13 | 되니라 | it was |
 
-연결 안 된 영어 낱말: And, made, and, which, were, the, firmament, from, the, waters, which, were, above, the, firmament, and
+연결 안 된 영어 낱말: And, made, and, which, were, the, from, the, which, were, above, the, and
 
 ### 창세기 1:8
 
@@ -210,11 +210,11 @@
 | 6 | 물을 | the waters |
 | 7 | 바다라 | — |
 | 8 | 칭하시니라 | — |
-| 9 | 하나님의 | — |
+| 9 | 하나님의 | God |
 | 10 | 보시기에 | saw |
 | 11 | 좋았더라 | good |
 
-연결 안 된 영어 낱말: And, and, the, gathering, together, of, called, he, Seas, and, God, that, it, was
+연결 안 된 영어 낱말: And, and, the, gathering, together, of, called, he, Seas, and, that, it, was
 
 ### 창세기 1:11
 
@@ -227,12 +227,12 @@
 | 2 | 가라사대 | said |
 | 3 | 땅은 | the earth |
 | 4 | 풀과 | grass |
-| 5 | 씨 | seed seed |
+| 5 | 씨 | seed |
 | 6 | 맺는 | yielding |
 | 7 | 채소와 | grass |
 | 8 | 각기 | — |
 | 9 | 종류대로 | kind |
-| 10 | 씨 | — |
+| 10 | 씨 | seed |
 | 11 | 가진 | it |
 | 12 | 열매 | the fruit |
 | 13 | 맺는 | yielding |
@@ -255,12 +255,12 @@
 | 2 | 풀과 | grass |
 | 3 | 각기 | — |
 | 4 | 종류대로 | kind |
-| 5 | 씨 | seed seed |
+| 5 | 씨 | seed |
 | 6 | 맺는 | yielding |
 | 7 | 채소와 | grass |
 | 8 | 각기 | — |
 | 9 | 종류대로 | kind |
-| 10 | 씨 | — |
+| 10 | 씨 | seed |
 | 11 | 가진 | brought |
 | 12 | 열매 | yielding fruit |
 | 13 | 맺는 | — |
@@ -472,7 +472,7 @@
 | 19 | 보시기에 | saw |
 | 20 | 좋았더라 | good |
 
-연결 안 된 영어 낱말: And, whales, and, creature, that, which, brought, forth, after, their, and, every, after, his, and, God, that
+연결 안 된 영어 낱말: And, whales, and, creature, that, which, brought, forth, after, their, and, every, after, his, and, that
 
 ### 창세기 1:22
 
@@ -494,10 +494,10 @@
 | 11 | 충만하라 | fill |
 | 12 | 새들도 | fowl |
 | 13 | 땅에 | the earth |
-| 14 | 번성하라 | — |
+| 14 | 번성하라 | multiply |
 | 15 | 하시니라 | let |
 
-연결 안 된 영어 낱말: And, Be, and, and, in, and, multiply, in
+연결 안 된 영어 낱말: And, Be, and, and, in, and, in
 
 ### 창세기 1:23
 
@@ -533,7 +533,7 @@
 | 8 | 육축과 | cattle |
 | 9 | 기는 | creeping thing |
 | 10 | 것과 | thing |
-| 11 | 땅의 | — |
+| 11 | 땅의 | earth |
 | 12 | 짐승을 | beast |
 | 13 | 종류대로 | kind |
 | 14 | 내라 | — |
@@ -541,7 +541,7 @@
 | 16 | 그대로 | so |
 | 17 | 되니라 | it was |
 
-연결 안 된 영어 낱말: And, bring, creature, after, and, and, of, the, earth, after, his, and
+연결 안 된 영어 낱말: And, bring, creature, after, and, and, of, the, after, his, and
 
 ### 창세기 1:25
 
@@ -554,22 +554,22 @@
 | 2 | 땅의 | the earth |
 | 3 | 짐승을 | the beast |
 | 4 | 그 | his |
-| 5 | 종류대로 | kind kind |
+| 5 | 종류대로 | kind |
 | 6 | 육축을 | cattle |
 | 7 | 그 | — |
-| 8 | 종류대로 | — |
-| 9 | 땅에 | — |
+| 8 | 종류대로 | kind |
+| 9 | 땅에 | earth |
 | 10 | 기는 | thing creepeth |
 | 11 | 모든 | every |
 | 12 | 것을 | that |
 | 13 | 그 | — |
-| 14 | 종류대로 | — |
+| 14 | 종류대로 | kind |
 | 15 | 만드시니 | — |
 | 16 | 하나님의 | God |
 | 17 | 보시기에 | saw |
 | 18 | 좋았더라 | good |
 
-연결 안 된 영어 낱말: And, made, of, after, and, after, their, and, upon, the, earth, after, his, kind, and, God, that, it, was
+연결 안 된 영어 낱말: And, made, of, after, and, after, their, and, upon, the, after, his, and, that, it, was
 
 ### 창세기 1:26
 
@@ -604,7 +604,7 @@
 | 24 | 하자 | — |
 | 25 | 하시고 | — |
 
-연결 안 된 영어 낱말: And, in, and, let, have, over, of, and, over, of, and, over, and, over, and, over, every, creepeth, the, earth
+연결 안 된 영어 낱말: And, in, and, let, have, over, of, and, over, of, and, over, and, over, and, over, every, creepeth, the
 
 ### 창세기 1:27
 
@@ -615,17 +615,17 @@
 |---|---|---|
 | 1 | 하나님이 | God |
 | 2 | 자기 | his |
-| 3 | 형상 | own image the image |
+| 3 | 형상 | own image the |
 | 4 | 곧 | — |
-| 5 | 하나님의 | — |
-| 6 | 형상대로 | — |
+| 5 | 하나님의 | God |
+| 6 | 형상대로 | image |
 | 7 | 사람을 | man |
 | 8 | 창조하시되 | created |
 | 9 | 남자와 | male |
 | 10 | 여자를 | female |
-| 11 | 창조하시고 | — |
+| 11 | 창조하시고 | created |
 
-연결 안 된 영어 낱말: So, in, in, of, God, created, he, him, and, created, he, them
+연결 안 된 영어 낱말: So, in, in, of, created, he, him, and, he, them
 
 ### 창세기 1:28
 
@@ -650,14 +650,14 @@
 | 14 | 고기와 | the fish |
 | 15 | 공중의 | the fowl |
 | 16 | 새와 | — |
-| 17 | 땅에 | — |
+| 17 | 땅에 | earth |
 | 18 | 움직이는 | moveth |
 | 19 | 모든 | every |
 | 20 | 생물을 | living |
 | 21 | 다스리라 | dominion |
 | 22 | 하시니라 | have |
 
-연결 안 된 영어 낱말: And, God, and, unto, them, Be, and, and, and, subdue, it, and, over, of, and, over, of, the, air, and, over, thing, that, upon, the, earth
+연결 안 된 영어 낱말: And, God, and, unto, them, Be, and, and, and, subdue, it, and, over, of, and, over, of, the, air, and, over, thing, that, upon, the
 
 ### 창세기 1:29
 
@@ -671,11 +671,11 @@
 | 3 | 내가 | Behold |
 | 4 | 온 | — |
 | 5 | 지면의 | — |
-| 6 | 씨 | seed seed |
+| 6 | 씨 | seed |
 | 7 | 맺는 | yielding |
 | 8 | 모든 | every |
 | 9 | 채소와 | herb |
-| 10 | 씨 | — |
+| 10 | 씨 | seed |
 | 11 | 가진 | it |
 | 12 | 열매 | the fruit yielding |
 | 13 | 맺는 | — |
@@ -705,7 +705,7 @@
 | 7 | 새와 | fowl |
 | 8 | 생명이 | life |
 | 9 | 있어 | there |
-| 10 | 땅에 | — |
+| 10 | 땅에 | earth |
 | 11 | 기는 | thing creepeth |
 | 12 | 모든 | — |
 | 13 | 것에게는 | thing |
@@ -719,7 +719,7 @@
 | 21 | 그대로 | so |
 | 22 | 되니라 | it was |
 
-연결 안 된 영어 낱말: And, to, of, to, every, of, the, air, and, to, every, that, upon, the, earth, wherein, is, have, every, for, and
+연결 안 된 영어 낱말: And, to, of, to, every, of, the, air, and, to, every, that, upon, the, wherein, is, have, every, for, and
 
 ### 창세기 1:31
 
@@ -795,13 +795,13 @@
 | 2 | 영혼을 | soul |
 | 3 | 소생시키시고 | — |
 | 4 | 자기 | his |
-| 5 | 이름을 | name |
+| 5 | 이름을 | name’s |
 | 6 | 위하여 | sake |
 | 7 | 의의 | righteousness |
 | 8 | 길로 | the paths |
 | 9 | 인도하시는도다 | leadeth |
 
-연결 안 된 영어 낱말: He, restoreth, he, me, in, of, for, s
+연결 안 된 영어 낱말: He, restoreth, he, me, in, of, for
 
 ### 시편 23:4
 
@@ -1633,7 +1633,7 @@
 | 4 | 곧 | — |
 | 5 | 빛에 | the Light |
 | 6 | 대하여 | — |
-| 7 | 증거하고 | — |
+| 7 | 증거하고 | witness |
 | 8 | 모든 | all |
 | 9 | 사람으로 | men |
 | 10 | 자기를 | him |
@@ -1641,7 +1641,7 @@
 | 12 | 믿게하려 | — |
 | 13 | 함이라 | might |
 
-연결 안 된 영어 낱말: The, same, for, to, bear, witness, of, that, believe
+연결 안 된 영어 낱말: The, same, for, to, bear, of, that, believe
 
 ### 요한복음 1:8
 
@@ -1655,13 +1655,13 @@
 | 3 | 빛이 | Light |
 | 4 | 아니요 | but |
 | 5 | 이 | was |
-| 6 | 빛에 | — |
+| 6 | 빛에 | Light |
 | 7 | 대하여 | — |
 | 8 | 증거하러 | witness |
 | 9 | 온 | to |
 | 10 | 자라 | that |
 
-연결 안 된 영어 낱말: not, was, sent, bear, of, that, Light
+연결 안 된 영어 낱말: not, was, sent, bear, of, that
 
 ### 요한복음 1:9
 
@@ -1973,7 +1973,7 @@
 | 16 | 영화롭게 | glorified |
 | 17 | 하셨느니라 | — |
 
-연결 안 된 영어 낱말: whom, he, did, he, and, whom, he, called, them, he, also, and, whom, he, them, he, also
+연결 안 된 영어 낱말: whom, he, did, he, and, whom, he, them, he, also, and, whom, he, them, he, also
 
 ### 로마서 8:31
 
@@ -2040,7 +2040,7 @@
 |---|---|---|
 | 1 | 누가 | Who |
 | 2 | 능히 | Who |
-| 3 | 하나님의 | God |
+| 3 | 하나님의 | God’s |
 | 4 | 택하신 | elect |
 | 5 | 자들을 | — |
 | 6 | 송사하리요 | the charge |
@@ -2049,7 +2049,7 @@
 | 9 | 이는 | It |
 | 10 | 하나님이시니 | — |
 
-연결 안 된 영어 낱말: shall, lay, any, thing, to, of, s, is, God, that
+연결 안 된 영어 낱말: shall, lay, any, thing, to, of, is, God, that
 
 ### 로마서 8:34
 
