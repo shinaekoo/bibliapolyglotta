@@ -12665,6 +12665,36 @@ FIX = [
     # 레위기 19:27 — '둥글게 깎지' 가 round 다. beard 는 수염 뿐이다
     dict(ref=(2, 19, 27), lang='ko', en='round', words=['둥글게', '깎지']),
     dict(ref=(2, 19, 27), lang='ko', en='beard', words=['수염']),
+    # 레위기 19:28 — 여호와니라가 upon 을 쥐고 있었다. the Lord 다
+    dict(ref=(2, 19, 28), lang='ko', en='upon', words=[]),
+    dict(ref=(2, 19, 28), lang='ko', en='the#2', words=['여호와니라']),
+    dict(ref=(2, 19, 28), lang='ko', en='Lord', words=['여호와니라']),
+    dict(ref=(2, 19, 28), lang='ko', en='marks', words=['무늬를']),
+    # 레위기 19:29 — 더럽혀와 음풍이가 서로 바뀌어 있었다
+    dict(ref=(2, 19, 29), lang='ko', en='prostitute', words=['더럽혀']),
+    dict(ref=(2, 19, 29), lang='ko', en='whoredom', words=['음풍이']),
+    dict(ref=(2, 19, 29), lang='ko', en='Do', words=['말라']),
+    dict(ref=(2, 19, 29), lang='ko', en='not', words=['말라']),
+    dict(ref=(2, 19, 29), lang='ko', en='full', words=['가득할까']),
+    dict(ref=(2, 19, 29), lang='ko', en='the#1', words=['전국에']),
+    dict(ref=(2, 19, 29), lang='ko', en='land#1', words=['전국에']),
+    # 레위기 19:26
+    dict(ref=(2, 19, 26), lang='ko', en='with', words=['피채']),
+    dict(ref=(2, 19, 26), lang='ko', en='the', words=['피채']),
+    dict(ref=(2, 19, 26), lang='ko', en='blood', words=['피채']),
+    dict(ref=(2, 19, 26), lang='ko', en='enchantment', words=['복술을']),
+    dict(ref=(2, 19, 26), lang='ko', en='observe', words=['술수를']),
+    dict(ref=(2, 19, 26), lang='ko', en='times', words=['술수를']),
+    # 레위기 19:28 — 말며와 말라가 서로 바뀌어 있었다 (베지 말며=not, 놓지 말라=nor)
+    dict(ref=(2, 19, 28), lang='ko', en='not', words=['말며']),
+    dict(ref=(2, 19, 28), lang='ko', en='nor', words=['말라']),
+    # 레위기 19:34 — 여호와니라가 shalt 에, the Lord 는 '같이' 에 붙어 있었다
+    dict(ref=(2, 19, 34), lang='ko', en='shalt', words=[]),
+    dict(ref=(2, 19, 34), lang='ko', en='the#3', words=['여호와니라']),
+    dict(ref=(2, 19, 34), lang='ko', en='Lord', words=['여호와니라']),
+    # 레위기 19:35 — 말고는 앞의 no 다
+    dict(ref=(2, 19, 35), lang='ko', en='or', words=[]),
+    dict(ref=(2, 19, 35), lang='ko', en='no', words=['말고']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
