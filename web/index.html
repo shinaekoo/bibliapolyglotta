@@ -169,6 +169,11 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .bc-yr{font-size:8px;fill:var(--muted);text-anchor:middle}
 .bc-nm{font-size:10px;font-weight:600;fill:var(--fg);dominant-baseline:middle}
 .bc-tr{fill:var(--rubric-soft)}
+.bc-tabs{display:flex;gap:6px;margin:10px 0 2px}
+.bc-md{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.bc-md.on{border-color:var(--rubric);color:var(--rubric);font-weight:600}
+.bc-md[disabled]{opacity:.4;cursor:default}
 .bc-tk{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
 .bc-gl{stroke:var(--rubric);stroke-width:1;stroke-dasharray:2 2;opacity:.55}
 .bc-bk{fill:var(--rubric)}
@@ -2221,7 +2226,7 @@ function bibleSpan(){if(BSPAN)return BSPAN;
   BC.forEach(x=>{[x.sg,x.cp].forEach(r=>{if(r){a=Math.min(a,astro(r[0]));b=Math.max(b,astro(r[1]));}});});
   return BSPAN=[a,b];}
 
-function bkChart(cx,pref){
+function bkChart(cx,pref,mode){
   const W=320,L=46,R=4,IW=W-L-R;
   const sp=bibleSpan();
   const pad=Math.max(2,Math.round((sp[1]-sp[0])*.02));
@@ -2304,11 +2309,24 @@ async function showBook(){
       const d=x.split("|")[0];
       if(PI&&PI.d[d])ps.add(PI.d[d]);else if(GI&&GI.d[d])gs.add(GI.d[d]);})));
     np=ps.size;ng=gs.size;}
+  // 같은 때의 다른 성경. 축과 **같은 기준**으로만 고른다 — 배경 연대 축에
+  // 기록 연대로 고른 책을 얹으면 그림이 거짓말을 한다.
+  if(bk&&cx&&cx.r){
+    const f=md==="cp"?"cp":"sg";
+    const sib=BC.filter(x=>x.i!==bi&&x[f]&&x[f][0]<=cx.r[1]&&x[f][1]>=cx.r[0])
+      .sort((x,z)=>x.i-z.i);
+    if(sib.length)body+=line(UL==="ko"?"같은 때 성경":"Same time",
+      sib.map(x=>x.ko).join(", "));}
   const stat=[ch?BKT.size(ch,vs):"",np||ng?BKT.who(np,ng):""].filter(Boolean).join(" · ");
   if(stat)body+=`<p class="bk-stat">${esc(stat)}</p>`;
 
-  const cx=bk?worldCtx(bi,"sg",pref):null;
-  if(cx&&cx.r&&cx.hit.length)body+=bkChart(cx,pref);
+  const md=(bk&&!bk.sg&&bk.cp)?"cp":(S.bkMode||"sg");
+  const cx=bk?worldCtx(bi,md,pref):null;
+  if(bk&&(bk.sg||bk.cp)){
+    const tb=(k,lb)=>`<button class="bc-md${md===k?" on":""}" type="button" data-md="${k}"`
+      +`${bk[k]?"":" disabled"}>${esc(lb)}</button>`;
+    body+=`<div class="bc-tabs">${tb("sg",BKT.sg)}${tb("cp",BKT.cp)}</div>`;}
+  if(cx&&cx.r&&cx.hit.length)body+=bkChart(cx,pref,md);
   if(cx&&cx.r&&cx.hit.length)
     body+=`<p class="bk-key">${esc(UL==="ko"
       ?"가로는 창세기부터 계시록까지입니다. 세계사 연대는 대부분 어림값이며, 띠를 길게 누르면 이름·연대·확실성이 보입니다."
@@ -2318,6 +2336,8 @@ async function showBook(){
     +body+`<div class="lxp-src">${esc(BKT.draft)}</div>`;
   box.hidden=false;sheetLock();posLx(null);
   $("lxx").onclick=closeLx;
+  box.querySelectorAll(".bc-md").forEach(b=>{b.onclick=()=>{
+    S.bkMode=b.dataset.md;save();showBook();};});
   return true;}
 async function showPlace(pid,w){const sh=await loadGP(pid).catch(()=>null);const e=sh&&sh[pid];if(!e)return false;
   const n=GI.n[pid]||[pid],v=w?+w.dataset.v||0:0,row=w?w.closest(".row"):null;const he=/[֐-׿]/.test(n[5]||"");
