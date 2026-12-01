@@ -5,7 +5,7 @@ Connect Bible 의 핵심 기능인 **영어(KJV) ↔ 한국어(개역한글) 낱
 
 - [passages.md](passages.md) — 잘 알려진 본문 110절 (창 1, 시 23, 사 53, 마 5:1-12, 요 1:1-18, 롬 8:28-39, 히 11:1-6, 고전 13)
 - [random.md](random.md) — 성경 전체에서 무작위로 뽑은 100절 (시드 고정, 편향 없는 표본)
-- 전체판 웹페이지: https://shinaekoo.github.io/bibliapolyglotta/full/ (한국어 낱말을 누르면 연결된 낱말이 표시된다)
+- 전체판 웹페이지: https://shinaekoo.github.io/bibliapolyglotta/full/ (gh-pages 브랜치의 full/ — 한국어 낱말을 누르면 연결된 낱말이 표시된다)
 
 다시 만들기: `python3 tools/export_eval.py`
 
