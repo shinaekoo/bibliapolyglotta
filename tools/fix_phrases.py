@@ -30,6 +30,20 @@ PHRASES = [
          # 렘 7:29 는 'Cut off thine hair' — 머리털을 **베어** 버리고 가 맞다.
          # 그 절의 '끊어버리셨음이니라' 는 뒤쪽 rejected 의 짝이다.
          skip={(23, 7, 29)}),
+
+    # 이동 동사. tools/analysis/phrase_mine.py 로 캔 것들이다 — 그 자리에
+    # 실제로 걸린 한국어 줄기가 한쪽으로 몰려 있고 빈 자리가 많은 것만 골랐다.
+    # cut off 와 달리 exclusive 는 켜지 않는다. 더하기만 하고 떼지 않는다.
+    # 몰림이 100% 가 아닌 것은 틀려서가 아니다 — went up 을 '오르니라' 로
+    # 옮긴 데는 줄기에 안 잡혀 그냥 지나간다.
+    dict(name='went/come up', lang='ko', stem='올라', gap=1,
+         first=('went', 'come', 'came', 'gone'), rest=('up',), skip=set()),
+    dict(name='went/come down', lang='ko', stem='내려', gap=1,
+         first=('went', 'come', 'came', 'gone'), rest=('down',), skip=set()),
+    dict(name='rose/stood up', lang='ko', stem='일어', gap=1,
+         first=('rose', 'rise', 'stood', 'stand'), rest=('up',), skip=set()),
+    dict(name='fell down', lang='ko', stem='엎드', gap=1,
+         first=('fell', 'fall'), rest=('down',), skip=set()),
 ]
 
 
