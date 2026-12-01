@@ -223,7 +223,7 @@ function auFill(lang,word,v){
 }
 ''')
 
-sub('<title>', '<title>[시험판] ', '제목')
+sub('<title>Connect Bible', '<title>[시험판] Connect Bible', '제목')   # 지도 SVG 에도 <title> 이 있어 앱 제목만 집어 바꾼다
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(h)
 print(f'  index.html: {n0:,} → {len(h):,} 바이트', file=sys.stderr)
 
