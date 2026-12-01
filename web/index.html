@@ -59,6 +59,11 @@ button,select,input{font:inherit;color:inherit}
 .brand{display:inline-block;width:124px;height:18px;flex:0 0 auto;background:var(--rubric);
   -webkit-mask:url(wordmark.png) no-repeat left center/contain;
   mask:url(wordmark.png) no-repeat left center/contain}
+/* 베타 딱지 — 정식판이 되면 BETA 를 false 로 */
+.beta{font:600 9.5px/1 var(--f-ui,system-ui);letter-spacing:.06em;color:var(--rubric);border:1px solid currentColor;
+  border-radius:3px;padding:2px 4px 1px;margin-left:-4px;opacity:.85;text-transform:uppercase}
+.beta[hidden]{display:none}
+.st-beta{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0 0 6px}
 @media (max-width:1240px){.brand{width:104px;height:15px}}
 @media (max-width:520px){.brand{width:88px;height:13px}}
 select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:0 6px;cursor:pointer}
@@ -742,7 +747,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 </style>
 
 <div class="bar" id="bar"><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
-  <span class="brand" role="img" aria-label="Connect Bible"></span>
+  <span class="brand" role="img" aria-label="Connect Bible"></span><span class="beta" id="betaTag">Beta</span>
   <span class="bref" id="bref" hidden></span>
   <div class="nav">
     <select id="book" aria-label="책"></select>
@@ -1440,7 +1445,7 @@ const RPT_T={
      done:n=>`신고를 담았습니다 · 모두 ${n}건`,
      setT:"오류 신고 모음",setSub:n=>n?`이 기기에 ${n}건이 쌓였습니다. 복사해서 보내 주시면 고칩니다.`
             :"담긴 신고가 없습니다. 본문에서 낱말을 누르면 오른쪽 아래에 신고 깃발이 떠오릅니다.",
-     copy:"모두 복사",copied:"신고를 모두 복사했습니다",gh:"깃허브로 보내기",
+     copy:"모두 복사",copied:"신고를 모두 복사했습니다",gh:"보내기",
      wipe:"비우기",wipeQ:"한 번 더 누르면 비웁니다",wiped:"신고를 비웠습니다"},
  en:{chip:"⚑ Report",h:"What is wrong?",ph:"One line (optional)",
      ok:"Add",cancel:"Close",
@@ -1448,7 +1453,7 @@ const RPT_T={
      done:n=>`Added · ${n} in all`,
      setT:"Error reports",setSub:n=>n?`${n} kept on this device. Copy and send them and they get fixed.`
             :"No reports yet. Tap a word in the text and a report flag appears at the bottom right.",
-     copy:"Copy all",copied:"All reports copied",gh:"Send on GitHub",
+     copy:"Copy all",copied:"All reports copied",gh:"Send",
      wipe:"Clear",wipeQ:"Tap again to clear",wiped:"Reports cleared"}};
 const RT=()=>RPT_T[UL]||RPT_T.en;
 // 같은 낱말이 절에 여러 번 나오면 #n 을 붙인다 — fix_links.py 와 같은 규칙
@@ -2949,18 +2954,26 @@ async function drawAlignPv(){
 // ---- 설정 안의 사용법 안내와 보내기 단추 ----
 // 안내문은 한국어·영어만 두고, 다른 메뉴 언어에서는 영어로 보여 준다.
 // 후원 주소가 정해지면 DONATE 한 줄만 채우면 단추가 살아난다.
-// 받는 곳이 아직 없어 신고·의견·후원 칸은 꺼 둔다.
-// 도메인이나 받는 프로그램이 생기면 아래 셋을 켜면 그대로 살아난다.
-//   SHOW_SEND   깃허브 오류 신고 · 의견 보내기 · 후원 단추
+// 베타 배포(2026-12): 신고·의견·후원·제작사 칸을 켠다.
+//   SHOW_SEND   오류·버그 신고 · 의견 보내기 · 후원하기 · 제작사 소개 단추
 //   SHOW_REPORT 낱말 신고 깃발과 설정의 '오류 신고 모음' (기기에만 쌓인다)
+//   REPORT_FORM 신고·의견을 받는 구글 폼 주소. 단추를 누르면 신고 내용을 클립보드에 복사한 뒤
+//               폼을 연다(폼에 붙여 넣기). 비어 있으면 깃허브 이슈로 보낸다.
 //   DONATE      후원 주소 (비어 있으면 '준비 중'이라고만 알린다)
-const SHOW_SEND=false, SHOW_REPORT=false;
+//   MAKER       제작사 이름과 소개 페이지
+//   BETA        머리줄의 Beta 딱지와 설정의 베타 안내
+const SHOW_SEND=true, SHOW_REPORT=true, BETA=true;
+const REPORT_FORM="";
 const DONATE="";
+const MAKER={name:"Branch & Fruits",url:"https://branchandfruits.com"};
+{const b=document.getElementById("betaTag");if(b)b.hidden=!BETA;}   // 딱지는 상수를 선언한 뒤에 켜고 끈다
 const REPO="https://github.com/shinaekoo/bibliapolyglotta";
 const HELPT={
  ko:{t:"사용법",
-  send:"보내기",bug:"오류 신고",idea:"의견 보내기",give:"후원",
-  giveOff:"후원 창구는 준비 중입니다.",
+  send:"신고·후원",bug:"오류·버그 신고",idea:"의견 보내기",give:"후원하기",maker:"제작사 소개",
+  giveOff:"후원 창구는 준비 중입니다. 관심 가져 주셔서 고맙습니다.",
+  formCopied:"신고 내용을 복사했습니다 — 열리는 폼에 붙여 넣어 주세요",
+  beta:"지금은 베타판입니다. 낱말 대응은 자동으로 만든 것이라 틀리거나 빠진 곳이 있습니다. 본문에서 낱말을 누르면 오른쪽 아래에 ⚑ 신고 깃발이 뜹니다 — 담아 두었다가 아래 '오류·버그 신고'로 보내 주시면 고치겠습니다.",
   bugT:"[오류] ",ideaT:"[의견] ",
   bugB:"어디서 (책·장·절):\n무엇이 잘못되었나:\n어떻게 되어야 하나:\n\n기기·앱 판: ",
   ideaB:"바라는 것:\n왜 필요한가:\n\n기기·앱 판: ",
@@ -2972,8 +2985,10 @@ const HELPT={
 <p><b>알아 둘 것</b> — 시편은 불가타가 칠십인역 번호를 따르므로 자동으로 맞추고, 라틴어·독일어가 표제를 절로 센 경우 표제 줄로 따로 뺍니다. 루터역은 요엘·말라기 등 몇몇 곳의 장·절 구분이 달라 줄이 어긋날 수 있습니다. 다니엘 3장에서 불가타에만 있는 24–90절(세 젊은이의 노래)은 ᴸ 표시를 붙여 따로 보여 줍니다.</p>
 <p><b>자판</b> — ← → 로 장을 넘기고, / 로 검색창에 들어가며, Esc 로 표시를 지웁니다.</p>`},
  en:{t:"How to use",
-  send:"Get in touch",bug:"Report an error",idea:"Send feedback",give:"Support",
-  giveOff:"A way to give is not set up yet.",
+  send:"Report & support",bug:"Report an error or bug",idea:"Send feedback",give:"Support this work",maker:"About the maker",
+  giveOff:"A way to give is not set up yet. Thank you for your interest.",
+  formCopied:"Report copied — please paste it into the form that opens",
+  beta:"This is a beta. The word matches are made automatically, so some are wrong or missing. Tap a word in the text and a ⚑ report flag appears at the bottom right — collect them and send them with 'Report an error or bug' below.",
   bugT:"[error] ",ideaT:"[feedback] ",
   bugB:"Where (book chapter:verse):\nWhat is wrong:\nWhat it should be:\n\nDevice and app version: ",
   ideaB:"What you would like:\nWhy it would help:\n\nDevice and app version: ",
@@ -2985,6 +3000,22 @@ const HELPT={
 <p><b>Worth knowing</b> — in the Psalms the Vulgate follows the Septuagint numbering, which is matched up automatically, and where Latin or German counts the heading as a verse it is set on a line of its own. Luther divides chapters and verses differently in a few places (Joel, Malachi), so lines there may not meet. In Daniel 3 the Vulgate's verses 24–90 (the Song of the Three Young Men) are marked ᴸ and shown separately.</p>
 <p><b>Keys</b> — ← → to change chapter, / to search, Esc to clear the marks.</p>`}};
 const HLP=()=>HELPT[UL]||HELPT.en;
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);}
+  catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);
+           a.select();try{document.execCommand("copy")}catch(_){}a.remove();}
+}
+// 신고·의견 보내기. 구글 폼이 정해져 있으면 내용(양식 + 모은 신고 + 판 번호)을 복사해 두고 폼을 연다.
+// 폼은 글을 미리 채워 열 수 없으므로(칸 번호가 폼마다 다르다) 붙여 넣게 한다.
+async function sendReport(kind){
+  const h=HLP();
+  if(!REPORT_FORM)return ghIssue(kind);
+  let t=(kind==="bug"?h.bugT+"\n"+h.bugB:h.ideaT+"\n"+h.ideaB)+BPVER+"\n"+navigator.userAgent;
+  if(kind==="bug"&&RPT.length)t+="\n\n"+rptText();
+  await copyText(t.slice(0,8000));
+  toast(h.formCopied);
+  setTimeout(()=>open(REPORT_FORM,"_blank","noopener"),600);
+}
 function ghIssue(kind){
   const h=HLP(),lab=kind==="bug"?"bug":"feedback";
   const t=kind==="bug"?h.bugT:h.ideaT, b=(kind==="bug"?h.bugB:h.ideaB)+"\n"+navigator.userAgent;
@@ -3008,7 +3039,7 @@ function drawSettings(){
     `<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
-    (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3><div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button></div></div>`:"")+
+    (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button><button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
     `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p></details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
@@ -3034,6 +3065,7 @@ function drawSettings(){
     toast(RT().copied);
   };
   $("stRpGh").onclick=()=>{
+    if(REPORT_FORM)return sendReport("bug");
     const body=(RPT.length?rptText():"")+"\n"+navigator.userAgent;
     open(`${REPO}/issues/new?labels=bug&title=${encodeURIComponent("[오류] 모은 신고 "+RPT.length+"건")}`
          +`&body=${encodeURIComponent(body.slice(0,6000))}`,"_blank","noopener");
@@ -3048,8 +3080,9 @@ function drawSettings(){
   };
   }
   if(SHOW_SEND){
-  $("stBug").onclick=()=>ghIssue("bug");
-  $("stIdea").onclick=()=>ghIssue("idea");
+  $("stBug").onclick=()=>sendReport("bug");
+  $("stIdea").onclick=()=>sendReport("idea");
+  $("stMaker").onclick=()=>open(MAKER.url,"_blank","noopener");
   $("stGive").onclick=()=>{if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
   }
 }

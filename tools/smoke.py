@@ -21,6 +21,10 @@ STEPS = [
     ("배경 연대 단추", "document.querySelector('.bc-md[data-md=\"sg\"]').click()"),
     ("팝업 닫기", "document.getElementById('lxx').click()"),
     ("낱말 누르기", "document.querySelector('.w').click()"),
+    # 베타 배포 때 켠 설정의 신고·후원·제작사 칸 — 탭을 열고 단추가 그려졌는지, 후원 단추가 터지지 않는지
+    ("설정 탭", "document.querySelector('#tabs button[data-tab=\"set\"]').click()"),
+    ("신고·후원 단추", "['stBug','stIdea','stGive','stMaker','stRpGh'].forEach(i=>{if(!document.getElementById(i))throw Error(i+' 없음')});"
+                    "window.open=()=>null;document.getElementById('stGive').click();document.getElementById('stMaker').click()"),
 ]
 
 PROBE = """
