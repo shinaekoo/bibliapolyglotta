@@ -12662,6 +12662,9 @@ FIX = [
     dict(ref=(53, 5, 18), lang='ko', en='labourer', words=['일꾼이']),
     # 약 5:4 — labourers 가 '삯이'(hire)에 붙어 있었다
     dict(ref=(58, 5, 4), lang='ko', en='labourers', words=['품꾼에게']),
+    # 레위기 19:27 — '둥글게 깎지' 가 round 다. beard 는 수염 뿐이다
+    dict(ref=(2, 19, 27), lang='ko', en='round', words=['둥글게', '깎지']),
+    dict(ref=(2, 19, 27), lang='ko', en='beard', words=['수염']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다
