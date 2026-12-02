@@ -1,0 +1,94 @@
+# -*- coding: utf-8 -*-
+"""사용법 안내에 쓸 주요 화면을 메뉴 언어·화면비별로 뽑는다.
+
+  python3 tools/shots.py [내보낼 폴더]
+
+메뉴 언어 ko·en·de·fr, 모바일(390×844)과 태블릿(820×1180) 두 비율,
+주요 화면 여섯 가지를 찍는다. 파일 이름은 <언어>_<비율>_<화면>.png 다.
+
+주의: 이 환경은 구글 글꼴을 받아 올 수 없어 대체 글꼴로 그려진다. 짜임새와
+차례를 보여 주기에는 쓸 만하지만, 글꼴까지 실제와 같아야 하는 안내서라면
+기기에서 직접 찍은 것을 써야 한다.
+"""
+import io, os, sys, json, shutil, subprocess, threading, http.server, socketserver
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.normpath(os.path.join(HERE, '..', 'web'))
+OUT = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else os.path.join(HERE, '..', '..', 'shots')
+LANGS = ['ko', 'en', 'de', 'fr']
+if '--lang' in sys.argv:            # 한 언어만 다시 뽑을 때
+    LANGS = sys.argv[sys.argv.index('--lang') + 1].split(',')
+SIZES = {'mobile': (390, 844), 'tablet': (820, 1180)}
+
+# 보여 줄 번역 — 원어·라틴·영어에 메뉴 언어를 더한다
+def show(l):
+    d = {'he': True, 'gr': True, 'la': True, 'en': True}
+    d[l] = True
+    return d
+
+W = 'const W=m=>new Promise(r=>setTimeout(r,m));'
+# 화면마다: (파일 이름, 열 자리(책·장), 할 일)
+SCENES = [
+ ('1-read',   (0, 1),  ''),
+ ('2-align',  (0, 1),  'const w=[...document.querySelectorAll(\'.w[data-l="en"]\')]'
+               '.find(e=>/light|licht|lumi|빛/i.test(e.textContent))||document.querySelector(".w");'
+               'w&&w.click();await W(700);'),
+ ('3-lexicon',(39,20), 'const d=[...document.querySelectorAll(".w.tm")].find(e=>e.dataset.o!=null);'
+               'if(d){d.click();await W(500);d.click();}await W(1200);'),
+# 검색 화면은 뺐다 — 성경 전체를 훑느라 이 환경에서는 끝나지 않는다.
+ # 기기에서 직접 찍는 편이 빠르다.
+ ('5-book',   (0, 1),  'document.getElementById("bkb").click();await W(1400);'),
+ ('6-settings',(0, 1), 'document.querySelector(\'[data-tab="set"]\').click();await W(1100);'),
+]
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+
+class Srv(socketserver.TCPServer):
+    allow_reuse_address = True
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    src = io.open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
+    os.chdir(WEB)
+    srv = Srv(('127.0.0.1', 0), Quiet)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+    made = []
+    try:
+        for lang in LANGS:
+            for sz, (w, h) in SIZES.items():
+                for name, (bk, ch), act in SCENES:
+                    st = {'b': bk, 'c': ch, 'fs': 17.3, 'align': True, 'sv': 2,
+                          'hlf': False, 'show': show(lang)}
+                    pre = ('<script>try{localStorage.setItem("tribiblia",%s);'
+                           'localStorage.setItem("bp_lang","%s");}catch(e){}</script>\n'
+                           % (json.dumps(json.dumps(st)), lang))
+                    probe = ('<script>(async()=>{%s await W(2300);try{%s}catch(e){}'
+                             'document.title="SHOT";})();</script>' % (W, act))
+                    tmp = os.path.join(WEB, '_shot.html')
+                    io.open(tmp, 'w', encoding='utf-8').write(
+                        pre + src.replace('</body>', probe + '</body>'))
+                    f = os.path.join(OUT, '%s_%s_%s.png' % (lang, sz, name))
+                    try:
+                      subprocess.run(
+                        ['google-chrome', '--headless', '--disable-gpu', '--no-sandbox',
+                         '--hide-scrollbars', '--window-size=%d,%d' % (w, h),
+                         '--virtual-time-budget=11000', '--screenshot=' + f,
+                         'http://127.0.0.1:%d/_shot.html?lang=%s' % (port, lang)],
+                        capture_output=True, timeout=150)
+                    except subprocess.TimeoutExpired:
+                      print('  (늦어서 건너뜀) %s' % os.path.basename(f))
+                    if os.path.exists(f):
+                        made.append(f); print('  ' + os.path.basename(f))
+    finally:
+        srv.shutdown()
+        p = os.path.join(WEB, '_shot.html')
+        if os.path.exists(p): os.remove(p)
+    print('\n%d장 뽑음 → %s' % (len(made), os.path.abspath(OUT)))
+
+
+main()
