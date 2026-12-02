@@ -1,7 +1,62 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>html,body{margin:0}body{font:14px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
-<div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
+<style>
+/* 로딩 화면. 로고 아래에서 책장이 넘어가며 원어·여러 언어·지도·인물이
+   스쳐 지나간다. 그림 파일을 더 받지 않도록 글자와 SVG 로만 그린다. */
+#launch{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:26px;background:#fbf7ee;
+  transition:opacity .35s ease}
+#launch img{width:min(62vw,300px);height:auto}
+#lv{position:relative;width:min(56vw,230px);aspect-ratio:230/124;perspective:760px}
+#lv .bk{position:absolute;inset:0;border-radius:3px;
+  background:linear-gradient(90deg,#efe7d6 0%,#f7f2e6 48%,#e4dac6 50%,#f7f2e6 52%,#efe7d6 100%);
+  box-shadow:0 6px 18px #1a160c1a}
+#lv .sp{position:absolute;left:50%;top:4%;bottom:4%;width:1px;background:#0000001f}
+#lv .ln{position:absolute;left:8%;top:26%;width:34%;height:48%;opacity:.3;
+  background:repeating-linear-gradient(#16355c 0 1px,transparent 1px 9px)}
+/* 넘어가는 장. 오른쪽 반쪽이 책등을 축으로 왼쪽으로 넘어간다. */
+#lv .pg{position:absolute;left:50%;top:0;width:50%;height:100%;
+  transform-origin:left center;backface-visibility:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:#fbf7ee;border-left:1px solid #0000000f;border-radius:0 3px 3px 0;
+  animation:lflip 3.6s linear infinite;opacity:0}
+/* 잠시 펼쳐져 글자가 읽히다가 넘어간다. 바로 넘기면 보이는 동안이
+   너무 짧아 책이 반쯤 비어 보인다. */
+@keyframes lflip{
+  0%   {transform:rotateY(0deg);   opacity:0}
+  1.5% {opacity:1}
+  9%   {transform:rotateY(-6deg);  opacity:1}
+  16%  {transform:rotateY(-168deg);opacity:1}
+  18%  {transform:rotateY(-170deg);opacity:0}
+  100% {transform:rotateY(-170deg);opacity:0}}
+#lv .pg:nth-child(4){animation-delay:0s}
+#lv .pg:nth-child(5){animation-delay:.6s}
+#lv .pg:nth-child(6){animation-delay:1.2s}
+#lv .pg:nth-child(7){animation-delay:1.8s}
+#lv .pg:nth-child(8){animation-delay:2.4s}
+#lv .pg:nth-child(9){animation-delay:3s}
+#lv .t{font-size:clamp(13px,4.6vw,20px);color:#16355c;opacity:.85;
+  font-family:Georgia,'Times New Roman',serif;white-space:nowrap}
+#lv svg{width:66%;height:66%;fill:none;stroke:#16355c;stroke-width:1.6;opacity:.75;
+  stroke-linecap:round;stroke-linejoin:round}
+/* 움직임을 줄여 달라고 한 기기에서는 넘기지 않고 한 장만 둔다 */
+@media (prefers-reduced-motion:reduce){
+  #lv .pg{animation:none;opacity:0}
+  #lv .pg:nth-child(4){opacity:1;transform:none}}
+</style>
+<div id="launch" hidden aria-hidden="true">
+  <img src="logo.png" alt="">
+  <div id="lv" aria-hidden="true">
+    <div class="bk"></div><div class="sp"></div><div class="ln"></div>
+    <div class="pg"><span class="t" lang="he">בְּרֵאשִׁית</span></div>
+    <div class="pg"><span class="t" lang="el">Ἐν ἀρχῇ</span></div>
+    <div class="pg"><span class="t" lang="la">In principio</span></div>
+    <div class="pg"><span class="t" lang="ko">태초에</span></div>
+    <div class="pg"><svg viewBox="0 0 48 34"><path d="M3 9l11-5 12 5 11-4 8 3v22l-8 4-11-4-12 4-11-4z"/><path d="M14 4v22M26 9v22"/><circle cx="30" cy="16" r="2.4" fill="#16355c" stroke="none"/></svg></div>
+    <div class="pg"><svg viewBox="0 0 34 34"><circle cx="17" cy="12" r="6"/><path d="M5 31c1.5-7 6.5-10 12-10s10.5 3 12 10"/></svg></div>
+  </div>
+</div>
 <script>
 // App launch screen (Android app only): full logo until the first chapter is drawn.
 (()=>{if(location.host!=="appassets.androidplatform.net")return;const el=document.getElementById("launch");el.hidden=false;const t0=Date.now();
