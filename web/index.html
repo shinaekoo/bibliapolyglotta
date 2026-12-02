@@ -659,7 +659,10 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 .hlpv .pvF{font-weight:400;background:var(--h1f);border-radius:3px;padding:.05em .2em;margin:0 -.2em}
 .cell{padding:10px 14px 12px;min-width:0;border-left:1px solid var(--line);font-size:var(--fs);line-height:1.7;overflow-wrap:anywhere}
 .cell.la{font-family:var(--f-la);font-size:calc(var(--fs) * var(--sc-la,1.08))}
-.cell.ko{font-family:var(--f-ko);word-break:keep-all;font-size:calc(var(--fs) * var(--sc-ko,1))}
+/* 한글은 잰 값 위에 1pt 를 더 준다. 자로 맞춘 크기가 조금 작게 읽혀서다.
+   단계를 바꿔도 늘 1pt 차이다 (1pt = 4/3 px). */
+.cell.ko{font-family:var(--f-ko);word-break:keep-all;
+  font-size:calc(var(--fs) * var(--sc-ko,1) + var(--pt-ko,1.33px))}
 .cell.en,.cell.de,.cell.fr,.cell.es,.cell.it,.cell.pt,.cell.tl,.cell.ceb,.cell.id,.cell.ig{font-family:var(--f-en);font-size:calc(var(--fs) * var(--sc-en,1))}
 .cell.ru{font-family:var(--f-en);font-size:calc(var(--fs) * var(--sc-ru,1))}
 .cell.zh{font-family:var(--f-zh);letter-spacing:.02em;font-size:calc(var(--fs) * var(--sc-zh,1))}
