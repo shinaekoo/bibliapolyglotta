@@ -39,6 +39,9 @@ SCENES = [
  # 기기에서 직접 찍는 편이 빠르다.
  ('5-book',   (0, 1),  'document.getElementById("bkb").click();await W(1400);'),
  ('6-settings',(0, 1), 'document.querySelector(\'[data-tab="set"]\').click();await W(1100);'),
+ # 지도 — 지명 낱말(.pl)을 두 번 눌러 팝업을 연다. 지도는 그 안에 그려진다.
+ ('7-map',    (0, 2),  'const w=document.querySelector(".w.pl");'
+               'if(w){w.click();await W(600);w.click();await W(2000);}'),
 ]
 
 
@@ -51,6 +54,9 @@ class Srv(socketserver.TCPServer):
 
 
 def main():
+    only = None
+    if '--scene' in sys.argv:          # 한 장면만 다시 뽑을 때
+        only = set(sys.argv[sys.argv.index('--scene') + 1].split(','))
     os.makedirs(OUT, exist_ok=True)
     src = io.open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
     os.chdir(WEB)
@@ -62,6 +68,7 @@ def main():
         for lang in LANGS:
             for sz, (w, h) in SIZES.items():
                 for name, (bk, ch), act in SCENES:
+                    if only and name not in only: continue
                     st = {'b': bk, 'c': ch, 'fs': 17.3, 'align': True, 'sv': 2,
                           'hlf': False, 'show': show(lang)}
                     pre = ('<script>try{localStorage.setItem("tribiblia",%s);'
