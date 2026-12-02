@@ -36,10 +36,18 @@ SCENES = [
  ('2-align',  (0, 1),  'const w=[...document.querySelectorAll(\'.w[data-l="en"]\')]'
                '.find(e=>/light|licht|lumi|빛/i.test(e.textContent))||document.querySelector(".w");'
                'w&&w.click();await W(700);'),
- ('3-lexicon',(39,20), 'const d=[...document.querySelectorAll(".w.tm")].find(e=>e.dataset.o!=null);'
-               'if(d){d.click();await W(500);d.click();}await W(1200);'),
-# 검색 화면은 뺐다 — 성경 전체를 훑느라 이 환경에서는 끝나지 않는다.
- # 기기에서 직접 찍는 편이 빠르다.
+ # 도감 — 세겔(레 27:4). 절이 짧아 팝업이 가려지지 않고, 저울추 사진이
+ # 글과 함께 한 화면에 들어온다. 데나리온은 절이 길어 잘 안 보였다.
+ # 도감 — 세겤(레 27:4). 절이 짧아 팝업이 가려지지 않고,
+ # 저울추 사진이 글과 함께 한 화면에 들어온다.
+ ('3-lexicon',(2, 27), 'const S=String.fromCharCode(49464,44180);'
+               'let d=null;'
+               'for(let i=0;i<8&&!d;i++){'
+               ' d=[...document.querySelectorAll(".w.tm")]'
+               '  .find(e=>e.dataset.l==="ko"&&e.textContent.indexOf(S)===0);'
+               ' if(!d)await W(250);}'
+               'if(d){d.click();await W(600);d.click();await W(1200);'
+               ' window.scrollTo(0,0);await W(600);}'),
  ('5-book',   (0, 1),  'document.getElementById("bkb").click();await W(1400);'),
  ('6-settings',(0, 1), 'document.querySelector(\'[data-tab="set"]\').click();await W(1100);'),
  # 지도 — 지명 낱말(.pl)을 두 번 눌러 팝업을 연다. 지도는 그 안에 그려진다.
@@ -114,7 +122,7 @@ def main():
                       subprocess.run(
                         ['google-chrome', '--headless', '--disable-gpu', '--no-sandbox',
                          '--hide-scrollbars', '--window-size=%d,%d' % (w, h),
-                         '--virtual-time-budget=11000', '--screenshot=' + f,
+                         '--virtual-time-budget=17000', '--screenshot=' + f,
                          'http://127.0.0.1:%d/_shot.html?lang=%s' % (port, lang)],
                         capture_output=True, timeout=150)
                     except subprocess.TimeoutExpired:
