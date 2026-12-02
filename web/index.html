@@ -1317,6 +1317,10 @@ $("table").addEventListener("click",e=>{
   if(was&&$("lxp").hidden){const en=entityOf(w);if(en){if(en.k==="pl")showPlace(en.id,w);else if(en.k==="ot")showThing(en.id,w);else showPerson(en.id,w);return;}}
   if(was&&w.dataset.l==="la"&&LXC&&$("lxp").hidden&&showLx(w))return;
   if(was&&w.dataset.l==="or"&&$("lxp").hidden&&showOr(w))return;
+  // 도감 낱말(물결 밑줄)도 한 번 더 누르면 열린다. 길게 누르기만 되던 때는
+  // 밑줄을 보고 톡 누른 사람이 아무 반응도 못 봤다.
+  if(was&&w.classList.contains("tm")&&w.dataset.o!=null&&$("lxp").hidden
+     &&showOr(w,+w.dataset.o))return;
   if(was&&w.dataset.l==="en"&&$("lxp").hidden&&showEn(w))return;
   clearHl();if(was)return;
   const L=w.dataset.l,v=+w.dataset.v||0,i=+w.dataset.i;
