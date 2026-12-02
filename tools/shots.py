@@ -33,13 +33,15 @@ W = 'const W=m=>new Promise(r=>setTimeout(r,m));'
 # 화면마다: (파일 이름, 열 자리(책·장), 할 일)
 SCENES = [
  ('1-read',   (0, 1),  ''),
- ('2-align',  (0, 1),  'const w=[...document.querySelectorAll(\'.w[data-l="en"]\')]'
-               '.find(e=>/light|licht|lumi|빛/i.test(e.textContent))||document.querySelector(".w");'
-               'w&&w.click();await W(700);'),
- # 도감 — 세겔(레 27:4). 절이 짧아 팝업이 가려지지 않고, 저울추 사진이
- # 글과 함께 한 화면에 들어온다. 데나리온은 절이 길어 잘 안 보였다.
- # 도감 — 세겤(레 27:4). 절이 짧아 팝업이 가려지지 않고,
- # 저울추 사진이 글과 함께 한 화면에 들어온다.
+ # 낱말 대응 — 창 1:1 의 God. 네 칸이 모두 짝을 가지는 낱말이라
+ # 누르면 אֱלֹהִים · Deus · 하나님이 가 함께 켜진다.
+ # 전에는 창 1:1 에 없는 light 를 찾게 해 아무것도 안 눌렸다.
+ ('2-align',  (0, 1),  'let w=null;'
+               'for(let i=0;i<10&&!w;i++){'
+               ' w=[...document.querySelectorAll(\'.w[data-l="en"]\')]'
+               '  .find(e=>e.textContent==="God");'
+               ' if(!w)await W(250);}'
+               'if(w)w.click();await W(1100);'),
  ('3-lexicon',(2, 27), 'const S=String.fromCharCode(49464,44180);'
                'let d=null;'
                'for(let i=0;i<8&&!d;i++){'
