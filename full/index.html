@@ -869,7 +869,7 @@ const save=()=>{try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e)
 // 신고를 바로 보내지 않고 이 기기에 쌓아 둔다. 설정에서 한꺼번에 복사·보내기.
 // 앱이 네트워크를 쓰지 않으므로, 보내는 일은 사용자의 브라우저가 한다.
 // BPVER 은 빌드할 때 .github/workflows/build.yml 이 갈아 넣는다.
-const BPVER=(()=>{const v="beta-f5da2815";return v.indexOf("__")===0?"dev":v;})();
+const BPVER=(()=>{const v="beta-234cc1ec";return v.indexOf("__")===0?"dev":v;})();
 const RKEY="bp_reports", RCAP=300;
 let RPT=[];try{RPT=JSON.parse(localStorage.getItem(RKEY)||"[]")||[];}catch(e){RPT=[];}
 if(!Array.isArray(RPT))RPT=[];
@@ -1073,7 +1073,33 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   sShort:"Ketik setidaknya dua huruf (satu aksara Tionghoa sudah cukup).",sLoading:n=>`Mencari di ${n}…`,sFail:"Teks tidak dapat dimuat. Periksa koneksi lalu cari lagi.",
   sMeta:(n,ot,nt)=>`${n} ayat${ot!=null?` · PL ${ot} · PB ${nt}`:""}`,sClose:"Tutup hasil",sNone:q=>`Tidak ada ayat yang memuat “${q}”. Coba ejaan lain atau ganti bahasa di sebelah kanan.`,
   sShown:(a,b)=>`Menampilkan ${a} dari ${b}`,sMore:"Tampilkan 200 lagi",sAll:n=>`Semua ${n} ayat`}};
+// ---- 다른 메뉴 언어에 빠져 있던 말 (2026-12 베타 점검: tools/i18n_check.py) ----
+// 장 묵상·자료 백업 기능을 더하면서 한국어·영어만 넣었던 것과, HTML 에 한국어로 박혀 있던 라벨.
+const I18N_ADD={
+ko:{cSky:"하늘",cTeal:"청록",cNavy:"남색",cGold:"골드",dlgWord:"낱말 풀이",dlgSearch:"검색 결과",bkInfo:"책 정보"},
+en:{cSky:"Sky blue",cTeal:"Teal",cNavy:"Navy",cGold:"Gold",dlgWord:"Word study",dlgSearch:"Search results",bkInfo:"About this book"},
+de:{chmHph:"Titel (z. B. 29.11. Gottesdienst)",chmPh:"Deine Notizen zu diesem Kapitel · Predigtnotizen",memoChap:"ganzes Kapitel",mKindC:"Kapitel",mGrpC:"Kapitelnotizen",chmOpen:"Notiz zu diesem Kapitel schreiben",chmShow:n=>n>1?`${n} Kapitelnotizen`:"Kapitelnotiz",mmData:"Als Daten kopieren",mmRest:"Aus Daten wiederherstellen",mmRestGo:"Wiederherstellen",mmRestPh:"Füge hier ein, was „Als Daten kopieren“ ergeben hat, und tippe auf Wiederherstellen. Es wird zu deinen Notizen und Markierungen hinzugefügt.",mmRestOk:n=>`${n} wiederhergestellt`,mmRestBad:"Das konnte nicht gelesen werden",
+  cSky:"Himmelblau",cTeal:"Türkis",cNavy:"Marineblau",cGold:"Gold",dlgWord:"Wortstudie",dlgSearch:"Suchergebnisse",bkInfo:"Über dieses Buch"},
+fr:{chmHph:"Titre (ex. : 29/11, culte du dimanche)",chmPh:"Vos notes sur ce chapitre · notes de prédication",memoChap:"chapitre entier",mKindC:"Chapitre",mGrpC:"Notes de chapitre",chmOpen:"Écrire une note sur ce chapitre",chmShow:n=>n>1?`${n} notes de chapitre`:"Note de chapitre",mmData:"Copier comme données",mmRest:"Restaurer depuis des données",mmRestGo:"Restaurer",mmRestPh:"Collez ici ce que « Copier comme données » a produit et touchez Restaurer. Cela s’ajoute à vos notes et surlignages.",mmRestOk:n=>`${n} restauré(s)`,mmRestBad:"Impossible de lire ce texte",
+  cSky:"Bleu ciel",cTeal:"Sarcelle",cNavy:"Bleu marine",cGold:"Or",dlgWord:"Étude du mot",dlgSearch:"Résultats de recherche",bkInfo:"À propos de ce livre"},
+zh:{chmHph:"标题（例如：11/29 主日礼拜）",chmPh:"对这一章的默想 · 讲道笔记",memoChap:"整章",mKindC:"章",mGrpC:"章默想",chmOpen:"为这一章写笔记",chmShow:n=>n>1?`这一章的 ${n} 条笔记`:"这一章的笔记",mmData:"复制为数据",mmRest:"从数据恢复",mmRestGo:"恢复",mmRestPh:"把“复制为数据”得到的内容粘贴到这里，然后点“恢复”。会加到现有的笔记和标记中。",mmRestOk:n=>`已恢复 ${n} 处`,mmRestBad:"无法读取这段内容",
+  cSky:"天蓝",cTeal:"青绿",cNavy:"藏青",cGold:"金色",dlgWord:"词语研究",dlgSearch:"搜索结果",bkInfo:"书卷简介"},
+ja:{chmHph:"タイトル（例：11/29 主日礼拝）",chmPh:"この章についての黙想・説教ノート",memoChap:"章全体",mKindC:"章",mGrpC:"章の黙想",chmOpen:"この章にメモを書く",chmShow:n=>n>1?`この章のメモ ${n} 件`:"この章のメモ",mmData:"データとしてコピー",mmRest:"データから復元",mmRestGo:"復元",mmRestPh:"「データとしてコピー」した内容をここに貼り付けて「復元」を押してください。今のメモとハイライトに追加されます。",mmRestOk:n=>`${n} 件を復元しました`,mmRestBad:"読み取れない内容です",
+  cSky:"空色",cTeal:"青緑",cNavy:"紺",cGold:"金",dlgWord:"語の研究",dlgSearch:"検索結果",bkInfo:"この書について"},
+es:{chmHph:"Título (p. ej., 29/11 culto dominical)",chmPh:"Tus notas sobre este capítulo · notas de sermón",memoChap:"capítulo entero",mKindC:"Capítulo",mGrpC:"Notas de capítulo",chmOpen:"Escribir una nota sobre este capítulo",chmShow:n=>n>1?`${n} notas del capítulo`:"Nota del capítulo",mmData:"Copiar como datos",mmRest:"Restaurar desde datos",mmRestGo:"Restaurar",mmRestPh:"Pega aquí lo que obtuviste con «Copiar como datos» y toca Restaurar. Se añade a tus notas y resaltados.",mmRestOk:n=>`${n} restaurado(s)`,mmRestBad:"No se pudo leer",
+  cSky:"Celeste",cTeal:"Verde azulado",cNavy:"Azul marino",cGold:"Dorado",dlgWord:"Estudio de la palabra",dlgSearch:"Resultados de búsqueda",bkInfo:"Sobre este libro"},
+pt:{chmHph:"Título (ex.: 29/11 culto de domingo)",chmPh:"Suas notas sobre este capítulo · anotações de sermão",memoChap:"capítulo inteiro",mKindC:"Capítulo",mGrpC:"Notas de capítulo",chmOpen:"Escrever uma nota sobre este capítulo",chmShow:n=>n>1?`${n} notas do capítulo`:"Nota do capítulo",mmData:"Copiar como dados",mmRest:"Restaurar a partir de dados",mmRestGo:"Restaurar",mmRestPh:"Cole aqui o que “Copiar como dados” gerou e toque em Restaurar. Será somado às suas notas e destaques.",mmRestOk:n=>`${n} restaurado(s)`,mmRestBad:"Não foi possível ler",
+  cSky:"Azul-celeste",cTeal:"Verde-azulado",cNavy:"Azul-marinho",cGold:"Dourado",dlgWord:"Estudo da palavra",dlgSearch:"Resultados da busca",bkInfo:"Sobre este livro"},
+it:{chmHph:"Titolo (es. 29/11 culto domenicale)",chmPh:"Le tue note su questo capitolo · appunti della predica",memoChap:"intero capitolo",mKindC:"Capitolo",mGrpC:"Note sui capitoli",chmOpen:"Scrivi una nota su questo capitolo",chmShow:n=>n>1?`${n} note del capitolo`:"Nota del capitolo",mmData:"Copia come dati",mmRest:"Ripristina dai dati",mmRestGo:"Ripristina",mmRestPh:"Incolla qui ciò che hai ottenuto con «Copia come dati» e tocca Ripristina. Verrà aggiunto alle tue note ed evidenziazioni.",mmRestOk:n=>`${n} ripristinati`,mmRestBad:"Impossibile leggerlo",
+  cSky:"Azzurro",cTeal:"Verde acqua",cNavy:"Blu navy",cGold:"Oro",dlgWord:"Studio della parola",dlgSearch:"Risultati della ricerca",bkInfo:"Informazioni sul libro"},
+id:{chmHph:"Judul (mis. 29/11 ibadah Minggu)",chmPh:"Catatanmu tentang pasal ini · catatan khotbah",memoChap:"seluruh pasal",mKindC:"Pasal",mGrpC:"Catatan pasal",chmOpen:"Tulis catatan untuk pasal ini",chmShow:n=>n>1?`${n} catatan pasal`:"Catatan pasal",mmData:"Salin sebagai data",mmRest:"Pulihkan dari data",mmRestGo:"Pulihkan",mmRestPh:"Tempel hasil “Salin sebagai data” di sini lalu ketuk Pulihkan. Akan ditambahkan ke catatan dan sorotanmu.",mmRestOk:n=>`${n} dipulihkan`,mmRestBad:"Tidak dapat dibaca",
+  cSky:"Biru langit",cTeal:"Hijau toska",cNavy:"Biru tua",cGold:"Emas",dlgWord:"Studi kata",dlgSearch:"Hasil pencarian",bkInfo:"Tentang kitab ini"}};
+for(const L in I18N_ADD)if(I18N[L])Object.assign(I18N[L],I18N_ADD[L]);
 const T=I18N[UL]||I18N.ko;
+// HTML 에 박아 둔 라벨을 메뉴 언어로 바꾼다
+{const sa=(q,v)=>{const e=document.querySelector(q);if(e&&v)e.setAttribute("aria-label",v);};
+ sa('#hlb .c1',T.cSky);sa('#hlb .c2',T.cTeal);sa('#hlb .c3',T.cNavy);sa('#hlb .c4',T.cGold);
+ sa('#lxp',T.dlgWord);sa('#sp',T.dlgSearch);sa('#bkb',T.bkInfo);}
 // the word-match highlight can be turned off in Settings: the links are made automatically and some readers
 // would rather not see them (the word study and the people and places sheets stay)
 const ALT=({ko:{pvSel:"누른 단어",pvHl:"대응 단어",pvHx:"하이라이트",lab:"대응 단어를 금색으로 표시",t:"단어 대응 표시",sub:"단어를 누르면 다른 언어에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 이 대응은 자동으로 만든 것이라 가끔 틀리니, 꺼 두면 누른 단어만 표시됩니다. 낱말 풀이와 인물·지명 정보는 그대로 열립니다.",hint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다"},en:{pvSel:"the word you tap",pvHl:"its matches",pvHx:"highlight",lab:"Light up matching words in gold",t:"Show word matches",sub:"Tapping a word lights up the words with the same meaning in the other languages in gold. These matches are made automatically and are sometimes wrong; turned off, only the word you tap is marked. Word studies and people and places still open.",hint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details · tap a person’s name (purple dots) again for who they are"},de:{pvSel:"angetipptes Wort",pvHl:"Entsprechungen",pvHx:"Markierung",lab:"Entsprechungen golden hervorheben",t:"Wortentsprechungen zeigen",sub:"Beim Antippen eines Wortes leuchten die bedeutungsgleichen Wörter der anderen Sprachen golden auf. Diese Entsprechungen entstehen automatisch und sind manchmal falsch; ausgeschaltet wird nur das angetippte Wort markiert. Wortstudien sowie Personen und Orte öffnen sich weiterhin.",hint:"Lateinisches, hebräisches oder griechisches Wort lange drücken oder doppelt tippen für Details · Namen von Personen (violett gepunktet) erneut antippen"},fr:{pvSel:"mot touché",pvHl:"ses correspondances",pvHx:"surlignage",lab:"Éclairer les correspondances en doré",t:"Afficher les correspondances",sub:"En touchant un mot, les mots de même sens dans les autres langues s’éclairent en doré. Ces correspondances sont établies automatiquement et se trompent parfois ; désactivées, seul le mot touché est marqué. L’étude de mot et les notices de personnes et de lieux restent accessibles.",hint:"Appui long ou double appui sur un mot latin, hébreu ou grec pour le détail · touchez de nouveau un nom de personne (pointillés violets)"},zh:{pvSel:"点的词",pvHl:"对应的词",pvHx:"高亮",lab:"用金色标出对应的词",t:"显示单词对应",sub:"点一个词时，其他语言里意思对应的词会以金色亮起。这些对应是自动生成的，有时会出错；关闭后只标出你点的那个词。词义详解和人物、地名资料照常打开。",hint:"长按或连点拉丁文、希伯来文或希腊文单词可查看详解 · 再点一次人名（紫色虚线）可看人物资料"},ja:{pvSel:"押した語",pvHl:"対応する語",pvHx:"ハイライト",lab:"対応する語を金色で示す",t:"語の対応を表示",sub:"単語を押すと、他の言語で意味が対応する語が金色に光ります。この対応は自動で作ったもので、ときどき誤ります。切っておくと、押した語だけが示されます。語の解説と人物・地名の情報はそのまま開きます。",hint:"ラテン語・ヘブライ語・ギリシア語の単語を長押しかダブルタップすると語の解説が出ます · 人名（紫の点線）をもう一度押すと人物の情報"},es:{pvSel:"palabra tocada",pvHl:"sus correspondencias",pvHx:"resaltado",lab:"Resaltar en dorado las correspondencias",t:"Mostrar correspondencias",sub:"Al tocar una palabra se iluminan en dorado las palabras con el mismo sentido en los demás idiomas. Estas correspondencias se hacen automáticamente y a veces fallan; desactivadas, solo se marca la palabra que tocas. El estudio de palabras y las fichas de personas y lugares siguen abriéndose.",hint:"Mantén pulsada o toca dos veces una palabra latina, hebrea o griega para ver su estudio · toca otra vez un nombre de persona (puntos morados) para saber quién es"},pt:{pvSel:"palavra tocada",pvHl:"as correspondentes",pvHx:"destaque",lab:"Destacar as correspondências em dourado",t:"Mostrar correspondências",sub:"Ao tocar numa palavra, as palavras com o mesmo sentido nos outros idiomas acendem em dourado. Estas correspondências são feitas automaticamente e às vezes erram; desligadas, só a palavra tocada fica marcada. O estudo de palavras e as fichas de pessoas e lugares continuam a abrir.",hint:"Mantenha pressionada ou toque duas vezes uma palavra latina, hebraica ou grega para ver o estudo · toque de novo num nome de pessoa (pontos roxos) para saber quem é"},it:{pvSel:"parola toccata",pvHl:"le corrispondenti",pvHx:"evidenziazione",lab:"Evidenziare in oro le corrispondenze",t:"Mostra le corrispondenze",sub:"Toccando una parola si illuminano in oro le parole di pari significato nelle altre lingue. Queste corrispondenze sono create automaticamente e a volte sbagliano; disattivate, viene segnata solo la parola toccata. Lo studio delle parole e le schede di persone e luoghi si aprono come sempre.",hint:"Tieni premuta o tocca due volte una parola latina, ebraica o greca per lo studio della parola · tocca di nuovo il nome di una persona (puntini viola) per sapere chi è"},id:{pvSel:"kata yang diketuk",pvHl:"padanannya",pvHx:"sorotan",lab:"Sorot padanan kata dengan warna emas",t:"Tampilkan padanan kata",sub:"Saat sebuah kata diketuk, kata yang sepadan maknanya dalam bahasa lain menyala keemasan. Padanan ini dibuat otomatis dan kadang keliru; bila dimatikan, hanya kata yang diketuk yang ditandai. Studi kata serta data tokoh dan tempat tetap terbuka.",hint:"Tekan lama atau ketuk dua kali kata Latin, Ibrani, atau Yunani untuk melihat studi katanya · ketuk lagi nama orang (titik ungu) untuk tahu siapa dia"}})[UL]||{"pvSel":"the word you tap","pvHl":"its matches","lab":"Light up matching words in gold","t": "Show word matches", "sub": "Tapping a word lights up the words with the same meaning in the other languages in gold. These matches are made automatically and are sometimes wrong; turned off, only the word you tap is marked. Word studies and people and places still open.", "hint": "Press and hold or double-tap a Latin, Hebrew or Greek word for details · tap a person’s name (purple dots) again for who they are"};
@@ -1320,7 +1346,11 @@ $("table").addEventListener("click",e=>{
 //                           언어   낱말번호:색
 // 밑줄만 그은 절은 e 가 비어 있어도 MEMO 에 남는다(불러올 때 지우지 않는다).
 const HLT={ko:{x:"지우기",m:"묵상",cp:"복사",cpd:"복사했습니다"},
-          en:{x:"Clear",m:"Note",cp:"Copy",cpd:"Copied"}};
+          en:{x:"Clear",m:"Note",cp:"Copy",cpd:"Copied"},
+          de:{x:"Entfernen",m:"Notiz",cp:"Kopieren",cpd:"Kopiert"},fr:{x:"Effacer",m:"Note",cp:"Copier",cpd:"Copié"},
+          zh:{x:"清除",m:"笔记",cp:"复制",cpd:"已复制"},ja:{x:"消す",m:"メモ",cp:"コピー",cpd:"コピーしました"},
+          es:{x:"Quitar",m:"Nota",cp:"Copiar",cpd:"Copiado"},pt:{x:"Remover",m:"Nota",cp:"Copiar",cpd:"Copiado"},
+          it:{x:"Rimuovi",m:"Nota",cp:"Copia",cpd:"Copiato"},id:{x:"Hapus",m:"Catatan",cp:"Salin",cpd:"Disalin"}};
 const HT=()=>HLT[UL]||HLT.en;
 let HLSEL=null;
 
@@ -1454,7 +1484,55 @@ const RPT_T={
      setT:"Error reports",setSub:n=>n?`${n} kept on this device. Copy and send them and they get fixed.`
             :"No reports yet. Tap a word in the text and a report flag appears at the bottom right.",
      copy:"Copy all",copied:"All reports copied",gh:"Send",
-     wipe:"Clear",wipeQ:"Tap again to clear",wiped:"Reports cleared"}};
+     wipe:"Clear",wipeQ:"Tap again to clear",wiped:"Reports cleared"},
+ de:{chip:"⚑ Melden",h:"Was ist falsch?",ph:"Eine Zeile (optional)",ok:"Hinzufügen",cancel:"Schließen",
+     kinds:["falsche Verknüpfung","fehlende Verknüpfung","Tippfehler im Text","Worterklärung","anderes"],
+     done:n=>`Hinzugefügt · insgesamt ${n}`,
+     setT:"Fehlermeldungen",setSub:n=>n?`${n} auf diesem Gerät gesammelt. Kopiere und sende sie, dann werden sie behoben.`
+            :"Noch keine Meldungen. Tippe im Text auf ein Wort, dann erscheint unten rechts eine Meldeflagge.",
+     copy:"Alle kopieren",copied:"Alle Meldungen kopiert",gh:"Senden",wipe:"Leeren",wipeQ:"Zum Leeren erneut tippen",wiped:"Meldungen geleert"},
+ fr:{chip:"⚑ Signaler",h:"Qu’est-ce qui ne va pas ?",ph:"Une ligne (facultatif)",ok:"Ajouter",cancel:"Fermer",
+     kinds:["lien erroné","lien manquant","coquille dans le texte","note de mot","autre"],
+     done:n=>`Ajouté · ${n} au total`,
+     setT:"Signalements",setSub:n=>n?`${n} gardé(s) sur cet appareil. Copiez-les et envoyez-les pour qu’ils soient corrigés.`
+            :"Aucun signalement. Touchez un mot du texte : un drapeau de signalement apparaît en bas à droite.",
+     copy:"Tout copier",copied:"Tous les signalements copiés",gh:"Envoyer",wipe:"Vider",wipeQ:"Touchez encore pour vider",wiped:"Signalements vidés"},
+ zh:{chip:"⚑ 报告",h:"哪里有错？",ph:"写一行（可不填）",ok:"加入",cancel:"关闭",
+     kinds:["对应错误","缺少对应","经文错字","词语解释","其他"],
+     done:n=>`已加入 · 共 ${n} 条`,
+     setT:"错误报告",setSub:n=>n?`这台设备上已存了 ${n} 条。复制后发送，我们会修正。`
+            :"还没有报告。点经文中的词语，右下角会出现报告旗。",
+     copy:"全部复制",copied:"已复制全部报告",gh:"发送",wipe:"清空",wipeQ:"再点一次清空",wiped:"已清空报告"},
+ ja:{chip:"⚑ 報告",h:"何が間違っていますか？",ph:"一行で（なくても構いません）",ok:"追加",cancel:"閉じる",
+     kinds:["対応の誤り","対応なし","本文の誤字","語の説明","その他"],
+     done:n=>`追加しました · 全 ${n} 件`,
+     setT:"誤りの報告",setSub:n=>n?`この端末に ${n} 件たまっています。コピーして送っていただければ直します。`
+            :"報告はまだありません。本文の語を押すと右下に報告の旗が出ます。",
+     copy:"すべてコピー",copied:"すべての報告をコピーしました",gh:"送る",wipe:"空にする",wipeQ:"もう一度押すと空にします",wiped:"報告を空にしました"},
+ es:{chip:"⚑ Informar",h:"¿Qué está mal?",ph:"Una línea (opcional)",ok:"Añadir",cancel:"Cerrar",
+     kinds:["enlace erróneo","falta enlace","errata en el texto","nota de palabra","otro"],
+     done:n=>`Añadido · ${n} en total`,
+     setT:"Informes de errores",setSub:n=>n?`${n} guardados en este dispositivo. Cópialos y envíalos para que se corrijan.`
+            :"Aún no hay informes. Toca una palabra del texto y aparecerá una bandera abajo a la derecha.",
+     copy:"Copiar todo",copied:"Todos los informes copiados",gh:"Enviar",wipe:"Vaciar",wipeQ:"Toca otra vez para vaciar",wiped:"Informes vaciados"},
+ pt:{chip:"⚑ Relatar",h:"O que está errado?",ph:"Uma linha (opcional)",ok:"Adicionar",cancel:"Fechar",
+     kinds:["ligação errada","ligação ausente","erro de digitação","nota de palavra","outro"],
+     done:n=>`Adicionado · ${n} no total`,
+     setT:"Relatos de erros",setSub:n=>n?`${n} guardados neste aparelho. Copie e envie para que sejam corrigidos.`
+            :"Ainda não há relatos. Toque numa palavra do texto e aparece uma bandeira no canto inferior direito.",
+     copy:"Copiar tudo",copied:"Todos os relatos copiados",gh:"Enviar",wipe:"Esvaziar",wipeQ:"Toque de novo para esvaziar",wiped:"Relatos esvaziados"},
+ it:{chip:"⚑ Segnala",h:"Che cosa non va?",ph:"Una riga (facoltativa)",ok:"Aggiungi",cancel:"Chiudi",
+     kinds:["collegamento errato","collegamento mancante","refuso nel testo","nota sulla parola","altro"],
+     done:n=>`Aggiunto · ${n} in tutto`,
+     setT:"Segnalazioni di errori",setSub:n=>n?`${n} conservate su questo dispositivo. Copiale e inviale perché vengano corrette.`
+            :"Nessuna segnalazione. Tocca una parola del testo e in basso a destra comparirà una bandierina.",
+     copy:"Copia tutto",copied:"Tutte le segnalazioni copiate",gh:"Invia",wipe:"Svuota",wipeQ:"Tocca di nuovo per svuotare",wiped:"Segnalazioni svuotate"},
+ id:{chip:"⚑ Laporkan",h:"Apa yang salah?",ph:"Satu baris (boleh kosong)",ok:"Tambah",cancel:"Tutup",
+     kinds:["padanan salah","padanan hilang","salah ketik","catatan kata","lainnya"],
+     done:n=>`Ditambahkan · ${n} seluruhnya`,
+     setT:"Laporan kesalahan",setSub:n=>n?`${n} tersimpan di perangkat ini. Salin lalu kirim agar diperbaiki.`
+            :"Belum ada laporan. Ketuk sebuah kata di teks, lalu bendera laporan muncul di kanan bawah.",
+     copy:"Salin semua",copied:"Semua laporan disalin",gh:"Kirim",wipe:"Kosongkan",wipeQ:"Ketuk lagi untuk mengosongkan",wiped:"Laporan dikosongkan"}};
 const RT=()=>RPT_T[UL]||RPT_T.en;
 // 같은 낱말이 절에 여러 번 나오면 #n 을 붙인다 — fix_links.py 와 같은 규칙
 function rpLabel(L,i,row){
@@ -1473,11 +1551,12 @@ function rpOpen(){
   $("rpH").textContent=h.h;
   const bk=bookName(S.b);
   $("rpRef").textContent=`${bk} ${S.c}:${SEL1.v}  ·  ${SEL1.L} “${SEL1.word}”`
-    +(SEL1.enw?`  ↔  en “${SEL1.enw}”`:"  ↔  (영어 쪽 없음)");
-  const k=$("rpK");k.innerHTML="";RPKIND=h.kinds[0];
-  h.kinds.forEach(name=>{const b=document.createElement("button");b.textContent=name;
-    b.setAttribute("aria-pressed",String(name===RPKIND));
-    b.onclick=()=>{RPKIND=name;[...k.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));};
+    +(SEL1.enw?`  ↔  en “${SEL1.enw}”`:"  ↔  en —");
+  // 갈래 단추는 메뉴 언어로 보이되, 기록에는 한국어 이름을 남긴다 — 신고가 언어마다 갈리지 않게
+  const k=$("rpK");k.innerHTML="";const KO=RPT_T.ko.kinds;RPKIND=KO[0];
+  h.kinds.forEach((name,ix)=>{const b=document.createElement("button");b.textContent=name;
+    b.setAttribute("aria-pressed",String(ix===0));
+    b.onclick=()=>{RPKIND=KO[ix]||name;[...k.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));};
     k.appendChild(b);});
   const nt=$("rpNote");nt.value="";nt.placeholder=h.ph;
   $("rpOk").textContent=h.ok;$("rpCancel").textContent=h.cancel;
@@ -1754,8 +1833,8 @@ function heGram(code){const lang=code[0]==="A"?GM.aram:"";const segs=code.slice(
   return {pos:(lang?lang+" ":"")+(pos||""),parts:out.length?[out.join(" ")]:[]};}
 const ORT=({ko:{hAtlas:"도감",hLemma:"사전형",hRen:"번역에서 옮긴 말 (본문 연결로 센 횟수)",more:"더 보기",hGloss:"뜻",hDef:"사전 풀이 (영어 · BDB / Abbott-Smith 바탕)",hGram:"문법",src:"원어 자료: STEPBible.org (Tyndale House) TAHOT·TAGNT·TBESH·TBESG, CC BY 4.0",tr:"음역"},
   en:{hAtlas:"Illustrated",hLemma:"Dictionary form",hRen:"How the translations render it (counted from the word links)",more:"Show more",hGloss:"Meaning",hDef:"Lexicon (based on BDB / Abbott-Smith)",hGram:"Grammar",src:"Original-language data: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteration"},
-  de:{hLemma:"Grundform",hRen:"Wiedergabe in den Übersetzungen (aus den Wortverknüpfungen gezählt)",more:"Mehr",hGloss:"Bedeutung",hDef:"Erklärung (Englisch)",hGram:"Grammatik",src:"Ursprachliche Daten: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"Umschrift"},
-  fr:{hLemma:"Forme de dictionnaire",hRen:"Rendu dans les traductions (compté d’après les liens entre mots)",more:"Plus",hGloss:"Sens",hDef:"Définition (anglais)",hGram:"Grammaire",src:"Données en langue originale : STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"translittération"},zh:{hLemma:"词典形式",hRen:"各译本的译法（按单词对应统计）",more:"显示更多",hGloss:"词义",hDef:"词典释义（英文，依据 BDB / Abbott-Smith）",hGram:"语法",src:"原文资料：STEPBible.org（Tyndale House）TAHOT、TAGNT、TBESH、TBESG — CC BY 4.0",tr:"转写"},ja:{hLemma:"辞書形",hRen:"各訳での訳語（単語の対応から数えた回数）",more:"もっと見る",hGloss:"語義",hDef:"辞書の解説（英語、BDB / Abbott-Smith による）",hGram:"文法",src:"原語資料：STEPBible.org（Tyndale House）TAHOT・TAGNT・TBESH・TBESG — CC BY 4.0",tr:"音写"},es:{hLemma:"Forma de diccionario",hRen:"Cómo lo traducen las versiones (contado a partir de las correspondencias)",more:"Ver más",hGloss:"Significado",hDef:"Léxico (en inglés, según BDB / Abbott-Smith)",hGram:"Gramática",src:"Datos del original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteración"},pt:{hLemma:"Forma de dicionário",hRen:"Como as traduções vertem (contado pelas correspondências)",more:"Ver mais",hGloss:"Significado",hDef:"Léxico (em inglês, segundo BDB / Abbott-Smith)",hGram:"Gramática",src:"Dados do original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteração"},it:{hLemma:"Forma del dizionario",hRen:"Come la rendono le traduzioni (contato dalle corrispondenze)",more:"Mostra altro",hGloss:"Significato",hDef:"Lessico (in inglese, da BDB / Abbott-Smith)",hGram:"Grammatica",src:"Dati dell’originale: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"traslitterazione"},id:{hLemma:"Bentuk kamus",hRen:"Terjemahannya dalam versi-versi (dihitung dari padanan kata)",more:"Lihat lagi",hGloss:"Arti",hDef:"Leksikon (bahasa Inggris, berdasarkan BDB / Abbott-Smith)",hGram:"Tata bahasa",src:"Data bahasa asli: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliterasi"}})[UL]||null;
+  de:{hAtlas:"Bildlexikon",hLemma:"Grundform",hRen:"Wiedergabe in den Übersetzungen (aus den Wortverknüpfungen gezählt)",more:"Mehr",hGloss:"Bedeutung",hDef:"Erklärung (Englisch)",hGram:"Grammatik",src:"Ursprachliche Daten: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"Umschrift"},
+  fr:{hAtlas:"Lexique illustré",hLemma:"Forme de dictionnaire",hRen:"Rendu dans les traductions (compté d’après les liens entre mots)",more:"Plus",hGloss:"Sens",hDef:"Définition (anglais)",hGram:"Grammaire",src:"Données en langue originale : STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"translittération"},zh:{hAtlas:"图鉴",hLemma:"词典形式",hRen:"各译本的译法（按单词对应统计）",more:"显示更多",hGloss:"词义",hDef:"词典释义（英文，依据 BDB / Abbott-Smith）",hGram:"语法",src:"原文资料：STEPBible.org（Tyndale House）TAHOT、TAGNT、TBESH、TBESG — CC BY 4.0",tr:"转写"},ja:{hAtlas:"図鑑",hLemma:"辞書形",hRen:"各訳での訳語（単語の対応から数えた回数）",more:"もっと見る",hGloss:"語義",hDef:"辞書の解説（英語、BDB / Abbott-Smith による）",hGram:"文法",src:"原語資料：STEPBible.org（Tyndale House）TAHOT・TAGNT・TBESH・TBESG — CC BY 4.0",tr:"音写"},es:{hAtlas:"Ilustrado",hLemma:"Forma de diccionario",hRen:"Cómo lo traducen las versiones (contado a partir de las correspondencias)",more:"Ver más",hGloss:"Significado",hDef:"Léxico (en inglés, según BDB / Abbott-Smith)",hGram:"Gramática",src:"Datos del original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteración"},pt:{hAtlas:"Ilustrado",hLemma:"Forma de dicionário",hRen:"Como as traduções vertem (contado pelas correspondências)",more:"Ver mais",hGloss:"Significado",hDef:"Léxico (em inglês, segundo BDB / Abbott-Smith)",hGram:"Gramática",src:"Dados do original: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliteração"},it:{hAtlas:"Illustrato",hLemma:"Forma del dizionario",hRen:"Come la rendono le traduzioni (contato dalle corrispondenze)",more:"Mostra altro",hGloss:"Significato",hDef:"Lessico (in inglese, da BDB / Abbott-Smith)",hGram:"Grammatica",src:"Dati dell’originale: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"traslitterazione"},id:{hAtlas:"Ensiklopedia bergambar",hLemma:"Bentuk kamus",hRen:"Terjemahannya dalam versi-versi (dihitung dari padanan kata)",more:"Lihat lagi",hGloss:"Arti",hDef:"Leksikon (bahasa Inggris, berdasarkan BDB / Abbott-Smith)",hGram:"Tata bahasa",src:"Data bahasa asli: STEPBible.org (Tyndale House) TAHOT, TAGNT, TBESH, TBESG — CC BY 4.0",tr:"transliterasi"}})[UL]||null;
 // oi: 원어 낱말의 자리. 번역 쪽의 '골라 둔 말'을 눌렀을 때는 그 낱말이
 // 이어진 원어 자리를 밖에서 넘겨준다 (w 는 눌린 번역 낱말이다).
 function showOr(w,oi){
@@ -1844,15 +1923,15 @@ const PNT=({ko:{who:"누구인가",male:"남성",female:"여성",par:"부모",si
    src:"인물 자료: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · 설명은 STEPBible이 AI 초안을 다듬은 것이며, 한국어 이름은 본문 연결로 찾은 것입니다."},
   en:{who:"Who is this",male:"Male",female:"Female",par:"Parents",sib:"Siblings",pt:"Spouse",off:"Children",tr:"Tribe · period",names:"Names in the Bible",refs:n=>`Mentioned in ${n} verse${n>1?"s":""}`,about:"STEPBible summary",more:"Show more",
    src:"People data: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descriptions edited by STEPBible from AI drafts."},
-  de:{male:"männlich",female:"weiblich",par:"Eltern",sib:"Geschwister",pt:"Ehepartner",off:"Kinder",tr:"Stamm · Zeit",names:"Namen in der Bibel",refs:n=>`Erwähnt in ${n} Versen`,about:"Beschreibung (Englisch)",more:"Mehr",
+  de:{who:"Wer ist das",male:"männlich",female:"weiblich",par:"Eltern",sib:"Geschwister",pt:"Ehepartner",off:"Kinder",tr:"Stamm · Zeit",names:"Namen in der Bibel",refs:n=>`Erwähnt in ${n} Versen`,about:"Beschreibung (Englisch)",more:"Mehr",
    src:"Personendaten: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · Beschreibungen von STEPBible aus KI-Entwürfen bearbeitet."},
-  fr:{male:"homme",female:"femme",par:"Parents",sib:"Frères et sœurs",pt:"Conjoint",off:"Enfants",tr:"Tribu · époque",names:"Noms dans la Bible",refs:n=>`Mentionné dans ${n} versets`,about:"Description (anglais)",more:"Plus",
-   src:"Données sur les personnes : STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descriptions rédigées par STEPBible à partir de brouillons d’IA."},zh:{male:"男",female:"女",par:"父母",sib:"兄弟姐妹",pt:"配偶",off:"子女",tr:"支派 · 时代",names:"圣经中的名字",refs:n=>`出现在 ${n} 节经文中`,about:"STEPBible 简介（英文）",more:"显示更多",
-   src:"人物资料：STEPBible.org TIPNR（Tyndale House），CC BY 4.0 · 简介由 STEPBible 根据 AI 草稿编辑。"},ja:{male:"男性",female:"女性",par:"親",sib:"兄弟姉妹",pt:"配偶者",off:"子",tr:"部族 · 時代",names:"聖書の中の名前",refs:n=>`${n}節に出てきます`,about:"STEPBible の説明（英語）",more:"もっと見る",
-   src:"人物資料：STEPBible.org TIPNR（Tyndale House）、CC BY 4.0 · 説明は STEPBible が AI の下書きをもとに編集。"},es:{male:"hombre",female:"mujer",par:"Padres",sib:"Hermanos",pt:"Cónyuge",off:"Hijos",tr:"Tribu · época",names:"Nombres en la Biblia",refs:n=>`${n} versículos`,about:"Resumen de STEPBible (en inglés)",more:"Ver más",
-   src:"Datos de personas: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descripciones editadas por STEPBible a partir de borradores de IA."},pt:{male:"homem",female:"mulher",par:"Pais",sib:"Irmãos",pt:"Cônjuge",off:"Filhos",tr:"Tribo · época",names:"Nomes na Bíblia",refs:n=>`${n} versículos`,about:"Resumo do STEPBible (em inglês)",more:"Ver mais",
-   src:"Dados de pessoas: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descrições editadas pelo STEPBible a partir de rascunhos de IA."},it:{male:"uomo",female:"donna",par:"Genitori",sib:"Fratelli e sorelle",pt:"Coniuge",off:"Figli",tr:"Tribù · epoca",names:"Nomi nella Bibbia",refs:n=>`${n} versetti`,about:"Sintesi di STEPBible (in inglese)",more:"Mostra altro",
-   src:"Dati sulle persone: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descrizioni redatte da STEPBible a partire da bozze di IA."},id:{male:"laki-laki",female:"perempuan",par:"Orang tua",sib:"Saudara",pt:"Pasangan",off:"Anak",tr:"Suku · zaman",names:"Nama dalam Alkitab",refs:n=>`${n} ayat`,about:"Ringkasan STEPBible (bahasa Inggris)",more:"Lihat lagi",
+  fr:{who:"Qui est-ce",male:"homme",female:"femme",par:"Parents",sib:"Frères et sœurs",pt:"Conjoint",off:"Enfants",tr:"Tribu · époque",names:"Noms dans la Bible",refs:n=>`Mentionné dans ${n} versets`,about:"Description (anglais)",more:"Plus",
+   src:"Données sur les personnes : STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descriptions rédigées par STEPBible à partir de brouillons d’IA."},zh:{who:"人物简介",male:"男",female:"女",par:"父母",sib:"兄弟姐妹",pt:"配偶",off:"子女",tr:"支派 · 时代",names:"圣经中的名字",refs:n=>`出现在 ${n} 节经文中`,about:"STEPBible 简介（英文）",more:"显示更多",
+   src:"人物资料：STEPBible.org TIPNR（Tyndale House），CC BY 4.0 · 简介由 STEPBible 根据 AI 草稿编辑。"},ja:{who:"どんな人物か",male:"男性",female:"女性",par:"親",sib:"兄弟姉妹",pt:"配偶者",off:"子",tr:"部族 · 時代",names:"聖書の中の名前",refs:n=>`${n}節に出てきます`,about:"STEPBible の説明（英語）",more:"もっと見る",
+   src:"人物資料：STEPBible.org TIPNR（Tyndale House）、CC BY 4.0 · 説明は STEPBible が AI の下書きをもとに編集。"},es:{who:"Quién es",male:"hombre",female:"mujer",par:"Padres",sib:"Hermanos",pt:"Cónyuge",off:"Hijos",tr:"Tribu · época",names:"Nombres en la Biblia",refs:n=>`${n} versículos`,about:"Resumen de STEPBible (en inglés)",more:"Ver más",
+   src:"Datos de personas: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descripciones editadas por STEPBible a partir de borradores de IA."},pt:{who:"Quem é",male:"homem",female:"mulher",par:"Pais",sib:"Irmãos",pt:"Cônjuge",off:"Filhos",tr:"Tribo · época",names:"Nomes na Bíblia",refs:n=>`${n} versículos`,about:"Resumo do STEPBible (em inglês)",more:"Ver mais",
+   src:"Dados de pessoas: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descrições editadas pelo STEPBible a partir de rascunhos de IA."},it:{who:"Chi è",male:"uomo",female:"donna",par:"Genitori",sib:"Fratelli e sorelle",pt:"Coniuge",off:"Figli",tr:"Tribù · epoca",names:"Nomi nella Bibbia",refs:n=>`${n} versetti`,about:"Sintesi di STEPBible (in inglese)",more:"Mostra altro",
+   src:"Dati sulle persone: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · descrizioni redatte da STEPBible a partire da bozze di IA."},id:{who:"Siapa dia",male:"laki-laki",female:"perempuan",par:"Orang tua",sib:"Saudara",pt:"Pasangan",off:"Anak",tr:"Suku · zaman",names:"Nama dalam Alkitab",refs:n=>`${n} ayat`,about:"Ringkasan STEPBible (bahasa Inggris)",more:"Lihat lagi",
    src:"Data tokoh: STEPBible.org TIPNR (Tyndale House), CC BY 4.0 · deskripsi disunting oleh STEPBible dari draf AI."}})[UL];
 // notable ancestors and descendants: follow the parent/child links (both directions of TIPNR's lists) and keep
 // (and "ln", Matthew 1's line where TIPNR has none), keeping people mentioned in at least KIN_MIN verses; men only, along the father's line (women are neither shown nor passed through), from the grandparents' and grandchildren's generation on
@@ -1893,7 +1972,8 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
   const axp=atlasPn(pnName(pid)||"");
   // 덧씌운 안내 — 복음서의 '헤롯'이 저마다 다른 사람임을 밝힌다
   const pxn=pxNote(pid);
-  const pxh=pxn?`<div class="lxp-sec px-note"><h4>${esc(PNT.who||"누구인가")}</h4><p>${esc(pxn)}</p></div>`:"";
+  // 덧붙인 인물 설명(px.json)은 한국어로만 적혀 있어 한국어 메뉴에서만 보인다
+  const pxh=pxn&&UL==="ko"?`<div class="lxp-sec px-note"><h4>${esc(PNT.who||"누구인가")}</h4><p>${esc(pxn)}</p></div>`:"";
   box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(pnName(pid))}${UL!=="en"&&pnName(pid)!==n[0]?`<small>${esc(n[0])}</small>`:""}</div>`+
     `<div class="pn-orig" style="font-family:${he?"var(--f-he)":"var(--f-gr)"}">${esc(n[5]||"")}</div><span class="plp-type pn-type">${e.t==="Female"?P.female:P.male}</span></div><button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`+
     `<div class="lxp-ko lxp-mean" style="margin-top:8px">${esc(e.b||e.ds||"")}</div>${e.b&&e.ds?`<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(e.ds)}</div>`:""}<div class="dict-mean"></div>`+
@@ -2015,14 +2095,73 @@ const BKT=({ko:{au:"전통적 저자",sg:"배경 연대",cp:"기록 연대",worl
    reg:{korea:"한반도",china:"중국",japan:"일본",south_asia:"남아시아",europe:"유럽",
      middle_east:"중동·서아시아",north_africa:"북아프리카·이집트",west_africa:"서아프리카",
      southeast_asia:"동남아시아",americas:"아메리카"},
-   cert:{established:"",approximate:"어림",traditional:"전승",disputed:"견해 갈림"}}})[UL]
+   cert:{established:"",approximate:"어림",traditional:"전승",disputed:"견해 갈림"},sib:"같은 때 성경",bible:"성경"},
+ de:{au:"Traditioneller Verfasser",sg:"Handlungszeit",cp:"Abfassungszeit",world:"Die Welt damals",
+   draft:"Die Datierungen sind ein Arbeitsentwurf und je nach Sicht verschieden.",none:"Diesem Buch ist kein Datum zugeordnet",
+   size:(c,v)=>`${c} Kap. · ${v} V.`,who:(n,m)=>`${n} Personen · ${m} Orte`,
+   reg:{korea:"Korea",china:"China",japan:"Japan",south_asia:"Südasien",europe:"Europa",middle_east:"Naher Osten",north_africa:"Nordafrika",west_africa:"Westafrika",southeast_asia:"Südostasien",americas:"Amerika"},
+   cert:{established:"",approximate:"ca.",traditional:"überliefert",disputed:"umstritten"},sib:"Bücher derselben Zeit",bible:"Bibel"},
+ fr:{au:"Auteur traditionnel",sg:"Époque du récit",cp:"Rédaction",world:"Le monde à cette époque",
+   draft:"Les dates sont une ébauche de travail et varient selon les avis.",none:"Aucune date n’est attribuée à ce livre",
+   size:(c,v)=>`${c} ch. · ${v} v.`,who:(n,m)=>`${n} personnes · ${m} lieux`,
+   reg:{korea:"Corée",china:"Chine",japan:"Japon",south_asia:"Asie du Sud",europe:"Europe",middle_east:"Moyen-Orient",north_africa:"Afrique du Nord",west_africa:"Afrique de l’Ouest",southeast_asia:"Asie du Sud-Est",americas:"Amériques"},
+   cert:{established:"",approximate:"env.",traditional:"traditionnel",disputed:"débattu"},sib:"Livres de la même époque",bible:"Bible"},
+ zh:{au:"传统作者",sg:"背景年代",cp:"成书年代",world:"同时代的世界",
+   draft:"年代为编辑用的估计草稿，因观点而异。",none:"这卷书没有定出年代",
+   size:(c,v)=>`${c} 章 ${v} 节`,who:(n,m)=>`人物 ${n} 位 · 地名 ${m} 处`,
+   reg:{korea:"朝鲜半岛",china:"中国",japan:"日本",south_asia:"南亚",europe:"欧洲",middle_east:"中东",north_africa:"埃及",west_africa:"西非",southeast_asia:"东南亚",americas:"美洲"},
+   cert:{established:"",approximate:"约",traditional:"传统",disputed:"有争议"},sib:"同时代的书卷",bible:"圣经"},
+ ja:{au:"伝統的な著者",sg:"背景の年代",cp:"執筆の年代",world:"同じ時代の世界",
+   draft:"年代は編集用の推定草案で、見解によって異なります。",none:"この書には年代が定められていません",
+   size:(c,v)=>`${c}章 ${v}節`,who:(n,m)=>`人物 ${n}人 · 地名 ${m}か所`,
+   reg:{korea:"朝鮮半島",china:"中国",japan:"日本",south_asia:"南アジア",europe:"ヨーロッパ",middle_east:"中東",north_africa:"エジプト",west_africa:"西アフリカ",southeast_asia:"東南アジア",americas:"アメリカ"},
+   cert:{established:"",approximate:"およそ",traditional:"伝承",disputed:"諸説あり"},sib:"同じ時代の書",bible:"聖書"},
+ es:{au:"Autor tradicional",sg:"Época del relato",cp:"Redacción",world:"El mundo de entonces",
+   draft:"Las fechas son un borrador de trabajo y varían según la opinión.",none:"Este libro no tiene fecha asignada",
+   size:(c,v)=>`${c} cap. · ${v} vers.`,who:(n,m)=>`${n} personas · ${m} lugares`,
+   reg:{korea:"Corea",china:"China",japan:"Japón",south_asia:"Asia del Sur",europe:"Europa",middle_east:"Oriente Medio",north_africa:"Norte de África",west_africa:"África Occidental",southeast_asia:"Sudeste Asiático",americas:"América"},
+   cert:{established:"",approximate:"aprox.",traditional:"tradicional",disputed:"discutido"},sib:"Libros de la misma época",bible:"Biblia"},
+ pt:{au:"Autor tradicional",sg:"Época do relato",cp:"Redação",world:"O mundo da época",
+   draft:"As datas são um rascunho de trabalho e variam conforme a opinião.",none:"Este livro não tem data atribuída",
+   size:(c,v)=>`${c} cap. · ${v} vers.`,who:(n,m)=>`${n} pessoas · ${m} lugares`,
+   reg:{korea:"Coreia",china:"China",japan:"Japão",south_asia:"Sul da Ásia",europe:"Europa",middle_east:"Oriente Médio",north_africa:"Norte da África",west_africa:"África Ocidental",southeast_asia:"Sudeste Asiático",americas:"Américas"},
+   cert:{established:"",approximate:"aprox.",traditional:"tradicional",disputed:"discutido"},sib:"Livros da mesma época",bible:"Bíblia"},
+ it:{au:"Autore tradizionale",sg:"Epoca del racconto",cp:"Redazione",world:"Il mondo di allora",
+   draft:"Le date sono una bozza di lavoro e variano secondo le opinioni.",none:"A questo libro non è assegnata una data",
+   size:(c,v)=>`${c} cap. · ${v} vv.`,who:(n,m)=>`${n} persone · ${m} luoghi`,
+   reg:{korea:"Corea",china:"Cina",japan:"Giappone",south_asia:"Asia meridionale",europe:"Europa",middle_east:"Medio Oriente",north_africa:"Nord Africa",west_africa:"Africa occidentale",southeast_asia:"Sud-est asiatico",americas:"Americhe"},
+   cert:{established:"",approximate:"ca.",traditional:"tradizionale",disputed:"discusso"},sib:"Libri della stessa epoca",bible:"Bibbia"},
+ id:{au:"Penulis menurut tradisi",sg:"Latar waktu",cp:"Waktu penulisan",world:"Dunia pada masa itu",
+   draft:"Tanggal ini draf kerja dan berbeda menurut pandangan.",none:"Kitab ini belum diberi tanggal",
+   size:(c,v)=>`${c} pasal · ${v} ayat`,who:(n,m)=>`${n} tokoh · ${m} tempat`,
+   reg:{korea:"Korea",china:"Tiongkok",japan:"Jepang",south_asia:"Asia Selatan",europe:"Eropa",middle_east:"Timur Tengah",north_africa:"Afrika Utara",west_africa:"Afrika Barat",southeast_asia:"Asia Tenggara",americas:"Amerika"},
+   cert:{established:"",approximate:"kira-kira",traditional:"menurut tradisi",disputed:"diperdebatkan"},sib:"Kitab sezaman",bible:"Alkitab"}})[UL]
  ||({au:"Traditional author",sg:"Setting",cp:"Written",world:"The world then",
    draft:"Dates are a working draft and vary by view.",none:"No date is assigned to this book",
    size:(c,v)=>`${c} ch · ${v} v`,who:(n,m)=>`${n} people · ${m} places`,
    reg:{korea:"Korea",china:"China",japan:"Japan",south_asia:"South Asia",europe:"Europe",
      middle_east:"Middle East",north_africa:"North Africa",west_africa:"West Africa",
      southeast_asia:"Southeast Asia",americas:"Americas"},
-   cert:{established:"",approximate:"approx.",traditional:"traditional",disputed:"disputed"}});
+   cert:{established:"",approximate:"approx.",traditional:"traditional",disputed:"disputed"},sib:"Books of the same time",bible:"Bible"});
+// 전통적 저자 — bc.json 에는 한국어로만 있어서, 다른 메뉴 언어에서는 영어 이름으로 보인다
+const AUEN={"나훔":"Nahum","누가":"Luke","느헤미야 및 편집자":"Nehemiah and editors","다니엘 전통":"Daniel tradition",
+  "다윗 외":"David and others","마가":"Mark","마태":"Matthew","말라기":"Malachi","모세":"Moses","미가":"Micah","미상":"Unknown",
+  "바울":"Paul","바울 전통":"Pauline tradition","밧모섬의 요한":"John of Patmos","베드로 전통":"Petrine tradition",
+  "솔로몬 외":"Solomon and others","솔로몬 전통":"Solomonic tradition","스가랴":"Zechariah","스바냐":"Zephaniah","아모스":"Amos",
+  "야고보 전통":"Tradition of James","에스겔":"Ezekiel","에스라 전통":"Ezra tradition","여호수아 전통":"Joshua tradition",
+  "예레미야 전통":"Jeremiah tradition","예레미야·바룩":"Jeremiah · Baruch","오바댜":"Obadiah","요엘":"Joel","요한 전통":"Johannine tradition",
+  "유다":"Jude","이사야":"Isaiah","장로 요한":"John the Elder","하박국":"Habakkuk","학개":"Haggai","호세아":"Hosea"};
+const BKEY={ko:"가로는 창세기부터 계시록까지입니다. 세계사 연대는 대부분 어림값이며, 띠를 길게 누르면 이름·연대·확실성이 보입니다.",
+  en:"The axis spans Genesis to Revelation. Most world dates are approximate; press and hold a bar for its name, dates and certainty.",
+  de:"Die Achse reicht von Genesis bis Offenbarung. Die meisten weltgeschichtlichen Daten sind ungefähr; halte einen Balken gedrückt für Name, Daten und Sicherheit.",
+  fr:"L’axe va de la Genèse à l’Apocalypse. La plupart des dates mondiales sont approximatives ; maintenez une barre pour voir son nom, ses dates et leur certitude.",
+  zh:"横轴从创世记到启示录。世界史年代大多为约数；长按色条可看名称、年代和可靠程度。",
+  ja:"横軸は創世記から黙示録までです。世界史の年代はほとんどが概数で、帯を長押しすると名前・年代・確かさが表示されます。",
+  es:"El eje va de Génesis a Apocalipsis. La mayoría de las fechas mundiales son aproximadas; mantén pulsada una barra para ver su nombre, fechas y certeza.",
+  pt:"O eixo vai de Gênesis a Apocalipse. A maioria das datas mundiais é aproximada; mantenha uma barra pressionada para ver o nome, as datas e a certeza.",
+  it:"L’asse va dalla Genesi all’Apocalisse. Quasi tutte le date mondiali sono approssimative; tieni premuta una barra per nome, date e grado di certezza.",
+  id:"Sumbu membentang dari Kejadian sampai Wahyu. Sebagian besar tanggal sejarah dunia perkiraan; tekan lama sebuah batang untuk melihat nama, tanggal, dan kepastiannya."};
+const auName=a=>UL==="ko"?a:(AUEN[a]||a);
 let PX=null;
 fetch("data/px.json").then(r=>r.json()).then(d=>{PX=d;}).catch(()=>{});
 // 덧씌운 가계를 원래 것에 합친다. 겹치는 사람은 한 번만.
@@ -2234,8 +2373,13 @@ function bibleSpan(){if(BSPAN)return BSPAN;
   BC.forEach(x=>{[x.sg,x.cp].forEach(r=>{if(r){a=Math.min(a,astro(r[0]));b=Math.max(b,astro(r[1]));}});});
   return BSPAN=[a,b];}
 
+// 권역 이름표 — 한국어는 짧은 이름(BCREG), 다른 메뉴 언어는 BKT.reg
+const regLab=rg=>(UL==="ko"?BCREG[rg]:BKT.reg&&BKT.reg[rg])||rg;
 function bkChart(cx,pref,mode){
-  const W=320,L=46,R=4,IW=W-L-R;
+  // 왼쪽 이름표 자리는 가장 긴 이름표에 맞춘다 (9px 글씨: 한자·한글·가나 약 9, 로마자 약 5.2)
+  const labW=t=>[...t].reduce((n,ch)=>n+(/[\u1100-\u9fff\uac00-\ud7a3\uff00-\uffef]/.test(ch)?9:5.2),0);
+  const labs=[BKT.bible,...new Set(cx.hit.map(h=>regLab(h.r)))];
+  const W=320,L=Math.min(100,Math.max(46,Math.ceil(Math.max(...labs.map(labW)))+10)),R=4,IW=W-L-R;
   const sp=bibleSpan();
   const pad=Math.max(2,Math.round((sp[1]-sp[0])*.02));
   const a=sp[0]-pad,b=sp[1]+pad;
@@ -2248,11 +2392,11 @@ function bkChart(cx,pref,mode){
   // 맨 위: 성경 전체를 깐 자리 위에 이 책을 얹는다
   const tx0=X(sp[0]),tw=X(sp[1])-tx0;
   const bx=X(cx.r[0]),bw=Math.max(4,X(cx.r[1])-bx);
-  rows+=`<text class="bc-lab bc-lab-b" x="${L-7}" y="${y+BH/2}">${esc(UL==="ko"?"성경":"Bible")}</text>`
+  rows+=`<text class="bc-lab bc-lab-b" x="${L-7}" y="${y+BH/2}">${esc(BKT.bible)}</text>`
    +`<rect class="bc-tr" x="${tx0}" y="${y+4}" width="${tw}" height="${BH-8}" rx="3"/>`
    +`<rect class="bc-bk" x="${bx}" y="${y}" width="${bw}" height="${BH}" rx="3"/>`;
   // 책 이름 — 띠가 좁으면 옆에 붙인다
-  const nmb=cx.bk.ko;
+  const nmb=bookName(cx.bk.i);   // 메뉴 언어의 책 이름 (bc.json 의 ko 는 한국어 이름뿐)
   if(bw>nmb.length*11+8)
     rows+=`<text class="bc-t bc-t-b" x="${bx+bw/2}" y="${y+BH/2}">${esc(nmb)}</text>`;
   else{const right=bx+bw+4+nmb.length*11<L+IW;
@@ -2268,7 +2412,7 @@ function bkChart(cx,pref,mode){
       if(k<0){k=lanes.length;lanes.push([]);}
       lanes[k].push(h);});
     rows+=`<text class="bc-lab" x="${L-7}" y="${y+(lanes.length*(SH+2)-2)/2}">`
-      +`${esc(BCREG[rg]||rg)}</text>`;
+      +`${esc(regLab(rg))}</text>`;
     lanes.forEach(lane=>{
       lane.forEach(h=>{
         const xs=X(h.s),xe=X(h.e),x0=clamp(xs),w=Math.max(2,clamp(xe)-x0);
@@ -2303,7 +2447,7 @@ async function showBook(){
   const line=(k,v,ex)=>v?`<dl class="lxp-al"><dt>${esc(k)}</dt><dd>${esc(v)}${ex||""}</dd></dl>`:"";
   let body="";
   if(bk){
-    body+=line(BKT.au,bk.au);
+    body+=line(BKT.au,auName(bk.au));
     body+=line(BKT.sg,fmtR(bk.sg));
     body+=line(BKT.cp,fmtR(bk.cp));
     if(!bk.sg&&!bk.cp)body+=`<p class="bk-none">${esc(BKT.none)}</p>`;
@@ -2330,16 +2474,14 @@ async function showBook(){
     const sib=BC.filter(x=>x.i!==bi&&x[f]&&x[f][0]<=cx.r[1]&&x[f][1]>=cx.r[0])
       .sort((x,z)=>x.i-z.i);
     if(sib.length)body=body.replace("<!--sib-->",
-      line(UL==="ko"?"같은 때 성경":"Same time",sib.map(x=>x.ko).join(", ")));}
+      line(BKT.sib,sib.map(x=>bookName(x.i)).join(", ")));}
   if(bk&&(bk.sg||bk.cp)){
     const tb=(k,lb)=>`<button class="bc-md${md===k?" on":""}" type="button" data-md="${k}"`
       +`${bk[k]?"":" disabled"}>${esc(lb)}</button>`;
     body+=`<div class="bc-tabs">${tb("sg",BKT.sg)}${tb("cp",BKT.cp)}</div>`;}
   if(cx&&cx.r&&cx.hit.length)body+=bkChart(cx,pref,md);
   if(cx&&cx.r&&cx.hit.length)
-    body+=`<p class="bk-key">${esc(UL==="ko"
-      ?"가로는 창세기부터 계시록까지입니다. 세계사 연대는 대부분 어림값이며, 띠를 길게 누르면 이름·연대·확실성이 보입니다."
-      :"The axis spans Genesis to Revelation. Most world dates are approximate; press and hold a bar for its name, dates and certainty.")}</p>`;
+    body+=`<p class="bk-key">${esc(BKEY[UL]||BKEY.en)}</p>`;
   box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(bookName(bi))}</div></div>`
     +`<button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`
     +body+`<div class="lxp-src">${esc(BKT.draft)}</div>`;
@@ -2999,6 +3141,41 @@ const HELPT={
 <p><b>Search</b> — search all the translations from the box at the top, by word or phrase. The language is chosen from the letters you type, and case and accents are ignored. Tap a result to open that chapter at that verse; tap the box again to bring the list back.</p>
 <p><b>Worth knowing</b> — in the Psalms the Vulgate follows the Septuagint numbering, which is matched up automatically, and where Latin or German counts the heading as a verse it is set on a line of its own. Luther divides chapters and verses differently in a few places (Joel, Malachi), so lines there may not meet. In Daniel 3 the Vulgate's verses 24–90 (the Song of the Three Young Men) are marked ᴸ and shown separately.</p>
 <p><b>Keys</b> — ← → to change chapter, / to search, Esc to clear the marks.</p>`}};
+// 다른 메뉴 언어: 단추와 짧은 안내는 그 언어로, 긴 사용법 본문(body)은 아직 영어로 보인다
+const HELPT_ADD={
+ de:{t:"Anleitung",send:"Melden & unterstützen",bug:"Fehler melden",idea:"Feedback senden",give:"Unterstützen",maker:"Über den Hersteller",
+  giveOff:"Eine Möglichkeit zu spenden gibt es noch nicht. Danke für dein Interesse.",formCopied:"Meldung kopiert – bitte in das sich öffnende Formular einfügen",
+  beta:"Dies ist eine Beta-Version. Die Wortzuordnungen sind automatisch erstellt, daher sind manche falsch oder fehlen. Tippe im Text auf ein Wort, dann erscheint unten rechts eine ⚑-Meldeflagge – sammle Meldungen und sende sie unten mit „Fehler melden“.",
+  bugT:"[Fehler] ",ideaT:"[Feedback] ",bugB:"Wo (Buch Kapitel:Vers):\nWas ist falsch:\nWie sollte es sein:\n\nGerät und App-Version: ",ideaB:"Was du dir wünschst:\nWarum es helfen würde:\n\nGerät und App-Version: "},
+ fr:{t:"Mode d’emploi",send:"Signaler & soutenir",bug:"Signaler une erreur",idea:"Envoyer un avis",give:"Soutenir",maker:"À propos de l’éditeur",
+  giveOff:"Le moyen de faire un don n’est pas encore prêt. Merci de votre intérêt.",formCopied:"Signalement copié — collez-le dans le formulaire qui s’ouvre",
+  beta:"Ceci est une version bêta. Les correspondances de mots sont automatiques : certaines sont fausses ou manquent. Touchez un mot du texte et un drapeau ⚑ apparaît en bas à droite — rassemblez vos signalements et envoyez-les avec « Signaler une erreur » ci-dessous.",
+  bugT:"[erreur] ",ideaT:"[avis] ",bugB:"Où (livre chapitre:verset) :\nCe qui ne va pas :\nCe que ce devrait être :\n\nAppareil et version de l’appli : ",ideaB:"Ce que vous souhaitez :\nPourquoi ce serait utile :\n\nAppareil et version de l’appli : "},
+ zh:{t:"使用说明",send:"报告与支持",bug:"报告错误",idea:"发送意见",give:"支持我们",maker:"关于制作方",
+  giveOff:"捐助渠道尚在准备中。谢谢你的关心。",formCopied:"报告已复制——请粘贴到打开的表单中",
+  beta:"这是测试版。词语对应是自动生成的，有些会出错或缺漏。点经文中的词语，右下角会出现 ⚑ 报告旗——收集后请用下面的“报告错误”发送。",
+  bugT:"[错误] ",ideaT:"[意见] ",bugB:"位置（书卷 章:节）：\n哪里有错：\n应该是什么：\n\n设备与应用版本：",ideaB:"你希望：\n为什么有帮助：\n\n设备与应用版本："},
+ ja:{t:"使い方",send:"報告と支援",bug:"誤りを報告",idea:"ご意見を送る",give:"支援する",maker:"制作者について",
+  giveOff:"支援の窓口は準備中です。関心をお寄せいただきありがとうございます。",formCopied:"報告をコピーしました — 開くフォームに貼り付けてください",
+  beta:"これはベータ版です。語の対応は自動で作ったため、誤りや抜けがあります。本文の語を押すと右下に ⚑ 報告の旗が出ます — ためておいて、下の「誤りを報告」から送ってください。",
+  bugT:"[誤り] ",ideaT:"[ご意見] ",bugB:"場所（書 章:節）：\n何が誤っているか：\nどうあるべきか：\n\n端末とアプリの版：",ideaB:"ご希望：\nなぜ役立つか：\n\n端末とアプリの版："},
+ es:{t:"Cómo usar",send:"Informar y apoyar",bug:"Informar de un error",idea:"Enviar comentarios",give:"Apoyar",maker:"Sobre el autor",
+  giveOff:"Aún no hay una forma de donar. Gracias por tu interés.",formCopied:"Informe copiado: pégalo en el formulario que se abre",
+  beta:"Esta es una versión beta. Las correspondencias de palabras se hicieron automáticamente, así que algunas fallan o faltan. Toca una palabra del texto y aparecerá una bandera ⚑ abajo a la derecha: reúne los informes y envíalos con «Informar de un error» abajo.",
+  bugT:"[error] ",ideaT:"[comentario] ",bugB:"Dónde (libro capítulo:versículo):\nQué está mal:\nCómo debería ser:\n\nDispositivo y versión de la app: ",ideaB:"Lo que te gustaría:\nPor qué ayudaría:\n\nDispositivo y versión de la app: "},
+ pt:{t:"Como usar",send:"Relatar e apoiar",bug:"Relatar um erro",idea:"Enviar opinião",give:"Apoiar",maker:"Sobre o autor",
+  giveOff:"Ainda não há uma forma de doar. Obrigado pelo interesse.",formCopied:"Relato copiado — cole-o no formulário que se abre",
+  beta:"Esta é uma versão beta. As correspondências de palavras foram feitas automaticamente, por isso algumas estão erradas ou faltam. Toque numa palavra do texto e aparece uma bandeira ⚑ no canto inferior direito — junte os relatos e envie-os com “Relatar um erro” abaixo.",
+  bugT:"[erro] ",ideaT:"[opinião] ",bugB:"Onde (livro capítulo:versículo):\nO que está errado:\nComo deveria ser:\n\nAparelho e versão do app: ",ideaB:"O que você gostaria:\nPor que ajudaria:\n\nAparelho e versão do app: "},
+ it:{t:"Come si usa",send:"Segnala e sostieni",bug:"Segnala un errore",idea:"Invia un parere",give:"Sostieni",maker:"Chi l’ha realizzato",
+  giveOff:"Non c’è ancora un modo per donare. Grazie per l’interesse.",formCopied:"Segnalazione copiata: incollala nel modulo che si apre",
+  beta:"Questa è una versione beta. Le corrispondenze tra parole sono automatiche, quindi alcune sono sbagliate o mancano. Tocca una parola del testo e in basso a destra compare una bandierina ⚑: raccogli le segnalazioni e inviale con «Segnala un errore» qui sotto.",
+  bugT:"[errore] ",ideaT:"[parere] ",bugB:"Dove (libro capitolo:versetto):\nChe cosa non va:\nCome dovrebbe essere:\n\nDispositivo e versione dell’app: ",ideaB:"Che cosa vorresti:\nPerché sarebbe utile:\n\nDispositivo e versione dell’app: "},
+ id:{t:"Cara pakai",send:"Lapor & dukung",bug:"Laporkan kesalahan",idea:"Kirim masukan",give:"Dukung",maker:"Tentang pembuat",
+  giveOff:"Saluran dukungan belum tersedia. Terima kasih atas perhatianmu.",formCopied:"Laporan disalin — tempelkan di formulir yang terbuka",
+  beta:"Ini versi beta. Padanan kata dibuat otomatis, jadi sebagian salah atau hilang. Ketuk sebuah kata di teks, lalu bendera ⚑ muncul di kanan bawah — kumpulkan laporan dan kirim lewat “Laporkan kesalahan” di bawah.",
+  bugT:"[kesalahan] ",ideaT:"[masukan] ",bugB:"Di mana (kitab pasal:ayat):\nApa yang salah:\nSeharusnya:\n\nPerangkat dan versi aplikasi: ",ideaB:"Yang kamu inginkan:\nMengapa membantu:\n\nPerangkat dan versi aplikasi: "}};
+for(const L in HELPT_ADD)HELPT[L]=Object.assign({},HELPT.en,HELPT_ADD[L]);
 const HLP=()=>HELPT[UL]||HELPT.en;
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);}
