@@ -12680,6 +12680,9 @@ FIX = [
     dict(ref=(2, 20, 18), lang='ko', en='cut', words=['끊어지리라']),
     dict(ref=(2, 20, 18), lang='ko', en='off', words=['끊어지리라']),
     dict(ref=(2, 20, 23), lang='ko', en='abhorred', words=['가증히', '여기노라']),
+    # 창세기 1:5 — 낮이라와 날이니라가 엇갈려 있었다
+    dict(ref=(0, 1, 5), lang='ko', en='Day', words=['낮이라']),
+    dict(ref=(0, 1, 5), lang='ko', en='day', words=['날이니라']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다

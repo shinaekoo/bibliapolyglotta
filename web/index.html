@@ -655,12 +655,14 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
   text-decoration-thickness:.17em;text-underline-offset:.18em;text-decoration-skip-ink:none}
 .hlpv .pvF{font-weight:400;background:var(--h1f);border-radius:3px;padding:.05em .2em;margin:0 -.2em}
 .cell{padding:10px 14px 12px;min-width:0;border-left:1px solid var(--line);font-size:var(--fs);line-height:1.7;overflow-wrap:anywhere}
-.cell.la{font-family:var(--f-la);font-size:calc(var(--fs) * 1.08)}
-.cell.ko{font-family:var(--f-ko);word-break:keep-all}
-.cell.en,.cell.de,.cell.fr,.cell.es,.cell.it,.cell.ru,.cell.pt,.cell.tl,.cell.ceb,.cell.id,.cell.ig{font-family:var(--f-en)}
-.cell.zh{font-family:var(--f-zh);letter-spacing:.02em}.cell.ja{font-family:var(--f-ja);letter-spacing:.01em}
-.cell.or.he{font-family:var(--f-he);font-size:calc(var(--fs) * 1.3);line-height:1.75;text-align:right}
-.cell.or.gr{font-family:var(--f-gr);font-size:calc(var(--fs) * 1.06)}
+.cell.la{font-family:var(--f-la);font-size:calc(var(--fs) * var(--sc-la,1.08))}
+.cell.ko{font-family:var(--f-ko);word-break:keep-all;font-size:calc(var(--fs) * var(--sc-ko,1))}
+.cell.en,.cell.de,.cell.fr,.cell.es,.cell.it,.cell.pt,.cell.tl,.cell.ceb,.cell.id,.cell.ig{font-family:var(--f-en);font-size:calc(var(--fs) * var(--sc-en,1))}
+.cell.ru{font-family:var(--f-en);font-size:calc(var(--fs) * var(--sc-ru,1))}
+.cell.zh{font-family:var(--f-zh);letter-spacing:.02em;font-size:calc(var(--fs) * var(--sc-zh,1))}
+.cell.ja{font-family:var(--f-ja);letter-spacing:.01em;font-size:calc(var(--fs) * var(--sc-ja,1))}
+.cell.or.he{font-family:var(--f-he);font-size:calc(var(--fs) * var(--sc-he,1.3));line-height:1.75;text-align:right}
+.cell.or.gr{font-family:var(--f-gr);font-size:calc(var(--fs) * var(--sc-gr,1.06))}
 .table .cell.or.he .tag{margin-right:0;margin-left:6px}
 .peek .ln.or.he{font-family:var(--f-he);font-size:16px;text-align:right}.peek .ln.or.gr{font-family:var(--f-gr)}
 .lxp-al dd.or.he{font-family:var(--f-he);font-size:17px;direction:rtl;text-align:left}.lxp-al dd.or.gr{font-family:var(--f-gr)}
@@ -3417,6 +3419,47 @@ document.addEventListener("click",e=>{const sp=$("sp");if(sp.hidden)return;if(e.
 function go(b,c){S.b=b;S.c=c;save();render();window.scrollTo({top:0});}
 function step(d){let b=S.b,c=S.c+d;if(c<1){b=(b-1+NT)%NT;c=chapCount(b);}else if(c>chapCount(b)){b=(b+1)%NT;c=1;}go(b,c);}
 // 넓은 화면은 언어마다 한 열, 좁으면 한 칸에 쌓기. 그 사이(펼친 폴드·태블릿 세로)는 두 칸으로 나눠 왼쪽부터 순서대로 채운다.
+// 언어마다 글꼴이 달라 같은 크기로도 보이는 크기가 다르다. 히브리어는 작아
+// 보이고 한자는 커 보인다. 숫자를 박아 두면 안드로이드처럼 대체 글꼴이 쓰이는
+// 데서 또 어긋나므로, 글꼴이 다 실린 뒤 **실제 글자 높이를 재서** 맞춘다.
+//
+// [기준 글자, 글꼴, 영어 x높이의 몇 배로 보이게 할지].
+// 라틴 글자의 대문자 높이는 x높이의 1.4배쯤이다. 그것을 자로 삼는다.
+//   * 라틴·그리스·키릴 — 소문자 높이를 영어에 맞춘다 (1.0)
+//   * 히브리어 — 대소문자가 없다. 소문자에 맞추면 너무 작아지므로 라틴
+//     대문자 높이에 맞춘다 (1.42)
+//   * 한글·한자·가나 — 네모를 꽉 채우는 글자다. 라틴 대문자보다 조금 크게
+//     두어야 나란히 놓았을 때 균형이 맞는다 (1.62)
+// 이 표만 고치면 전체가 따라온다. 0.85~1.3 을 벗어나지는 않게 막아 둔다.
+const SCALE={en:['x','en',1],de:['x','en',1],fr:['x','en',1],es:['x','en',1],
+  it:['x','en',1],pt:['x','en',1],tl:['x','en',1],ceb:['x','en',1],
+  id:['x','en',1],ig:['x','en',1],ru:['\u0445','en',1],
+  la:['x','la',1],gr:['\u03bf','gr',1],he:['\u05d0','he',1.42],
+  ko:['\uac00','ko',1.62],zh:['\u5929','zh',1.62],ja:['\u3042','ja',1.62]};
+
+function fitSizes(){
+  try{
+    const cv=document.createElement("canvas"),cx=cv.getContext("2d");
+    if(!cx)return;
+    const cs=getComputedStyle(document.documentElement);
+    const fam=k=>(cs.getPropertyValue("--f-"+k)||"").trim();
+    // 100px 로 그렸을 때 그 글자가 실제로 차지하는 높이
+    const hi=(f,ch)=>{cx.font="100px "+f;const m=cx.measureText(ch);
+      const a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
+      return (typeof a==="number"&&isFinite(a))?a+(isFinite(d)?d:0):0;};
+    const ref=hi(fam("en"),"x");
+    if(!ref)return;                     // 못 재면 박아 둔 기본값 그대로 간다
+    const st=document.documentElement.style;
+    for(const l in SCALE){
+      const [ch,fk,want]=SCALE[l];
+      const f=fam(fk); if(!f)continue;
+      const got=hi(f,ch); if(!got)continue;
+      const sc=Math.max(.85,Math.min(1.3,(ref*want)/got));
+      st.setProperty("--sc-"+l,sc.toFixed(3));
+    }
+  }catch(e){}
+}
+
 function layout(){const t=$("table");const n=+t.dataset.n||1,w=t.clientWidth;
   // 번역이 하나뿐이면 칸을 나눌 까닭이 없다 — 여럿을 볼 때와 같은 쌓기 모양으로.
   // 그래야 세로줄과 머리줄이 생기지 않는다.
@@ -3463,7 +3506,8 @@ function posTab(){const bar=$("bar"),g=$("sgo"),t=$("btog");const br=bar.getBoun
 const syncBar=()=>{document.documentElement.style.setProperty("--barh",$("bar").offsetHeight+"px");posTab();};
 $("bar").querySelector(".bar-in").addEventListener("scroll",()=>posTab(),{passive:true});
 try{const ro=new ResizeObserver(()=>posTab());document.querySelectorAll(".bar-in>*").forEach(e=>ro.observe(e));}catch(e){}
-try{document.fonts&&document.fonts.ready.then(()=>{syncBar();save();});}catch(e){}
+fitSizes();   // 박아 둔 기본값으로 먼저 한 번
+try{document.fonts&&document.fonts.ready.then(()=>{fitSizes();syncBar();save();});}catch(e){}
 window.addEventListener("resize",()=>{syncBar();layout();});
 
 fillBooks();setFs(S.fs);setBar(S.barc);syncBar();
