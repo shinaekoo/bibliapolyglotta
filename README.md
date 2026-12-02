@@ -141,6 +141,22 @@ confirm() 은 브라우저가 "추가 대화상자 차단"을 걸면 늘 false �
 앱 판 번호는 build.yml 이 `__BPVER__` 자리에 갈아 넣는다. 갈아 넣히지
 않으면 'dev' 로 보인다.
 
+## 메뉴 언어 — 열 가지
+
+메뉴 언어는 한국어·영어·독일어·프랑스어·중국어·일본어·스페인어·포르투갈어·이탈리아어·인도네시아어.
+화면의 말은 `web/index.html` 안의 사전들(I18N 등)에, 한국어로만 적혀 있던 **내용**의 번역은
+`tools/i18n_content.py` 한 곳에 모았다.
+
+    python3 tools/i18n_content.py   → wh.json(세계사 띠) · px.json(인물 덧붙임) · xref.json(인용 설명) · tx.json(도감)에 번역을 써 넣음
+    python3 tools/i18n_check.py     → 메뉴 언어마다 앱을 띄워 한글·영어가 남은 자리를 셈
+
+`people_notes.py --build`, `build_xref.py`, `build_atlas.py` 도 같은 번역을 붙이므로 다시 만들어도
+지워지지 않는다. 한국어 원문을 고치면 `i18n_content.py` 의 번역도 함께 고칠 것 — 번역이 없으면
+영어(또는 한국어)로 대신 보이고, 도구가 '번역 없음'으로 알린다.
+
+원천 자료가 영어인 사전 풀이(STEPBible 인물·지명 설명, Easton·Smith 사전, 원어 사전 정의,
+Whitaker 뜻)는 한국어 메뉴에서도 영어로 보이며 번역하지 않았다.
+
 ## 자체점검 (tools/selfcheck.py)
 
 밀어 올릴 때마다 CI(.github/workflows/selfcheck.yml)가 돌린다.

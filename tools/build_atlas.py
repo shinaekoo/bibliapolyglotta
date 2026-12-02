@@ -204,8 +204,14 @@ def main(pdf):
     print('넣기로 고른 것 — 용어 %d개 · 인물 %d명' % (len(tx), len(pn)))
 
     f = os.path.join(D, 'web/data/tx.json')
+    out = {'t': tx, 'pn': pn}
+    # 다른 메뉴 언어 번역 (tools/i18n_content.py) — 한국어 풀이를 고쳤으면 그쪽도 고칠 것
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from i18n_content import tx_apply
+    for m in tx_apply(out):
+        print('  번역 없음:', m)
     io.open(f, 'w', encoding='utf-8').write(
-        json.dumps({'t': tx, 'pn': pn}, ensure_ascii=False, separators=(',', ':')))
+        json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     tot = sum(os.path.getsize(os.path.join(outdir, x)) for x in os.listdir(outdir))
     print('용어 %d개 · 그림 %d장 (%.1fMB) · 인물 그림 %d명'
           % (len(tx), sum(len(v) for v in pic.values()), tot / 1048576, len(pn)))

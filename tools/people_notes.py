@@ -22,6 +22,8 @@ import os
 import sys
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i18n_content import PX
 
 # ① 가계 — 자료가 스스로 말하면서도 잇지 않은 것들
 REL = {
@@ -158,6 +160,9 @@ def main(build):
             n = o.get('n', NOTE.get(k))
             if n:
                 e['n'] = n
+                # 다른 메뉴 언어 번역 (tools/i18n_content.py). 한국어 글을 고쳤으면 그쪽도 고칠 것
+                if k in PX:
+                    e['ni'] = PX[k]
             if e:
                 out[k] = e
         io.open(os.path.join(D, 'web/data/px.json'), 'w', encoding='utf-8').write(

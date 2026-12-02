@@ -17,6 +17,9 @@ KJV 기준으로 옮긴다) 번호는 조용히 어긋난다. 그래서 신약·
   n: 무엇이 다른지 한 줄 설명(칠십인역 인용 등 설명할 것이 있는 자리에만)
 """
 import json, os, re, sys, unicodedata
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from i18n_content import XRN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TX = os.path.join(ROOT, 'text')
@@ -147,6 +150,9 @@ def main():
         rec = [nb, nc, nv1, nv2, ob, oc, ov1, ov2, kind]
         if note:
             rec.append(note)
+            # 다른 메뉴 언어 번역 (tools/i18n_content.py) — 한국어 설명이 열쇠라 고치면 함께 고칠 것
+            if note in XRN:
+                rec.append(XRN[note])
         recs.append(rec)
 
     if bad:
