@@ -3211,7 +3211,7 @@ function drawSettings(){
   const LN=[["auto",T.setLangAuto],["ko","한국어"],["en","English"],["de","Deutsch"],["fr","Français"],["zh","中文"],["ja","日本語"],["es","Español"],["pt","Português"],["it","Italiano"],["id","Bahasa Indonesia"]];
   $("stBody").innerHTML=
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
-    `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${S.fs}</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
+    `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${FSPT[fsLv()]}pt</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
     `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvL">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvF">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
@@ -3230,7 +3230,7 @@ function drawSettings(){
     $("stHlF").setAttribute("aria-pressed",String(!!v));
 };
   $("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);
-  $("stFm").onclick=()=>{setFs(S.fs-1);$("stFv").textContent=S.fs;};$("stFp").onclick=()=>{setFs(S.fs+1);$("stFv").textContent=S.fs;};
+  $("stFm").onclick=()=>setFsLv(fsLv()-1);$("stFp").onclick=()=>setFsLv(fsLv()+1);
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
   $("stAlign").onchange=e=>{S.align=e.target.checked;save();clearHl();drawAlignPv();};
@@ -3495,8 +3495,19 @@ document.addEventListener("keydown",e=>{
   if(VIEW!=="read")return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(e.key==="/"){e.preventDefault();$("q").focus();$("q").select();return;}
   if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);});
-const setFs=v=>{S.fs=Math.max(13,Math.min(26,v));document.documentElement.style.setProperty("--fs",S.fs+"px");save();};
-$("fsm").onclick=()=>setFs(S.fs-1);$("fsp").onclick=()=>setFs(S.fs+1);
+// 글자 크기는 단계로 고른다. 1px 씩 움직이면 어디쯤인지 가늠이 안 되고,
+// 번역마다 배율이 다르게 걸려 있어 결과도 들쑥날쑥하다. 8pt 부터 16pt 까지
+// 아홉 단계로 끊는다 (1pt = 4/3 px).
+const FSPT=[8,9,10,11,12,13,14,15,16];
+const FSPX=FSPT.map(pt=>Math.round(pt*4/3*10)/10);
+// 저장된 값(예전에는 px 를 그대로 담았다)에서 가장 가까운 단계를 찾는다
+const fsLv=()=>{let b=0;FSPX.forEach((x,i)=>{
+  if(Math.abs(x-S.fs)<Math.abs(FSPX[b]-S.fs))b=i;});return b;};
+const setFsLv=i=>{i=Math.max(0,Math.min(FSPX.length-1,i));
+  S.fs=FSPX[i];document.documentElement.style.setProperty("--fs",S.fs+"px");save();
+  const el=$("stFv");if(el)el.textContent=FSPT[i]+"pt";};
+const setFs=v=>{S.fs=v;setFsLv(fsLv());};   // 예전 호출 자리를 그대로 받는다
+$("fsm").onclick=()=>setFsLv(fsLv()-1);$("fsp").onclick=()=>setFsLv(fsLv()+1);
 // 접기 탭은 검색 버튼 바로 아래에 붙인다 (접힌 동안에는 마지막 위치를 그대로 쓴다)
 function posTab(){const bar=$("bar"),g=$("sgo"),t=$("btog");const br=bar.getBoundingClientRect();
   // 넓은 화면(한 줄 도구)에서는 맨 오른쪽에 고정
