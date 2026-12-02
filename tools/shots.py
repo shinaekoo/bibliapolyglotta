@@ -19,6 +19,9 @@ LANGS = ['ko', 'en', 'de', 'fr']
 if '--lang' in sys.argv:            # 한 언어만 다시 뽑을 때
     LANGS = sys.argv[sys.argv.index('--lang') + 1].split(',')
 SIZES = {'mobile': (390, 844), 'tablet': (820, 1180)}
+if '--size' in sys.argv:            # 한 비율만 뽑을 때
+    SIZES = {k: v for k, v in SIZES.items()
+             if k in sys.argv[sys.argv.index('--size') + 1].split(',')}
 
 # 보여 줄 번역 — 원어·라틴·영어에 메뉴 언어를 더한다
 def show(l):
@@ -40,6 +43,29 @@ SCENES = [
  ('5-book',   (0, 1),  'document.getElementById("bkb").click();await W(1400);'),
  ('6-settings',(0, 1), 'document.querySelector(\'[data-tab="set"]\').click();await W(1100);'),
  # 지도 — 지명 낱말(.pl)을 두 번 눌러 팝업을 연다. 지도는 그 안에 그려진다.
+
+ # ── 소개문 기능 1~13 에 쓸 장면들 ──
+ # 본문 여러 칸 (기능 1). 보여 줄 번역은 아래 show() 가 언어별로 정한다.
+ ('8-origlex',(0, 1),  'const w=document.querySelector(\'.w[data-l="or"]\');'
+               'if(w){w.click();await W(600);w.click();await W(1800);}'),
+ ('9-person', (0, 5),  'const g=[...document.querySelectorAll(".w.pn")];'
+               'const w=g[0];if(w){w.click();await W(600);w.click();await W(1800);}'),
+ # 인용 연결. 스크롤하면 이 환경에서 빈 화면이 나와서, 세로가 넉넉한
+ # 태블릿으로 스크롤 없이 잡는다.
+ ('10-xref',  (57,4),  'const b=document.querySelector(".xr-btn");'
+               'if(b){b.click();await W(1800);}'),
+ ('11-memo',  (0, 1),  'const m=document.querySelector("#table .num .memo-btn");'
+               'if(m){m.click();await W(1500);}'),
+ ('12-highlight',(0,1),'const ws=[...document.querySelectorAll(\'.w[data-l="ko"]\')].slice(0,4);'
+               'if(ws.length){const r=document.createRange();'
+               'r.setStartBefore(ws[0]);r.setEndAfter(ws[ws.length-1]);'
+               'const s=getSelection();s.removeAllRanges();s.addRange(r);'
+               'document.dispatchEvent(new Event("selectionchange"));await W(1500);}'),
+ ('13-many', (0, 1),  ''),     # 번역 여러 칸 — show() 가 전부 켠다
+ ('14-search',(0, 1), 'const q=document.getElementById("q");q.value="유월절";'
+               'const sl=document.getElementById("sl");if(sl)sl.value="ko";'
+               'document.getElementById("sform").dispatchEvent(new Event("submit",{cancelable:true}));'
+               'await W(6000);'),
  ('7-map',    (0, 2),  'const w=document.querySelector(".w.pl");'
                'if(w){w.click();await W(600);w.click();await W(2000);}'),
 ]
@@ -69,8 +95,12 @@ def main():
             for sz, (w, h) in SIZES.items():
                 for name, (bk, ch), act in SCENES:
                     if only and name not in only: continue
+                    sh = show(lang)
+                    if name == '13-many':
+                        sh = {k: True for k in
+                              ['he','gr','la','en','de','fr','ko','zh','es','it','ru','ja','pt']}
                     st = {'b': bk, 'c': ch, 'fs': 17.3, 'align': True, 'sv': 2,
-                          'hlf': False, 'show': show(lang)}
+                          'hlf': False, 'show': sh}
                     pre = ('<script>try{localStorage.setItem("tribiblia",%s);'
                            'localStorage.setItem("bp_lang","%s");}catch(e){}</script>\n'
                            % (json.dumps(json.dumps(st)), lang))
