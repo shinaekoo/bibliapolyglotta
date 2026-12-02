@@ -246,13 +246,16 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 @media (max-width:980px){
   .bar-in{flex-wrap:wrap;overflow:visible;gap:6px}
   .search{order:5;flex:1 1 100%!important;max-width:none}
-  .cols{margin-left:0}
+  .cols{margin-left:0;flex:1 1 100%}   /* 좁은 화면에서는 언어 단추가 한 줄을 다 쓴다 */
 }
 .row.flash{animation:flash 1.8s ease-out}
 @keyframes flash{0%,35%{background:var(--vcur)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.row.flash{animation:none;background:var(--vcur)}}
 .btn.sm{height:28px;width:28px}
-.cols{display:flex;gap:3px;margin-left:auto}
+.cols{display:flex;flex-wrap:wrap;gap:3px;margin-left:auto}
+/* 언어가 늘어나면 한 줄에 안 들어간다. .bar-in>* 의 flex-shrink:0 을
+   풀어 줘야 줄을 바꿀 자리가 생긴다 — 안 그러면 RU 처럼 뒤가 잘린다. */
+.bar-in>.cols{flex-shrink:1;min-width:0}
 .lt{height:26px;min-width:28px;padding:0 5px;font-size:12px;font-weight:600;border:1px dashed var(--line);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
 .lt[aria-pressed="true"]{border:1px solid var(--rubric);background:var(--rubric-soft);color:var(--ink)}
 
@@ -655,12 +658,17 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
   text-decoration-thickness:.17em;text-underline-offset:.18em;text-decoration-skip-ink:none}
 .hlpv .pvF{font-weight:400;background:var(--h1f);border-radius:3px;padding:.05em .2em;margin:0 -.2em}
 .cell{padding:10px 14px 12px;min-width:0;border-left:1px solid var(--line);font-size:var(--fs);line-height:1.7;overflow-wrap:anywhere}
-.cell.la{font-family:var(--f-la);font-size:calc(var(--fs) * 1.08)}
-.cell.ko{font-family:var(--f-ko);word-break:keep-all}
-.cell.en,.cell.de,.cell.fr,.cell.es,.cell.it,.cell.ru,.cell.pt,.cell.tl,.cell.ceb,.cell.id,.cell.ig{font-family:var(--f-en)}
-.cell.zh{font-family:var(--f-zh);letter-spacing:.02em}.cell.ja{font-family:var(--f-ja);letter-spacing:.01em}
-.cell.or.he{font-family:var(--f-he);font-size:calc(var(--fs) * 1.3);line-height:1.75;text-align:right}
-.cell.or.gr{font-family:var(--f-gr);font-size:calc(var(--fs) * 1.06)}
+.cell.la{font-family:var(--f-la);font-size:calc(var(--fs) * var(--sc-la,1.08))}
+/* 한글은 잰 값 위에 1pt 를 더 준다. 자로 맞춘 크기가 조금 작게 읽혀서다.
+   단계를 바꿔도 늘 1pt 차이다 (1pt = 4/3 px). */
+.cell.ko{font-family:var(--f-ko);word-break:keep-all;
+  font-size:calc(var(--fs) * var(--sc-ko,1) + var(--pt-ko,1.33px))}
+.cell.en,.cell.de,.cell.fr,.cell.es,.cell.it,.cell.pt,.cell.tl,.cell.ceb,.cell.id,.cell.ig{font-family:var(--f-en);font-size:calc(var(--fs) * var(--sc-en,1))}
+.cell.ru{font-family:var(--f-en);font-size:calc(var(--fs) * var(--sc-ru,1))}
+.cell.zh{font-family:var(--f-zh);letter-spacing:.02em;font-size:calc(var(--fs) * var(--sc-zh,1))}
+.cell.ja{font-family:var(--f-ja);letter-spacing:.01em;font-size:calc(var(--fs) * var(--sc-ja,1))}
+.cell.or.he{font-family:var(--f-he);font-size:calc(var(--fs) * var(--sc-he,1.3));line-height:1.75;text-align:right}
+.cell.or.gr{font-family:var(--f-gr);font-size:calc(var(--fs) * var(--sc-gr,1.06))}
 .table .cell.or.he .tag{margin-right:0;margin-left:6px}
 .peek .ln.or.he{font-family:var(--f-he);font-size:16px;text-align:right}.peek .ln.or.gr{font-family:var(--f-gr)}
 .lxp-al dd.or.he{font-family:var(--f-he);font-size:17px;direction:rtl;text-align:left}.lxp-al dd.or.gr{font-family:var(--f-gr)}
@@ -801,7 +809,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 </section>
 <nav class="tabs" id="tabs">
   <button type="button" data-tab="read" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><span></span></button>
-  <button type="button" data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg><span></span></button>
+  <button type="button" data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span></span></button>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span></span></button>
 </nav>
 <section class="mm" id="mm" aria-hidden="true">
@@ -869,7 +877,7 @@ const save=()=>{try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e)
 // 신고를 바로 보내지 않고 이 기기에 쌓아 둔다. 설정에서 한꺼번에 복사·보내기.
 // 앱이 네트워크를 쓰지 않으므로, 보내는 일은 사용자의 브라우저가 한다.
 // BPVER 은 빌드할 때 .github/workflows/build.yml 이 갈아 넣는다.
-const BPVER=(()=>{const v="beta-234cc1ec";return v.indexOf("__")===0?"dev":v;})();
+const BPVER=(()=>{const v="beta-0f2b6ec4";return v.indexOf("__")===0?"dev":v;})();
 const RKEY="bp_reports", RCAP=300;
 let RPT=[];try{RPT=JSON.parse(localStorage.getItem(RKEY)||"[]")||[];}catch(e){RPT=[];}
 if(!Array.isArray(RPT))RPT=[];
@@ -1317,6 +1325,10 @@ $("table").addEventListener("click",e=>{
   if(was&&$("lxp").hidden){const en=entityOf(w);if(en){if(en.k==="pl")showPlace(en.id,w);else if(en.k==="ot")showThing(en.id,w);else showPerson(en.id,w);return;}}
   if(was&&w.dataset.l==="la"&&LXC&&$("lxp").hidden&&showLx(w))return;
   if(was&&w.dataset.l==="or"&&$("lxp").hidden&&showOr(w))return;
+  // 도감 낱말(물결 밑줄)도 한 번 더 누르면 열린다. 길게 누르기만 되던 때는
+  // 밑줄을 보고 톡 누른 사람이 아무 반응도 못 봤다.
+  if(was&&w.classList.contains("tm")&&w.dataset.o!=null&&$("lxp").hidden
+     &&showOr(w,+w.dataset.o))return;
   if(was&&w.dataset.l==="en"&&$("lxp").hidden&&showEn(w))return;
   clearHl();if(was)return;
   const L=w.dataset.l,v=+w.dataset.v||0,i=+w.dataset.i;
@@ -1710,7 +1722,7 @@ function showLx(w){
     (al.length?`<div class="lxp-sec"><h4>${T.hAlign}</h4><dl class="lxp-al">${al.join("")}</dl></div>`:"")+
     `<div id="lxcc"></div>`+
     lxMemoHTML(tok[0])+
-    (L.en?`<div class="lxp-sec"><h4>${T.hEn}</h4>${esc(L.en)}</div>`:"")+
+    (L.en?`<div class="lxp-sec lxp-wen"><h4>${T.hEn}</h4>${esc(L.en)}</div>`:"")+   // Whitaker 영어 풀이 원문
     origHTML(v,hits)+
     `<div class="lxp-src">${T.src}: Whitaker's Words · STEPBible.org (Tyndale House, CC BY 4.0)</div>`;
   p.dataset.kind="lx";p.onclick=null;p.hidden=false;p.scrollTop=0;$("lxx").onclick=closeLx;lxMemoBind(tok[0],L,word,row);drawCC(tok[0],row.dataset.a,i);posLx(w);
@@ -1810,24 +1822,27 @@ const GM=OGK?{
   hstem:{q:"qal",N:"niphal",p:"piel",P:"pual",h:"hiphil",H:"hophal",t:"hithpael",o:"polel",O:"polal",r:"hithpolel",m:"poel",M:"poal",k:"palel",K:"pulal",Q:"qal passive",l:"pilpel",L:"polpal",f:"hithpalpel",D:"nithpael",j:"pealal",i:"pilel",u:"hothpaal",c:"tiphil",v:"hishtaphel",w:"nithpalel",y:"nithpoel",z:"hithpoel"},
   hcj:{p:"perfect",q:"sequential perfect",i:"imperfect",w:"sequential imperfect",h:"cohortative",j:"jussive",v:"imperative",r:"active participle",s:"passive participle",a:"infinitive absolute",c:"infinitive construct"},
   aram:"Aramaic",prefix:"prefix"};
+// 다른 메뉴 언어의 원어 문법 용어 (한국어·영어는 위 GM). 히브리어 동사 어간은 관례대로 음역(Qal·Piel…)
+const GML={"de":{"pos":{"N":"Substantiv","V":"Verb","A":"Adjektiv","T":"Artikel","P":"Personalpronomen","R":"Relativpronomen","C":"reziprokes Pronomen","D":"Demonstrativpronomen","F":"Reflexivpronomen","I":"Interrogativpronomen","X":"Indefinitpronomen","Q":"Korrelativpronomen","K":"Korrelativpronomen","S":"Possessivpronomen","CONJ":"Konjunktion","PREP":"Präposition","ADV":"Adverb","PRT":"Partikel","INJ":"Interjektion","HEB":"hebräisches Wort","ARAM":"aramäisches Wort","COND":"Konditionalpartikel"},"cs":{"N":"Nominativ","G":"Genitiv","D":"Dativ","A":"Akkusativ","V":"Vokativ"},"nm":{"S":"Singular","P":"Plural"},"gd":{"M":"maskulin","F":"feminin","N":"neutrum"},"tn":{"P":"Präsens","I":"Imperfekt","F":"Futur","A":"Aorist","R":"Perfekt","L":"Plusquamperfekt","X":"","2P":"Präsens","2A":"zweiter Aorist","2R":"zweites Perfekt","2F":"zweites Futur","2L":"zweites Plusquamperfekt"},"vc":{"A":"Aktiv","M":"Medium","P":"Passiv","E":"Medium/Passiv","D":"Medium (Deponens)","O":"Passiv (Deponens)","N":"Medium/Passiv (Deponens)","X":""},"md":{"I":"Indikativ","S":"Konjunktiv","O":"Optativ","M":"Imperativ","N":"Infinitiv","P":"Partizip","R":"Partizip (imperativisch)"},"ps":{"1":"1. Person","2":"2. Person","3":"3. Person"},"hp":{"A":"Adjektiv","C":"Konjunktion","c":"Konjunktion","D":"Adverb","N":"Substantiv","P":"Pronomen","R":"Präposition","S":"Suffix","T":"Partikel","V":"Verb"},"hn":{"c":"Appellativ","g":"Gentilizium","p":"Eigenname","pm":"Eigenname (Person)","pl":"Eigenname (Ort)","pt":"Eigenname (Titel)","pf":"Eigenname (weiblich)"},"hg":{"m":"maskulin","f":"feminin","b":"beide Genera","c":"Genus commune"},"hu":{"s":"Singular","p":"Plural","d":"Dual"},"hs":{"a":"Absolutus","c":"Constructus","d":"determiniert"},"ht":{"a":"Bekräftigung","d":"bestimmter Artikel","e":"Aufforderung","i":"Fragepartikel","j":"Interjektion","m":"Demonstrativ","n":"Verneinung","o":"Objektzeichen","r":"Relativ"},"hpr":{"d":"Demonstrativ","f":"Indefinit","i":"Interrogativ","p":"Personal","r":"Relativ"},"hsf":{"p":"Pronominalsuffix","d":"He locale","h":"paragogisches He","n":"paragogisches Nun"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal passiv","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"Perfekt","q":"Perfekt consecutivum","i":"Imperfekt","w":"Imperfekt consecutivum","h":"Kohortativ","j":"Jussiv","v":"Imperativ","r":"Partizip aktiv","s":"Partizip passiv","a":"Infinitivus absolutus","c":"Infinitivus constructus"},"aram":"Aramäisch","prefix":"Präfix","proper":"Eigenname"},"fr":{"pos":{"N":"nom","V":"verbe","A":"adjectif","T":"article","P":"pronom personnel","R":"pronom relatif","C":"pronom réciproque","D":"pronom démonstratif","F":"pronom réfléchi","I":"pronom interrogatif","X":"pronom indéfini","Q":"pronom corrélatif","K":"pronom corrélatif","S":"pronom possessif","CONJ":"conjonction","PREP":"préposition","ADV":"adverbe","PRT":"particule","INJ":"interjection","HEB":"mot hébreu","ARAM":"mot araméen","COND":"conditionnel"},"cs":{"N":"nominatif","G":"génitif","D":"datif","A":"accusatif","V":"vocatif"},"nm":{"S":"singulier","P":"pluriel"},"gd":{"M":"masculin","F":"féminin","N":"neutre"},"tn":{"P":"présent","I":"imparfait","F":"futur","A":"aoriste","R":"parfait","L":"plus-que-parfait","X":"","2P":"présent","2A":"aoriste second","2R":"parfait second","2F":"futur second","2L":"plus-que-parfait second"},"vc":{"A":"actif","M":"moyen","P":"passif","E":"moyen/passif","D":"moyen (déponent)","O":"passif (déponent)","N":"moyen/passif (déponent)","X":""},"md":{"I":"indicatif","S":"subjonctif","O":"optatif","M":"impératif","N":"infinitif","P":"participe","R":"participe (impératif)"},"ps":{"1":"1re personne","2":"2e personne","3":"3e personne"},"hp":{"A":"adjectif","C":"conjonction","c":"conjonction","D":"adverbe","N":"nom","P":"pronom","R":"préposition","S":"suffixe","T":"particule","V":"verbe"},"hn":{"c":"commun","g":"gentilé","p":"propre","pm":"propre (personne)","pl":"propre (lieu)","pt":"propre (titre)","pf":"propre (féminin)"},"hg":{"m":"masculin","f":"féminin","b":"des deux genres","c":"commun"},"hu":{"s":"singulier","p":"pluriel","d":"duel"},"hs":{"a":"état absolu","c":"état construit","d":"déterminé"},"ht":{"a":"affirmation","d":"article défini","e":"exhortation","i":"interrogatif","j":"interjection","m":"démonstratif","n":"négation","o":"marque de l’objet","r":"relatif"},"hpr":{"d":"démonstratif","f":"indéfini","i":"interrogatif","p":"personnel","r":"relatif"},"hsf":{"p":"suffixe pronominal","d":"hé directionnel","h":"hé paragogique","n":"noun paragogique"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal passif","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"accompli","q":"accompli consécutif","i":"inaccompli","w":"inaccompli consécutif","h":"cohortatif","j":"jussif","v":"impératif","r":"participe actif","s":"participe passif","a":"infinitif absolu","c":"infinitif construit"},"aram":"araméen","prefix":"préfixe","proper":"nom propre"},"zh":{"pos":{"N":"名词","V":"动词","A":"形容词","T":"冠词","P":"人称代词","R":"关系代词","C":"相互代词","D":"指示代词","F":"反身代词","I":"疑问代词","X":"不定代词","Q":"关联代词","K":"关联代词","S":"物主代词","CONJ":"连词","PREP":"介词","ADV":"副词","PRT":"小品词","INJ":"感叹词","HEB":"希伯来语词","ARAM":"亚兰语词","COND":"条件词"},"cs":{"N":"主格","G":"属格","D":"与格","A":"宾格","V":"呼格"},"nm":{"S":"单数","P":"复数"},"gd":{"M":"阳性","F":"阴性","N":"中性"},"tn":{"P":"现在时","I":"未完成时","F":"将来时","A":"不定过去时","R":"完成时","L":"过去完成时","X":"","2P":"现在时","2A":"第二不定过去时","2R":"第二完成时","2F":"第二将来时","2L":"第二过去完成时"},"vc":{"A":"主动","M":"中动","P":"被动","E":"中动/被动","D":"中动（异态）","O":"被动（异态）","N":"中动/被动（异态）","X":""},"md":{"I":"直陈式","S":"虚拟式","O":"祈愿式","M":"命令式","N":"不定式","P":"分词","R":"分词（命令）"},"ps":{"1":"第一人称","2":"第二人称","3":"第三人称"},"hp":{"A":"形容词","C":"连词","c":"连词","D":"副词","N":"名词","P":"代词","R":"介词","S":"后缀","T":"小品词","V":"动词"},"hn":{"c":"普通","g":"族名","p":"专有","pm":"专有（人名）","pl":"专有（地名）","pt":"专有（称号）","pf":"专有（女性）"},"hg":{"m":"阳性","f":"阴性","b":"两性","c":"通性"},"hu":{"s":"单数","p":"复数","d":"双数"},"hs":{"a":"独立形","c":"附属形","d":"限定"},"ht":{"a":"肯定","d":"定冠词","e":"劝勉","i":"疑问","j":"感叹","m":"指示","n":"否定","o":"宾语标记","r":"关系"},"hpr":{"d":"指示","f":"不定","i":"疑问","p":"人称","r":"关系"},"hsf":{"p":"人称后缀","d":"方向的 He","h":"附加的 He","n":"附加的 Nun"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal 被动","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"完成式","q":"连续完成式","i":"未完成式","w":"连续未完成式","h":"自勉式","j":"祈使式","v":"命令式","r":"主动分词","s":"被动分词","a":"独立不定式","c":"附属不定式"},"aram":"亚兰语","prefix":"前缀","proper":"专有名词"},"ja":{"pos":{"N":"名詞","V":"動詞","A":"形容詞","T":"冠詞","P":"人称代名詞","R":"関係代名詞","C":"相互代名詞","D":"指示代名詞","F":"再帰代名詞","I":"疑問代名詞","X":"不定代名詞","Q":"相関代名詞","K":"相関代名詞","S":"所有代名詞","CONJ":"接続詞","PREP":"前置詞","ADV":"副詞","PRT":"不変化詞","INJ":"間投詞","HEB":"ヘブライ語の語","ARAM":"アラム語の語","COND":"条件の不変化詞"},"cs":{"N":"主格","G":"属格","D":"与格","A":"対格","V":"呼格"},"nm":{"S":"単数","P":"複数"},"gd":{"M":"男性","F":"女性","N":"中性"},"tn":{"P":"現在","I":"未完了","F":"未来","A":"アオリスト","R":"完了","L":"過去完了","X":"","2P":"現在","2A":"第二アオリスト","2R":"第二完了","2F":"第二未来","2L":"第二過去完了"},"vc":{"A":"能動","M":"中動","P":"受動","E":"中動/受動","D":"中動（形式所相）","O":"受動（形式所相）","N":"中動/受動（形式所相）","X":""},"md":{"I":"直説法","S":"接続法","O":"希求法","M":"命令法","N":"不定詞","P":"分詞","R":"分詞（命令）"},"ps":{"1":"1人称","2":"2人称","3":"3人称"},"hp":{"A":"形容詞","C":"接続詞","c":"接続詞","D":"副詞","N":"名詞","P":"代名詞","R":"前置詞","S":"接尾辞","T":"不変化詞","V":"動詞"},"hn":{"c":"普通","g":"民族名","p":"固有","pm":"固有（人名）","pl":"固有（地名）","pt":"固有（称号）","pf":"固有（女性）"},"hg":{"m":"男性","f":"女性","b":"両性","c":"通性"},"hu":{"s":"単数","p":"複数","d":"双数"},"hs":{"a":"独立形","c":"連語形","d":"限定"},"ht":{"a":"肯定","d":"定冠詞","e":"勧告","i":"疑問","j":"感嘆","m":"指示","n":"否定","o":"目的語標識","r":"関係"},"hpr":{"d":"指示","f":"不定","i":"疑問","p":"人称","r":"関係"},"hsf":{"p":"人称接尾辞","d":"方向のヘー","h":"付加のヘー","n":"付加のヌン"},"hstem":{"q":"カル","N":"ニフアル","p":"ピエル","P":"プアル","h":"ヒフイル","H":"ホフアル","t":"ヒトパエル","o":"ポレル","O":"ポラル","r":"ヒトポレル","m":"ポエル","M":"ポアル","k":"パレル","K":"プラル","Q":"カル受動","l":"ピルペル","L":"ポルパル","f":"ヒトパルペル","D":"ニトパエル","j":"ペアラル","i":"ピレル","u":"ホトパアル","c":"ティフイル","v":"ヒシュタフエル","w":"ニトパレル","y":"ニトポエル","z":"ヒトポエル"},"hcj":{"p":"完了","q":"継続完了","i":"未完了","w":"継続未完了","h":"願望形","j":"指示形","v":"命令形","r":"能動分詞","s":"受動分詞","a":"不定詞独立形","c":"不定詞連語形"},"aram":"アラム語","prefix":"接頭","proper":"固有名詞"},"es":{"pos":{"N":"sustantivo","V":"verbo","A":"adjetivo","T":"artículo","P":"pronombre personal","R":"pronombre relativo","C":"pronombre recíproco","D":"pronombre demostrativo","F":"pronombre reflexivo","I":"pronombre interrogativo","X":"pronombre indefinido","Q":"pronombre correlativo","K":"pronombre correlativo","S":"pronombre posesivo","CONJ":"conjunción","PREP":"preposición","ADV":"adverbio","PRT":"partícula","INJ":"interjección","HEB":"palabra hebrea","ARAM":"palabra aramea","COND":"condicional"},"cs":{"N":"nominativo","G":"genitivo","D":"dativo","A":"acusativo","V":"vocativo"},"nm":{"S":"singular","P":"plural"},"gd":{"M":"masculino","F":"femenino","N":"neutro"},"tn":{"P":"presente","I":"imperfecto","F":"futuro","A":"aoristo","R":"perfecto","L":"pluscuamperfecto","X":"","2P":"presente","2A":"aoristo segundo","2R":"perfecto segundo","2F":"futuro segundo","2L":"pluscuamperfecto segundo"},"vc":{"A":"activa","M":"media","P":"pasiva","E":"media/pasiva","D":"media (deponente)","O":"pasiva (deponente)","N":"media/pasiva (deponente)","X":""},"md":{"I":"indicativo","S":"subjuntivo","O":"optativo","M":"imperativo","N":"infinitivo","P":"participio","R":"participio (imperativo)"},"ps":{"1":"1.ª persona","2":"2.ª persona","3":"3.ª persona"},"hp":{"A":"adjetivo","C":"conjunción","c":"conjunción","D":"adverbio","N":"sustantivo","P":"pronombre","R":"preposición","S":"sufijo","T":"partícula","V":"verbo"},"hn":{"c":"común","g":"gentilicio","p":"propio","pm":"propio (persona)","pl":"propio (lugar)","pt":"propio (título)","pf":"propio (femenino)"},"hg":{"m":"masculino","f":"femenino","b":"ambos géneros","c":"común"},"hu":{"s":"singular","p":"plural","d":"dual"},"hs":{"a":"absoluto","c":"constructo","d":"determinado"},"ht":{"a":"afirmación","d":"artículo definido","e":"exhortación","i":"interrogativo","j":"interjección","m":"demostrativo","n":"negación","o":"marca de objeto","r":"relativo"},"hpr":{"d":"demostrativo","f":"indefinido","i":"interrogativo","p":"personal","r":"relativo"},"hsf":{"p":"sufijo pronominal","d":"he direccional","h":"he paragógica","n":"nun paragógica"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal pasivo","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"perfecto","q":"perfecto consecutivo","i":"imperfecto","w":"imperfecto consecutivo","h":"cohortativo","j":"yusivo","v":"imperativo","r":"participio activo","s":"participio pasivo","a":"infinitivo absoluto","c":"infinitivo constructo"},"aram":"arameo","prefix":"prefijo","proper":"nombre propio"},"pt":{"pos":{"N":"substantivo","V":"verbo","A":"adjetivo","T":"artigo","P":"pronome pessoal","R":"pronome relativo","C":"pronome recíproco","D":"pronome demonstrativo","F":"pronome reflexivo","I":"pronome interrogativo","X":"pronome indefinido","Q":"pronome correlativo","K":"pronome correlativo","S":"pronome possessivo","CONJ":"conjunção","PREP":"preposição","ADV":"advérbio","PRT":"partícula","INJ":"interjeição","HEB":"palavra hebraica","ARAM":"palavra aramaica","COND":"condicional"},"cs":{"N":"nominativo","G":"genitivo","D":"dativo","A":"acusativo","V":"vocativo"},"nm":{"S":"singular","P":"plural"},"gd":{"M":"masculino","F":"feminino","N":"neutro"},"tn":{"P":"presente","I":"imperfeito","F":"futuro","A":"aoristo","R":"perfeito","L":"mais-que-perfeito","X":"","2P":"presente","2A":"segundo aoristo","2R":"segundo perfeito","2F":"segundo futuro","2L":"segundo mais-que-perfeito"},"vc":{"A":"ativa","M":"média","P":"passiva","E":"média/passiva","D":"média (depoente)","O":"passiva (depoente)","N":"média/passiva (depoente)","X":""},"md":{"I":"indicativo","S":"subjuntivo","O":"optativo","M":"imperativo","N":"infinitivo","P":"particípio","R":"particípio (imperativo)"},"ps":{"1":"1ª pessoa","2":"2ª pessoa","3":"3ª pessoa"},"hp":{"A":"adjetivo","C":"conjunção","c":"conjunção","D":"advérbio","N":"substantivo","P":"pronome","R":"preposição","S":"sufixo","T":"partícula","V":"verbo"},"hn":{"c":"comum","g":"gentílico","p":"próprio","pm":"próprio (pessoa)","pl":"próprio (lugar)","pt":"próprio (título)","pf":"próprio (feminino)"},"hg":{"m":"masculino","f":"feminino","b":"ambos os gêneros","c":"comum"},"hu":{"s":"singular","p":"plural","d":"dual"},"hs":{"a":"absoluto","c":"construto","d":"determinado"},"ht":{"a":"afirmação","d":"artigo definido","e":"exortação","i":"interrogativo","j":"interjeição","m":"demonstrativo","n":"negação","o":"marca de objeto","r":"relativo"},"hpr":{"d":"demonstrativo","f":"indefinido","i":"interrogativo","p":"pessoal","r":"relativo"},"hsf":{"p":"sufixo pronominal","d":"he direcional","h":"he paragógico","n":"nun paragógico"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal passivo","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"perfeito","q":"perfeito consecutivo","i":"imperfeito","w":"imperfeito consecutivo","h":"coortativo","j":"jussivo","v":"imperativo","r":"particípio ativo","s":"particípio passivo","a":"infinitivo absoluto","c":"infinitivo construto"},"aram":"aramaico","prefix":"prefixo","proper":"nome próprio"},"it":{"pos":{"N":"sostantivo","V":"verbo","A":"aggettivo","T":"articolo","P":"pronome personale","R":"pronome relativo","C":"pronome reciproco","D":"pronome dimostrativo","F":"pronome riflessivo","I":"pronome interrogativo","X":"pronome indefinito","Q":"pronome correlativo","K":"pronome correlativo","S":"pronome possessivo","CONJ":"congiunzione","PREP":"preposizione","ADV":"avverbio","PRT":"particella","INJ":"interiezione","HEB":"parola ebraica","ARAM":"parola aramaica","COND":"condizionale"},"cs":{"N":"nominativo","G":"genitivo","D":"dativo","A":"accusativo","V":"vocativo"},"nm":{"S":"singolare","P":"plurale"},"gd":{"M":"maschile","F":"femminile","N":"neutro"},"tn":{"P":"presente","I":"imperfetto","F":"futuro","A":"aoristo","R":"perfetto","L":"piuccheperfetto","X":"","2P":"presente","2A":"aoristo secondo","2R":"perfetto secondo","2F":"futuro secondo","2L":"piuccheperfetto secondo"},"vc":{"A":"attivo","M":"medio","P":"passivo","E":"medio/passivo","D":"medio (deponente)","O":"passivo (deponente)","N":"medio/passivo (deponente)","X":""},"md":{"I":"indicativo","S":"congiuntivo","O":"ottativo","M":"imperativo","N":"infinito","P":"participio","R":"participio (imperativo)"},"ps":{"1":"1ª persona","2":"2ª persona","3":"3ª persona"},"hp":{"A":"aggettivo","C":"congiunzione","c":"congiunzione","D":"avverbio","N":"sostantivo","P":"pronome","R":"preposizione","S":"suffisso","T":"particella","V":"verbo"},"hn":{"c":"comune","g":"gentilizio","p":"proprio","pm":"proprio (persona)","pl":"proprio (luogo)","pt":"proprio (titolo)","pf":"proprio (femminile)"},"hg":{"m":"maschile","f":"femminile","b":"di entrambi i generi","c":"comune"},"hu":{"s":"singolare","p":"plurale","d":"duale"},"hs":{"a":"stato assoluto","c":"stato costrutto","d":"determinato"},"ht":{"a":"affermazione","d":"articolo determinativo","e":"esortazione","i":"interrogativo","j":"interiezione","m":"dimostrativo","n":"negazione","o":"marca dell’oggetto","r":"relativo"},"hpr":{"d":"dimostrativo","f":"indefinito","i":"interrogativo","p":"personale","r":"relativo"},"hsf":{"p":"suffisso pronominale","d":"he di direzione","h":"he paragogico","n":"nun paragogico"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal passivo","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"perfetto","q":"perfetto consecutivo","i":"imperfetto","w":"imperfetto consecutivo","h":"coortativo","j":"iussivo","v":"imperativo","r":"participio attivo","s":"participio passivo","a":"infinito assoluto","c":"infinito costrutto"},"aram":"aramaico","prefix":"prefisso","proper":"nome proprio"},"id":{"pos":{"N":"nomina","V":"verba","A":"adjektiva","T":"artikel","P":"pronomina persona","R":"pronomina relatif","C":"pronomina resiprokal","D":"pronomina demonstratif","F":"pronomina refleksif","I":"pronomina interogatif","X":"pronomina tak tentu","Q":"pronomina korelatif","K":"pronomina korelatif","S":"pronomina posesif","CONJ":"konjungsi","PREP":"preposisi","ADV":"adverbia","PRT":"partikel","INJ":"interjeksi","HEB":"kata Ibrani","ARAM":"kata Aram","COND":"pengandaian"},"cs":{"N":"nominatif","G":"genitif","D":"datif","A":"akusatif","V":"vokatif"},"nm":{"S":"tunggal","P":"jamak"},"gd":{"M":"maskulin","F":"feminin","N":"netral"},"tn":{"P":"kini","I":"imperfek","F":"futur","A":"aoris","R":"perfek","L":"pluskuamperfek","X":"","2P":"kini","2A":"aoris kedua","2R":"perfek kedua","2F":"futur kedua","2L":"pluskuamperfek kedua"},"vc":{"A":"aktif","M":"medial","P":"pasif","E":"medial/pasif","D":"medial (deponen)","O":"pasif (deponen)","N":"medial/pasif (deponen)","X":""},"md":{"I":"indikatif","S":"subjungtif","O":"optatif","M":"imperatif","N":"infinitif","P":"partisip","R":"partisip (imperatif)"},"ps":{"1":"orang pertama","2":"orang kedua","3":"orang ketiga"},"hp":{"A":"adjektiva","C":"konjungsi","c":"konjungsi","D":"adverbia","N":"nomina","P":"pronomina","R":"preposisi","S":"sufiks","T":"partikel","V":"verba"},"hn":{"c":"umum","g":"nama bangsa","p":"nama diri","pm":"nama diri (orang)","pl":"nama diri (tempat)","pt":"nama diri (gelar)","pf":"nama diri (perempuan)"},"hg":{"m":"maskulin","f":"feminin","b":"kedua jenis","c":"umum"},"hu":{"s":"tunggal","p":"jamak","d":"dual"},"hs":{"a":"bentuk absolut","c":"bentuk konstruk","d":"tertentu"},"ht":{"a":"penegasan","d":"artikel tentu","e":"ajakan","i":"tanya","j":"seruan","m":"penunjuk","n":"penyangkalan","o":"penanda objek","r":"relatif"},"hpr":{"d":"penunjuk","f":"tak tentu","i":"tanya","p":"persona","r":"relatif"},"hsf":{"p":"sufiks pronomina","d":"he arah","h":"he paragogik","n":"nun paragogik"},"hstem":{"q":"Qal","N":"Niphal","p":"Piel","P":"Pual","h":"Hiphil","H":"Hophal","t":"Hithpael","o":"Polel","O":"Polal","r":"Hithpolel","m":"Poel","M":"Poal","k":"Palel","K":"Pulal","Q":"Qal pasif","l":"Pilpel","L":"Polpal","f":"Hithpalpel","D":"Nithpael","j":"Pealal","i":"Pilel","u":"Hothpaal","c":"Tiphil","v":"Hishtaphel","w":"Nithpalel","y":"Nithpoel","z":"Hithpoel"},"hcj":{"p":"perfek","q":"perfek berurutan","i":"imperfek","w":"imperfek berurutan","h":"kohortatif","j":"jusif","v":"imperatif","r":"partisip aktif","s":"partisip pasif","a":"infinitif absolut","c":"infinitif konstruk"},"aram":"Aram","prefix":"prefiks","proper":"nama diri"}};
+const GMX=GML[UL]?Object.assign({},GM,GML[UL]):GM;
 // 헬라어 문법 코드 (예: V-AAI-3S, N-GSM-P, P-1NS)
-function grGram(code){const p=code.split("-");const pos=p[0];const out=[];let head=GM.pos[pos]||pos;
-  const cng=s=>{if(!s)return;const m=s.match(/^([123])?([NGDAV])?([SP])?([MFN])?$/);if(!m)return;if(m[1])out.push(GM.ps[m[1]]);if(m[2])out.push(GM.cs[m[2]]);if(m[3])out.push(GM.nm[m[3]]);if(m[4])out.push(GM.gd[m[4]]);};
-  if(pos==="V"&&p[1]){const m=p[1].match(/^(2?[PIFARLX])([AMPEDONX])([ISOMNPR])$/);if(m){[GM.tn[m[1]],GM.vc[m[2]],GM.md[m[3]]].forEach(x=>x&&out.push(x));}
-    if(p[2]){const q=p[2].match(/^([123])([SP])$/);if(q)out.push(GM.ps[q[1]],GM.nm[q[2]]);else cng(p[2]);}}
+function grGram(code){const p=code.split("-");const pos=p[0];const out=[];let head=GMX.pos[pos]||pos;
+  const cng=s=>{if(!s)return;const m=s.match(/^([123])?([NGDAV])?([SP])?([MFN])?$/);if(!m)return;if(m[1])out.push(GMX.ps[m[1]]);if(m[2])out.push(GMX.cs[m[2]]);if(m[3])out.push(GMX.nm[m[3]]);if(m[4])out.push(GMX.gd[m[4]]);};
+  if(pos==="V"&&p[1]){const m=p[1].match(/^(2?[PIFARLX])([AMPEDONX])([ISOMNPR])$/);if(m){[GMX.tn[m[1]],GMX.vc[m[2]],GMX.md[m[3]]].forEach(x=>x&&out.push(x));}
+    if(p[2]){const q=p[2].match(/^([123])([SP])$/);if(q)out.push(GMX.ps[q[1]],GMX.nm[q[2]]);else cng(p[2]);}}
   else if(p[1])cng(p[1]);
-  if(p.includes("P")&&pos==="N")head=(OGK?"고유명사":"proper noun");
+  if(p.includes("P")&&pos==="N")head=(OGK?"고유명사":(GMX.proper||"proper noun"));
   return {pos:head,parts:out};}
 // 히브리어 문법 코드 (예: HC/Vqw3ms, HR/Ncfsa)
-function heGram(code){const lang=code[0]==="A"?GM.aram:"";const segs=code.slice(1).split("/");const out=[];let pos="";
-  segs.forEach((g,ix)=>{const t=g[0];let d=GM.hp[t]||t;const r=g.slice(1);let det=[];
-    if(t==="V"){const st=GM.hstem[r[0]];const cj=GM.hcj[r[1]];det=[st,cj];const m=r.slice(2).match(/^([123])?([mfbc])?([spd])?([acd])?$/);if(m){if(m[1])det.push(GM.ps[m[1]]);if(m[2])det.push(GM.hg[m[2]]);if(m[3])det.push(GM.hu[m[3]]);if(m[4])det.push(GM.hs[m[4]]);}}
-    else if(t==="N"){const m=r.match(/^(pm|pl|pt|pf|p|c|g)([mfbc])?([spd])?([acd])?$/);if(m){det=[GM.hn[m[1]],GM.hg[m[2]],GM.hu[m[3]],GM.hs[m[4]]];}}
-    else if(t==="A"){const m=r.match(/^([acgo])?([mfbc])?([spd])?([acd])?$/);if(m)det=[GM.hg[m[2]],GM.hu[m[3]],GM.hs[m[4]]];}
-    else if(t==="T")det=[GM.ht[r[0]]];
-    else if(t==="P"){det=[GM.hpr[r[0]]];const m=r.slice(1).match(/^([123])?([mfbc])?([spd])?$/);if(m){if(m[1])det.push(GM.ps[m[1]]);det.push(GM.hg[m[2]],GM.hu[m[3]]);}}
-    else if(t==="S"){d=GM.hsf[r[0]]||d;const m=r.slice(1).match(/^([123])?([mfbc])?([spd])?$/);if(m){if(m[1])det.push(GM.ps[m[1]]);det.push(GM.hg[m[2]],GM.hu[m[3]]);}}
-    else if(t==="R"&&r[0]==="d")det=[GM.ht.d];
+function heGram(code){const lang=code[0]==="A"?GMX.aram:"";const segs=code.slice(1).split("/");const out=[];let pos="";
+  segs.forEach((g,ix)=>{const t=g[0];let d=GMX.hp[t]||t;const r=g.slice(1);let det=[];
+    if(t==="V"){const st=GMX.hstem[r[0]];const cj=GMX.hcj[r[1]];det=[st,cj];const m=r.slice(2).match(/^([123])?([mfbc])?([spd])?([acd])?$/);if(m){if(m[1])det.push(GMX.ps[m[1]]);if(m[2])det.push(GMX.hg[m[2]]);if(m[3])det.push(GMX.hu[m[3]]);if(m[4])det.push(GMX.hs[m[4]]);}}
+    else if(t==="N"){const m=r.match(/^(pm|pl|pt|pf|p|c|g)([mfbc])?([spd])?([acd])?$/);if(m){det=[GMX.hn[m[1]],GMX.hg[m[2]],GMX.hu[m[3]],GMX.hs[m[4]]];}}
+    else if(t==="A"){const m=r.match(/^([acgo])?([mfbc])?([spd])?([acd])?$/);if(m)det=[GMX.hg[m[2]],GMX.hu[m[3]],GMX.hs[m[4]]];}
+    else if(t==="T")det=[GMX.ht[r[0]]];
+    else if(t==="P"){det=[GMX.hpr[r[0]]];const m=r.slice(1).match(/^([123])?([mfbc])?([spd])?$/);if(m){if(m[1])det.push(GMX.ps[m[1]]);det.push(GMX.hg[m[2]],GMX.hu[m[3]]);}}
+    else if(t==="S"){d=GMX.hsf[r[0]]||d;const m=r.slice(1).match(/^([123])?([mfbc])?([spd])?$/);if(m){if(m[1])det.push(GMX.ps[m[1]]);det.push(GMX.hg[m[2]],GMX.hu[m[3]]);}}
+    else if(t==="R"&&r[0]==="d")det=[GMX.ht.d];
     let dt=det.filter(Boolean).join(" ");if((t==="T"||(t==="R"&&r[0]==="d"))&&dt){d=t==="R"?d+"+"+dt:dt;dt="";}const mi=segs.findIndex(x=>/^[VNAP]/.test(x));const isMain=ix===(mi<0?segs.length-1:mi);
     if(isMain&&!pos){pos=d;if(dt)out.push(dt);}else if(!pos)out.push(d+(dt?" "+dt:"")+" +");else out.push("+ "+d+(dt?" "+dt:""));});
   return {pos:(lang?lang+" ":"")+(pos||""),parts:out.length?[out.join(" ")]:[]};}
@@ -1972,11 +1987,10 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
   const axp=atlasPn(pnName(pid)||"");
   // 덧씌운 안내 — 복음서의 '헤롯'이 저마다 다른 사람임을 밝힌다
   const pxn=pxNote(pid);
-  // 덧붙인 인물 설명(px.json)은 한국어로만 적혀 있어 한국어 메뉴에서만 보인다
-  const pxh=pxn&&UL==="ko"?`<div class="lxp-sec px-note"><h4>${esc(PNT.who||"누구인가")}</h4><p>${esc(pxn)}</p></div>`:"";
+  const pxh=pxn?`<div class="lxp-sec px-note"><h4>${esc(PNT.who||"누구인가")}</h4><p>${esc(pxn)}</p></div>`:"";
   box.innerHTML=`<div class="lxp-hd"><div><div class="plp-nm">${esc(pnName(pid))}${UL!=="en"&&pnName(pid)!==n[0]?`<small>${esc(n[0])}</small>`:""}</div>`+
     `<div class="pn-orig" style="font-family:${he?"var(--f-he)":"var(--f-gr)"}">${esc(n[5]||"")}</div><span class="plp-type pn-type">${e.t==="Female"?P.female:P.male}</span></div><button class="btn icon x" id="lxx" type="button" aria-label="${T.close}">✕</button></div>`+
-    `<div class="lxp-ko lxp-mean" style="margin-top:8px">${esc(e.b||e.ds||"")}</div>${e.b&&e.ds?`<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(e.ds)}</div>`:""}<div class="dict-mean"></div>`+
+    `<div class="lxp-ko lxp-mean" style="margin-top:8px">${esc(e.b||e.ds||"")}</div>${e.b&&e.ds?`<div class="sub src-en" style="font-size:12.5px;color:var(--muted)">${esc(e.ds)}</div>`:""}<div class="dict-mean"></div>`+
     (fam?`<div class="lxp-sec"><dl class="lxp-al pn-fam">${fam}</dl></div>`:"")+
     (names?`<div class="lxp-sec"><h4>${P.names}</h4><div class="pn-names">${names}</div></div>`:"")+
     `<div class="lxp-sec lxp-cc"><h4>${P.refs(tot)}</h4><div class="cc-list" id="pncl"></div>${tot>cnt?`<div class="sub">${esc(T.ccSample(cnt))}</div>`:""}<button class="tog" id="pnm" type="button" hidden>${T.ccMore}</button></div>`+
@@ -2065,7 +2079,15 @@ function loadBook(){if(BCP)return BCP;
     .then(([a,b])=>{BC=a;WH=b;return true;});}
 // 역사 연도에는 0년이 없다. 길이를 셀 때만 천문 연도로 바꾼다.
 const astro=y=>y<0?y+1:y;
-const fmtY=y=>UL==="ko"?(y<0?`기원전 ${-y}년`:`기원후 ${y}년`):(y<0?`${-y} BCE`:`${y} CE`);
+// 연도 표기 — 언어마다. YRF[언어] = [기원전, 기원후] (긴 꼴), YRA = 눈금용 짧은 꼴
+const YRF={ko:[n=>`기원전 ${n}년`,n=>`기원후 ${n}년`],en:[n=>`${n} BCE`,n=>`${n} CE`],
+  de:[n=>`${n} v. Chr.`,n=>`${n} n. Chr.`],fr:[n=>`${n} av. J.-C.`,n=>`${n} apr. J.-C.`],
+  zh:[n=>`公元前${n}年`,n=>`公元${n}年`],ja:[n=>`紀元前${n}年`,n=>`紀元${n}年`],
+  es:[n=>`${n} a. C.`,n=>`${n} d. C.`],pt:[n=>`${n} a.C.`,n=>`${n} d.C.`],
+  it:[n=>`${n} a.C.`,n=>`${n} d.C.`],id:[n=>`${n} SM`,n=>`${n} M`]};
+const YRA={ko:[n=>"기원전 "+n,n=>"기원후 "+n],en:[n=>n+" BC",n=>n+" AD"],zh:[n=>"前"+n,n=>"公元"+n],ja:[n=>"前"+n,n=>"紀元"+n]};
+const fmtY=y=>{const f=YRF[UL]||YRF.en;return y<0?f[0](-y):f[1](y);};
+const tickY=y=>{const f=YRA[UL]||YRF[UL]||YRA.en;return y<0?f[0](-y):f[1](y);};
 const fmtR=r=>!r?"":(r[0]===r[1]?fmtY(r[0]):`${fmtY(r[0])} ~ ${fmtY(r[1])}`);
 const lapped=(r,p)=>!!r&&r[0]<=p.e&&r[1]>=p.s;
 function lapScore(r,p){
@@ -2143,14 +2165,8 @@ const BKT=({ko:{au:"전통적 저자",sg:"배경 연대",cp:"기록 연대",worl
      middle_east:"Middle East",north_africa:"North Africa",west_africa:"West Africa",
      southeast_asia:"Southeast Asia",americas:"Americas"},
    cert:{established:"",approximate:"approx.",traditional:"traditional",disputed:"disputed"},sib:"Books of the same time",bible:"Bible"});
-// 전통적 저자 — bc.json 에는 한국어로만 있어서, 다른 메뉴 언어에서는 영어 이름으로 보인다
-const AUEN={"나훔":"Nahum","누가":"Luke","느헤미야 및 편집자":"Nehemiah and editors","다니엘 전통":"Daniel tradition",
-  "다윗 외":"David and others","마가":"Mark","마태":"Matthew","말라기":"Malachi","모세":"Moses","미가":"Micah","미상":"Unknown",
-  "바울":"Paul","바울 전통":"Pauline tradition","밧모섬의 요한":"John of Patmos","베드로 전통":"Petrine tradition",
-  "솔로몬 외":"Solomon and others","솔로몬 전통":"Solomonic tradition","스가랴":"Zechariah","스바냐":"Zephaniah","아모스":"Amos",
-  "야고보 전통":"Tradition of James","에스겔":"Ezekiel","에스라 전통":"Ezra tradition","여호수아 전통":"Joshua tradition",
-  "예레미야 전통":"Jeremiah tradition","예레미야·바룩":"Jeremiah · Baruch","오바댜":"Obadiah","요엘":"Joel","요한 전통":"Johannine tradition",
-  "유다":"Jude","이사야":"Isaiah","장로 요한":"John the Elder","하박국":"Habakkuk","학개":"Haggai","호세아":"Hosea"};
+// 전통적 저자 — bc.json 에는 한국어로만 있어서 여기 언어마다 적어 둔다
+const AUL={"나훔":{"en":"Nahum","de":"Nahum","fr":"Nahoum","zh":"那鸿","ja":"ナホム","es":"Nahúm","pt":"Naum","it":"Naum","id":"Nahum"},"누가":{"en":"Luke","de":"Lukas","fr":"Luc","zh":"路加","ja":"ルカ","es":"Lucas","pt":"Lucas","it":"Luca","id":"Lukas"},"느헤미야 및 편집자":{"en":"Nehemiah and editors","de":"Nehemia und Redaktoren","fr":"Néhémie et rédacteurs","zh":"尼希米与编者","ja":"ネヘミヤと編集者","es":"Nehemías y editores","pt":"Neemias e editores","it":"Neemia e redattori","id":"Nehemia dan para penyunting"},"다니엘 전통":{"en":"Daniel tradition","de":"Daniel-Überlieferung","fr":"tradition de Daniel","zh":"但以理传统","ja":"ダニエルの伝承","es":"tradición de Daniel","pt":"tradição de Daniel","it":"tradizione di Daniele","id":"tradisi Daniel"},"다윗 외":{"en":"David and others","de":"David und andere","fr":"David et d’autres","zh":"大卫等","ja":"ダビデほか","es":"David y otros","pt":"Davi e outros","it":"Davide e altri","id":"Daud dan lainnya"},"마가":{"en":"Mark","de":"Markus","fr":"Marc","zh":"马可","ja":"マルコ","es":"Marcos","pt":"Marcos","it":"Marco","id":"Markus"},"마태":{"en":"Matthew","de":"Matthäus","fr":"Matthieu","zh":"马太","ja":"マタイ","es":"Mateo","pt":"Mateus","it":"Matteo","id":"Matius"},"말라기":{"en":"Malachi","de":"Maleachi","fr":"Malachie","zh":"玛拉基","ja":"マラキ","es":"Malaquías","pt":"Malaquias","it":"Malachia","id":"Maleakhi"},"모세":{"en":"Moses","de":"Mose","fr":"Moïse","zh":"摩西","ja":"モーセ","es":"Moisés","pt":"Moisés","it":"Mosè","id":"Musa"},"미가":{"en":"Micah","de":"Micha","fr":"Michée","zh":"弥迦","ja":"ミカ","es":"Miqueas","pt":"Miqueias","it":"Michea","id":"Mikha"},"미상":{"en":"Unknown","de":"Unbekannt","fr":"Inconnu","zh":"不详","ja":"不明","es":"Desconocido","pt":"Desconhecido","it":"Sconosciuto","id":"Tidak diketahui"},"바울":{"en":"Paul","de":"Paulus","fr":"Paul","zh":"保罗","ja":"パウロ","es":"Pablo","pt":"Paulo","it":"Paolo","id":"Paulus"},"바울 전통":{"en":"Pauline tradition","de":"paulinische Überlieferung","fr":"tradition paulinienne","zh":"保罗传统","ja":"パウロの伝承","es":"tradición paulina","pt":"tradição paulina","it":"tradizione paolina","id":"tradisi Paulus"},"밧모섬의 요한":{"en":"John of Patmos","de":"Johannes von Patmos","fr":"Jean de Patmos","zh":"拔摩岛的约翰","ja":"パトモスのヨハネ","es":"Juan de Patmos","pt":"João de Patmos","it":"Giovanni di Patmos","id":"Yohanes dari Patmos"},"베드로 전통":{"en":"Petrine tradition","de":"petrinische Überlieferung","fr":"tradition pétrinienne","zh":"彼得传统","ja":"ペテロの伝承","es":"tradición petrina","pt":"tradição petrina","it":"tradizione petrina","id":"tradisi Petrus"},"솔로몬 외":{"en":"Solomon and others","de":"Salomo und andere","fr":"Salomon et d’autres","zh":"所罗门等","ja":"ソロモンほか","es":"Salomón y otros","pt":"Salomão e outros","it":"Salomone e altri","id":"Salomo dan lainnya"},"솔로몬 전통":{"en":"Solomonic tradition","de":"salomonische Überlieferung","fr":"tradition salomonienne","zh":"所罗门传统","ja":"ソロモンの伝承","es":"tradición salomónica","pt":"tradição salomônica","it":"tradizione salomonica","id":"tradisi Salomo"},"스가랴":{"en":"Zechariah","de":"Sacharja","fr":"Zacharie","zh":"撒迦利亚","ja":"ゼカリヤ","es":"Zacarías","pt":"Zacarias","it":"Zaccaria","id":"Zakharia"},"스바냐":{"en":"Zephaniah","de":"Zefanja","fr":"Sophonie","zh":"西番雅","ja":"ゼパニヤ","es":"Sofonías","pt":"Sofonias","it":"Sofonia","id":"Zefanya"},"아모스":{"en":"Amos","de":"Amos","fr":"Amos","zh":"阿摩司","ja":"アモス","es":"Amós","pt":"Amós","it":"Amos","id":"Amos"},"야고보 전통":{"en":"Tradition of James","de":"Jakobus-Überlieferung","fr":"tradition de Jacques","zh":"雅各传统","ja":"ヤコブの伝承","es":"tradición de Santiago","pt":"tradição de Tiago","it":"tradizione di Giacomo","id":"tradisi Yakobus"},"에스겔":{"en":"Ezekiel","de":"Ezechiel","fr":"Ézéchiel","zh":"以西结","ja":"エゼキエル","es":"Ezequiel","pt":"Ezequiel","it":"Ezechiele","id":"Yehezkiel"},"에스라 전통":{"en":"Ezra tradition","de":"Esra-Überlieferung","fr":"tradition d’Esdras","zh":"以斯拉传统","ja":"エズラの伝承","es":"tradición de Esdras","pt":"tradição de Esdras","it":"tradizione di Esdra","id":"tradisi Ezra"},"여호수아 전통":{"en":"Joshua tradition","de":"Josua-Überlieferung","fr":"tradition de Josué","zh":"约书亚传统","ja":"ヨシュアの伝承","es":"tradición de Josué","pt":"tradição de Josué","it":"tradizione di Giosuè","id":"tradisi Yosua"},"예레미야 전통":{"en":"Jeremiah tradition","de":"Jeremia-Überlieferung","fr":"tradition de Jérémie","zh":"耶利米传统","ja":"エレミヤの伝承","es":"tradición de Jeremías","pt":"tradição de Jeremias","it":"tradizione di Geremia","id":"tradisi Yeremia"},"예레미야·바룩":{"en":"Jeremiah · Baruch","de":"Jeremia · Baruch","fr":"Jérémie · Baruch","zh":"耶利米·巴录","ja":"エレミヤ・バルク","es":"Jeremías · Baruc","pt":"Jeremias · Baruque","it":"Geremia · Baruc","id":"Yeremia · Barukh"},"오바댜":{"en":"Obadiah","de":"Obadja","fr":"Abdias","zh":"俄巴底亚","ja":"オバデヤ","es":"Abdías","pt":"Obadias","it":"Abdia","id":"Obaja"},"요엘":{"en":"Joel","de":"Joel","fr":"Joël","zh":"约珥","ja":"ヨエル","es":"Joel","pt":"Joel","it":"Gioele","id":"Yoël"},"요한 전통":{"en":"Johannine tradition","de":"johanneische Überlieferung","fr":"tradition johannique","zh":"约翰传统","ja":"ヨハネの伝承","es":"tradición joánica","pt":"tradição joanina","it":"tradizione giovannea","id":"tradisi Yohanes"},"유다":{"en":"Jude","de":"Judas","fr":"Jude","zh":"犹大","ja":"ユダ","es":"Judas","pt":"Judas","it":"Giuda","id":"Yudas"},"이사야":{"en":"Isaiah","de":"Jesaja","fr":"Ésaïe","zh":"以赛亚","ja":"イザヤ","es":"Isaías","pt":"Isaías","it":"Isaia","id":"Yesaya"},"장로 요한":{"en":"John the Elder","de":"Johannes der Älteste","fr":"Jean l’Ancien","zh":"长老约翰","ja":"長老ヨハネ","es":"Juan el Anciano","pt":"João, o Presbítero","it":"Giovanni il Presbitero","id":"Yohanes sang penatua"},"하박국":{"en":"Habakkuk","de":"Habakuk","fr":"Habacuc","zh":"哈巴谷","ja":"ハバクク","es":"Habacuc","pt":"Habacuque","it":"Abacuc","id":"Habakuk"},"학개":{"en":"Haggai","de":"Haggai","fr":"Aggée","zh":"哈该","ja":"ハガイ","es":"Hageo","pt":"Ageu","it":"Aggeo","id":"Hagai"},"호세아":{"en":"Hosea","de":"Hosea","fr":"Osée","zh":"何西阿","ja":"ホセア","es":"Oseas","pt":"Oseias","it":"Osea","id":"Hosea"}};
 const BKEY={ko:"가로는 창세기부터 계시록까지입니다. 세계사 연대는 대부분 어림값이며, 띠를 길게 누르면 이름·연대·확실성이 보입니다.",
   en:"The axis spans Genesis to Revelation. Most world dates are approximate; press and hold a bar for its name, dates and certainty.",
   de:"Die Achse reicht von Genesis bis Offenbarung. Die meisten weltgeschichtlichen Daten sind ungefähr; halte einen Balken gedrückt für Name, Daten und Sicherheit.",
@@ -2161,7 +2177,7 @@ const BKEY={ko:"가로는 창세기부터 계시록까지입니다. 세계사 �
   pt:"O eixo vai de Gênesis a Apocalipse. A maioria das datas mundiais é aproximada; mantenha uma barra pressionada para ver o nome, as datas e a certeza.",
   it:"L’asse va dalla Genesi all’Apocalisse. Quasi tutte le date mondiali sono approssimative; tieni premuta una barra per nome, date e grado di certezza.",
   id:"Sumbu membentang dari Kejadian sampai Wahyu. Sebagian besar tanggal sejarah dunia perkiraan; tekan lama sebuah batang untuk melihat nama, tanggal, dan kepastiannya."};
-const auName=a=>UL==="ko"?a:(AUEN[a]||a);
+const auName=a=>UL==="ko"?a:((AUL[a]&&(AUL[a][UL]||AUL[a].en))||a);
 let PX=null;
 fetch("data/px.json").then(r=>r.json()).then(d=>{PX=d;}).catch(()=>{});
 // 덧씌운 가계를 원래 것에 합친다. 겹치는 사람은 한 번만.
@@ -2171,18 +2187,26 @@ function pxMerge(e,pid){
   for(const f of ["par","sib","off","pt"])
     if(o[f])r[f]=[...new Set([...(e[f]||[]),...o[f]])];
   return r;}
-const pxNote=pid=>(PX&&PX[pid]&&PX[pid].n)||"";
+// 덧붙인 인물 설명 — 한국어는 n, 다른 언어는 ni[언어] (tools/i18n_content.py)
+const pxNote=pid=>{const p=PX&&PX[pid];if(!p)return "";return UL==="ko"?(p.n||""):((p.ni&&(p.ni[UL]||p.ni.en))||"");};
 // 그림 한 장과 그 출처. 소장처 이름을 누르면 작품 기록으로 간다.
-function picHtml(ps){return (ps||[]).map(x=>
-  `<figure class="axp"><img src="img/${esc(x.i)}" alt="${esc(x.cap)}" loading="lazy">`
- +`<figcaption>${esc(x.cap)}`
+// 도감 글은 한국어(d·cap)와 다른 언어(di·ci = {언어: 글})로 적혀 있다 (tools/i18n_content.py)
+const axL=(ko,tr)=>UL==="ko"?ko:((tr&&(tr[UL]||tr.en))||ko);
+// 도감 구절은 한국어 책 약자로 적혀 있다 — 메뉴 언어의 약자로 바꾼다 ('출 25:8–9' → 'Ex 25:8–9')
+let KOAB=null;
+const axRef=r=>{if(!r||UL==="ko")return r||"";
+  if(!KOAB){KOAB={};B.forEach((b,i)=>{KOAB[b[1]]=i;});}
+  return r.replace(/[가-힣]+/g,m=>m in KOAB?bookAbbr(KOAB[m]):m);};
+function picHtml(ps){return (ps||[]).map(x=>{const cap=axL(x.cap,x.ci);return ""
+ +`<figure class="axp"><img src="img/${esc(x.i)}" alt="${esc(cap)}" loading="lazy">`
+ +`<figcaption>${esc(cap)}`
  +(x.by?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.by)} · ${esc(x.lic)}</a>`:"")
- +`</figcaption></figure>`).join("");}
+ +`</figcaption></figure>`;}).join("");}
 // 도감 풀이 한 덩이. 설명·구절·그림이 있는 것만 보여 준다.
 function atlasBox(e){
   if(!e)return "";
-  const d=e.d?`<p class="axp-d">${esc(e.d)}</p>`:"";
-  const r=e.r?`<p class="axp-r">${esc(e.r)}</p>`:"";
+  const d=e.d?`<p class="axp-d">${esc(axL(e.d,e.di))}</p>`:"";
+  const r=e.r?`<p class="axp-r">${esc(axRef(e.r))}</p>`:"";
   if(!d&&!r&&!e.p)return "";
   return `<div class="lxp-sec axp-sec"><h4>${esc(ORT.hAtlas||"도감")}</h4>${d}${r}${picHtml(e.p)}</div>`;}
 function atlasHtml(stem){return (TX&&stem&&TX.t)?atlasBox(TX.t[stem]):"";}
@@ -2416,12 +2440,12 @@ function bkChart(cx,pref,mode){
     lanes.forEach(lane=>{
       lane.forEach(h=>{
         const xs=X(h.s),xe=X(h.e),x0=clamp(xs),w=Math.max(2,clamp(xe)-x0);
-        const cutL=xs<L,cutR=xe>L+IW,nm=UL==="ko"?h.ko:h.en;
+        const cutL=xs<L,cutR=xe>L+IW,nm=UL==="ko"?h.ko:((h.n&&h.n[UL])||h.en);   // wh.json 의 n = {언어: 이름} (tools/i18n_content.py)
         const ct=BKT.cert[h.c]||"";
         rows+=`<g><title>${esc(nm)} · ${esc(fmtR([h.s,h.e]))}`
          +`${ct?" · "+esc(ct):""}</title>`
          +`<path class="bc-w c${c}" d="${barD(x0,y,w,SH,cutL?0:3,cutR?0:3)}"/>`
-         +(w>nm.length*6.4?`<text class="bc-t" x="${x0+w/2}" y="${y+SH/2}">${esc(nm)}</text>`:"")
+         +(w>Math.max(nm.length*6.4,labW(nm)*1.15)?`<text class="bc-t" x="${x0+w/2}" y="${y+SH/2}">${esc(nm)}</text>`:"")
          +`</g>`;});
       y+=SH+2;});
     y+=GAP-2;});
@@ -2430,8 +2454,7 @@ function bkChart(cx,pref,mode){
   let ticks="";
   for(let v=Math.ceil(a/500)*500;v<=b;v+=500){const t=v===0?1:v;
     ticks+=`<line class="bc-tk" x1="${X(t)}" y1="22" x2="${X(t)}" y2="${H}"/>`
-     +`<text class="bc-yr" x="${X(t)}" y="14">${esc(UL==="ko"
-        ?(t<0?"기원전 "+(-t):"기원후 "+t):(t<0?-t+" BC":t+" AD"))}</text>`;}
+     +`<text class="bc-yr" x="${X(t)}" y="14">${esc(tickY(t))}</text>`;}
   // 이 책의 시작과 끝
   const gl=[cx.r[0],cx.r[1]].map(v=>
     `<line class="bc-gl" x1="${X(v)}" y1="${bTop}" x2="${X(v)}" y2="${H}"/>`).join("");
@@ -2831,8 +2854,9 @@ function xrHTML(a){
   if(!out.length&&!inn.length)return "";
   const item=(i,side)=>{const q=XRQ[i],kd=q[8],note=q[9];
     const [tb,tc,tv1,tv2]=side==="ot"?[q[4],q[5],q[6],q[7]]:[q[0],q[1],q[2],q[3]];
-    // 무엇이 다른지에 대한 설명은 한국어로만 적어 두었다
-    const nt=note&&UL==="ko"?`<span class="n">${esc(note)}</span>`:"";
+    // 무엇이 다른지에 대한 설명 — 한국어는 9번 자리, 다른 언어는 10번 자리 {언어: 글}
+    const nl=UL==="ko"?note:(q[10]&&(q[10][UL]||q[10].en));
+    const nt=nl?`<span class="n">${esc(nl)}</span>`:"";
     return `<details class="xr-it" data-q="${i}" data-t="${side}"><summary><span class="r">${esc(xrRef(tb,tc,tv1,tv2))}</span>`
       +`<span class="xr-kd ${kd}">${esc((T.xrKd||{})[kd]||"")}</span>${nt}</summary><div class="xr-b"></div></details>`;};
   let h="";
@@ -3141,37 +3165,85 @@ const HELPT={
 <p><b>Search</b> — search all the translations from the box at the top, by word or phrase. The language is chosen from the letters you type, and case and accents are ignored. Tap a result to open that chapter at that verse; tap the box again to bring the list back.</p>
 <p><b>Worth knowing</b> — in the Psalms the Vulgate follows the Septuagint numbering, which is matched up automatically, and where Latin or German counts the heading as a verse it is set on a line of its own. Luther divides chapters and verses differently in a few places (Joel, Malachi), so lines there may not meet. In Daniel 3 the Vulgate's verses 24–90 (the Song of the Three Young Men) are marked ᴸ and shown separately.</p>
 <p><b>Keys</b> — ← → to change chapter, / to search, Esc to clear the marks.</p>`}};
-// 다른 메뉴 언어: 단추와 짧은 안내는 그 언어로, 긴 사용법 본문(body)은 아직 영어로 보인다
+// 다른 메뉴 언어: 단추·짧은 안내·사용법 본문(body)을 그 언어로
 const HELPT_ADD={
- de:{t:"Anleitung",send:"Melden & unterstützen",bug:"Fehler melden",idea:"Feedback senden",give:"Unterstützen",maker:"Über den Hersteller",
+ de:{body:`<p><b>Die Texte</b> — die Ursprachen (hebräisches Altes Testament, griechisches Neues Testament) neben elf Übersetzungen: Clementinische Vulgata (1592), King-James-Bibel (1769), Luther (1912), Louis Segond (1910), koreanische Revidierte Übersetzung (1961), chinesische Union Version (traditionell, 1919), Reina-Valera (1909), Riveduta (1927), russische Synodalbibel (1876), japanische Umgangssprachliche Übersetzung (1955) und Almeida (Portugiesisch). Wähle oben unter <b>Übersetzungen</b>, welche erscheinen sollen, und ziehe sie in die gewünschte Reihenfolge. Quellen und Lizenzen stehen unten unter <b>Über</b>.</p>
+<p><b>Wortentsprechungen</b> — tippe auf ein Wort, und die Wörter, die ihm im selben Vers entsprechen, werden golden. Diese Verknüpfungen wurden automatisch durch statistischen Abgleich von rund 31.000 Versen erstellt, darum sind sie <b>manchmal falsch oder fehlen</b>. Englisch dient als Brücke: Ein Paar zwischen zwei anderen Sprachen wird über die King-James-Bibel gefunden. Etwa drei Viertel der koreanischen Wörter sind verknüpft. Chinesisch lässt sich Wort für Wort antippen, so wie es im Text markiert ist.</p>
+<p><b>Lateinische Wortnotizen</b> — halte ein lateinisches Wort gedrückt oder tippe zweimal darauf (am Computer Rechtsklick), um Grundform, Stamm und Endung, Grammatik und Bedeutung zu sehen. Die Formenlehre stammt aus Whitaker’s Words; die Lesart wird automatisch aus den Nachbarwörtern gewählt, daher stimmt die Grundform zu etwa 95 % und Fall oder Zeitform zu etwa 80 %.</p>
+<p><b>Ursprachliche Wörter, Personen und Orte</b> — tippe auf ein hebräisches oder griechisches Wort für Bedeutung und Grammatik; tippe auf eine Person oder einen Ort für Verwandtschaft, die Verse, in denen sie vorkommen, und die heutige Lage auf einer Karte. Im Hebräerbrief siehst du auch die zitierten Stellen des Alten Testaments. Zu jedem Vers kannst du eine Notiz anlegen.</p>
+<p><b>Suche</b> — durchsuche alle Übersetzungen über das Feld oben nach Wort oder Wendung. Die Sprache wird aus den eingegebenen Buchstaben erkannt; Groß- und Kleinschreibung sowie Akzente werden nicht beachtet. Tippe auf ein Ergebnis, um das Kapitel an diesem Vers zu öffnen; tippe wieder ins Feld, um die Liste zurückzuholen.</p>
+<p><b>Gut zu wissen</b> — in den Psalmen folgt die Vulgata der Zählung der Septuaginta, die automatisch angeglichen wird; wo Latein oder Deutsch die Überschrift als Vers zählt, steht sie in einer eigenen Zeile. Luther teilt an einigen Stellen Kapitel und Verse anders ein (Joel, Maleachi), daher können die Zeilen dort nicht zusammenpassen. In Daniel 3 sind die Verse 24–90 der Vulgata (der Gesang der drei jungen Männer) mit ᴸ gekennzeichnet und gesondert gezeigt.</p>
+<p><b>Tasten</b> — ← → wechselt das Kapitel, / sucht, Esc löscht die Markierungen.</p>`,t:"Anleitung",send:"Melden & unterstützen",bug:"Fehler melden",idea:"Feedback senden",give:"Unterstützen",maker:"Über den Hersteller",
   giveOff:"Eine Möglichkeit zu spenden gibt es noch nicht. Danke für dein Interesse.",formCopied:"Meldung kopiert – bitte in das sich öffnende Formular einfügen",
   beta:"Dies ist eine Beta-Version. Die Wortzuordnungen sind automatisch erstellt, daher sind manche falsch oder fehlen. Tippe im Text auf ein Wort, dann erscheint unten rechts eine ⚑-Meldeflagge – sammle Meldungen und sende sie unten mit „Fehler melden“.",
   bugT:"[Fehler] ",ideaT:"[Feedback] ",bugB:"Wo (Buch Kapitel:Vers):\nWas ist falsch:\nWie sollte es sein:\n\nGerät und App-Version: ",ideaB:"Was du dir wünschst:\nWarum es helfen würde:\n\nGerät und App-Version: "},
- fr:{t:"Mode d’emploi",send:"Signaler & soutenir",bug:"Signaler une erreur",idea:"Envoyer un avis",give:"Soutenir",maker:"À propos de l’éditeur",
+ fr:{body:`<p><b>Les textes</b> — les langues originales (Ancien Testament hébreu, Nouveau Testament grec) à côté de onze traductions : Vulgate clémentine (1592), King James (1769), Luther (1912), Louis Segond (1910), Bible coréenne révisée (1961), Chinese Union Version (traditionnelle, 1919), Reina-Valera (1909), Riveduta (1927), Bible synodale russe (1876), version japonaise en langue courante (1955) et Almeida (portugais). Choisissez celles à afficher sous <b>Traductions</b> ci-dessus et faites-les glisser pour les réordonner. Les sources et licences figurent sous <b>À propos</b> plus bas.</p>
+<p><b>Mots correspondants</b> — touchez un mot : les mots qui lui répondent dans le même verset deviennent dorés. Ces liens ont été faits automatiquement en alignant statistiquement quelque 31 000 versets ; ils sont donc <b>parfois faux ou absents</b>. L’anglais sert de pivot : une paire entre deux autres langues est trouvée par la King James. Environ les trois quarts des mots coréens sont liés. Le chinois se touche mot par mot, tel qu’il est découpé dans le texte.</p>
+<p><b>Notes sur les mots latins</b> — maintenez un mot latin ou touchez-le deux fois (clic droit sur ordinateur) pour voir sa forme de dictionnaire, son radical et sa désinence, sa grammaire et son sens. La morphologie vient de Whitaker’s Words ; la lecture est choisie automatiquement d’après les mots voisins : la forme de dictionnaire est juste dans environ 95 % des cas, le cas ou le temps dans environ 80 %.</p>
+<p><b>Mots originaux, personnes et lieux</b> — touchez un mot hébreu ou grec pour son sens et sa grammaire ; touchez une personne ou un lieu pour la parenté, les versets où il apparaît et sa position actuelle sur une carte. Dans l’épître aux Hébreux, vous voyez aussi les passages de l’Ancien Testament qu’elle cite. Vous pouvez garder une note sur chaque verset.</p>
+<p><b>Recherche</b> — cherchez dans toutes les traductions depuis le champ en haut, par mot ou par expression. La langue est déduite des lettres saisies ; majuscules et accents sont ignorés. Touchez un résultat pour ouvrir ce chapitre à ce verset ; touchez de nouveau le champ pour retrouver la liste.</p>
+<p><b>Bon à savoir</b> — dans les Psaumes, la Vulgate suit la numérotation de la Septante, alignée automatiquement ; là où le latin ou l’allemand compte le titre comme un verset, il est placé sur une ligne à part. Luther découpe chapitres et versets autrement à quelques endroits (Joël, Malachie), si bien que les lignes peuvent ne pas se correspondre. En Daniel 3, les versets 24–90 de la Vulgate (le Cantique des trois jeunes gens) sont marqués ᴸ et présentés à part.</p>
+<p><b>Touches</b> — ← → pour changer de chapitre, / pour chercher, Échap pour effacer les marques.</p>`,t:"Mode d’emploi",send:"Signaler & soutenir",bug:"Signaler une erreur",idea:"Envoyer un avis",give:"Soutenir",maker:"À propos de l’éditeur",
   giveOff:"Le moyen de faire un don n’est pas encore prêt. Merci de votre intérêt.",formCopied:"Signalement copié — collez-le dans le formulaire qui s’ouvre",
   beta:"Ceci est une version bêta. Les correspondances de mots sont automatiques : certaines sont fausses ou manquent. Touchez un mot du texte et un drapeau ⚑ apparaît en bas à droite — rassemblez vos signalements et envoyez-les avec « Signaler une erreur » ci-dessous.",
   bugT:"[erreur] ",ideaT:"[avis] ",bugB:"Où (livre chapitre:verset) :\nCe qui ne va pas :\nCe que ce devrait être :\n\nAppareil et version de l’appli : ",ideaB:"Ce que vous souhaitez :\nPourquoi ce serait utile :\n\nAppareil et version de l’appli : "},
- zh:{t:"使用说明",send:"报告与支持",bug:"报告错误",idea:"发送意见",give:"支持我们",maker:"关于制作方",
+ zh:{body:`<p><b>经文</b> — 原文（希伯来文旧约、希腊文新约）与十一种译本并列：克莱门汀武加大译本（1592）、英王钦定本（1769）、路德译本（1912）、路易·瑟贡译本（1910）、韩文改译本（1961）、和合本（繁体，1919）、雷纳-瓦莱拉译本（1909）、Riveduta（1927）、俄文主教公会译本（1876）、日文口语译本（1955）和阿尔梅达译本（葡萄牙文）。在上方的<b>译本</b>中选择要显示的译本，拖动可调整顺序。出处和许可见下方的<b>关于</b>。</p>
+<p><b>对应词语</b> — 点一个词，同一节中与它对应的词会变成金色。这些连接是把约三万一千节经文作统计对齐后自动生成的，所以<b>有时会出错或缺漏</b>。英文是中转：两种其他语言之间的配对经由英王钦定本找出。韩文词语约有四分之三已连接。中文可以按经文中标出的词逐个点选。</p>
+<p><b>拉丁文词语注释</b> — 长按拉丁文词语或连点两下（电脑上按右键），可看词典形、词干与词尾、语法和意思。词形分析取自 Whitaker’s Words；读法根据前后的词自动选择，因此词典形约95%正确，格或时态约80%正确。</p>
+<p><b>原文词语、人物和地名</b> — 点希伯来文或希腊文词语可看意思和语法；点人物或地名可看亲属关系、出现的经文，以及今天在地图上的位置。在希伯来书中还能看到它所引用的旧约经文。每一节都可以写笔记。</p>
+<p><b>搜索</b> — 在顶部的搜索框按词或短语搜索所有译本。语言根据输入的文字自动判断，不分大小写和重音。点结果可打开那一章并跳到那一节；再点搜索框可找回结果列表。</p>
+<p><b>须知</b> — 诗篇中武加大译本采用七十士译本的编号，已自动对齐；拉丁文或德文把标题算作一节时，标题单独成行。路德译本在少数地方（约珥书、玛拉基书）分章分节不同，那里的各行可能对不上。但以理书第3章中，武加大译本第24–90节（三青年之歌）标有 ᴸ 并单独显示。</p>
+<p><b>按键</b> — ← → 换章，/ 搜索，Esc 清除标记。</p>`,t:"使用说明",send:"报告与支持",bug:"报告错误",idea:"发送意见",give:"支持我们",maker:"关于制作方",
   giveOff:"捐助渠道尚在准备中。谢谢你的关心。",formCopied:"报告已复制——请粘贴到打开的表单中",
   beta:"这是测试版。词语对应是自动生成的，有些会出错或缺漏。点经文中的词语，右下角会出现 ⚑ 报告旗——收集后请用下面的“报告错误”发送。",
   bugT:"[错误] ",ideaT:"[意见] ",bugB:"位置（书卷 章:节）：\n哪里有错：\n应该是什么：\n\n设备与应用版本：",ideaB:"你希望：\n为什么有帮助：\n\n设备与应用版本："},
- ja:{t:"使い方",send:"報告と支援",bug:"誤りを報告",idea:"ご意見を送る",give:"支援する",maker:"制作者について",
+ ja:{body:`<p><b>本文</b> — 原語（ヘブライ語旧約、ギリシア語新約）と十一の翻訳を並べて表示します：クレメンス版ウルガタ（1592）、欽定訳（1769）、ルター訳（1912）、ルイ・スゴン訳（1910）、韓国語改訳（1961）、和合本（繁体字、1919）、レイナ・バレラ訳（1909）、リヴェドゥータ（1927）、ロシア語シノド訳（1876）、日本語口語訳（1955）、アルメイダ訳（ポルトガル語）。上の<b>翻訳</b>で表示するものを選び、ドラッグで順序を変えられます。出典とライセンスは下の<b>このアプリについて</b>にあります。</p>
+<p><b>対応する語</b> — 語を押すと、同じ節でそれに対応する語が金色になります。これらの対応は約三万一千節を統計的に整列して自動で作ったもので、<b>ときどき誤りや抜けがあります</b>。英語が仲立ちとなり、ほかの二つの言語の組は欽定訳を通して見つけます。韓国語の語の約四分の三に対応が付いています。中国語は本文に区切られたとおり語ごとに押せます。</p>
+<p><b>ラテン語の語注</b> — ラテン語の語を長押しするか二度押すと（パソコンでは右クリック）、辞書形・語幹と語尾・文法・意味が見られます。語形分析は Whitaker’s Words によるもので、読みは前後の語から自動で選ぶため、辞書形は約95%、格や時制は約80%正しくなります。</p>
+<p><b>原語・人物・地名</b> — ヘブライ語やギリシア語の語を押すと意味と文法が、人物や地名を押すと家族関係、出てくる節、地図上の今の位置が見られます。ヘブル書では引用している旧約の箇所も見られます。どの節にもメモを残せます。</p>
+<p><b>検索</b> — 上の検索欄から、語や句ですべての翻訳を検索できます。言語は入力した文字から判断し、大文字小文字やアクセントは区別しません。結果を押すとその章のその節が開き、検索欄をもう一度押すと一覧が戻ります。</p>
+<p><b>知っておくと便利なこと</b> — 詩篇ではウルガタが七十人訳の番号に従っており、自動で合わせています。ラテン語やドイツ語が表題を一節と数える箇所では、表題を別の行に置きます。ルター訳は数か所（ヨエル書、マラキ書）で章と節の分け方が異なるため、そこでは行がそろわないことがあります。ダニエル書3章のウルガタ24–90節（三人の若者の賛歌）は ᴸ を付けて別に示します。</p>
+<p><b>キー</b> — ← → で章を移動、/ で検索、Esc で印を消します。</p>`,t:"使い方",send:"報告と支援",bug:"誤りを報告",idea:"ご意見を送る",give:"支援する",maker:"制作者について",
   giveOff:"支援の窓口は準備中です。関心をお寄せいただきありがとうございます。",formCopied:"報告をコピーしました — 開くフォームに貼り付けてください",
   beta:"これはベータ版です。語の対応は自動で作ったため、誤りや抜けがあります。本文の語を押すと右下に ⚑ 報告の旗が出ます — ためておいて、下の「誤りを報告」から送ってください。",
   bugT:"[誤り] ",ideaT:"[ご意見] ",bugB:"場所（書 章:節）：\n何が誤っているか：\nどうあるべきか：\n\n端末とアプリの版：",ideaB:"ご希望：\nなぜ役立つか：\n\n端末とアプリの版："},
- es:{t:"Cómo usar",send:"Informar y apoyar",bug:"Informar de un error",idea:"Enviar comentarios",give:"Apoyar",maker:"Sobre el autor",
+ es:{body:`<p><b>Los textos</b> — las lenguas originales (Antiguo Testamento hebreo, Nuevo Testamento griego) junto a once traducciones: Vulgata Clementina (1592), King James (1769), Lutero (1912), Louis Segond (1910), Revisión Coreana (1961), Chinese Union Version (tradicional, 1919), Reina-Valera (1909), Riveduta (1927), Sinodal rusa (1876), versión japonesa coloquial (1955) y Almeida (portugués). Elige cuáles mostrar en <b>Traducciones</b> arriba y arrástralas para ordenarlas. Las fuentes y licencias están en <b>Acerca de</b>, más abajo.</p>
+<p><b>Palabras correspondientes</b> — toca una palabra y las que le corresponden en el mismo versículo se vuelven doradas. Estos enlaces se hicieron automáticamente alineando estadísticamente unos 31 000 versículos, así que <b>a veces fallan o faltan</b>. El inglés hace de puente: un par entre otras dos lenguas se encuentra a través de la King James. Están enlazadas unas tres cuartas partes de las palabras coreanas. El chino se puede tocar palabra por palabra, tal como está marcado en el texto.</p>
+<p><b>Notas de palabras latinas</b> — mantén pulsada una palabra latina o tócala dos veces (clic derecho en el ordenador) para ver su forma de diccionario, raíz y terminación, gramática y significado. La morfología viene de Whitaker’s Words; la lectura se elige automáticamente a partir de las palabras vecinas, así que la forma de diccionario acierta en un 95 % y el caso o el tiempo en un 80 %.</p>
+<p><b>Palabras originales, personas y lugares</b> — toca una palabra hebrea o griega para ver su significado y gramática; toca una persona o un lugar para ver su parentela, los versículos donde aparece y su ubicación actual en un mapa. En Hebreos también puedes ver los pasajes del Antiguo Testamento que cita. Puedes guardar una nota en cualquier versículo.</p>
+<p><b>Búsqueda</b> — busca en todas las traducciones desde el cuadro superior, por palabra o frase. La lengua se deduce de las letras que escribes; no se distinguen mayúsculas ni tildes. Toca un resultado para abrir ese capítulo en ese versículo; vuelve a tocar el cuadro para recuperar la lista.</p>
+<p><b>Conviene saber</b> — en los Salmos la Vulgata sigue la numeración de la Septuaginta, que se ajusta automáticamente; donde el latín o el alemán cuentan el título como versículo, va en una línea aparte. Lutero divide capítulos y versículos de otro modo en algunos lugares (Joel, Malaquías), así que allí las líneas pueden no coincidir. En Daniel 3, los versículos 24–90 de la Vulgata (el Cántico de los tres jóvenes) están marcados con ᴸ y se muestran aparte.</p>
+<p><b>Teclas</b> — ← → para cambiar de capítulo, / para buscar, Esc para borrar las marcas.</p>`,t:"Cómo usar",send:"Informar y apoyar",bug:"Informar de un error",idea:"Enviar comentarios",give:"Apoyar",maker:"Sobre el autor",
   giveOff:"Aún no hay una forma de donar. Gracias por tu interés.",formCopied:"Informe copiado: pégalo en el formulario que se abre",
   beta:"Esta es una versión beta. Las correspondencias de palabras se hicieron automáticamente, así que algunas fallan o faltan. Toca una palabra del texto y aparecerá una bandera ⚑ abajo a la derecha: reúne los informes y envíalos con «Informar de un error» abajo.",
   bugT:"[error] ",ideaT:"[comentario] ",bugB:"Dónde (libro capítulo:versículo):\nQué está mal:\nCómo debería ser:\n\nDispositivo y versión de la app: ",ideaB:"Lo que te gustaría:\nPor qué ayudaría:\n\nDispositivo y versión de la app: "},
- pt:{t:"Como usar",send:"Relatar e apoiar",bug:"Relatar um erro",idea:"Enviar opinião",give:"Apoiar",maker:"Sobre o autor",
+ pt:{body:`<p><b>Os textos</b> — as línguas originais (Antigo Testamento hebraico, Novo Testamento grego) ao lado de onze traduções: Vulgata Clementina (1592), King James (1769), Lutero (1912), Louis Segond (1910), Revisão Coreana (1961), Chinese Union Version (tradicional, 1919), Reina-Valera (1909), Riveduta (1927), Sinodal russa (1876), versão japonesa coloquial (1955) e Almeida (português). Escolha quais mostrar em <b>Traduções</b> acima e arraste para reordenar. Fontes e licenças estão em <b>Sobre</b>, abaixo.</p>
+<p><b>Palavras correspondentes</b> — toque numa palavra e as que lhe correspondem no mesmo versículo ficam douradas. Essas ligações foram feitas automaticamente alinhando estatisticamente cerca de 31 mil versículos, por isso <b>às vezes estão erradas ou faltam</b>. O inglês serve de ponte: um par entre duas outras línguas é encontrado através da King James. Cerca de três quartos das palavras coreanas estão ligadas. O chinês pode ser tocado palavra por palavra, conforme marcado no texto.</p>
+<p><b>Notas de palavras latinas</b> — mantenha pressionada uma palavra latina ou toque nela duas vezes (clique direito no computador) para ver a forma de dicionário, radical e terminação, gramática e significado. A morfologia vem do Whitaker’s Words; a leitura é escolhida automaticamente pelas palavras vizinhas, por isso a forma de dicionário acerta em cerca de 95% e o caso ou tempo em cerca de 80%.</p>
+<p><b>Palavras originais, pessoas e lugares</b> — toque numa palavra hebraica ou grega para ver o significado e a gramática; toque numa pessoa ou lugar para ver os laços de família, os versículos em que aparece e a localização atual num mapa. Em Hebreus também se veem as passagens do Antigo Testamento que ela cita. Você pode guardar uma nota em qualquer versículo.</p>
+<p><b>Busca</b> — pesquise em todas as traduções pela caixa no topo, por palavra ou expressão. A língua é deduzida das letras digitadas; maiúsculas e acentos são ignorados. Toque num resultado para abrir esse capítulo nesse versículo; toque de novo na caixa para trazer a lista de volta.</p>
+<p><b>Bom saber</b> — nos Salmos a Vulgata segue a numeração da Septuaginta, ajustada automaticamente; onde o latim ou o alemão contam o título como versículo, ele fica numa linha à parte. Lutero divide capítulos e versículos de outro modo em alguns lugares (Joel, Malaquias), por isso ali as linhas podem não coincidir. Em Daniel 3, os versículos 24–90 da Vulgata (o Cântico dos três jovens) são marcados com ᴸ e mostrados à parte.</p>
+<p><b>Teclas</b> — ← → para mudar de capítulo, / para buscar, Esc para limpar as marcas.</p>`,t:"Como usar",send:"Relatar e apoiar",bug:"Relatar um erro",idea:"Enviar opinião",give:"Apoiar",maker:"Sobre o autor",
   giveOff:"Ainda não há uma forma de doar. Obrigado pelo interesse.",formCopied:"Relato copiado — cole-o no formulário que se abre",
   beta:"Esta é uma versão beta. As correspondências de palavras foram feitas automaticamente, por isso algumas estão erradas ou faltam. Toque numa palavra do texto e aparece uma bandeira ⚑ no canto inferior direito — junte os relatos e envie-os com “Relatar um erro” abaixo.",
   bugT:"[erro] ",ideaT:"[opinião] ",bugB:"Onde (livro capítulo:versículo):\nO que está errado:\nComo deveria ser:\n\nAparelho e versão do app: ",ideaB:"O que você gostaria:\nPor que ajudaria:\n\nAparelho e versão do app: "},
- it:{t:"Come si usa",send:"Segnala e sostieni",bug:"Segnala un errore",idea:"Invia un parere",give:"Sostieni",maker:"Chi l’ha realizzato",
+ it:{body:`<p><b>I testi</b> — le lingue originali (Antico Testamento ebraico, Nuovo Testamento greco) accanto a undici traduzioni: Vulgata Clementina (1592), King James (1769), Lutero (1912), Louis Segond (1910), Revisione coreana (1961), Chinese Union Version (tradizionale, 1919), Reina-Valera (1909), Riveduta (1927), Sinodale russa (1876), versione giapponese colloquiale (1955) e Almeida (portoghese). Scegli quali mostrare in <b>Traduzioni</b> qui sopra e trascinale per riordinarle. Fonti e licenze sono in <b>Informazioni</b>, più sotto.</p>
+<p><b>Parole corrispondenti</b> — tocca una parola e quelle che le corrispondono nello stesso versetto diventano dorate. Questi collegamenti sono stati creati automaticamente allineando statisticamente circa 31.000 versetti, perciò <b>a volte sono sbagliati o mancano</b>. L’inglese fa da ponte: una coppia tra due altre lingue si trova attraverso la King James. Circa tre quarti delle parole coreane sono collegate. Il cinese si può toccare parola per parola, come è segnato nel testo.</p>
+<p><b>Note sulle parole latine</b> — tieni premuta una parola latina o toccala due volte (clic destro sul computer) per vederne la forma del dizionario, radice e desinenza, grammatica e significato. La morfologia viene da Whitaker’s Words; la lettura è scelta automaticamente in base alle parole vicine, perciò la forma del dizionario è giusta in circa il 95% dei casi e il caso o il tempo in circa l’80%.</p>
+<p><b>Parole originali, persone e luoghi</b> — tocca una parola ebraica o greca per significato e grammatica; tocca una persona o un luogo per i legami di famiglia, i versetti in cui compare e la posizione odierna su una mappa. Nella lettera agli Ebrei puoi vedere anche i passi dell’Antico Testamento che cita. Puoi tenere una nota su qualsiasi versetto.</p>
+<p><b>Ricerca</b> — cerca in tutte le traduzioni dalla casella in alto, per parola o frase. La lingua si ricava dalle lettere digitate; maiuscole e accenti sono ignorati. Tocca un risultato per aprire quel capitolo a quel versetto; tocca di nuovo la casella per riavere l’elenco.</p>
+<p><b>Da sapere</b> — nei Salmi la Vulgata segue la numerazione della Settanta, allineata automaticamente; dove il latino o il tedesco contano il titolo come versetto, esso sta su una riga a sé. Lutero divide capitoli e versetti diversamente in alcuni punti (Gioele, Malachia), per cui lì le righe possono non corrispondere. In Daniele 3 i versetti 24–90 della Vulgata (il Cantico dei tre giovani) sono segnati con ᴸ e mostrati a parte.</p>
+<p><b>Tasti</b> — ← → per cambiare capitolo, / per cercare, Esc per togliere i segni.</p>`,t:"Come si usa",send:"Segnala e sostieni",bug:"Segnala un errore",idea:"Invia un parere",give:"Sostieni",maker:"Chi l’ha realizzato",
   giveOff:"Non c’è ancora un modo per donare. Grazie per l’interesse.",formCopied:"Segnalazione copiata: incollala nel modulo che si apre",
   beta:"Questa è una versione beta. Le corrispondenze tra parole sono automatiche, quindi alcune sono sbagliate o mancano. Tocca una parola del testo e in basso a destra compare una bandierina ⚑: raccogli le segnalazioni e inviale con «Segnala un errore» qui sotto.",
   bugT:"[errore] ",ideaT:"[parere] ",bugB:"Dove (libro capitolo:versetto):\nChe cosa non va:\nCome dovrebbe essere:\n\nDispositivo e versione dell’app: ",ideaB:"Che cosa vorresti:\nPerché sarebbe utile:\n\nDispositivo e versione dell’app: "},
- id:{t:"Cara pakai",send:"Lapor & dukung",bug:"Laporkan kesalahan",idea:"Kirim masukan",give:"Dukung",maker:"Tentang pembuat",
+ id:{body:`<p><b>Teks</b> — bahasa asli (Perjanjian Lama Ibrani, Perjanjian Baru Yunani) berdampingan dengan sebelas terjemahan: Vulgata Clementina (1592), King James (1769), Luther (1912), Louis Segond (1910), Terjemahan Revisi Korea (1961), Chinese Union Version (tradisional, 1919), Reina-Valera (1909), Riveduta (1927), Sinodal Rusia (1876), terjemahan Jepang bahasa sehari-hari (1955), dan Almeida (Portugis). Pilih yang ingin ditampilkan di <b>Terjemahan</b> di atas, dan seret untuk mengubah urutannya. Sumber dan lisensi ada di <b>Tentang</b> di bawah.</p>
+<p><b>Padanan kata</b> — ketuk sebuah kata, dan kata-kata yang sepadan dengannya dalam ayat yang sama menjadi keemasan. Tautan ini dibuat otomatis dengan menyelaraskan sekitar 31.000 ayat secara statistik, jadi <b>kadang salah atau hilang</b>. Bahasa Inggris menjadi jembatan: pasangan antara dua bahasa lain ditemukan melalui King James. Sekitar tiga perempat kata bahasa Korea sudah bertaut. Bahasa Tionghoa dapat diketuk kata demi kata sesuai penandaan dalam teks.</p>
+<p><b>Catatan kata Latin</b> — tekan lama sebuah kata Latin atau ketuk dua kali (klik kanan di komputer) untuk melihat bentuk kamus, akar dan akhiran, tata bahasa, dan artinya. Analisis bentuk kata berasal dari Whitaker’s Words; bacaan dipilih otomatis dari kata-kata di sekitarnya, sehingga bentuk kamusnya benar sekitar 95% dan kasus atau kalanya sekitar 80%.</p>
+<p><b>Kata asli, tokoh, dan tempat</b> — ketuk kata Ibrani atau Yunani untuk arti dan tata bahasanya; ketuk tokoh atau tempat untuk hubungan keluarga, ayat-ayat tempat ia muncul, dan letaknya sekarang di peta. Di kitab Ibrani kamu juga dapat melihat nas Perjanjian Lama yang dikutipnya. Kamu dapat menyimpan catatan pada ayat mana pun.</p>
+<p><b>Pencarian</b> — cari di semua terjemahan dari kotak di atas, berdasarkan kata atau frasa. Bahasanya ditebak dari huruf yang kamu ketik; huruf besar-kecil dan aksen diabaikan. Ketuk sebuah hasil untuk membuka pasal itu pada ayat itu; ketuk kotak lagi untuk memunculkan daftar.</p>
+<p><b>Perlu diketahui</b> — dalam Mazmur, Vulgata mengikuti penomoran Septuaginta, yang disesuaikan otomatis; bila bahasa Latin atau Jerman menghitung judul sebagai ayat, judul itu diletakkan di baris tersendiri. Luther membagi pasal dan ayat secara berbeda di beberapa tempat (Yoël, Maleakhi), sehingga baris di sana mungkin tidak sejajar. Dalam Daniel 3, ayat 24–90 Vulgata (Nyanyian Tiga Pemuda) ditandai ᴸ dan ditampilkan terpisah.</p>
+<p><b>Tombol</b> — ← → untuk berganti pasal, / untuk mencari, Esc untuk menghapus tanda.</p>`,t:"Cara pakai",send:"Lapor & dukung",bug:"Laporkan kesalahan",idea:"Kirim masukan",give:"Dukung",maker:"Tentang pembuat",
   giveOff:"Saluran dukungan belum tersedia. Terima kasih atas perhatianmu.",formCopied:"Laporan disalin — tempelkan di formulir yang terbuka",
   beta:"Ini versi beta. Padanan kata dibuat otomatis, jadi sebagian salah atau hilang. Ketuk sebuah kata di teks, lalu bendera ⚑ muncul di kanan bawah — kumpulkan laporan dan kirim lewat “Laporkan kesalahan” di bawah.",
   bugT:"[kesalahan] ",ideaT:"[masukan] ",bugB:"Di mana (kitab pasal:ayat):\nApa yang salah:\nSeharusnya:\n\nPerangkat dan versi aplikasi: ",ideaB:"Yang kamu inginkan:\nMengapa membantu:\n\nPerangkat dan versi aplikasi: "}};
@@ -3205,7 +3277,7 @@ function drawSettings(){
   const LN=[["auto",T.setLangAuto],["ko","한국어"],["en","English"],["de","Deutsch"],["fr","Français"],["zh","中文"],["ja","日本語"],["es","Español"],["pt","Português"],["it","Italiano"],["id","Bahasa Indonesia"]];
   $("stBody").innerHTML=
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
-    `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${S.fs}</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
+    `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${FSPT[fsLv()]}pt</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
     `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvL">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvF">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
@@ -3224,7 +3296,7 @@ function drawSettings(){
     $("stHlF").setAttribute("aria-pressed",String(!!v));
 };
   $("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);
-  $("stFm").onclick=()=>{setFs(S.fs-1);$("stFv").textContent=S.fs;};$("stFp").onclick=()=>{setFs(S.fs+1);$("stFv").textContent=S.fs;};
+  $("stFm").onclick=()=>setFsLv(fsLv()-1);$("stFp").onclick=()=>setFsLv(fsLv()+1);
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
   $("stAlign").onchange=e=>{S.align=e.target.checked;save();clearHl();drawAlignPv();};
@@ -3413,6 +3485,47 @@ document.addEventListener("click",e=>{const sp=$("sp");if(sp.hidden)return;if(e.
 function go(b,c){S.b=b;S.c=c;save();render();window.scrollTo({top:0});}
 function step(d){let b=S.b,c=S.c+d;if(c<1){b=(b-1+NT)%NT;c=chapCount(b);}else if(c>chapCount(b)){b=(b+1)%NT;c=1;}go(b,c);}
 // 넓은 화면은 언어마다 한 열, 좁으면 한 칸에 쌓기. 그 사이(펼친 폴드·태블릿 세로)는 두 칸으로 나눠 왼쪽부터 순서대로 채운다.
+// 언어마다 글꼴이 달라 같은 크기로도 보이는 크기가 다르다. 히브리어는 작아
+// 보이고 한자는 커 보인다. 숫자를 박아 두면 안드로이드처럼 대체 글꼴이 쓰이는
+// 데서 또 어긋나므로, 글꼴이 다 실린 뒤 **실제 글자 높이를 재서** 맞춘다.
+//
+// [기준 글자, 글꼴, 영어 x높이의 몇 배로 보이게 할지].
+// 라틴 글자의 대문자 높이는 x높이의 1.4배쯤이다. 그것을 자로 삼는다.
+//   * 라틴·그리스·키릴 — 소문자 높이를 영어에 맞춘다 (1.0)
+//   * 히브리어 — 대소문자가 없다. 소문자에 맞추면 너무 작아지므로 라틴
+//     대문자 높이에 맞춘다 (1.42)
+//   * 한글·한자·가나 — 네모를 꽉 채우는 글자다. 라틴 대문자보다 조금 크게
+//     두어야 나란히 놓았을 때 균형이 맞는다 (1.62)
+// 이 표만 고치면 전체가 따라온다. 0.85~1.3 을 벗어나지는 않게 막아 둔다.
+const SCALE={en:['x','en',1],de:['x','en',1],fr:['x','en',1],es:['x','en',1],
+  it:['x','en',1],pt:['x','en',1],tl:['x','en',1],ceb:['x','en',1],
+  id:['x','en',1],ig:['x','en',1],ru:['\u0445','en',1],
+  la:['x','la',1],gr:['\u03bf','gr',1],he:['\u05d0','he',1.42],
+  ko:['\uac00','ko',1.62],zh:['\u5929','zh',1.62],ja:['\u3042','ja',1.62]};
+
+function fitSizes(){
+  try{
+    const cv=document.createElement("canvas"),cx=cv.getContext("2d");
+    if(!cx)return;
+    const cs=getComputedStyle(document.documentElement);
+    const fam=k=>(cs.getPropertyValue("--f-"+k)||"").trim();
+    // 100px 로 그렸을 때 그 글자가 실제로 차지하는 높이
+    const hi=(f,ch)=>{cx.font="100px "+f;const m=cx.measureText(ch);
+      const a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent;
+      return (typeof a==="number"&&isFinite(a))?a+(isFinite(d)?d:0):0;};
+    const ref=hi(fam("en"),"x");
+    if(!ref)return;                     // 못 재면 박아 둔 기본값 그대로 간다
+    const st=document.documentElement.style;
+    for(const l in SCALE){
+      const [ch,fk,want]=SCALE[l];
+      const f=fam(fk); if(!f)continue;
+      const got=hi(f,ch); if(!got)continue;
+      const sc=Math.max(.85,Math.min(1.3,(ref*want)/got));
+      st.setProperty("--sc-"+l,sc.toFixed(3));
+    }
+  }catch(e){}
+}
+
 function layout(){const t=$("table");const n=+t.dataset.n||1,w=t.clientWidth;
   // 번역이 하나뿐이면 칸을 나눌 까닭이 없다 — 여럿을 볼 때와 같은 쌓기 모양으로.
   // 그래야 세로줄과 머리줄이 생기지 않는다.
@@ -3448,8 +3561,19 @@ document.addEventListener("keydown",e=>{
   if(VIEW!=="read")return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(e.key==="/"){e.preventDefault();$("q").focus();$("q").select();return;}
   if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);});
-const setFs=v=>{S.fs=Math.max(13,Math.min(26,v));document.documentElement.style.setProperty("--fs",S.fs+"px");save();};
-$("fsm").onclick=()=>setFs(S.fs-1);$("fsp").onclick=()=>setFs(S.fs+1);
+// 글자 크기는 단계로 고른다. 1px 씩 움직이면 어디쯤인지 가늠이 안 되고,
+// 번역마다 배율이 다르게 걸려 있어 결과도 들쑥날쑥하다. 8pt 부터 16pt 까지
+// 아홉 단계로 끊는다 (1pt = 4/3 px).
+const FSPT=[8,9,10,11,12,13,14,15,16];
+const FSPX=FSPT.map(pt=>Math.round(pt*4/3*10)/10);
+// 저장된 값(예전에는 px 를 그대로 담았다)에서 가장 가까운 단계를 찾는다
+const fsLv=()=>{let b=0;FSPX.forEach((x,i)=>{
+  if(Math.abs(x-S.fs)<Math.abs(FSPX[b]-S.fs))b=i;});return b;};
+const setFsLv=i=>{i=Math.max(0,Math.min(FSPX.length-1,i));
+  S.fs=FSPX[i];document.documentElement.style.setProperty("--fs",S.fs+"px");save();
+  const el=$("stFv");if(el)el.textContent=FSPT[i]+"pt";};
+const setFs=v=>{S.fs=v;setFsLv(fsLv());};   // 예전 호출 자리를 그대로 받는다
+$("fsm").onclick=()=>setFsLv(fsLv()-1);$("fsp").onclick=()=>setFsLv(fsLv()+1);
 // 접기 탭은 검색 버튼 바로 아래에 붙인다 (접힌 동안에는 마지막 위치를 그대로 쓴다)
 function posTab(){const bar=$("bar"),g=$("sgo"),t=$("btog");const br=bar.getBoundingClientRect();
   // 넓은 화면(한 줄 도구)에서는 맨 오른쪽에 고정
@@ -3459,7 +3583,8 @@ function posTab(){const bar=$("bar"),g=$("sgo"),t=$("btog");const br=bar.getBoun
 const syncBar=()=>{document.documentElement.style.setProperty("--barh",$("bar").offsetHeight+"px");posTab();};
 $("bar").querySelector(".bar-in").addEventListener("scroll",()=>posTab(),{passive:true});
 try{const ro=new ResizeObserver(()=>posTab());document.querySelectorAll(".bar-in>*").forEach(e=>ro.observe(e));}catch(e){}
-try{document.fonts&&document.fonts.ready.then(()=>{syncBar();save();});}catch(e){}
+fitSizes();   // 박아 둔 기본값으로 먼저 한 번
+try{document.fonts&&document.fonts.ready.then(()=>{fitSizes();syncBar();save();});}catch(e){}
 window.addEventListener("resize",()=>{syncBar();layout();});
 
 fillBooks();setFs(S.fs);setBar(S.barc);syncBar();
