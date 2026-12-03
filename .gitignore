@@ -8,3 +8,6 @@ dist/
 .DS_Store
 __pycache__/
 site/
+
+# 스크린샷·시험용 임시 페이지 (tools/shots*.py 가 만들고 지운다)
+web/_*.html
