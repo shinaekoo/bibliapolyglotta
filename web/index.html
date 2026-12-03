@@ -487,6 +487,7 @@ body{padding-bottom:var(--tabh)}
 .st-row .val{min-width:3em;text-align:center;font-variant-numeric:tabular-nums}
 .st-row .btn{height:34px;min-width:40px;font-size:14px}
 .st-sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:14.5px}
+.st-stats{margin-top:16px;font-size:13px}
 .st-sw input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .st-sw .tr{flex:none;position:relative;width:46px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--muted) 45%,transparent);transition:background .18s}
 .st-sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .18s}
@@ -3343,7 +3344,7 @@ function drawSettings(){
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button><button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
-    `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p></details>`;
+    `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p>${trSwitchHTML()}</details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
     $("stHlL").setAttribute("aria-pressed",String(!v));
@@ -3354,7 +3355,7 @@ function drawSettings(){
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
   $("stAlign").onchange=e=>{S.align=e.target.checked;save();clearHl();drawAlignPv();};
-  drawAlignPv();
+  drawAlignPv();trSwitchBind();
   $("stCopy").onclick=()=>$("mmCopy").onclick();
   // 모인 신고 — 복사 / 깃허브로 보내기 / 비우기 (SHOW_REPORT 가 켜졌을 때만)
   if(SHOW_REPORT){
@@ -3383,10 +3384,10 @@ function drawSettings(){
   };
   }
   if(SHOW_SEND){
-  $("stBug").onclick=()=>sendReport("bug");
-  $("stIdea").onclick=()=>sendReport("idea");
-  $("stMaker").onclick=()=>open(MAKER.url,"_blank","noopener");
-  $("stGive").onclick=()=>{if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
+  $("stBug").onclick=()=>{trTap("feedback_tap",{kind:"bug"});sendReport("bug");};
+  $("stIdea").onclick=()=>{trTap("feedback_tap",{kind:"idea"});sendReport("idea");};
+  $("stMaker").onclick=()=>{trTap("about_tap");open(MAKER.url,"_blank","noopener");};
+  $("stGive").onclick=()=>{trTap("donate_tap");if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
   }
 }
 $("table").addEventListener("click",e=>{
@@ -3643,7 +3644,155 @@ window.addEventListener("resize",()=>{syncBar();layout();});
 
 fillBooks();setFs(S.fs);setBar(S.barc);syncBar();
 if(!(S.b>=0&&S.b<NT))S.b=0;if(!(S.c>=1&&S.c<=chapCount(S.b)))S.c=1;
-renderCols();syncBar();render();
+// ---- 사용 통계 (PostHog) ----
+// 무엇을 언제 보내는지는 'Connect Bible 사용 로그 설계' 표를 따른다.
+// 아무것도 보내지 않는 때: PH_KEY 가 비었을 때, 사용자가 설정 › 정보에서 껐을 때,
+// 자동 검사(webdriver) 중일 때. 묵상 내용과 신고에 쓴 글은 보내지 않는다(글자 수·갈래만).
+// 대륙·나라는 PostHog 가 접속 IP 로 붙이고, IP 자체는 프로젝트 설정에서 버리게 한다.
+const PH_KEY="", PH_HOST="https://us.i.posthog.com";
+const TRK={q:[],tm:0,id:null,sid:null,hid:0,pop:null,ch:null,cfg:"",scr:"read",prev:"read",err:new Set()};
+const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function trOn(){return !!PH_KEY&&lsG("bp_stats")!=="off"&&!navigator.webdriver;}
+// 시간 순으로 정렬되는 UUID(v7) — PostHog 가 세션 번호로 이 꼴을 쓴다
+function uuid7(){const b=new Uint8Array(16);crypto.getRandomValues(b);let t=Date.now();
+  for(let i=5;i>=0;i--){b[i]=t%256;t=Math.floor(t/256);}b[6]=(b[6]&15)|0x70;b[8]=(b[8]&63)|0x80;
+  const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;}
+const trRef=(b,c,v)=>B[b]?`${B[b][3]} ${c}${v!=null?":"+v:""}`:"";
+// 켜 둔 언어 — 보이는 순서 그대로
+const trLangs=()=>ordCols().filter(c=>S.show[c.k]).map(c=>c.k);
+function trCfg(){const on=trLangs();return {primary_lang:on[0]||"",langs_on:[...on].sort().join("+"),lang_order:on.join(">"),
+  font_level:FSPT[fsLv()],align:!!S.align,hl_style:S.hlf?"fill":"line"};}
+// 모든 이벤트에 붙는 항목 ('공통 항목' 탭)
+function trCommon(){const d=new Date();
+  return Object.assign({distinct_id:TRK.id,$session_id:TRK.sid,$process_person_profile:false,$lib:"connect-bible",
+    ui_lang:UL,platform:location.host==="appassets.androidplatform.net"?"android":"web",app_version:BPVER,
+    device:Math.min(innerWidth,innerHeight)>=600?"tablet":"mobile",local_hour:d.getHours(),weekday:d.getDay()},trCfg());}
+function trId(){if(TRK.id)return;TRK.id=lsG("bp_anon")||(()=>{const v=uuid7();lsS("bp_anon",v);return v;})();trSession();}
+function tr(ev,p){if(!trOn())return;trId();
+  TRK.q.push({event:ev,timestamp:new Date().toISOString(),properties:Object.assign(trCommon(),p||{})});
+  if(TRK.q.length>=20)trFlush();else if(!TRK.tm)TRK.tm=setTimeout(trFlush,15000);}
+// 모아 둔 것을 한꺼번에 보낸다. 앱이 숨을 때는 sendBeacon 으로(창이 닫혀도 간다).
+// text/plain 으로 보내 사전 요청(CORS preflight) 없이 간다.
+function trFlush(beacon){clearTimeout(TRK.tm);TRK.tm=0;if(!TRK.q.length)return;
+  const body=JSON.stringify({api_key:PH_KEY,batch:TRK.q.splice(0)});const url=PH_HOST+"/batch/";
+  try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:"text/plain"})))return;
+      fetch(url,{method:"POST",body,keepalive:true,headers:{"Content-Type":"text/plain"}}).catch(()=>{});}catch(e){}}
+// 지금 보고 있는 화면 이름 — 이탈 지점·후원 직전 화면에 쓴다
+function trScreen(){if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
+  return VIEW==="set"?"settings":VIEW==="memo"?"memo":"read";}
+function trMark(){const s=trScreen();if(s!==TRK.scr){if(TRK.scr!=="settings")TRK.prev=TRK.scr;TRK.scr=s;}}
+
+// ── 장 노출 시간: 읽기 화면이 실제로 보이는 동안만 센다 ──
+const trVisible=()=>document.visibilityState==="visible"&&VIEW==="read";
+function trChapTick(){const h=TRK.ch;if(!h)return;const now=Date.now();
+  if(h.t0){h.ms+=now-h.t0;h.t0=0;}if(trVisible())h.t0=now;}
+function trChapEnd(){const h=TRK.ch;if(!h)return;trChapTick();TRK.ch=null;const s=Math.round(h.ms/1000);if(s<3)return;
+  tr("chapter_view",{book:h.b,chapter:h.c,ref:trRef(h.b,h.c),visible_s:s,over_30s:s>=30,over_1m:s>=60,over_5m:s>=300,over_10m:s>=600});}
+function trChap(){
+  // 언어를 켜고 끄면 render 가 다시 불리므로, 여기서 설정이 바뀌었는지 본다
+  const cf=JSON.stringify(trCfg());if(TRK.cfg&&cf!==TRK.cfg)tr("settings_change",{});TRK.cfg=cf;
+  if(TRK.ch&&TRK.ch.b===S.b&&TRK.ch.c===S.c)return;trChapEnd();
+  TRK.ch={b:S.b,c:S.c,ms:0,t0:trVisible()?Date.now():0};}
+
+// ── 연속 이용·다시 찾아옴 (기기 안에서 센다) ──
+const trDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function trStreak(){const today=trDay(new Date()),last=lsG("bp_tr_day");let st=+lsG("bp_tr_streak")||0,gap=null;
+  if(last){gap=Math.round((new Date(today)-new Date(last))/864e5);}
+  if(gap===0){}else if(gap===1)st++;else st=1;
+  lsS("bp_tr_day",today);lsS("bp_tr_streak",String(st));return {days_since_last:gap,streak_days:st,first_open:last==null};}
+function trSession(){TRK.sid=uuid7();}
+function trBoot(){
+  trId();TRK.cfg=JSON.stringify(trCfg());
+  tr("app_open",Object.assign({load_ms:Math.round(performance.now())},trStreak()));
+  trChap();
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"){trChapEnd();trMark();tr("app_leave",{last_screen:TRK.scr});trFlush(true);TRK.hid=Date.now();return;}
+  // 30분 넘게 비웠다 돌아오면 새 세션으로 본다
+  if(TRK.hid&&Date.now()-TRK.hid>30*60e3&&TRK.id){trSession();tr("app_open",Object.assign({load_ms:0,resume:true},trStreak()));}
+  TRK.hid=0;trChap();});
+
+// ── 기존 함수에 덧대기: 본래 동작은 그대로 두고 기록만 더한다 ──
+const _render=render;render=async function(){const r=await _render.apply(this,arguments);try{trChap();trMark();}catch(e){}return r;};
+const _setView=setView;setView=function(v){const pv=VIEW;const r=_setView.apply(this,arguments);
+  try{trChapTick();if(pv!==v&&v==="memo")tr("memo_tab",{});trMark();}catch(e){}return r;};
+const _load=load;load=async function(pre,i){try{return await _load.apply(this,arguments);}catch(e){
+  const k=pre+i;if(!TRK.err.has(k)&&String(e&&e.message)!=="no book"){TRK.err.add(k);tr("data_error",{file:k,msg:String(e&&e.message||e).slice(0,60)});}throw e;}};
+// 팝업: 무엇을 열었고 얼마 만에 닫았는지
+function trPop(kind,fn,idOf){return function(){const r=fn.apply(this,arguments);const a=arguments;
+  Promise.resolve(r).then(ok=>{try{if(ok===false||$("lxp").hidden)return;
+    if(TRK.pop)trPopEnd();TRK.pop={kind,id:idOf(...a),t:Date.now()};tr("popup_open",{kind,id:TRK.pop.id,ref:trRef(S.b,S.c)});trMark();}catch(e){}});
+  return r;};}
+function trPopEnd(){const p=TRK.pop;if(!p)return;TRK.pop=null;const ms=Date.now()-p.t;
+  tr("popup_close",{kind:p.kind,id:p.id,open_ms:ms,quick:ms<1000});}
+const trW=w=>w&&w.dataset?(dsOfWord(w)[0]||w.textContent||""):"";
+showOr=trPop("orig",showOr,(w,oi)=>{const v=+w.dataset.v||0,i=oi==null?+w.dataset.i:oi;
+  return ((((AL&&AL.ow&&AL.ow[S.c-1])||[])[v-1]||"").split(" ")[i]||"").split("|")[0];});
+showLx=trPop("latin",showLx,w=>w.textContent||"");
+showEn=trPop("english",showEn,w=>w.textContent||"");
+showPerson=trPop("person",showPerson,pid=>String(pid));
+showPlace=trPop("place",showPlace,pid=>String(pid));
+showThing=trPop("thing",showThing,pid=>String(pid));
+showBook=trPop("book",showBook,()=>B[S.b][3]);
+const _closeLx=closeLx;closeLx=function(){try{if(TRK.pop&&!$("lxp").hidden)trPopEnd();}catch(e){}
+  const r=_closeLx.apply(this,arguments);try{if($("lxp").hidden)TRK.pop=null;trMark();}catch(e){}return r;};
+const _drawMap=drawMap;drawMap=function(box,pid){try{tr("map_view",{id:String(pid)});}catch(e){}return _drawMap.apply(this,arguments);};
+// 원어 팝업의 칩 — 몇 번째 칩을 눌렀는지 (연관 구절 칩 순서에 반영하려고)
+const _ccPeek=ccPeek;ccPeek=function(btn,b,c,r){try{const all=[...document.querySelectorAll("#lxcc button")];
+  tr("related_click",{from:TRK.pop?TRK.pop.id:"",kind:"word",to:trRef(b,c,r),pos:all.indexOf(btn)});}catch(e){}
+  return _ccPeek.apply(this,arguments);};
+const _xrGo=xrGo;xrGo=function(b,c,v){try{tr("related_click",{from:trRef(S.b,S.c),kind:"quote",to:trRef(b,c,v)});}catch(e){}
+  return _xrGo.apply(this,arguments);};
+// 검색 — 검색어는 30자까지만
+const _runSearch=runSearch;runSearch=async function(){const r=await _runSearch.apply(this,arguments);
+  try{const q=$("q").value.trim();if(SR&&SR.q===q)tr("search",{query:q.slice(0,30),lang:SR.langs.join("+"),scope:$("sl").value,results:SR.hits.length,zero:!SR.hits.length});trMark();}catch(e){}
+  return r;};
+const _openHit=openHit;openHit=async function(i){try{const h=SR&&SR.hits[i];
+  if(h)tr("search_click",{query:SR.q.slice(0,30),rank:i,ref:trRef(h.bi,h.c,h.a.slice(1)),book:h.bi,chapter:h.c,verse:h.a});}catch(e){}
+  return _openHit.apply(this,arguments);};
+// 낱말 누름 — 짝이 켜졌는지(matched) 함께. 원어 번호도.
+// 이미 고른 낱말을 한 번 더 누르는 것은 풀이 열기이므로, 새로 고른 때만 센다.
+// 앞(capture)에서 눌리기 전 상태를 보고, 뒤에서 본래 처리가 끝난 결과를 본다.
+let trWas=true;
+$("table").addEventListener("click",e=>{const w=e.target.closest&&e.target.closest(".w");trWas=!w||w.classList.contains("sel");},true);
+$("table").addEventListener("click",e=>{try{const w=e.target.closest(".w");if(trWas||!w||!w.classList.contains("sel"))return;
+  const v=+w.dataset.v||0;const matched=S.align?!!document.querySelector("#table .w.hl"):null;
+  tr("word_tap",{col:w.dataset.l,word:(w.textContent||"").slice(0,30),strong:(dsOfWord(w)[0]||""),matched,book:S.b,chapter:S.c,verse:v,ref:trRef(S.b,S.c,v)});}catch(_){}});
+// 묵상 — 내용은 보내지 않고 글자 수만
+const _addEntry=addEntry;addEntry=function(k,meta,t,editU){const u=_addEntry.apply(this,arguments);
+  try{if(u){const p=k.split(":");const word=p[0]==="w";
+    tr("memo_save",{kind:word?"word":p[2]==="c"?"chapter":"verse",chars:t.trim().length,edit:!!editU,
+      ref:word?"":trRef(+p[0],+p[1],p[2]==="c"?null:p[2].slice(1)),strong:word?p[1]:""});}}catch(e){}
+  return u;};
+const _hlSet=hlSet;hlSet=function(a,l,idx,c){const r=_hlSet.apply(this,arguments);
+  try{if(c)tr("highlight_add",{ref:trRef(S.b,S.c,a==="c"?null:a.slice(1)),book:S.b,chapter:S.c,verse:a,col:l,words:idx.length,color:String(c)});}catch(e){}
+  return r;};
+// 신고 — 갈래와 자리만. 직접 쓴 설명은 보내지 않는다.
+const _rpSubmit=rpSubmit;rpSubmit=function(){try{if(SEL1)tr("report",{kind:RPKIND,col:SEL1.L,ref:trRef(S.b,S.c,SEL1.v),book:S.b,chapter:S.c,verse:SEL1.v});}catch(e){}
+  return _rpSubmit.apply(this,arguments);};
+// 후원·제작사 소개·의견 단추 — 설정에 들어오기 직전에 보던 화면과 함께
+function trTap(ev,extra){tr(ev,Object.assign({prev_screen:TRK.prev,ref:TRK.ch?trRef(TRK.ch.b,TRK.ch.c):""},extra||{}));trFlush(true);}
+// 설정 › 정보 맨 아래의 끄기 스위치 문구
+const TRT={ko:["사용 통계 보내기","어느 장을 얼마나 읽었는지, 어떤 기능을 썼는지를 이름 없이 모아 앱을 고치는 데 씁니다. 묵상 내용은 보내지 않습니다."],
+  en:["Send usage statistics","Anonymous counts of which chapters are read and which features are used, to improve the app. Your notes are never sent."],
+  de:["Nutzungsstatistik senden","Anonyme Zählung gelesener Kapitel und genutzter Funktionen, um die App zu verbessern. Notizen werden nie gesendet."],
+  fr:["Envoyer des statistiques d’usage","Comptes anonymes des chapitres lus et des fonctions utilisées, pour améliorer l’app. Vos notes ne sont jamais envoyées."],
+  zh:["发送使用统计","匿名统计阅读的章节和使用的功能，用于改进应用。笔记内容从不发送。"],
+  ja:["利用統計を送る","どの章を読み、どの機能を使ったかを匿名で集計し、アプリの改善に使います。メモの内容は送りません。"],
+  es:["Enviar estadísticas de uso","Recuentos anónimos de capítulos leídos y funciones usadas, para mejorar la app. Tus notas nunca se envían."],
+  pt:["Enviar estatísticas de uso","Contagens anônimas dos capítulos lidos e das funções usadas, para melhorar o app. Suas notas nunca são enviadas."],
+  it:["Invia statistiche d’uso","Conteggi anonimi dei capitoli letti e delle funzioni usate, per migliorare l’app. Le note non vengono mai inviate."],
+  id:["Kirim statistik penggunaan","Hitungan anonim pasal yang dibaca dan fitur yang dipakai, untuk memperbaiki aplikasi. Catatan Anda tidak pernah dikirim."]};
+function trSwitchHTML(){const t=TRT[UL]||TRT.en;
+  return `<label class="st-sw st-stats"><input type="checkbox" id="stStats"${lsG("bp_stats")!=="off"?" checked":""}><span class="tr"></span><span>${esc(t[0])}</span></label><p class="st-sub">${esc(t[1])}</p>`;}
+function trSwitchBind(){const e=$("stStats");if(!e)return;e.onchange=()=>{
+  if(e.checked){lsS("bp_stats","on");tr("stats_on",{});}
+  // 끄기 직전에 한 번만 알리고(몇 명이 끄는지 알아야 하므로) 그 뒤로는 보내지 않는다
+  else{tr("stats_off",{});trFlush(true);TRK.q=[];lsS("bp_stats","off");}};}
+
+renderCols();syncBar();render().then(trBoot,trBoot);
 })();
 </script>
 </body></html>
