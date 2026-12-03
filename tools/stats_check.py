@@ -9,8 +9,8 @@ import sys,os,io,re,json,subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import smoke
 ROOT=smoke.ROOT
 src=io.open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
-assert 'const PH_KEY=""' in src
-src=src.replace('const PH_KEY=""','const PH_KEY="phc_test"')
+# 진짜 키가 들어 있어도 시험 키로 바꿔 띄운다
+src,n=re.subn(r'const PH_KEY="[^"]*"','const PH_KEY="phc_test"',src);assert n==1
 head="""<script>window.__tr=[];Object.defineProperty(navigator,'webdriver',{get:()=>false});
 const _f=window.fetch;window.fetch=function(u,o){if(String(u).includes('posthog')){JSON.parse(o.body).batch.forEach(e=>__tr.push(e));return Promise.resolve(new Response('{}'));}return _f.apply(this,arguments);};
 navigator.sendBeacon=(u,b)=>{b.text().then(t=>JSON.parse(t).batch.forEach(e=>__tr.push(e)));return true;};</script>"""
