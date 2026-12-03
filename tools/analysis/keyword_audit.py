@@ -25,7 +25,9 @@ from wordrule import toks   # 낱말 끊기는 한 곳에서만 정한다
 
 D = os.environ.get('DATA') or os.path.join(ROOT, 'web', 'data')   # DATA=다른 폴더 로 이전 자료와 비교
 TX = os.path.join(ROOT, 'text')
-BK = {0: '창', 1: '출', 18: '시', 19: '잠', 39: '마', 40: '막', 41: '눅', 42: '요', 44: '롬'}
+ABBR = ('창 출 레 민 신 수 삿 룻 삼상 삼하 왕상 왕하 대상 대하 스 느 에 욥 시 잠 전 아 사 렘 애 겔 단 호 욜 암 옵 욘 미 나 합 습 학 슥 말 '
+        '마 막 눅 요 행 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유 계').split()
+BK = {0: '창', 1: '출', 18: '시', 19: '잠', 39: '마', 40: '막', 41: '눅', 42: '요', 44: '롬'}   # 기본으로 보는 아홉 권
 
 # 열쇠 낱말: (한국어 낱말을 고르는 규칙, 기대하는 스트롱 번호, 기대하는 영어 표면)
 KEYS = {
@@ -34,7 +36,7 @@ KEYS = {
     '여호와': (lambda k: k.startswith('여호와'),
                {'H3068', 'H3069', 'H3050'}, {'lord', 'god', 'jehovah', 'jah'}),
     '하나님': (lambda k: k.startswith('하나님'),
-               {'H430', 'H410', 'H433', 'G2316'}, {'god', 'gods', 'godhead'}),
+               {'H430', 'H410', 'H433', 'H426', 'G2316'}, {'god', 'gods', 'godhead'}),
     '복음':   (lambda k: '복음' in k,
                {'G2098', 'G2097', 'G4283'}, {'gospel', 'tidings', 'preach', 'preached', 'preaching'}),
     '부활':   (lambda k: '부활' in k,
@@ -45,6 +47,16 @@ KEYS = {
                 'G25', 'G26', 'G27', 'G5368', 'G5384', 'G5360', 'G5363', 'G5361', 'G5362', 'G5387'},
                {'love', 'loved', 'loveth', 'lovest', 'loving', 'lovers', 'lover', 'loves', 'lovely',
                 'beloved', 'charity', 'dear', 'lovingkindness', 'delight', 'affection', 'affectioned'}),
+    # 징계: 훈계·견책의 무사르(H4148)·야사르(H3256), 신약의 파이데이아(G3809)·파이듀오(G3811)·엘렝코(G1651)
+    '징계':   (lambda k: '징계' in k,
+               {'H4148', 'H3256', 'H8433', 'H3198', 'G3809', 'G3811', 'G3810', 'G1651', 'G1649'},
+               {'chasten', 'chastened', 'chasteneth', 'chastening', 'chastenest', 'chastise', 'chastised',
+                'chastisement', 'chastiseth', 'correction', 'correct', 'corrected', 'correcteth', 'rebuke',
+                'rebuked', 'rebuketh', 'reproof', 'reprove', 'instruction', 'discipline'}),
+    # 백성: 암(H5971)·아람어 암(H5972)·라오스(G2992), 때로 고이(H1471, nation)·데모스(G1218)
+    '백성':   (lambda k: k.startswith('백성'),
+               {'H5971', 'H5972', 'G2992', 'H1471', 'H3816', 'G1218', 'G1484', 'G3793'},
+               {'people', 'peoples', 'nation', 'nations', 'folk', 'multitude'}),
 }
 FUNC = set('the a an of and to in unto by on at as for with from upon into before against o'.split())
 AUX = set('am is are art was were be been being will shall shalt wilt hath have has hast had did do doth dost'.split())
@@ -94,7 +106,7 @@ def audit(books):
                 po = cell.get('or') or []
                 for i in range(0, len(po) - 1, 2):
                     en2or[po[i + 1]].add(po[i])
-                ref = '%s %d:%d' % (BK.get(b, b), c + 1, v + 1)
+                ref = '%s %d:%d' % (ABBR[b], c + 1, v + 1)
                 verse_sn = set(s for s in ostr if s)
                 for key, (pick, want, wsurf) in KEYS.items():
                     hit_k = [i for i, k in enumerate(kw) if pick(k)]

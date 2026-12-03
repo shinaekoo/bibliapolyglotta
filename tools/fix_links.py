@@ -12687,6 +12687,36 @@ FIX = [
     # 짝이 없다(본문에 '하나님이' 가 빠져 있다 — 확인 전에는 본문을 고치지 않는다).
     dict(ref=(0, 1, 5), lang='ko', en='called#2', words=['칭하시니라']),
     dict(ref=(0, 1, 5), lang='ko', en='God', words=[]),
+    # 주요 낱말 검토 (수·삿·단·엡·히) — 자동 규칙(fix_keywords)이 개수 때문에 못 잡은 것.
+    # 여호와 둘이 엇갈림: 수 9:27 은 '여호와의 택하신 곳'(he) 과 '여호와의 단'(the Lord),
+    # 단 9:10 은 '여호와의 목소리'(the Lord) 와 '여호와께서 … 세우신'(he). 대명사 짝은 비워 둔다.
+    dict(ref=(5, 9, 27), lang='ko', en='the#3', words=['여호와의#2']),
+    dict(ref=(5, 9, 27), lang='ko', en='Lord', words=['여호와의#2']),
+    dict(ref=(26, 9, 10), lang='ko', en='the#2', words=['여호와의']),
+    dict(ref=(26, 9, 10), lang='ko', en='Lord', words=['여호와의']),
+    dict(ref=(26, 9, 10), lang='ko', en='have', words=[]),   # 여호와의 ↔ have 는 엉뚱한 짝
+    # 단 4:26 '하나님이 다스리시는' ↔ 'the heavens do rule' — the 에만 걸려 있었다
+    dict(ref=(26, 4, 26), lang='ko', en='the#3', words=['하나님이']),
+    dict(ref=(26, 4, 26), lang='ko', en='heavens', words=['하나님이']),
+    dict(ref=(57, 10, 22), lang='ko', en='from', words=[]),  # 하나님께 ↔ from 은 엉뚱한 짝
+    # 사랑이 한 낱말에 몰리거나 한 칸씩 밀림
+    # 엡 2:4 '우리를 사랑하신 그 큰 사랑을' ↔ 'his great love wherewith he loved us' (순서가 뒤집힌다)
+    dict(ref=(48, 2, 4), lang='ko', en='love', words=['사랑을']),
+    dict(ref=(48, 2, 4), lang='ko', en='loved', words=['사랑하신']),
+    dict(ref=(48, 5, 2), lang='ko', en='love', words=['사랑']),
+    dict(ref=(48, 5, 25), lang='ko', en='love', words=['사랑하기를']),
+    dict(ref=(48, 5, 25), lang='ko', en='loved', words=['사랑하시고']),
+    # 엡 5:28 loveth 둘이 한 칸씩 밀려 있었다
+    dict(ref=(48, 5, 28), lang='ko', en='love', words=['사랑하기를']),
+    dict(ref=(48, 5, 28), lang='ko', en='loveth#1', words=['사랑하는#1']),
+    dict(ref=(48, 5, 28), lang='ko', en='loveth#2', words=['사랑하는#2']),
+    dict(ref=(48, 3, 18), lang='ko', en='be', words=[]),     # 개역의 '그리스도의 사랑을 알아' 는 KJV 3:19 쪽이다
+    # 히 12:7 '징계를 받기' ↔ chastening, '징계하지 않는' ↔ chasteneth 가 엇갈려 있었다
+    dict(ref=(57, 12, 7), lang='ko', en='chastening', words=['징계를']),
+    dict(ref=(57, 12, 7), lang='ko', en='chasteneth', words=['징계하지']),
+    # 수 6:20 백성 셋 가운데 둘이 비어 있었다 (영어 people 넷 중 셋째 '크게 소리질러 외치니' 는 개역에 백성이 없다)
+    dict(ref=(5, 6, 20), lang='ko', en='people#2', words=['백성이#1']),
+    dict(ref=(5, 6, 20), lang='ko', en='people#4', words=['백성이#2']),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다

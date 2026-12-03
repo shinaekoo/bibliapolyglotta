@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""주요 낱말 — 예수·여호와·하나님·복음·부활·사랑 — 의 한국어↔영어 짝을 바로잡는다.
+"""주요 낱말 — 예수·여호와·하나님·복음·부활·사랑·백성·징계·(이방) 신 — 의 한국어↔영어 짝을 바로잡는다.
 
 무엇이 틀려 있었나 (창·출·시·잠·사복음·롬을 tools/analysis/keyword_audit.py 로 조사)
   - 엇갈림: 삼상 28:18 "the voice of the Lord … therefore hath the Lord done" 와
@@ -19,8 +19,9 @@
     하나님은 대문자 God 이면서 엘로힘·엘·데오스에 닿는 것. 원문에 없는 KJV
     보충어(원문 연결이 아예 없는 Lord·God·Jesus)도 센다.
     영어 낱말 바로 앞의 the·O 는 함께 옮긴다 (fix_articles 와 같은 규칙).
-  사랑 (동사라 한국어에서 순서가 자주 뒤집힌다 — 요 15:12, 요일 5:2)
-    짝 없는 한국어 '사랑*' 과 짝 없는 영어 love* 가 **꼭 하나씩일 때만** 잇는다.
+  사랑·징계 (동사라 한국어에서 순서가 자주 뒤집힌다 — 요 15:12, 요일 5:2)
+    그 절에 한국어 '사랑*' 도 영어 love* 도 **하나뿐이고 둘 다 비어 있을 때만** 잇는다.
+  백성 은 이름처럼 개수가 같을 때만 차례대로 잇는다.
   덧붙은 주어 (이름만)
     한국어 이름이 영어 열쇠 낱말에도, 대명사에도 안 걸리고 엉뚱한 낱말에만
     걸려 있으면 그 연결을 뗀다 — 비워 둔다. 대명사(he·him)에 걸려 있으면 그것은
@@ -90,6 +91,11 @@ def en_jesus(w, reach):
 LOVE = {'love', 'loved', 'loveth', 'lovest', 'loving', 'lovers', 'lover', 'loves', 'lovely', 'beloved',
         'charity', 'lovingkindness'}
 
+SIN = re.compile(r'^신(들)?(을|를|이|가|의|에게|은|는|과|와|도|이라|이니|이니라|이며|으로|이요|에게는|들에게)?$')
+CHASTEN = {'chasten', 'chastened', 'chasteneth', 'chastening', 'chastenest', 'chastise', 'chastised',
+           'chastisement', 'chastiseth', 'correction', 'correct', 'corrected', 'correcteth', 'instruction',
+           'rebuke', 'rebuked', 'rebuketh', 'reproof', 'reprove'}
+
 KEYS = {
     '예수':   (lambda k: k.startswith('예수') and not k.startswith('예수아'), en_jesus, True),   # 예수아 = 에스라의 Jeshua
     '여호와': (lambda k: k.startswith('여호와') and not k.startswith(COMPOUND), en_yhwh, True),
@@ -98,7 +104,17 @@ KEYS = {
     # (복음은 εὐαγγελίζω '복음을 전하다' 의 preach·tidings 도 짝이다 — 아래 SURE 로 지킨다)
     '부활':   (lambda k: '부활' in k, lambda w, r: low(w) == 'resurrection', True),
     '사랑':   (lambda k: '사랑' in k, lambda w, r: low(w) in LOVE, False),
+    # 백성은 되풀이될 때 영어와 순서가 같다 (이미 1:1 인 두 쌍 41개 중 39개, 나머지 둘도 실은 같은 순서)
+    '백성':   (lambda k: k.startswith('백성'), lambda w, r: low(w) in ('people', 'people' + AP + 's'), True),
+    # 징계는 자료가 적어 순서를 잴 수 없다 — 사랑처럼 빈 짝이 꼭 하나씩일 때만
+    '징계':   (lambda k: '징계' in k, lambda w, r: low(w) in CHASTEN, False),
+    # 이방 신 — 영어 소문자 god·gods 는 원문이 하나님과 같은 엘로힘이라 '하나님' 에서 빠지고,
+    # 짝 '신들' 에도 안 걸려 있었다 (299개 중 105개). '신을 벗으라'(출 3:5) 의 신발과 헷갈리지
+    # 않게, 그 절에 god·gods 가 있고 한국어 '신*' 수가 정확히 같을 때만 차례대로.
+    '신':     (lambda k: bool(SIN.match(k)), lambda w, r: w in ('god', 'gods', 'god' + AP + 's', 'gods' + AP), True),
 }
+# 덧붙은 주어의 엉뚱한 연결을 떼는 것은 사람·하나님을 가리키는 이름만
+JUNK_KEYS = {'예수', '여호와', '하나님', '복음', '부활'}
 
 
 SURE = {
@@ -106,7 +122,7 @@ SURE = {
     '복음': {'G2098', 'G2097', 'G4283'}, '부활': {'G386', 'G1454', 'G1815'}, '사랑': set(),
 }
 SURF = {'예수': ('jesus',), '여호와': tuple(NAME_YHWH), '하나님': ('god',), '복음': ('gospel', 'preach', 'tidings'),
-        '부활': ('resurrection',), '사랑': ('lov',)}
+        '부활': ('resurrection',), '사랑': ('lov',), '백성': ('people',), '징계': ('chast', 'correct'), '신': ('god',)}
 
 
 def hand_ko():
@@ -202,12 +218,16 @@ def main():
                             log[(key, '차례')].append((ref, [kw[k] for k in Kk], [ew[e] for e in Ek]))
                         continue
                     if not is_name:
+                        # 그 절에 한국어도 영어도 꼭 하나뿐일 때만. 여럿 가운데 빈 것이 하나씩이어도
+                        # 다른 짝이 이미 엇갈려 있으면 남은 빈 짝도 엇갈린다 — 히 12:7 '징계하지' 가
+                        # 끝의 chasteneth 가 아니라 앞의 chastening 에 이어졌었다.
                         kfree = [k for k in Kk if not any(x == k for x, _ in P)]
                         efree = [e for e in Ek if not any(y == e for _, y in P)]
-                        if len(kfree) == 1 and len(efree) == 1:
+                        if len(Kk) == 1 and len(Ek) == 1 and len(kfree) == 1 and len(efree) == 1:
                             P.add((kfree[0], efree[0])); st[key]['하나씩'] += 1
                             log[(key, '하나씩')].append((ref, kw[kfree[0]], ew[efree[0]]))
                         continue
+                    if key not in JUNK_KEYS: continue
                     # 이름: 덧붙은 주어의 엉뚱한 연결 — 내용어와 접속사만 뗀다
                     def junk(y):
                         w = low(ew[y])
