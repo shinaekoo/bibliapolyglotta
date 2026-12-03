@@ -57,7 +57,13 @@ KEYS = {
     '백성':   (lambda k: k.startswith('백성'),
                {'H5971', 'H5972', 'G2992', 'H1471', 'H3816', 'G1218', 'G1484', 'G3793'},
                {'people', 'peoples', 'nation', 'nations', 'folk', 'multitude'}),
+    # 왕: 멜렉(H4428)·아람어 멜렉(H4430)·다스리다 말락(H4427)·바실류스(G935). 한국어는 조사가 붙은 왕·열왕·임금만
+    # (왕후·왕궁·왕위·왕래·왕성하다는 뺀다)
+    '왕':     (lambda k: bool(KING.match(k)),
+               {'H4428', 'H4430', 'H4427', 'H4437', 'H4438', 'G935', 'G936'},
+               {'king', 'kings', 'reign', 'reigned', 'reigneth', 'reigning', 'royal'}),
 }
+KING = re.compile(r'^(?:열)?(?:왕|임금)(?:들)?(?:$|[이가의께을를은는도과와에여으만])')
 FUNC = set('the a an of and to in unto by on at as for with from upon into before against o'.split())
 AUX = set('am is are art was were be been being will shall shalt wilt hath have has hast had did do doth dost'.split())
 REFERENT = set('christ christ’s lord lord’s god god’s jesus father spirit saviour master holy son'.split())

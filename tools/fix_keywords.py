@@ -91,6 +91,8 @@ def en_jesus(w, reach):
 LOVE = {'love', 'loved', 'loveth', 'lovest', 'loving', 'lovers', 'lover', 'loves', 'lovely', 'beloved',
         'charity', 'lovingkindness'}
 
+KING = re.compile(r'^(?:열)?(?:왕|임금)(?:들)?(?:$|[이가의께을를은는도과와에여으만])')
+KINGS = {'king', 'kings', 'king' + AP + 's', 'kings' + AP}
 SIN = re.compile(r'^신(들)?(을|를|이|가|의|에게|은|는|과|와|도|이라|이니|이니라|이며|으로|이요|에게는|들에게)?$')
 CHASTEN = {'chasten', 'chastened', 'chasteneth', 'chastening', 'chastenest', 'chastise', 'chastised',
            'chastisement', 'chastiseth', 'correction', 'correct', 'corrected', 'correcteth', 'instruction',
@@ -112,17 +114,41 @@ KEYS = {
     # 짝 '신들' 에도 안 걸려 있었다 (299개 중 105개). '신을 벗으라'(출 3:5) 의 신발과 헷갈리지
     # 않게, 그 절에 god·gods 가 있고 한국어 '신*' 수가 정확히 같을 때만 차례대로.
     '신':     (lambda k: bool(SIN.match(k)), lambda w, r: w in ('god', 'gods', 'god' + AP + 's', 'gods' + AP), True),
+    # 왕 — 열왕기·역대기·에스더에서 한 절에 왕이 서너 번 나오면 첫 king 만 이어지고 나머지가
+    # 비어 있었다 (왕상 1:2 '왕께' 만 이어지고 '왕을'·'왕을'·'왕의'·'왕으로' 는 빔). 이미 1:1 인
+    # 두 쌍 이상 127절 중 126절이 영어와 순서가 같다. 왕후·왕궁·왕위·왕래·왕성하다는 뺀다.
+    '왕':     (lambda k: bool(KING.match(k)), lambda w, r: low(w) in KINGS, True),
 }
+ANCHOR = {'왕'}
+
+
+def proper_names():
+    """KJV 에서 한 번도 소문자로 쓰이지 않는 낱말 — 이름(Jerusalem·Solomon). 문장 첫머리라 대문자인
+    Why·And·Behold 를 이름으로 잘못 보면 엉뚱한 king 을 고른다 (삼하 19:41 '어찌' ↔ Why)."""
+    up, lo = set(), set()
+    for b in range(66):
+        for ch in json.load(io.open(os.path.join(TX, 'en%02d.json' % b), encoding='utf-8')):
+            for vs in ch:
+                for w in toks(vs or ''):
+                    (up if w[:1].isupper() else lo).add(w)
+    return {w for w in up if w.lower() not in lo and w.lower().replace(AP + 's', '') not in lo}           # 개수가 달라도 옆 이름을 닻으로 잇는 낱말
 # 덧붙은 주어의 엉뚱한 연결을 떼는 것은 사람·하나님을 가리키는 이름만
-JUNK_KEYS = {'예수', '여호와', '하나님', '복음', '부활'}
+JUNK_KEYS = {'예수', '여호와', '하나님', '복음', '부활', '왕'}
 
 
 SURE = {
     '예수': {'G2424'}, '여호와': YHWH, '하나님': {'H430', 'H410', 'H433', 'H426', 'G2316'},
     '복음': {'G2098', 'G2097', 'G4283'}, '부활': {'G386', 'G1454', 'G1815'}, '사랑': set(),
+    '백성': {'H5971', 'H5972', 'G2992'}, '신': {'H430', 'H410', 'H426', 'G2316'},
+    '징계': {'H4148', 'H3256', 'G3809', 'G3811', 'G3810', 'G1651'},
+    # 왕: 멜렉·다스리다(말락)·나라(말쿠트)·바실류스 — 왕이 되다 ↔ reign 은 맞는 짝
+    '왕': {'H4428', 'H4430', 'H4427', 'H4437', 'H4438', 'H4410', 'G935', 'G936'},
 }
 SURF = {'예수': ('jesus',), '여호와': tuple(NAME_YHWH), '하나님': ('god',), '복음': ('gospel', 'preach', 'tidings'),
-        '부활': ('resurrection',), '사랑': ('lov',), '백성': ('people',), '징계': ('chast', 'correct'), '신': ('god',)}
+        '부활': ('resurrection',), '사랑': ('lov',), '백성': ('people',), '징계': ('chast', 'correct'), '신': ('god',), '왕': ('king', 'reign', 'royal', 'throne', 'palace', 'majesty', 'crown', 'pharaoh',
+              # 개역은 prince 를 '왕·임금' 으로 옮기기도 한다 — 겔 26:16 '바다의 모든 왕', 요 12:31 '이 세상 임금'
+              'prince', 'ruler')}
+assert JUNK_KEYS <= set(SURE) and JUNK_KEYS <= set(SURF)   # 엉뚱한 연결을 떼는 낱말은 두 표에 다 있어야 한다
 
 
 def hand_ko():
@@ -151,6 +177,8 @@ def main():
     if '--books' in sys.argv:
         books = [int(x) for x in sys.argv[sys.argv.index('--books') + 1].split(',')]
     hand = hand_ko()
+    global NAMES
+    NAMES = proper_names()
     st = collections.defaultdict(collections.Counter)
     log = collections.defaultdict(list)
     for b in books:
@@ -184,10 +212,44 @@ def main():
                         j = nth(kw, w)
                         if j is not None: h_ko.add(j)
                 ref = '%d %d:%d' % (b, c + 1, v + 1)
+                # 왕의 합성어 — 개역은 'the king’s commandment' 를 '왕명', 'the king’s house·palace' 를 '왕궁',
+                # 'the king’s sons' 를 '왕자' 로 한 낱말에 담는다. 그 king’s 가 비어 있거나, 다른 '왕이' 가 쥐고
+                # 그 바람에 진짜 king 이 비어 있었다 (에 1:12). 두 길로 잇는다.
+                #  가) 머리말 기준: king’s 바로 뒤 낱말(commandment·palace…)이 이미 '왕○' 합성어 하나에만
+                #      걸려 있으면, 비어 있는 king’s 도 그 합성어에 붙인다.
+                #  나) 표: king’s sons·son ↔ 왕자, king’s house·palace ↔ 왕궁 — 영어 구의 수와 한국어 낱말
+                #      수가 같을 때만 차례대로.
+                comp = lambda x: x.startswith('왕') and not KING.match(x) and not x.startswith(('왕래', '왕성', '왕왕'))
+                def link_comp(k, e, how):
+                    P.add((k, e))
+                    if e > 0 and low(ew[e - 1]) == 'the' and not any(y == e - 1 for _, y in P):
+                        P.add((k, e - 1))
+                    st['왕']['합성어'] += 1
+                    log[('왕', '합성어')].append((ref, kw[k], ew[e] + ' ' + ew[e + 1], how))
+                for e, w in enumerate(ew):
+                    if w != 'king' + AP + 's' or e + 1 >= len(ew) or e in h_en: continue
+                    if any(y == e and comp(kw[x]) for x, y in P): continue          # 이미 합성어에 걸림
+                    heads = {x for x, y in P if y == e + 1}
+                    if len(heads) == 1 and comp(kw[next(iter(heads))]) and next(iter(heads)) not in h_ko \
+                            and not any(y == e for _, y in P):
+                        link_comp(next(iter(heads)), e, '머리말')
+                for tails, kor in ((('sons', 'son'), '왕자'), (('house', 'palace'), '왕궁')):
+                    es = [j for j, w in enumerate(ew) if w == 'king' + AP + 's' and j + 1 < len(ew) and ew[j + 1] in tails]
+                    ks = [i for i, x in enumerate(kw) if x.startswith(kor)]
+                    if not es or len(es) != len(ks) or set(es) & h_en or set(ks) & h_ko: continue
+                    for k, e in zip(ks, es):
+                        if any(y == e for _, y in P): continue           # 이미 걸린 king’s 는 둔다
+                        link_comp(k, e, '표')
+                # 합성어가 가진 king 은 '왕' 개수에서 뺀다
+                comp_king = {y for x, y in P if comp(kw[x])}
                 for key, (kpick, epick, is_name) in KEYS.items():
                     Kk = [i for i, x in enumerate(kw) if kpick(x)]
                     if not Kk: continue
                     Ek = [j for j, w in enumerate(ew) if epick(w, reach.get(j, set()))]
+                    if key == '왕':
+                        Ek = [j for j in Ek if j not in comp_king]
+                        # 합성어가 king 을 가져갔는데 다른 '왕이' 도 그 king 을 쥐고 있으면 그 연결은 뗀다 (에 1:12)
+                        P = {(x, y) for x, y in P if not (y in comp_king and KING.match(kw[x]) and x not in h_ko)}
                     if (set(Ek) & h_en) or (set(Kk) & h_ko):
                         st[key]['손교정'] += 1; continue
                     eset = set(Ek)
@@ -216,6 +278,36 @@ def main():
                         if P != before:
                             st[key]['차례'] += 1
                             log[(key, '차례')].append((ref, [kw[k] for k in Kk], [ew[e] for e in Ek]))
+                        continue
+                    if key in ANCHOR and Ek and len(Kk) != len(Ek):
+                        # 앞 이름 닻 — '솔로몬 왕' ↔ 'king Solomon', '라기스 왕' ↔ 'the king of Lachish'.
+                        # 한국어 왕 바로 앞 낱말이 영어 이름(KJV 에서 늘 대문자인 낱말)에 이어져 있고, 그 이름에서 세 낱말
+                        # 안에 빈 king 이 꼭 하나 있으면 잇는다. 이미 맞게 이어진 1,477쌍에 대 보면 97.4%
+                        # 가 같은 king 을 고르고, 나머지는 기존 연결이 틀린 쪽이었다(수 12:11).
+                        while True:              # 방금 이은 것이 다음 닻이 될 수 있어 더 없을 때까지
+                            efree = {e for e in Ek if not any(y == e for _, y in P)}
+                            claim = {}
+                            for k in Kk:
+                                if any(x == k for x, _ in P): continue
+                                # 왼쪽 낱말만 — 한국어에서 왕을 꾸미는 이름은 늘 앞에 온다('예루살렘 왕').
+                                # 오른쪽은 뒤따르는 장소일 수 있다 (삼하 19:19 '왕께서 예루살렘에서 나오시던').
+                                names = {y for x, y in P if x == k - 1 and ew[y] in NAMES}
+                                near = {e for e in efree if any(abs(e - y) <= 3 for y in names)}
+                                # '내 주 왕' ↔ 'my lord the king' — king 은 lord 뒤 세 낱말 안
+                                # (이미 맞게 이어진 24쌍에 대 보면 24쌍 모두 같은 king)
+                                if k > 0 and kw[k - 1] == '주':
+                                    lords = {y for x, y in P if x == k - 1 and low(ew[y]) == 'lord'}
+                                    near |= {e for e in efree if any(0 < e - y <= 3 for y in lords)}
+                                if len(near) == 1: claim[k] = near.pop()
+                            taken = collections.Counter(claim.values())
+                            new = [(k, e) for k, e in claim.items() if taken[e] == 1]   # 두 왕이 같은 king 을 노리면 둘 다 둔다
+                            if not new: break
+                            for k, e in new:
+                                P.add((k, e))
+                                if e > 0 and low(ew[e - 1]) in CARRY and not any(y == e - 1 for _, y in P):
+                                    P.add((k, e - 1))
+                                st[key]['닻'] += 1
+                                log[(key, '닻')].append((ref, kw[k], ew[e]))
                         continue
                     if not is_name:
                         # 그 절에 한국어도 영어도 꼭 하나뿐일 때만. 여럿 가운데 빈 것이 하나씩이어도
@@ -253,8 +345,8 @@ def main():
             json.dump(A, io.open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for key in KEYS:
         s = st[key]
-        print('%-4s 차례대로 %4d절 · 하나씩 이음 %3d · 엉뚱한 연결 뗌 %3d · 손 교정이라 건너뜀 %d'
-              % (key, s['차례'], s['하나씩'], s['뗌'], s['손교정']), file=sys.stderr)
+        print('%-4s 차례대로 %4d절 · 하나씩 이음 %3d · 이름 닻 %3d · 합성어 %3d · 엉뚱한 연결 뗌 %3d · 손 교정이라 건너뜀 %d'
+              % (key, s['차례'], s['하나씩'], s['닻'], s['합성어'], s['뗌'], s['손교정']), file=sys.stderr)
     if dry: print('— 세기만 함', file=sys.stderr)
     json.dump({'%s|%s' % k: v for k, v in log.items()}, io.open('/tmp/fix_keywords_log.json', 'w', encoding='utf-8'),
               ensure_ascii=False, indent=0)
