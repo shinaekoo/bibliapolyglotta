@@ -14,7 +14,7 @@ Connect Bible는 이름·이메일 같은 개인정보를 수집하지 않습니
   - 보내지 않는 것: 묵상 내용, 신고에 직접 쓴 설명, 이름·이메일·전화번호 등 사람을 알 수 있는 정보.
   - 대륙·나라는 접속 IP 주소로 정하며, IP 주소 자체는 저장하지 않습니다.
   - 통계는 앱을 고치는 데만 쓰고, 팔거나 광고에 쓰지 않습니다. PostHog의 방침이 함께 적용됩니다.
-  - **끄기:** 설정 › 정보 › '사용 통계 보내기'를 끄면 그때부터 아무것도 보내지 않습니다.
+  - **끄기:** 설정 › 정보와 출처(맨 아래) › '사용 통계 보내기'를 끄면 그때부터 아무것도 보내지 않습니다.
 - **글꼴 불러오기.** 화면 글꼴을 Google Fonts(fonts.googleapis.com)에서 불러옵니다. 이때 기기의 IP 주소 등 일반적인 접속 정보가 Google에 전달될 수 있으며, 이는 [Google 개인정보처리방침](https://policies.google.com/privacy)을 따릅니다. 앱은 이 정보를 수집하거나 저장하지 않습니다.
 - **외부 링크.** 사전 항목의 "Perseus에서 전체 보기" 같은 링크는 기기의 웹 브라우저로 열리며, 해당 사이트의 방침이 적용됩니다.
 - **오류 신고·의견.** 낱말 신고는 이 기기에만 쌓입니다. 설정의 '오류·버그 신고'나 '의견 보내기'를 누르면 신고 내용과 앱 판 번호·기기 정보(브라우저 식별 문자열)가 클립보드에 복사되고 신고 양식(또는 GitHub 이슈)이 열립니다. 사용자가 직접 붙여 넣어 제출할 때만 전달되며, 자동으로 보내지 않습니다. 양식 서비스의 방침이 적용됩니다.
@@ -35,7 +35,7 @@ Connect Bible does not collect personal data such as your name or email. To impr
   - Not sent: the text of your notes, anything you type into a report, or anything that identifies you such as name, email or phone number.
   - Continent and country are derived from your IP address; the IP address itself is not stored.
   - Statistics are used only to improve the app, never sold or used for advertising. PostHog's policy also applies.
-  - **Turning it off:** Settings › About › 'Send usage statistics'. Once off, nothing is sent.
+  - **Turning it off:** Settings › About and sources (at the bottom) › 'Send usage statistics'. Once off, nothing is sent.
 - **Fonts.** Display fonts are loaded from Google Fonts (fonts.googleapis.com). Google may receive standard connection data such as your device's IP address, under the [Google Privacy Policy](https://policies.google.com/privacy). The app does not collect or store this data.
 - **External links.** Links such as "Full entry on Perseus" open in your web browser and are governed by that site's policy.
 - **Error reports and feedback.** Word reports are kept on your device only. When you tap 'Report an error or bug' or 'Send feedback' in Settings, the report text, the app version and your browser's user-agent string are copied to the clipboard and a report form (or a GitHub issue) opens. Nothing is sent unless you paste and submit it yourself; the form provider's policy applies.
