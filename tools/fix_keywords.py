@@ -91,6 +91,10 @@ def en_jesus(w, reach):
 LOVE = {'love', 'loved', 'loveth', 'lovest', 'loving', 'lovers', 'lover', 'loves', 'lovely', 'beloved',
         'charity', 'lovingkindness'}
 
+LIVE = re.compile(r'^살(?!인|펴|피|을|이|과|코|진|찐|구|육|해|기|림|던$)')
+RISE = {'raise', 'raised', 'raiseth', 'rise', 'risen', 'rose', 'arise', 'arose', 'riseth'}
+RISE_SN = {'G1453', 'G450', 'G1825', 'G4891', 'G386'}
+SAVE = {'salvation', 'save', 'saved', 'saveth', 'saving', 'saviour'}
 KING = re.compile(r'^(?:열)?(?:왕|임금)(?:들)?(?:$|[이가의께을를은는도과와에여으만])')
 KINGS = {'king', 'kings', 'king' + AP + 's', 'kings' + AP}
 SIN = re.compile(r'^신(들)?(을|를|이|가|의|에게|은|는|과|와|도|이라|이니|이니라|이며|으로|이요|에게는|들에게)?$')
@@ -118,6 +122,17 @@ KEYS = {
     # 비어 있었다 (왕상 1:2 '왕께' 만 이어지고 '왕을'·'왕을'·'왕의'·'왕으로' 는 빔). 이미 1:1 인
     # 두 쌍 이상 127절 중 126절이 영어와 순서가 같다. 왕후·왕궁·왕위·왕래·왕성하다는 뺀다.
     '왕':     (lambda k: bool(KING.match(k)), lambda w, r: low(w) in KINGS, True),
+    # 그리스도 — 바울 서신 첫 인사에서 순서가 자주 뒤집힌다 (딤전 1:1 '그리스도 예수의 명령 … 그리스도 예수의
+    # 사도' ↔ 'apostle of Jesus Christ … Lord Jesus Christ'; 이미 1:1 인 11쌍 중 2쌍). 차례대로 잇지 않고,
+    # 바로 옆 '예수' 를 닻으로 쓰거나(아래) 그 절에 하나씩뿐일 때만 잇는다.
+    '그리스도': (lambda k: k.startswith('그리스도') and not k.startswith('그리스도인'),
+                 lambda w, r: low(w) in ('christ', 'christ' + AP + 's') and ('G5547' in r or not r), False),
+    # 약속·구원·생명은 자료가 적어 순서를 믿을 수 없다 — 사랑처럼 하나씩일 때만. 구원은 영어 표면이 달라도
+    # 원문이 같으면 짝이다 (행 28:1 '구원을 얻은' ↔ escaped, διασῴζω).
+    '약속':   (lambda k: '약속' in k, lambda w, r: low(w).startswith('promis') or bool(r & {'G1860', 'G1861', 'G1862'}), False),
+    '구원':   (lambda k: '구원' in k,
+               lambda w, r: low(w) in SAVE or bool(r & {'G4991', 'G4982', 'G4990', 'G4992', 'G1295', 'G4506'}), False),
+    '생명':   (lambda k: '생명' in k, lambda w, r: low(w) in ('life', 'lives') or bool(r & {'G2222', 'G5590'}), False),
 }
 ANCHOR = {'왕'}
 
@@ -133,7 +148,7 @@ def proper_names():
                     (up if w[:1].isupper() else lo).add(w)
     return {w for w in up if w.lower() not in lo and w.lower().replace(AP + 's', '') not in lo}           # 개수가 달라도 옆 이름을 닻으로 잇는 낱말
 # 덧붙은 주어의 엉뚱한 연결을 떼는 것은 사람·하나님을 가리키는 이름만
-JUNK_KEYS = {'예수', '여호와', '하나님', '복음', '부활', '왕'}
+JUNK_KEYS = {'예수', '여호와', '하나님', '복음', '부활', '왕', '그리스도'}
 
 
 SURE = {
@@ -143,11 +158,13 @@ SURE = {
     '징계': {'H4148', 'H3256', 'G3809', 'G3811', 'G3810', 'G1651'},
     # 왕: 멜렉·다스리다(말락)·나라(말쿠트)·바실류스 — 왕이 되다 ↔ reign 은 맞는 짝
     '왕': {'H4428', 'H4430', 'H4427', 'H4437', 'H4438', 'H4410', 'G935', 'G936'},
+    '그리스도': {'G5547'},
 }
 SURF = {'예수': ('jesus',), '여호와': tuple(NAME_YHWH), '하나님': ('god',), '복음': ('gospel', 'preach', 'tidings'),
         '부활': ('resurrection',), '사랑': ('lov',), '백성': ('people',), '징계': ('chast', 'correct'), '신': ('god',), '왕': ('king', 'reign', 'royal', 'throne', 'palace', 'majesty', 'crown', 'pharaoh',
               # 개역은 prince 를 '왕·임금' 으로 옮기기도 한다 — 겔 26:16 '바다의 모든 왕', 요 12:31 '이 세상 임금'
-              'prince', 'ruler')}
+              'prince', 'ruler'),
+        '그리스도': ('christ', 'jesus', 'lord', 'messias')}
 assert JUNK_KEYS <= set(SURE) and JUNK_KEYS <= set(SURF)   # 엉뚱한 연결을 떼는 낱말은 두 표에 다 있어야 한다
 
 
@@ -242,6 +259,51 @@ def main():
                         link_comp(k, e, '표')
                 # 합성어가 가진 king 은 '왕' 개수에서 뺀다
                 comp_king = {y for x, y in P if comp(kw[x])}
+                # 생명 합성어 — '생명책'·'생명나무'·'생명수' 가 'the book·tree·water' 만 쥐고 뒤의 'of life' 는
+                # 비어 있었다 (계 20:15). 머리말을 쥔 합성어에 바로 뒤 'of life' 를 붙인다.
+                for k, x in enumerate(kw):
+                    if not (x.startswith('생명') and len(x) > 2 and x[2] not in '이을의은도과에으') or k in h_ko: continue
+                    for e in sorted({y for a, y in P if a == k}):
+                        if e + 2 < len(ew) and low(ew[e + 1]) == 'of' and low(ew[e + 2]) == 'life' \
+                                and not any(y == e + 2 for _, y in P) and (e + 2) not in h_en:
+                            P |= {(k, e + 1), (k, e + 2)}
+                            st['생명']['합성어'] += 1
+                            log[('생명', '합성어')].append((ref, x, ' '.join(ew[e:e + 3])))
+                # 다시 살다 ↔ raised·risen·rose — 개역은 부활을 '다시 살다' 로 옮겼는데 그 짝이 비어 있었다
+                # (고전 15:13 '다시 살지' ↔ risen, 15:42 '다시 살며' ↔ raised). '살' 로 시작하는 다른 낱말
+                # (살인·살펴·살을)과 헷갈리지 않게, 바로 앞이 '다시' 이고 영어 동사가 원문 ἐγείρω·ἀνίστημι 에
+                # 닿을 때만, 양쪽 수가 같으면 둘 다 빈 짝끼리 차례대로 잇는다.
+                if b >= 39:
+                    Kr = [i for i, x in enumerate(kw) if i > 0 and kw[i - 1].startswith('다시') and LIVE.match(x)]
+                    Er = [j for j, w in enumerate(ew) if low(w) in RISE and (reach.get(j, set()) & RISE_SN or not reach.get(j))]
+                    if Kr and len(Kr) == len(Er) and not (set(Kr) & h_ko) and not (set(Er) & h_en):
+                        for k, e in zip(Kr, Er):
+                            if any(a == k for a, _ in P) or any(y == e for _, y in P): continue
+                            P.add((k, e))
+                            if e + 1 < len(ew) and low(ew[e + 1]) == 'again' and not any(y == e + 1 for _, y in P) \
+                                    and not any(a == k - 1 for a, _ in P):
+                                P.add((k - 1, e + 1))
+                            st['부활']['다시살다'] += 1
+                            log[('부활', '다시살다')].append((ref, kw[k - 1] + ' ' + kw[k], ew[e]))
+                # 그리스도 ↔ 예수 닻 — '그리스도 예수' ↔ 'Jesus Christ'·'Christ Jesus' 처럼 붙어 다닌다.
+                # 바로 옆 한국어 '예수' 가 이어진 영어 Jesus 의 바로 앞뒤에 빈 Christ 가 꼭 하나면 잇는다.
+                isC = lambda x: x.startswith('그리스도') and not x.startswith('그리스도인')
+                isCE = lambda j: low(ew[j]) in ('christ', 'christ' + AP + 's')
+                while True:
+                    claim = {}
+                    for k, x in enumerate(kw):
+                        if not isC(x) or k in h_ko or any(a == k for a, _ in P): continue
+                        jes = {y for a, y in P if a in (k - 1, k + 1) and 0 <= a < len(kw) and kw[a].startswith('예수')
+                               and low(ew[y]).startswith('jesus')}
+                        near = {j for y in jes for j in (y - 1, y + 1) if 0 <= j < len(ew) and isCE(j)
+                                and not any(b2 == j for _, b2 in P) and j not in h_en}
+                        if len(near) == 1: claim[k] = near.pop()
+                    taken = collections.Counter(claim.values())
+                    new = [(k, j) for k, j in claim.items() if taken[j] == 1]
+                    if not new: break
+                    for k, j in new:
+                        P.add((k, j)); st['그리스도']['닻'] += 1
+                        log[('그리스도', '닻')].append((ref, kw[k], ' '.join(ew[max(0, j - 1):j + 2])))
                 for key, (kpick, epick, is_name) in KEYS.items():
                     Kk = [i for i, x in enumerate(kw) if kpick(x)]
                     if not Kk: continue
@@ -253,7 +315,11 @@ def main():
                     if (set(Ek) & h_en) or (set(Kk) & h_ko):
                         st[key]['손교정'] += 1; continue
                     eset = set(Ek)
-                    if is_name and Ek and len(Kk) == len(Ek):
+                    # 그리스도는 절 안에 '예수' 와 붙은 것이 하나도 없을 때만 이름처럼 차례대로 — 뒤집힌 두 쌍은
+                    # 모두 '그리스도 예수' 가 붙은 첫 인사였다 (딤전 1:1, 딤후 1:1)
+                    as_name = is_name or (key == '그리스도' and not any(
+                        0 <= n < len(kw) and kw[n].startswith('예수') for k in Kk for n in (k - 1, k + 1)))
+                    if as_name and Ek and len(Kk) == len(Ek):
                         clean = all((k, e) in P for k, e in zip(Kk, Ek)) and \
                             not any((k, e) in P for i, k in enumerate(Kk) for j, e in enumerate(Ek) if i != j) and \
                             not any(e in eset and k not in Kk for k, e in P)
@@ -345,8 +411,9 @@ def main():
             json.dump(A, io.open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     for key in KEYS:
         s = st[key]
-        print('%-4s 차례대로 %4d절 · 하나씩 이음 %3d · 이름 닻 %3d · 합성어 %3d · 엉뚱한 연결 뗌 %3d · 손 교정이라 건너뜀 %d'
-              % (key, s['차례'], s['하나씩'], s['닻'], s['합성어'], s['뗌'], s['손교정']), file=sys.stderr)
+        print('%-4s 차례대로 %4d절 · 하나씩 이음 %3d · 이름 닻 %3d · 합성어 %3d · 엉뚱한 연결 뗌 %3d · 손 교정이라 건너뜀 %d%s'
+              % (key, s['차례'], s['하나씩'], s['닻'], s['합성어'], s['뗌'], s['손교정'],
+                 ' · 다시 살다 %d' % s['다시살다'] if s['다시살다'] else ''), file=sys.stderr)
     if dry: print('— 세기만 함', file=sys.stderr)
     json.dump({'%s|%s' % k: v for k, v in log.items()}, io.open('/tmp/fix_keywords_log.json', 'w', encoding='utf-8'),
               ensure_ascii=False, indent=0)

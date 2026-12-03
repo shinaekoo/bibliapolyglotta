@@ -62,6 +62,18 @@ KEYS = {
     '왕':     (lambda k: bool(KING.match(k)),
                {'H4428', 'H4430', 'H4427', 'H4437', 'H4438', 'G935', 'G936'},
                {'king', 'kings', 'reign', 'reigned', 'reigneth', 'reigning', 'royal'}),
+    # 신약 — 그리스도(크리스토스 G5547; 그리스도인은 뺀다), 약속(에팡겔리아 G1860·에팡겔로마이 G1861),
+    # 구원(소테리아 G4991·소조 G4982·소테르 G4990), 생명(조에 G2222·프쉬케 G5590·비오스 G979)
+    '그리스도': (lambda k: k.startswith('그리스도') and not k.startswith('그리스도인'),
+               {'G5547'}, {'christ'}),
+    '약속':   (lambda k: '약속' in k,
+               {'G1860', 'G1861', 'G1862', 'G3670', 'G4279'}, {'promise', 'promises', 'promised', 'promising'}),
+    '구원':   (lambda k: '구원' in k,
+               {'G4991', 'G4982', 'G4990', 'G4992', 'G1295', 'G4506'},
+               {'salvation', 'save', 'saved', 'saveth', 'saving', 'saviour', 'deliver', 'delivered',
+                'delivereth', 'health', 'whole'}),
+    '생명':   (lambda k: '생명' in k,
+               {'G2222', 'G5590', 'G979', 'G2227', 'G2198'}, {'life', 'lives', 'live', 'living', 'alive'}),
 }
 KING = re.compile(r'^(?:열)?(?:왕|임금)(?:들)?(?:$|[이가의께을를은는도과와에여으만])')
 FUNC = set('the a an of and to in unto by on at as for with from upon into before against o'.split())

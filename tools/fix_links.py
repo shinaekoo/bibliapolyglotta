@@ -12717,6 +12717,11 @@ FIX = [
     # 수 6:20 백성 셋 가운데 둘이 비어 있었다 (영어 people 넷 중 셋째 '크게 소리질러 외치니' 는 개역에 백성이 없다)
     dict(ref=(5, 6, 20), lang='ko', en='people#2', words=['백성이#1']),
     dict(ref=(5, 6, 20), lang='ko', en='people#4', words=['백성이#2']),
+    # 그리스도가 엉뚱한 낱말에 걸린 것 (신약 검토)
+    dict(ref=(46, 13, 4), lang='ko', en='through', words=[]),   # '그리스도께서' ↔ through — 짝은 he
+    # 빌 1:16·17 은 KJV 와 개역의 순서가 서로 바뀌어 있다 (KJV 17 'the other of love' = 개역 16
+    # '이들은 사랑으로'). 개역 17 '그리스도를 전파하되' 가 KJV 17 의 love 에 걸려 있었다.
+    dict(ref=(49, 1, 17), lang='ko', en='love', words=[]),
 ]
 
 # ref의 절 자리에 목록을 적으면 (되풀이되는 표현을 한 줄로 적을 수 있다) 절마다 하나씩 펼친다

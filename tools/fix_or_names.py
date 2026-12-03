@@ -18,6 +18,7 @@
      아돈(주, 주인)이 영어 lord 에 걸려 있는 절은 어느 lord 가 여호와인지
      표면으로 가릴 수 없어 건너뛴다.
   3. Jesus — 신약 Ἰησοῦς(G2424).
+  4. Christ — 신약 Χριστός(G5547).
 
 어떻게 고치나 — 추측하지 않는다
   - 그 절의 원문 낱말 수와 영어 낱말 수가 **정확히 같을 때만** 차례대로 잇는다.
@@ -94,9 +95,20 @@ def pairs_jesus(ost, ew, pairs):
     return list(zip(Y, L)), None
 
 
+def pairs_christ(ost, ew, pairs):
+    # Χριστός(G5547). Jesus 단계가 Jesus 에서 Χριστός 를 떼자, Χριστός 를 쥔 영어가 없고 Christ 는
+    # γάρ·διά 같은 옆 낱말에 가 있는 곳이 드러났다 (571개 중 78개 — 마 1:18, 요 1:17).
+    Y = [i for i, s in enumerate(ost) if s == 'G5547']
+    if not Y: return None, None
+    L = [j for j, w in enumerate(ew) if w.lower() in ('christ', 'christ\u2019s')]
+    if len(Y) != len(L): return None, '개수다름'
+    return list(zip(Y, L)), None
+
+
 STEPS = [('Lord GOD', range(0, 39), pairs_lord_god),
          ('LORD',     range(0, 39), pairs_lord),
-         ('Jesus',    range(39, 66), pairs_jesus)]
+         ('Jesus',    range(39, 66), pairs_jesus),
+         ('Christ',   range(39, 66), pairs_christ)]
 
 
 def apply(pairs, want, ew):
