@@ -55,16 +55,21 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="web"] .size .btn{padding:0 5px}
 }
 @media (min-width:981px){
-  [data-ed="web"] .bar-in{flex-wrap:wrap;overflow:visible;row-gap:10px;column-gap:14px;padding-right:84px}
-  [data-ed="web"] .brand{width:190px;height:28px}
-  [data-ed="web"] .search{order:6;margin-left:0;flex:0 1 300px!important;min-width:200px;max-width:300px;border-left:1px solid var(--line);padding-left:14px}
-  [data-ed="web"] .search input{font-size:13px}
+  /* 데스크톱 웹페이지판 (스크롤 전):
+     윗줄 — 큰 로고(BETA 는 오른쪽 위) ········· 앱 받기·설정
+     아랫줄 — 장절 이동 | 글씨 크기  언어 ········· 검색(오른쪽 끝) */
+  [data-ed="web"] .bar-in{flex-wrap:wrap;overflow:visible;row-gap:12px;column-gap:14px;padding-right:0}
+  [data-ed="web"] .brand{width:250px;height:36px}
+  [data-ed="web"] .beta{font-size:9px;padding:2px 3px 1px;margin-top:0}
   [data-ed="web"] .brk{display:block;order:2;flex:0 0 100%;height:0}
   [data-ed="web"] .nav{order:3}
-  [data-ed="web"] .cols{order:4;margin-left:0;flex:0 1 auto}
-  [data-ed="web"] .size{order:5}
-  [data-ed="web"] .cols,[data-ed="web"] .size{border-left:1px solid var(--line);padding-left:14px}
+  [data-ed="web"] .size{order:4;border-left:1px solid var(--line);padding-left:14px}
+  [data-ed="web"] .cols{order:5;margin-left:4px;flex:0 1 auto}
+  [data-ed="web"] .search{order:6;margin-left:auto;flex:0 1 420px!important;min-width:220px;max-width:420px}
+  [data-ed="web"] .search input{font-size:14px}
+  [data-ed="web"] #webSet,[data-ed="web"] #webDl{top:14px}
 }
+
 
 /* 웹페이지판 맨 아래: 작은 회사 로고(CI) 옆에 요한복음 15:5 를 연하게, 그 아래 방침·약관 링크 */
 .cofoot{display:none}
