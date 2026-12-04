@@ -13,7 +13,7 @@ Connect Bible는 이름·이메일 같은 개인정보를 수집하지 않습니
   - 보내는 것: 읽은 장과 머문 시간, 누른 기능(낱말·팝업·지도·연관 구절·검색·하이라이트·신고 갈래 등), 검색어(30자까지), 묵상의 글자 수, 앱 설정(메뉴 언어·켜 둔 번역·글자 크기), 기기 종류·앱 판·기기 시각의 시(時)·요일, 기기마다 무작위로 만든 번호, 대륙과 나라.
   - 보내지 않는 것: 묵상 내용, 신고에 직접 쓴 설명, 이름·이메일·전화번호 등 사람을 알 수 있는 정보.
   - 대륙·나라는 접속 IP 주소로 정하며, IP 주소 자체는 저장하지 않습니다.
-  - 통계는 앱을 고치는 데만 쓰고, 팔거나 광고에 쓰지 않습니다. PostHog의 방침이 함께 적용됩니다.
+  - 통계는 상업적 목적이 아니라 이용자의 편의 향상(앱을 고치는 일)과 학술 연구에 쓰일 수 있습니다. 연구에는 사람을 알아볼 수 없는 집계 통계로만 쓰고, 팔거나 광고에 쓰지 않습니다. PostHog의 방침이 함께 적용됩니다.
   - **끄기:** 설정 › 정보와 출처(맨 아래) › '사용 통계 보내기'를 끄면 그때부터 아무것도 보내지 않습니다.
 - **글꼴 불러오기.** 화면 글꼴을 Google Fonts(fonts.googleapis.com)에서 불러옵니다. 이때 기기의 IP 주소 등 일반적인 접속 정보가 Google에 전달될 수 있으며, 이는 [Google 개인정보처리방침](https://policies.google.com/privacy)을 따릅니다. 앱은 이 정보를 수집하거나 저장하지 않습니다.
 - **외부 링크.** 사전 항목의 "Perseus에서 전체 보기" 같은 링크는 기기의 웹 브라우저로 열리며, 해당 사이트의 방침이 적용됩니다.
@@ -34,7 +34,7 @@ Connect Bible does not collect personal data such as your name or email. To impr
   - Sent: chapters read and time spent, features used (word taps, pop-ups, maps, related verses, search, highlights, report categories), search terms (up to 30 characters), the length of your notes, app settings (menu language, translations shown, text size), device type, app version, local hour and weekday, a random ID created on your device, and your continent and country.
   - Not sent: the text of your notes, anything you type into a report, or anything that identifies you such as name, email or phone number.
   - Continent and country are derived from your IP address; the IP address itself is not stored.
-  - Statistics are used only to improve the app, never sold or used for advertising. PostHog's policy also applies.
+  - Statistics are not used commercially: they may be used to improve the app for its users and for academic research, relying only on aggregated statistics that cannot identify anyone. They are never sold or used for advertising. PostHog's policy also applies.
   - **Turning it off:** Settings › About and sources (at the bottom) › 'Send usage statistics'. Once off, nothing is sent.
 - **Fonts.** Display fonts are loaded from Google Fonts (fonts.googleapis.com). Google may receive standard connection data such as your device's IP address, under the [Google Privacy Policy](https://policies.google.com/privacy). The app does not collect or store this data.
 - **External links.** Links such as "Full entry on Perseus" open in your web browser and are governed by that site's policy.
