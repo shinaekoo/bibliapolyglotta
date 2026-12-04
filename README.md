@@ -39,10 +39,11 @@
 ## 웹페이지판
 
 ```
-python3 tools/make_web.py dist-web --ad-client ca-pub-… --ad-slot …
+python3 tools/make_web.py dist-web --ad-client ca-pub-… --ad-slot …   # 애드센스
+python3 tools/make_web.py dist-web --ad-file 광고.html                   # 다른 광고의 붙여넣기 코드
 ```
 
-`web/` 을 `dist-web/` 으로 복사하면서 `<html data-ed="web">` 으로 바꿉니다. 웹페이지판에는 묵상·백업·하이라이트·본문 언어 순서 조정이 없고(설정 맨 위에서 모바일 앱을 안내), 아래 탭 대신 오른쪽 위 설정 단추와 맨 아래 광고 한 줄이 있습니다. 광고 번호를 주지 않으면 광고 칸은 비워 둡니다. `dist-web/` 을 호스팅에 통째로 올리면 됩니다.
+`web/` 을 `dist-web/` 으로 복사하면서 `<html data-ed="web">` 으로 바꿉니다. 웹페이지판에는 묵상·백업·하이라이트·본문 언어 순서 조정이 없고(설정 맨 위에서 모바일 앱을 안내), 아래 탭 대신 오른쪽 위 설정 단추가 있습니다. 광고는 설정 화면 맨 아래 한 칸에만 붙고, 광고를 주지 않으면 그 칸은 생기지 않습니다. iOS 앱이 나오면 index.html 의 `IOS_URL` 에 주소를 넣습니다. `dist-web/` 을 호스팅에 통째로 올리면 됩니다.
 
 ## 출처와 라이선스
 

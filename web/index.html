@@ -1,18 +1,46 @@
 <!doctype html><html lang="ko" data-ed="app"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>html,body{margin:0}body{font:14px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}
 /* ---- 웹페이지판 (html data-ed="web") ----
-   묵상·하이라이트·본문 언어 순서 조정은 모바일 앱에만. 아래 탭 대신 오른쪽 위 설정 단추와 맨 아래 광고 한 줄. */
+   묵상·하이라이트·본문 언어 순서 조정은 모바일 앱에만. 아래 탭 대신 오른쪽 위 설정 단추. 광고는 설정 화면에만. */
 #webSet,#stX,#adbar{display:none}
 [data-ed="web"] #tabs,[data-ed="web"] .memo-btn,[data-ed="web"] .lxp-memo,[data-ed="web"] #hlb button:not([data-c="cp"]),[data-ed="web"] .so-h{display:none!important}
-[data-ed="web"]{--tabh:0px}
-[data-ed="web"].has-ad{--tabh:calc(58px + env(safe-area-inset-bottom,0px))}
+html[data-ed="web"]{--tabh:0px}
 [data-ed="web"] #webSet{display:flex;position:absolute;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:7;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);cursor:pointer}
 [data-ed="web"] #webSet svg{width:18px;height:18px}
 [data-ed="web"] #stX{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));z-index:3;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
-[data-ed="web"].has-ad #adbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabh);padding-bottom:env(safe-area-inset-bottom,0px);align-items:center;justify-content:center;background:var(--paper);border-top:1px solid var(--line);overflow:hidden}
+/* 광고는 설정 화면 맨 아래 한 칸에만 */
+[data-ed="web"].has-ad #adbar{display:flex;justify-content:center;margin:18px auto calc(24px + env(safe-area-inset-bottom,0px));max-width:100%;overflow:hidden}
 .st-app{background:var(--hl2,rgba(31,58,95,.06))}
 .st-app ul{margin:6px 0 10px;padding-left:18px;font-size:13px;line-height:1.7}
 .st-app .btn{display:inline-flex;text-decoration:none;color:var(--ink)}
+
+/* 웹페이지판 도구 막대
+   휴대폰: 로고 / 장절 이동 + 글씨 크기 / 언어 / 검색
+   데스크톱: 로고(크게, 왼쪽) ··· 검색(오른쪽)  /  장절 이동 | 언어 | 글씨 크기 */
+.brk{display:none}
+@media (max-width:980px){
+  [data-ed="web"] .size{order:1}
+  [data-ed="web"] .cols{order:2}
+}
+/* 좁은 휴대폰(360px 안팎)에서도 장절 이동과 글씨 크기가 한 줄에 들어가게 */
+@media (max-width:400px){
+  [data-ed="web"] .bar-in{column-gap:4px}
+  [data-ed="web"] .nav{flex:0 1 auto;min-width:0}
+  [data-ed="web"] #book{flex:0 1 auto;min-width:64px;width:70px}
+  [data-ed="web"] #chap,[data-ed="web"] #verse{width:56px}
+  [data-ed="web"] .nav .btn{padding:0 8px}
+  [data-ed="web"] .size .btn{padding:0 5px}
+}
+@media (min-width:981px){
+  [data-ed="web"] .bar-in{flex-wrap:wrap;overflow:visible;row-gap:10px;column-gap:14px;padding-right:44px}
+  [data-ed="web"] .brand{width:190px;height:28px}
+  [data-ed="web"] .search{order:1;margin-left:auto;flex:0 1 420px!important;max-width:420px}
+  [data-ed="web"] .brk{display:block;order:2;flex:0 0 100%;height:0}
+  [data-ed="web"] .nav{order:3}
+  [data-ed="web"] .cols{order:4;margin-left:0;flex:0 1 auto}
+  [data-ed="web"] .size{order:5}
+  [data-ed="web"] .cols,[data-ed="web"] .size{border-left:1px solid var(--line);padding-left:14px}
+}
 </style>
 </head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
 <div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
@@ -790,6 +818,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
     </select>
     <button class="btn go" id="sgo" type="submit">검색</button>
   </form>
+  <span class="brk" aria-hidden="true"></span>
   <div class="cols" id="cols" role="group" aria-label="본문 언어"></div>
     <div class="size"><button class="btn" id="fsm" type="button" aria-label="글자 작게">가−</button><button class="btn" id="fsp" type="button" aria-label="글자 크게">가+</button></div>
 </div></div>
@@ -825,9 +854,8 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 <section class="st mm" id="st" aria-hidden="true">
   <button id="stX" type="button" aria-label="닫기">×</button>
   <div class="mm-bar"><h2 id="stTitle"></h2></div>
-  <div class="mm-body"><div class="mm-wrap" id="stBody"></div></div>
+  <div class="mm-body"><div class="mm-wrap" id="stBody"></div><div id="adbar"></div></div>
 </section>
-<div id="adbar"></div>
 <nav class="tabs" id="tabs">
   <button type="button" data-tab="read" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><span></span></button>
   <button type="button" data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span></span></button>
@@ -3413,7 +3441,7 @@ function drawSettings(){
   $("stBody").innerHTML=(WEB?webAppHTML():"")+
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
     `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${FSPT[fsLv()]}pt</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
-    `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvL">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvF">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
+    (WEB?"":`<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvL">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvF">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`)+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
       `<p class="st-sub st-sub0">${esc(WEB?(WAT[UL]||WAT.en).h:ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
       `<div class="st-pv"><div class="st-pvh" id="stPvH"></div><div id="stPv"></div></div><p class="st-sub">${esc(T.setColsSub)}</p></div>`+
@@ -3430,7 +3458,7 @@ function drawSettings(){
     $("stHlL").setAttribute("aria-pressed",String(!v));
     $("stHlF").setAttribute("aria-pressed",String(!!v));
 };
-  $("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);
+  if($("stHlL")){$("stHlL").onclick=()=>hlPick(false);$("stHlF").onclick=()=>hlPick(true);}
   $("stFm").onclick=()=>setFsLv(fsLv()-1);$("stFp").onclick=()=>setFsLv(fsLv()+1);
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
@@ -3728,18 +3756,21 @@ if(!(S.b>=0&&S.b<NT))S.b=0;if(!(S.c>=1&&S.c<=chapCount(S.b)))S.c=1;
 // ---- 웹페이지판 ----
 // 묵상·백업·하이라이트·본문 언어 순서 조정은 모바일 앱에서만. 설정 맨 위에서 앱을 안내한다.
 const APP_URL="https://play.google.com/store/apps/details?id=kr.bible.connect";
-const WAT={ko:{h:"보고 싶은 번역을 고르세요. 순서 바꾸기는 모바일 앱에서 할 수 있습니다.",t:"모바일 앱",s:"앱을 설치하면 이런 기능을 더 쓸 수 있습니다.",f:["묵상 기록과 백업","하이라이트","본문 언어 순서 조정"],b:"Google Play에서 받기"},
-  en:{h:"Choose the translations to show. Reordering is available in the mobile app.",t:"Mobile app",s:"Install the app for more features:",f:["Notes for your meditations, with backup","Highlights","Reordering the text languages"],b:"Get it on Google Play"},
-  de:{h:"Wählen Sie die angezeigten Übersetzungen. Die Reihenfolge lässt sich in der App ändern.",t:"Mobile App",s:"In der App gibt es zusätzlich:",f:["Notizen zur Andacht mit Sicherung","Markierungen","Reihenfolge der Textsprachen ändern"],b:"Bei Google Play laden"},
-  fr:{h:"Choisissez les traductions à afficher. L’ordre se modifie dans l’application mobile.",t:"Application mobile",s:"Installez l’application pour profiter aussi de :",f:["Notes de méditation et sauvegarde","Surlignages","Ordre des langues du texte"],b:"Disponible sur Google Play"},
-  zh:{h:"选择要显示的译本。调整顺序请使用手机应用。",t:"手机应用",s:"安装应用后还可以使用：",f:["灵修笔记与备份","高亮标记","调整经文语言顺序"],b:"在 Google Play 下载"},
-  ja:{h:"表示する訳を選んでください。並べ替えはモバイルアプリでできます。",t:"モバイルアプリ",s:"アプリではさらに次の機能が使えます。",f:["黙想メモとバックアップ","ハイライト","本文の言語の並べ替え"],b:"Google Play で入手"},
-  es:{h:"Elige las traducciones que quieres ver. El orden se cambia en la app móvil.",t:"App móvil",s:"Instala la app para tener además:",f:["Notas de meditación con copia de seguridad","Resaltados","Cambiar el orden de los idiomas del texto"],b:"Disponible en Google Play"},
-  pt:{h:"Escolha as traduções a mostrar. A ordem pode ser mudada no app.",t:"App para celular",s:"Instale o app para ter também:",f:["Anotações de meditação com backup","Destaques","Mudar a ordem dos idiomas do texto"],b:"Disponível no Google Play"},
-  it:{h:"Scegli le traduzioni da mostrare. L’ordine si cambia nell’app mobile.",t:"App mobile",s:"Installa l’app per avere anche:",f:["Note di meditazione con backup","Evidenziazioni","Ordine delle lingue del testo"],b:"Disponibile su Google Play"},
-  id:{h:"Pilih terjemahan yang ditampilkan. Urutan dapat diubah di aplikasi seluler.",t:"Aplikasi seluler",s:"Pasang aplikasinya untuk fitur tambahan:",f:["Catatan renungan dan cadangannya","Penanda (highlight)","Mengatur urutan bahasa teks"],b:"Dapatkan di Google Play"}};
+// iOS 앱이 나오면 주소를 넣는다. 비어 있으면 '준비 중' 으로 누를 수 없게 둔다.
+const IOS_URL="";
+const WAT={ko:{ios:"App Store에서 받기",soon:"준비 중",h:"보고 싶은 번역을 고르세요. 순서 바꾸기는 모바일 앱에서 할 수 있습니다.",t:"모바일 앱",s:"앱을 설치하면 이런 기능을 더 쓸 수 있습니다.",f:["묵상 기록과 백업","하이라이트","본문 언어 순서 조정"],b:"Google Play에서 받기"},
+  en:{ios:"Download on the App Store",soon:"coming soon",h:"Choose the translations to show. Reordering is available in the mobile app.",t:"Mobile app",s:"Install the app for more features:",f:["Notes for your meditations, with backup","Highlights","Reordering the text languages"],b:"Get it on Google Play"},
+  de:{ios:"Im App Store laden",soon:"demnächst",h:"Wählen Sie die angezeigten Übersetzungen. Die Reihenfolge lässt sich in der App ändern.",t:"Mobile App",s:"In der App gibt es zusätzlich:",f:["Notizen zur Andacht mit Sicherung","Markierungen","Reihenfolge der Textsprachen ändern"],b:"Bei Google Play laden"},
+  fr:{ios:"Télécharger dans l’App Store",soon:"bientôt",h:"Choisissez les traductions à afficher. L’ordre se modifie dans l’application mobile.",t:"Application mobile",s:"Installez l’application pour profiter aussi de :",f:["Notes de méditation et sauvegarde","Surlignages","Ordre des langues du texte"],b:"Disponible sur Google Play"},
+  zh:{ios:"在 App Store 下载",soon:"即将推出",h:"选择要显示的译本。调整顺序请使用手机应用。",t:"手机应用",s:"安装应用后还可以使用：",f:["灵修笔记与备份","高亮标记","调整经文语言顺序"],b:"在 Google Play 下载"},
+  ja:{ios:"App Store で入手",soon:"準備中",h:"表示する訳を選んでください。並べ替えはモバイルアプリでできます。",t:"モバイルアプリ",s:"アプリではさらに次の機能が使えます。",f:["黙想メモとバックアップ","ハイライト","本文の言語の並べ替え"],b:"Google Play で入手"},
+  es:{ios:"Descargar en App Store",soon:"próximamente",h:"Elige las traducciones que quieres ver. El orden se cambia en la app móvil.",t:"App móvil",s:"Instala la app para tener además:",f:["Notas de meditación con copia de seguridad","Resaltados","Cambiar el orden de los idiomas del texto"],b:"Disponible en Google Play"},
+  pt:{ios:"Baixar na App Store",soon:"em breve",h:"Escolha as traduções a mostrar. A ordem pode ser mudada no app.",t:"App para celular",s:"Instale o app para ter também:",f:["Anotações de meditação com backup","Destaques","Mudar a ordem dos idiomas do texto"],b:"Disponível no Google Play"},
+  it:{ios:"Scarica su App Store",soon:"presto",h:"Scegli le traduzioni da mostrare. L’ordine si cambia nell’app mobile.",t:"App mobile",s:"Installa l’app per avere anche:",f:["Note di meditazione con backup","Evidenziazioni","Ordine delle lingue del testo"],b:"Disponibile su Google Play"},
+  id:{ios:"Unduh di App Store",soon:"segera hadir",h:"Pilih terjemahan yang ditampilkan. Urutan dapat diubah di aplikasi seluler.",t:"Aplikasi seluler",s:"Pasang aplikasinya untuk fitur tambahan:",f:["Catatan renungan dan cadangannya","Penanda (highlight)","Mengatur urutan bahasa teks"],b:"Dapatkan di Google Play"}};
 function webAppHTML(){const t=WAT[UL]||WAT.en;
-  return `<div class="st-sec st-app"><h3>${esc(t.t)}</h3><p class="st-sub">${esc(t.s)}</p><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn" id="stApp" href="${APP_URL}" target="_blank" rel="noopener">${esc(t.b)}</a></div>`;}
+  return `<div class="st-sec st-app"><h3>${esc(t.t)}</h3><p class="st-sub">${esc(t.s)}</p><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="st-row st-send"><a class="btn" id="stApp" href="${APP_URL}" target="_blank" rel="noopener">${esc(t.b)}</a>`+
+    (IOS_URL?`<a class="btn" id="stIos" href="${IOS_URL}" target="_blank" rel="noopener">${esc(t.ios)}</a>`:`<button class="btn" id="stIos" type="button" disabled>${esc(t.ios)} · ${esc(t.soon)}</button>`)+`</div></div>`;}
 if(WEB){
   // 웹에서는 순서를 바꿀 수 없으므로 늘 기본 순서로 (앱에서 쓰던 기기라도)
   S.order=DEFORDER();

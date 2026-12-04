@@ -5,10 +5,11 @@
 앱과 같은 index.html 을 쓰되 <html data-ed="web"> 으로 바꿔
   - 묵상·백업·하이라이트·본문 언어 순서 조정을 숨기고(모바일 앱 안내로 대신),
   - 아래 탭 대신 오른쪽 위 설정 단추,
-  - 맨 아래에 광고 한 줄(애드센스 번호를 주었을 때만)을 둔다.
+  - 설정 화면 맨 아래에 광고 한 칸을 둔다(광고를 주었을 때만).
 
 usage:
-  python3 tools/make_web.py [출력폴더] [--ad-client ca-pub-…] [--ad-slot 1234567890]
+  python3 tools/make_web.py [출력폴더] [--ad-client ca-pub-… --ad-slot 1234567890]
+  python3 tools/make_web.py [출력폴더] [--ad-file 광고.html]   # 카카오 애드핏 등 다른 광고의 붙여넣기 코드
   출력폴더를 주지 않으면 dist-web/
 """
 import argparse, html, os, re, shutil
@@ -21,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('out', nargs='?', default=os.path.join(R, 'dist-web'))
 ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
+ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
 a = ap.parse_args()
 OUT = os.path.abspath(a.out)
 
@@ -44,8 +46,14 @@ if a.ad_client and a.ad_slot:
     assert s.count('<div id="adbar"></div>') == 1
     s = s.replace('<div id="adbar"></div>', ad)
     print('광고:', c, sl)
+elif a.ad_file:
+    snip = open(a.ad_file, encoding='utf-8').read().strip()
+    assert snip, '광고 파일이 비었다'
+    assert s.count('<div id="adbar"></div>') == 1
+    s = s.replace('<div id="adbar"></div>', f'<div id="adbar">{snip}</div>')
+    print('광고: 파일', a.ad_file)
 else:
-    print('광고 번호가 없어 광고 칸은 비워 둔다 (--ad-client, --ad-slot)')
+    print('광고가 없어 광고 칸은 비워 둔다 (--ad-client/--ad-slot 또는 --ad-file)')
 
 open(p, 'w', encoding='utf-8').write(s)
 n = sum(len(f) for _, _, f in os.walk(OUT))
