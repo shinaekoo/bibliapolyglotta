@@ -3805,11 +3805,8 @@ const setFsLv=i=>{i=Math.max(0,Math.min(FSPX.length-1,i));
 const setFs=v=>{S.fs=v;setFsLv(fsLv());};   // 예전 호출 자리를 그대로 받는다
 $("fsm").onclick=()=>setFsLv(fsLv()-1);$("fsp").onclick=()=>setFsLv(fsLv()+1);
 // 접기 탭은 검색 버튼 바로 아래에 붙인다 (접힌 동안에는 마지막 위치를 그대로 쓴다)
-function posTab(){const bar=$("bar"),g=$("sgo"),t=$("btog");const br=bar.getBoundingClientRect();
-  // 넓은 화면(한 줄 도구)에서는 맨 오른쪽에 고정
-  if(window.innerWidth>980){t.style.left=Math.max(8,bar.clientWidth-t.offsetWidth-16)+"px";return;}
-  if(!bar.classList.contains("collapsed")&&g.offsetParent){const gr=g.getBoundingClientRect();S.tabx=Math.round(gr.left+gr.width/2-br.left-t.offsetWidth/2);}
-  const x=S.tabx!=null?S.tabx:bar.clientWidth-62;t.style.left=Math.max(8,Math.min(x,bar.clientWidth-t.offsetWidth-8))+"px";}
+// 막대 접기 탭은 가운데에 둔다. 오른쪽에 두면 아래 책 이름 줄의 '다음 장 ›' 단추와 겹쳤다.
+function posTab(){const bar=$("bar"),t=$("btog");t.style.left=Math.max(8,Math.round((bar.clientWidth-t.offsetWidth)/2))+"px";}
 const syncBar=()=>{document.documentElement.style.setProperty("--barh",$("bar").offsetHeight+"px");posTab();};
 $("bar").querySelector(".bar-in").addEventListener("scroll",()=>posTab(),{passive:true});
 try{const ro=new ResizeObserver(()=>posTab());document.querySelectorAll(".bar-in>*").forEach(e=>ro.observe(e));}catch(e){}
