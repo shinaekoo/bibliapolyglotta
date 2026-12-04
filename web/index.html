@@ -97,6 +97,7 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .lxp-cc .sub{font-size:11.5px;color:var(--muted);margin-top:4px}
 .lxp-cc .tog{margin-top:6px}
 .lxp-cc .cc-sub{font-size:11.5px;color:var(--muted);margin:9px 0 2px}
+.pn-skip{font-weight:400;letter-spacing:0;text-transform:none;opacity:.65;margin-left:4px}
 .lxp-cc .cc.bk.here{border-color:var(--rubric)}
 .lxp-cc .cc-exp{margin:6px 0 2px;padding-left:9px;border-left:2px solid var(--line)}
 .lxp-hd{display:flex;align-items:flex-start;gap:8px}
@@ -2047,7 +2048,9 @@ function drawPnRefs(sec,pid,packed,v){
   PNREF=all.filter(x=>!drop.has(x[0]));
   const R=PNTX[UL]||PNTX.en;
   const note=[...drop].filter(b=>all.some(x=>x[0]===b)).sort((a,b)=>a-b).map(b=>bookName(b));
-  let h=note.length?`<div class="cc-sub">${esc(R.skip(note.join(", ")))}</div>`:"";
+  // 뺀 책 안내는 제목('성경에 나오는 곳 · n절') 옆에 연하게
+  if(note.length)sec.querySelector("h4").insertAdjacentHTML("beforeend",` <span class="pn-skip">${esc(R.skip(note.join(", ")))}</span>`);
+  let h="";
   if(!PNREF.length)h+=`<div class="sub">${esc(R.none)}</div>`;
   else if(PNREF.length<=30)h+=`<div class="cc-list">${PNREF.map(([b,c,r])=>`<button class="cc${b===S.b&&c===S.c&&r===v?" cur":""}" type="button" data-r="${b},${c},${r}">${esc(bookAbbr(b)+" "+c+":"+r)}</button>`).join("")}</div>`;
   else{const byb=new Map();PNREF.forEach(([b])=>byb.set(b,(byb.get(b)||0)+1));   // 성경 차례대로
