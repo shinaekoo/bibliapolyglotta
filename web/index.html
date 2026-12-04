@@ -64,6 +64,15 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="web"] .size{order:5}
   [data-ed="web"] .cols,[data-ed="web"] .size{border-left:1px solid var(--line);padding-left:14px}
 }
+
+/* 웹페이지판 맨 아래: 회사 로고와 요한복음 15:5 (연하게) */
+.cofoot{display:none}
+[data-ed="web"] .cofoot{display:block;text-align:center;margin:28px auto 36px;padding-top:22px;border-top:1px solid var(--line);max-width:560px}
+.cofoot img{width:120px;height:auto;display:inline-block;opacity:.9}
+.cf-v{margin:12px auto 0;font-size:12.5px;line-height:1.7;color:var(--muted);opacity:.75}
+.cf-v .r{display:block;margin-top:2px;font-style:normal;font-size:11.5px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cofoot img{filter:invert(1) hue-rotate(180deg)}}
+[data-theme="dark"] .cofoot img{filter:invert(1) hue-rotate(180deg)}
 </style>
 </head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
 <div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
@@ -855,6 +864,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
   <div class="table hlhost" id="table"></div>
   <div class="pager"><button class="btn" id="prev2">‹ 이전 장</button><button class="btn" id="next2">다음 장 ›</button></div>
   <p class="foot">원어 본문: 히브리어 구약(레닌그라드 사본, WLC)과 헬라어 신약(공인본문 Textus Receptus, 스크리브너 1894)은 STEPBible.org(Tyndale House)의 TAHOT·TAGNT 자료(CC BY 4.0)를 썼으며, 히브리어 악센트 기호는 읽기 쉽게 뺐습니다. 다음 번역은 퍼블릭 도메인입니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(KJV, 1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(和合本 번체, 1919), 스페인어 레이나-발레라(1909), 이탈리아어 리베두타(1927), 러시아어 시노달역(1876), 일본어 구어역(口語訳, 1955), 포르투갈어 주앙 페헤이라 지 알메이다역. 번역마다 본문 자료에 들어 있지 않은 절이 조금씩 있어 그 줄은 비워 둡니다. 스페인어·이탈리아어·러시아어·일본어 본문은 open-bibles·eBible에서 받아 KJV 장절 체계에 맞췄고, 단어 대응은 STEPBible이 원어 단어마다 붙인 영어 번역어와 통계 정렬로 만들었습니다(스트롱 번호 태깅은 쓰지 않음). 영어 동의어는 Princeton WordNet 3.0(WordNet 3.0 © 2006 Princeton University), 일본어 기본형은 UniDic(© UniDic Consortium, BSD 라이선스)으로 맞췄습니다. 단어를 누르면 같은 절에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 영어 단어를 두 번 누르면 그 낱말의 뜻이 나옵니다. 웹스터 개정 무삭제판(Webster’s Revised Unabridged Dictionary, 1913, 노아 포터 편, 퍼블릭 도메인)에서 KJV에 쓰인 낱말만 뽑았고, KJV의 옛 어미와 철자(publisheth, morter, honour)는 표제어로 되돌려 찾습니다.  이 대응은 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 가끔 틀리고, 영어를 기준으로 연결하므로 다른 언어끼리의 대응도 KJV를 거쳐 찾습니다. 중국어는 원문에 표시된 낱말 단위로, 일본어는 형태소 분석(janome)으로 나눈 어절 단위로 누를 수 있습니다. 불가타는 시편을 칠십인역 번호로, 루터역은 히브리어 번호로 세기 때문에, 두 본문은 만들 때 KJV 절 번호로 옮겨 둡니다. 판본마다 한 절을 나누는 자리가 조금씩 달라, 라틴어·독일어에서는 두 절이 한 줄에 함께 들어가거나 KJV 절 옆이 비는 자리가 생기기도 합니다. 불가타에만 있는 절(다니엘 3장의 세 젊은이의 노래, 수산나, 벨, 에스더 추가분)은 그 장의 KJV 절 뒤에 ᴸ 표시로 붙입니다. 라틴어 단어를 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됨) 낱말 풀이(기본형, 어간과 어미, 문법, 뜻)가 나옵니다. 형태 분석은 Whitaker's Words(William Whitaker, 자유 이용) 자료로 했습니다. 창세기 1장은 문맥을 직접 확인했고, 나머지는 Whitaker's Words가 내놓는 분석 가운데 앞뒤 낱말과, 그 라틴어 단어에 대응하는 히브리어·헬라어 단어의 문법(STEPBible)을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 90% 정도 맞습니다(신약 기준). 낱말 풀이 창에는 Whitaker의 영어 뜻과, 그 절에서 이어진 원어 단어의 STEPBible 사전 뜻이 나옵니다. 한국어 뜻과 문법 설명은 이 도구에서 붙였습니다. 위쪽 검색창에서 모든 번역을 단어나 문장으로 찾을 수 있습니다. 글자를 보고 언어를 자동으로 고르며(한글→개역한글, 한자→화합본, 로마자→라틴어·영어·독일어·프랑스어), 대소문자와 악센트는 구분하지 않습니다. 결과를 누르면 그 장이 열리고 해당 절로 이동합니다. 검색창을 다시 누르면 결과 목록이 다시 열립니다. ← → 키로 장을 넘기고, / 키로 검색창에 들어가며, Esc로 표시를 지웁니다.</p>
+  <footer class="cofoot" id="cofoot"><a href="https://branchandfruits.com" target="_blank" rel="noopener"><img src="img/company.png" alt="Branch and Fruits" width="120" height="75" loading="lazy"></a><p class="cf-v" id="cfV"></p></footer>
 </div></main>
 <div class="toast" id="toast" hidden></div>
 <div id="hlb" hidden role="toolbar">
@@ -3807,6 +3817,10 @@ if(WEB){
   dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".ad-x"))shut();};
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.hidden)shut();});
   $("stX").onclick=()=>setView("read");
+  // 맨 아래 요한복음 15:5 — 메뉴 언어의 번역 본문을 자료에서 그대로 읽는다(없으면 KJV)
+  (async()=>{try{const k=CN[UL]?UL:"en";await Promise.all(needFiles(k,42).map(([p,i])=>tryLoad(p,i)));
+    let tx="";for(const [a,t] of rowsOf(k,42,15))if(a==="v5"){tx=t;break;}
+    if(tx)$("cfV").innerHTML=`${esc(NOSP.has(k)?tx.replace(/[ \t\n]+/g,""):tx)}<span class="r">${esc(bookName(42))} 15:5 · ${esc(CN[k].name)}</span>`;}catch(e){}})();
   if($("adbar").childElementCount)document.documentElement.classList.add("has-ad");
 }
 // ---- 사용 통계 (PostHog) ----
