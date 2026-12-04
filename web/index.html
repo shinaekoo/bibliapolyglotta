@@ -39,7 +39,9 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="app"] .search{order:4;margin-left:auto}
 }
 @media (max-width:980px){
-  [data-ed="web"] .size{order:1}
+  /* 로고 줄을 오른쪽 위 아이콘(34px)만큼 높여 아래 줄과 부딪히지 않게 */
+  [data-ed="web"] .brand{width:150px;height:22px;margin:6px 0}
+  [data-ed="web"] .size{order:1;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
   [data-ed="web"] .cols{order:2}
 }
 /* 좁은 휴대폰(360px 안팎)에서도 장절 이동과 글씨 크기가 한 줄에 들어가게 */
@@ -47,7 +49,8 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="web"] .bar-in{column-gap:4px}
   [data-ed="web"] .nav{flex:0 1 auto;min-width:0}
   [data-ed="web"] #book{flex:0 1 auto;min-width:64px;width:70px}
-  [data-ed="web"] #chap,[data-ed="web"] #verse{width:56px}
+  [data-ed="web"] #chap,[data-ed="web"] #verse{width:52px}
+  [data-ed="web"] .size{margin-left:2px;padding-left:7px}
   [data-ed="web"] .nav .btn{padding:0 8px}
   [data-ed="web"] .size .btn{padding:0 5px}
 }
