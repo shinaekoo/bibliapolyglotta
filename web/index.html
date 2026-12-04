@@ -99,7 +99,7 @@ select,.btn{height:30px;font-size:13px;border:1px solid var(--line);background:v
 .lxp-cc .cc-sub{font-size:11.5px;color:var(--muted);margin:9px 0 2px}
 .pn-skip{font-weight:400;letter-spacing:0;text-transform:none;opacity:.65;margin-left:4px}
 .lxp-cc .cc.bk.here{border-color:var(--rubric)}
-.lxp-cc .cc-exp{margin:6px 0 2px;padding-left:9px;border-left:2px solid var(--line)}
+.lxp-cc .cc-exp{flex:0 0 100%;box-sizing:border-box;margin:2px 0 4px;padding-left:9px;border-left:2px solid var(--line)}
 .lxp-hd{display:flex;align-items:flex-start;gap:8px}
 .lxp-parts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 4px;font-family:var(--f-la);font-size:24px;line-height:1.1}
 .lxp-parts .p{display:inline-flex;flex-direction:column;align-items:center}
@@ -1945,6 +1945,9 @@ async function ccFind(ds,b,c){const al=await tryLoad("al",b);const out=[];if(!al
   al.ow.forEach((ch,ci)=>{if(c&&ci!==c-1)return;(ch||[]).forEach((s,vi)=>{if(!s)return;
     s.split(" ").forEach((t,i)=>{if(t.slice(0,t.indexOf("|")>=0?t.indexOf("|"):t.length)===ds)out.push([b,ci+1,vi+1,i]);});});});
   return out;}
+// 책 칩을 누르면 펼친 칸을 그 칩이 있는 줄 바로 아래에 넣는다 (목록 맨 아래가 아니라).
+// 칩들은 줄바꿈되는 한 목록이므로, 같은 높이에 있는 마지막 칩 뒤에 한 줄을 다 차지하게 끼운다.
+function ccRowEnd(btn){let e=btn;while(e.nextElementSibling&&e.nextElementSibling.classList.contains("cc")&&e.nextElementSibling.offsetTop===btn.offsetTop)e=e.nextElementSibling;return e;}
 function drawOCG(bx,ds,g,anc,wi){const [,o,V,B,,mains,feats,rest]=g;
   const chip=(cls,data,label)=>`<button class="cc ${cls}" type="button" ${data}>${esc(label)}</button>`;
   const vchip=(b,c,r,i)=>chip(b===S.b&&c===S.c&&"v"+r===anc&&i===wi?"cur":"",`data-r="${b},${c},${r},${i}"`,ccLabel(b,c,r));
@@ -1967,7 +1970,7 @@ function drawOCG(bx,ds,g,anc,wi){const [,o,V,B,,mains,feats,rest]=g;
     if(btn.dataset.bk){const b=+btn.dataset.bk;const old=sec.querySelector(".cc-exp");const was=old&&+old.dataset.b===b;
       sec.querySelectorAll(".cc-exp,.peek").forEach(x=>x.remove());sec.querySelectorAll(".cc.bk.open").forEach(x=>x.classList.remove("open"));
       if(was)return;btn.classList.add("open");
-      const box=document.createElement("div");box.className="cc-exp";box.dataset.b=b;box.textContent="…";btn.parentNode.after(box);
+      const box=document.createElement("div");box.className="cc-exp";box.dataset.b=b;box.textContent="…";ccRowEnd(btn).after(box);
       const L=await ccFind(ds,b);if(!box.isConnected)return;
       const vs=[],seen=new Set();L.forEach(x=>{const k=x[1]+":"+x[2];if(!seen.has(k)){seen.add(k);vs.push(x);}});   // 절마다 칩 하나
       if(vs.length<=30)box.innerHTML=`<div class="cc-list">${vs.map(([b2,c,r,i])=>chip(b2===S.b&&c===S.c&&"v"+r===anc&&i===wi?"cur":"",`data-r="${b2},${c},${r},${i}"`,ccLabel(b2,c,r))).join("")}</div>`;
@@ -2115,7 +2118,7 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
       if(was)return;bk.classList.add("open");
       const byc=new Map();PNREF.filter(x=>x[0]===b).forEach(([,c,r])=>{const o=byc.get(c);if(o)o[1]++;else byc.set(c,[r,1]);});
       const lab=(c,n)=>T.ccChap(/^(ko|ja|zh)$/.test(UL)?"":bookAbbr(b),c,n.toLocaleString()).trim();
-      bk.parentNode.insertAdjacentHTML("afterend",`<div class="cc-exp" data-b="${b}"><div class="cc-list">${[...byc].map(([c,[r,n]])=>
+      ccRowEnd(bk).insertAdjacentHTML("afterend",`<div class="cc-exp" data-b="${b}"><div class="cc-list">${[...byc].map(([c,[r,n]])=>
         `<button class="cc ch${b===S.b&&c===S.c?" here":""}" type="button" data-r="${b},${c},${r}">${esc(lab(c,n))}</button>`).join("")}</div></div>`);
       return;}
     // 절 칩, 또는 장 칩(그 장에서 처음 나오는 절)을 누르면 그 절을 미리 보이고 '이동' 단추를 준다
