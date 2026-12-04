@@ -2,11 +2,23 @@
 <style>html,body{margin:0}body{font:14px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}
 /* ---- 웹페이지판 (html data-ed="web") ----
    묵상·하이라이트·본문 언어 순서 조정은 모바일 앱에만. 아래 탭 대신 오른쪽 위 설정 단추. 광고는 설정 화면에만. */
-#webSet,#stX,#adbar{display:none}
+#webSet,#webDl,#stX,#adbar{display:none}
 [data-ed="web"] #tabs,[data-ed="web"] .memo-btn,[data-ed="web"] .lxp-memo,[data-ed="web"] #hlb button:not([data-c="cp"]),[data-ed="web"] .so-h{display:none!important}
 html[data-ed="web"]{--tabh:0px}
-[data-ed="web"] #webSet{display:flex;position:absolute;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:7;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);cursor:pointer}
-[data-ed="web"] #webSet svg{width:18px;height:18px}
+[data-ed="web"] #webSet,[data-ed="web"] #webDl{display:flex;position:absolute;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:7;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+[data-ed="web"] #webDl{right:calc(max(10px,env(safe-area-inset-right,0px)) + 38px)}
+[data-ed="web"] #webSet:hover,[data-ed="web"] #webDl:hover{background:var(--line)}
+[data-ed="web"] #webSet svg,[data-ed="web"] #webDl svg{width:22px;height:22px}
+#appDlg{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.35)}
+#appDlg[hidden]{display:none}
+#appDlg .ad-card{position:relative;width:min(380px,100%);background:var(--paper);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:4px 0 6px}
+#appDlg .st-sec{border:0;margin:0;background:transparent;display:block;padding:18px 20px 14px}
+#appDlg .st-sec h3{font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink)}
+#appDlg .st-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#appDlg .st-row .btn{flex:1 1 100%;height:42px;justify-content:center;align-items:center;font-size:14px;margin:0}
+#appDlg #stApp{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#appDlg #stIos[disabled]{opacity:.55;cursor:default}
+#appDlg .ad-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
 [data-ed="web"] #stX{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));z-index:3;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 /* 광고는 설정 화면 맨 아래 한 칸에만 */
 [data-ed="web"].has-ad #adbar{display:flex;justify-content:center;margin:18px auto calc(24px + env(safe-area-inset-bottom,0px));max-width:100%;overflow:hidden}
@@ -32,7 +44,7 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="web"] .size .btn{padding:0 5px}
 }
 @media (min-width:981px){
-  [data-ed="web"] .bar-in{flex-wrap:wrap;overflow:visible;row-gap:10px;column-gap:14px;padding-right:44px}
+  [data-ed="web"] .bar-in{flex-wrap:wrap;overflow:visible;row-gap:10px;column-gap:14px;padding-right:84px}
   [data-ed="web"] .brand{width:190px;height:28px}
   [data-ed="web"] .search{order:1;margin-left:auto;flex:0 1 420px!important;max-width:420px}
   [data-ed="web"] .brk{display:block;order:2;flex:0 0 100%;height:0}
@@ -801,7 +813,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 @media (prefers-reduced-motion:reduce){.w{transition:none}}
 </style>
 
-<div class="bar" id="bar"><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
+<div class="bar" id="bar"><button id="webDl" type="button" aria-label="앱 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 13.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></svg></button><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
   <span class="brand" role="img" aria-label="Connect Bible"></span><span class="beta" id="betaTag">Beta</span>
   <span class="bref" id="bref" hidden></span>
   <div class="nav">
@@ -851,6 +863,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 </div>
 <div class="lxp" id="lxp" hidden role="dialog" aria-label="라틴어 낱말 풀이"></div>
 <div class="sp" id="sp" hidden role="dialog" aria-label="검색 결과"></div>
+<div id="appDlg" hidden role="dialog" aria-modal="true"><div class="ad-card"><button class="ad-x" type="button" aria-label="닫기">×</button><div id="appDlgBody"></div></div></div>
 <section class="st mm" id="st" aria-hidden="true">
   <button id="stX" type="button" aria-label="닫기">×</button>
   <div class="mm-bar"><h2 id="stTitle"></h2></div>
@@ -3775,6 +3788,12 @@ if(WEB){
   // 웹에서는 순서를 바꿀 수 없으므로 늘 기본 순서로 (앱에서 쓰던 기기라도)
   S.order=DEFORDER();
   $("webSet").setAttribute("aria-label",T.tabSet);$("webSet").onclick=()=>setView("set");
+  // 앱 받기: 화면 안 레이어로 안내와 스토어 링크. 바깥·× ·Esc 로 닫는다.
+  const dlg=$("appDlg"),shut=()=>{dlg.hidden=true;};
+  $("webDl").setAttribute("aria-label",(WAT[UL]||WAT.en).t);
+  $("webDl").onclick=()=>{$("appDlgBody").innerHTML=webAppHTML();dlg.hidden=false;try{tr("app_dl_open",{});}catch(e){}};
+  dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".ad-x"))shut();};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.hidden)shut();});
   $("stX").onclick=()=>setView("read");
   if($("adbar").childElementCount)document.documentElement.classList.add("has-ad");
 }
