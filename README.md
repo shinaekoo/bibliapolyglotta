@@ -36,6 +36,14 @@
 
 서명 키 파일(.jks)은 절대 저장소에 커밋하지 마세요 (`.gitignore`에 포함됨).
 
+## 웹페이지판
+
+```
+python3 tools/make_web.py dist-web --ad-client ca-pub-… --ad-slot …
+```
+
+`web/` 을 `dist-web/` 으로 복사하면서 `<html data-ed="web">` 으로 바꿉니다. 웹페이지판에는 묵상·백업·하이라이트·본문 언어 순서 조정이 없고(설정 맨 위에서 모바일 앱을 안내), 아래 탭 대신 오른쪽 위 설정 단추와 맨 아래 광고 한 줄이 있습니다. 광고 번호를 주지 않으면 광고 칸은 비워 둡니다. `dist-web/` 을 호스팅에 통째로 올리면 됩니다.
+
 ## 출처와 라이선스
 
 - 본문: Clementine Vulgate, KJV, Luther 1912, Segond 1910, 개역한글, 和合本 — 퍼블릭 도메인 (scrollmapper/bible_databases, Beblia).

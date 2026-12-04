@@ -1,5 +1,19 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>html,body{margin:0}body{font:14px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<!doctype html><html lang="ko" data-ed="app"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0}body{font:14px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}
+/* ---- 웹페이지판 (html data-ed="web") ----
+   묵상·하이라이트·본문 언어 순서 조정은 모바일 앱에만. 아래 탭 대신 오른쪽 위 설정 단추와 맨 아래 광고 한 줄. */
+#webSet,#stX,#adbar{display:none}
+[data-ed="web"] #tabs,[data-ed="web"] .memo-btn,[data-ed="web"] .lxp-memo,[data-ed="web"] #hlb button:not([data-c="cp"]),[data-ed="web"] .so-h{display:none!important}
+[data-ed="web"]{--tabh:0px}
+[data-ed="web"].has-ad{--tabh:calc(58px + env(safe-area-inset-bottom,0px))}
+[data-ed="web"] #webSet{display:flex;position:absolute;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:7;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);cursor:pointer}
+[data-ed="web"] #webSet svg{width:18px;height:18px}
+[data-ed="web"] #stX{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));z-index:3;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+[data-ed="web"].has-ad #adbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabh);padding-bottom:env(safe-area-inset-bottom,0px);align-items:center;justify-content:center;background:var(--paper);border-top:1px solid var(--line);overflow:hidden}
+.st-app{background:var(--hl2,rgba(31,58,95,.06))}
+.st-app ul{margin:6px 0 10px;padding-left:18px;font-size:13px;line-height:1.7}
+.st-app .btn{display:inline-flex;text-decoration:none;color:var(--ink)}
+</style>
 </head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
 <div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
 <script>
@@ -759,7 +773,7 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 @media (prefers-reduced-motion:reduce){.w{transition:none}}
 </style>
 
-<div class="bar" id="bar"><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
+<div class="bar" id="bar"><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
   <span class="brand" role="img" aria-label="Connect Bible"></span><span class="beta" id="betaTag">Beta</span>
   <span class="bref" id="bref" hidden></span>
   <div class="nav">
@@ -809,9 +823,11 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 <div class="lxp" id="lxp" hidden role="dialog" aria-label="라틴어 낱말 풀이"></div>
 <div class="sp" id="sp" hidden role="dialog" aria-label="검색 결과"></div>
 <section class="st mm" id="st" aria-hidden="true">
+  <button id="stX" type="button" aria-label="닫기">×</button>
   <div class="mm-bar"><h2 id="stTitle"></h2></div>
   <div class="mm-body"><div class="mm-wrap" id="stBody"></div></div>
 </section>
+<div id="adbar"></div>
 <nav class="tabs" id="tabs">
   <button type="button" data-tab="read" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><span></span></button>
   <button type="button" data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span></span></button>
@@ -835,6 +851,8 @@ details.mm-grp>summary::after{grid-column:4;grid-row:1 / span 2;align-self:cente
 
 <script>
 (function(){
+// 웹페이지판인가 — tools/make_web.py 가 <html data-ed="web"> 으로 바꿔 만든다. 앱과 미리보기는 "app".
+const WEB=document.documentElement.dataset.ed==="web";
 // [한글 이름, 한글 약칭, 영문, 대한성서공회 코드, 불가타 인덱스, 장 수, 추가 약칭]
 const B=[
 ["창세기","창","Genesis","gen",0,50,"gen ge gn"],["출애굽기","출","Exodus","exo",1,40,"ex exod"],["레위기","레","Leviticus","lev",2,27,"le lv"],["민수기","민","Numbers","num",3,36,"nu nm nb"],["신명기","신","Deuteronomy","deu",4,34,"deut dt de"],
@@ -3392,17 +3410,17 @@ function ghIssue(kind){
 function drawSettings(){
   $("stTitle").textContent=T.tabSet;let cur="auto";try{cur=localStorage.getItem("bp_lang")||"auto"}catch(e){}
   const LN=[["auto",T.setLangAuto],["ko","한국어"],["en","English"],["de","Deutsch"],["fr","Français"],["zh","中文"],["ja","日本語"],["es","Español"],["pt","Português"],["it","Italiano"],["id","Bahasa Indonesia"]];
-  $("stBody").innerHTML=
+  $("stBody").innerHTML=(WEB?webAppHTML():"")+
     `<div class="st-sec"><h3>${T.setLang}</h3><div class="st-row"><select id="stLang">${LN.map(([v,n])=>`<option value="${v}"${v===cur?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div>`+
     `<div class="st-sec"><h3>${T.setFs}</h3><div class="st-row"><button class="btn" id="stFm" type="button" aria-label="${esc(T.fsm)}">${T.fsmT}</button><span class="val" id="stFv">${FSPT[fsLv()]}pt</span><button class="btn" id="stFp" type="button" aria-label="${esc(T.fsp)}">${T.fspT}</button></div></div>`+
     `<div class="st-sec"><h3>${T.setHl||"하이라이트 방식"}</h3><div class="st-row st-send"><button class="btn hlpv" id="stHlL" type="button" aria-pressed="${!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvL">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlLine||"밑줄")}</button><button class="btn hlpv" id="stHlF" type="button" aria-pressed="${!!S.hlf}"><span class="pv">${esc(T.hlPv0||"나는 ")}<b class="pvF">${esc(T.hlPv||"포도나무요")}</b></span>${esc(T.hlFill||"형광펜")}</button></div></div>`+
     `<div class="st-sec" id="stCols"><div class="st-hd"><h3>${T.setCols}</h3><button class="st-reset" id="stReset" type="button" title="${esc(ST2.resetT)}">${ST2.reset}</button></div>`+
-      `<p class="st-sub st-sub0">${esc(ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
+      `<p class="st-sub st-sub0">${esc(WEB?(WAT[UL]||WAT.en).h:ST2.hint)}</p><ul class="st-ord" id="stOrd"></ul>`+
       `<div class="st-pv"><div class="st-pvh" id="stPvH"></div><div id="stPv"></div></div><p class="st-sub">${esc(T.setColsSub)}</p></div>`+
     `<div class="st-sec"><h3>${ALT.t}</h3><label class="st-sw"><input type="checkbox" id="stAlign"${S.align?" checked":""}><span class="tr"></span><span>${ALT.lab}</span></label>`+
       `<div class="st-pv st-apv"><div class="st-pvh" id="stApvH"></div><div id="stApv"></div><div class="st-leg" id="stLeg"></div></div>`+
       `<p class="st-sub">${esc(ALT.sub)}</p></div>`+
-    `<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`+
+    (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button><button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
@@ -3418,7 +3436,7 @@ function drawSettings(){
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
   $("stAlign").onchange=e=>{S.align=e.target.checked;save();clearHl();drawAlignPv();};
   drawAlignPv();trSwitchBind();
-  $("stCopy").onclick=()=>$("mmCopy").onclick();
+  if($("stCopy"))$("stCopy").onclick=()=>$("mmCopy").onclick();
   // 모인 신고 — 복사 / 깃허브로 보내기 / 비우기 (SHOW_REPORT 가 켜졌을 때만)
   if(SHOW_REPORT){
   const rpSub=()=>{const e=$("stRpSub");if(e)e.textContent=RT().setSub(RPT.length);};
@@ -3706,6 +3724,29 @@ window.addEventListener("resize",()=>{syncBar();layout();});
 
 fillBooks();setFs(S.fs);setBar(S.barc);syncBar();
 if(!(S.b>=0&&S.b<NT))S.b=0;if(!(S.c>=1&&S.c<=chapCount(S.b)))S.c=1;
+
+// ---- 웹페이지판 ----
+// 묵상·백업·하이라이트·본문 언어 순서 조정은 모바일 앱에서만. 설정 맨 위에서 앱을 안내한다.
+const APP_URL="https://play.google.com/store/apps/details?id=kr.bible.connect";
+const WAT={ko:{h:"보고 싶은 번역을 고르세요. 순서 바꾸기는 모바일 앱에서 할 수 있습니다.",t:"모바일 앱",s:"앱을 설치하면 이런 기능을 더 쓸 수 있습니다.",f:["묵상 기록과 백업","하이라이트","본문 언어 순서 조정"],b:"Google Play에서 받기"},
+  en:{h:"Choose the translations to show. Reordering is available in the mobile app.",t:"Mobile app",s:"Install the app for more features:",f:["Notes for your meditations, with backup","Highlights","Reordering the text languages"],b:"Get it on Google Play"},
+  de:{h:"Wählen Sie die angezeigten Übersetzungen. Die Reihenfolge lässt sich in der App ändern.",t:"Mobile App",s:"In der App gibt es zusätzlich:",f:["Notizen zur Andacht mit Sicherung","Markierungen","Reihenfolge der Textsprachen ändern"],b:"Bei Google Play laden"},
+  fr:{h:"Choisissez les traductions à afficher. L’ordre se modifie dans l’application mobile.",t:"Application mobile",s:"Installez l’application pour profiter aussi de :",f:["Notes de méditation et sauvegarde","Surlignages","Ordre des langues du texte"],b:"Disponible sur Google Play"},
+  zh:{h:"选择要显示的译本。调整顺序请使用手机应用。",t:"手机应用",s:"安装应用后还可以使用：",f:["灵修笔记与备份","高亮标记","调整经文语言顺序"],b:"在 Google Play 下载"},
+  ja:{h:"表示する訳を選んでください。並べ替えはモバイルアプリでできます。",t:"モバイルアプリ",s:"アプリではさらに次の機能が使えます。",f:["黙想メモとバックアップ","ハイライト","本文の言語の並べ替え"],b:"Google Play で入手"},
+  es:{h:"Elige las traducciones que quieres ver. El orden se cambia en la app móvil.",t:"App móvil",s:"Instala la app para tener además:",f:["Notas de meditación con copia de seguridad","Resaltados","Cambiar el orden de los idiomas del texto"],b:"Disponible en Google Play"},
+  pt:{h:"Escolha as traduções a mostrar. A ordem pode ser mudada no app.",t:"App para celular",s:"Instale o app para ter também:",f:["Anotações de meditação com backup","Destaques","Mudar a ordem dos idiomas do texto"],b:"Disponível no Google Play"},
+  it:{h:"Scegli le traduzioni da mostrare. L’ordine si cambia nell’app mobile.",t:"App mobile",s:"Installa l’app per avere anche:",f:["Note di meditazione con backup","Evidenziazioni","Ordine delle lingue del testo"],b:"Disponibile su Google Play"},
+  id:{h:"Pilih terjemahan yang ditampilkan. Urutan dapat diubah di aplikasi seluler.",t:"Aplikasi seluler",s:"Pasang aplikasinya untuk fitur tambahan:",f:["Catatan renungan dan cadangannya","Penanda (highlight)","Mengatur urutan bahasa teks"],b:"Dapatkan di Google Play"}};
+function webAppHTML(){const t=WAT[UL]||WAT.en;
+  return `<div class="st-sec st-app"><h3>${esc(t.t)}</h3><p class="st-sub">${esc(t.s)}</p><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn" id="stApp" href="${APP_URL}" target="_blank" rel="noopener">${esc(t.b)}</a></div>`;}
+if(WEB){
+  // 웹에서는 순서를 바꿀 수 없으므로 늘 기본 순서로 (앱에서 쓰던 기기라도)
+  S.order=DEFORDER();
+  $("webSet").setAttribute("aria-label",T.tabSet);$("webSet").onclick=()=>setView("set");
+  $("stX").onclick=()=>setView("read");
+  if($("adbar").childElementCount)document.documentElement.classList.add("has-ad");
+}
 // ---- 사용 통계 (PostHog) ----
 // 무엇을 언제 보내는지는 'Connect Bible 사용 로그 설계' 표를 따른다.
 // 아무것도 보내지 않는 때: PH_KEY 가 비었을 때, 사용자가 설정 › 정보에서 껐을 때,
@@ -3729,7 +3770,7 @@ function trCfg(){const on=trLangs();return {primary_lang:on[0]||"",langs_on:[...
 // 모든 이벤트에 붙는 항목 ('공통 항목' 탭)
 function trCommon(){const d=new Date();
   return Object.assign({distinct_id:TRK.id,$session_id:TRK.sid,$process_person_profile:false,$lib:"connect-bible",
-    ui_lang:UL,platform:location.host==="appassets.androidplatform.net"?"android":"web",app_version:BPVER,
+    ui_lang:UL,platform:location.host==="appassets.androidplatform.net"?"android":WEB?"site":"web",app_version:BPVER,
     device:Math.min(innerWidth,innerHeight)>=600?"tablet":"mobile",local_hour:d.getHours(),weekday:d.getDay()},trCfg());}
 function trId(){if(TRK.id)return;TRK.id=lsG("bp_anon")||(()=>{const v=uuid7();lsS("bp_anon",v);return v;})();trSession();}
 function tr(ev,p){if(!trOn())return;trId();
