@@ -28,7 +28,7 @@ SC = 'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Ps
 BI = {c: i for i, c in enumerate(SC)}
 OSIS = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split()
 OBI = {c: i for i, c in enumerate(OSIS)}
-CAP = 240
+CAP = 10**6   # 모든 구절을 다 싣는다 — 지명 팝업이 책·장별로 세려면 표본이 아니라 전부가 있어야 한다
 def b36(n): return '0123456789abcdefghijklmnopqrstuvwxyz'[n // 36] + '0123456789abcdefghijklmnopqrstuvwxyz'[n % 36]
 def clean(t):
     t = re.sub(r'<br\s*/?>', '\n', t or '', flags=re.I); t = re.sub(r'<[^>]+>', '', t)
