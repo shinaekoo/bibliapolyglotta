@@ -8,6 +8,7 @@
   - 설정 화면 맨 아래에 광고 한 칸을 둔다(광고를 주었을 때만).
 
 usage:
+  python3 tools/make_web.py [출력폴더] --ad-client ca-pub-…                 # 애드센스 심사용(확인 코드·ads.txt만)
   python3 tools/make_web.py [출력폴더] [--ad-client ca-pub-… --ad-slot 1234567890]
   python3 tools/make_web.py [출력폴더] [--ad-file 광고.html]   # 카카오 애드핏 등 다른 광고의 붙여넣기 코드
   출력폴더를 주지 않으면 dist-web/
@@ -36,12 +37,21 @@ old = '<html lang="ko" data-ed="app">'
 assert s.count(old) == 1, '판 표시(data-ed)를 찾지 못했다'
 s = s.replace(old, '<html lang="ko" data-ed="web">')
 
+# 애드센스 심사: 게시자 번호만 있으면 <head> 에 확인 코드를 넣고 ads.txt 를 만든다(광고 칸은 아직 없음).
+if a.ad_client:
+    assert re.fullmatch(r'ca-pub-\d+', a.ad_client), '게시자 번호는 ca-pub-숫자 꼴'
+    pub = a.ad_client[3:]
+    open(os.path.join(OUT, 'ads.txt'), 'w').write(f'google.com, {pub}, DIRECT, f08c47fec0942fa0\n')
+    head = (f'<meta name="google-adsense-account" content="{a.ad_client}">'
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={a.ad_client}" crossorigin="anonymous"></script>')
+    assert s.count('</head>') == 1
+    s = s.replace('</head>', head + '</head>', 1)
+    print('애드센스 확인 코드와 ads.txt:', a.ad_client)
 if a.ad_client and a.ad_slot:
     assert re.fullmatch(r'ca-pub-\d+', a.ad_client) and re.fullmatch(r'\d+', a.ad_slot), '애드센스 번호 꼴이 아니다'
     c, sl = html.escape(a.ad_client), html.escape(a.ad_slot)
     ad = (f'<div id="adbar"><ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" '
           f'data-ad-client="{c}" data-ad-slot="{sl}"></ins>'
-          f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={c}" crossorigin="anonymous"></script>'
           f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
     assert s.count('<div id="adbar"></div>') == 1
     s = s.replace('<div id="adbar"></div>', ad)
