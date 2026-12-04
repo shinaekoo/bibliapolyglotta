@@ -2022,6 +2022,48 @@ async function personMark(b,c,a,dss){const v=+a.slice(1);const al=await tryLoad(
   const os=[];ow.split(" ").forEach((x,o)=>{if(dss.has(x.split("|")[0]))os.push(o)});const rec=al.v[c-1]&&al.v[c-1][v-1]||{};
   const en=new Set();pairs(rec.or).forEach(([o,e])=>{if(os.includes(o))en.add(e)});const hit={or:os,en:[...en]};
   for(const l of TL){hit[l]=[];pairs(rec[l]).forEach(([x,e])=>{if(en.has(e))hit[l].push(x)});}return l=>hit[l]||null;}
+// ---- 인물 팝업의 '성경에 나오는 곳' ----
+// 1) 자기 이름으로 된 책은 뺀다 — 다니엘서의 다니엘, 에스겔서의 에스겔. 그 책에서 그 이름으로
+//    가장 많이 나오는 사람을 책 주인으로 본다(스가랴서에는 스가랴가 여럿이다).
+//    요한복음·요한서신은 넣지 않는다 — 거기 나오는 요한은 대개 세례 요한이다.
+// 2) 사무엘·열왕기·역대기를 읽는 중이면 지금 읽는 책도 뺀다. 열왕기와 역대기를 서로 건너 보는 것이 요점이다.
+// 3) 남은 곳이 30절 이하면 절을 다 풀어 보이고, 그보다 많으면 책(n) → 장(n) → 그 장에서 처음 나오는 절.
+const OWNBK={5:"Joshua",7:"Ruth",8:"Samuel",9:"Samuel",14:"Ezra",15:"Nehemiah",16:"Esther",17:"Job",22:"Isaiah",23:"Jeremiah",25:"Ezekiel",26:"Daniel",
+  27:"Hosea",28:"Joel",29:"Amos",30:"Obadiah",31:"Jonah",32:"Micah",33:"Nahum",34:"Habakkuk",35:"Zephaniah",36:"Haggai",37:"Zechariah",38:"Malachi",
+  39:"Matthew",40:"Mark",41:"Luke",53:"Timothy",54:"Timothy",55:"Titus",56:"Philemon",58:"James",59:"Peter",60:"Peter",64:"Jude"};
+const HISTBK=new Set([8,9,10,11,12,13]);
+const pnUnpack=s=>{const o=[];for(let j=0;j<s.length;j+=6)o.push([parseInt(s.substr(j,2),36),parseInt(s.substr(j+2,2),36),parseInt(s.substr(j+4,2),36)]);return o;};
+let OWNP=null;   // 인물 id → 그 사람이 주인인 책들
+function ownBooks(pid){
+  if(!OWNP){OWNP=new Map();const sh=PPS[0]||{};
+    for(const [b,nm] of Object.entries(OWNBK)){let best=null,bn=0;
+      for(const [q,n] of Object.entries(PI.n)){if(n[0]!==nm||!sh[q]||!sh[q].cc)continue;
+        const k=pnUnpack(sh[q].cc[1]).filter(x=>x[0]===+b).length;if(k>bn){bn=k;best=q;}}
+      if(best){if(!OWNP.has(best))OWNP.set(best,new Set());OWNP.get(best).add(+b);}}}
+  return OWNP.get(pid)||new Set();}
+let PNREF=[];   // 지금 팝업에 보이는 구절 [책, 장, 절]
+function drawPnRefs(sec,pid,packed,v){
+  const all=pnUnpack(packed),own=ownBooks(pid),drop=new Set(own);if(HISTBK.has(S.b))drop.add(S.b);
+  PNREF=all.filter(x=>!drop.has(x[0]));
+  const R=PNTX[UL]||PNTX.en;
+  const note=[...drop].filter(b=>all.some(x=>x[0]===b)).sort((a,b)=>a-b).map(b=>bookName(b));
+  let h=note.length?`<div class="cc-sub">${esc(R.skip(note.join(", ")))}</div>`:"";
+  if(!PNREF.length)h+=`<div class="sub">${esc(R.none)}</div>`;
+  else if(PNREF.length<=30)h+=`<div class="cc-list">${PNREF.map(([b,c,r])=>`<button class="cc${b===S.b&&c===S.c&&r===v?" cur":""}" type="button" data-r="${b},${c},${r}">${esc(bookAbbr(b)+" "+c+":"+r)}</button>`).join("")}</div>`;
+  else{const byb=new Map();PNREF.forEach(([b])=>byb.set(b,(byb.get(b)||0)+1));   // 성경 차례대로
+    h+=`<div class="cc-list">${[...byb].sort((a,b)=>a[0]-b[0]).map(([b,n])=>`<button class="cc bk${b===S.b?" here":""}" type="button" data-bk="${b}">${esc(bookName(b))} (${n.toLocaleString()})</button>`).join("")}</div>`;}
+  sec.insertAdjacentHTML("beforeend",h);}
+// 빼고 보여 준다는 안내와, 남은 곳이 없을 때의 말
+const PNTX={ko:{skip:s=>`${s} 책은 빼고 보여 줍니다`,none:"이 책 밖에서는 나오지 않습니다."},
+  en:{skip:s=>`Not counting ${s}`,none:"Not mentioned outside this book."},
+  de:{skip:s=>`Ohne ${s}`,none:"Außerhalb dieses Buches nicht erwähnt."},
+  fr:{skip:s=>`Sans compter ${s}`,none:"Pas mentionné en dehors de ce livre."},
+  zh:{skip:s=>`不含${s}`,none:"在本卷书之外没有出现。"},
+  ja:{skip:s=>`${s}は除いています`,none:"この書のほかには出てきません。"},
+  es:{skip:s=>`Sin contar ${s}`,none:"No se menciona fuera de este libro."},
+  pt:{skip:s=>`Sem contar ${s}`,none:"Não é mencionado fora deste livro."},
+  it:{skip:s=>`Senza contare ${s}`,none:"Non è menzionato fuori da questo libro."},
+  id:{skip:s=>`Tanpa ${s}`,none:"Tidak disebut di luar kitab ini."}};
 // 인물 팝업을 연 낱말. 조상·후손을 눌러 팝업만 옮겨 다닐 때 자리와 묵상 칸을 지킨다.
 let PNW=null;
 async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null);const e0=sh&&sh[pid];if(!e0)return false;
@@ -2048,15 +2090,11 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
     `<div class="lxp-ko lxp-mean" style="margin-top:8px">${esc(e.b||e.ds||"")}</div>${e.b&&e.ds?`<div class="sub src-en" style="font-size:12.5px;color:var(--muted)">${esc(e.ds)}</div>`:""}<div class="dict-mean"></div>`+
     (fam?`<div class="lxp-sec"><dl class="lxp-al pn-fam">${fam}</dl></div>`:"")+
     (names?`<div class="lxp-sec"><h4>${P.names}</h4><div class="pn-names">${names}</div></div>`:"")+
-    `<div class="lxp-sec lxp-cc"><h4>${P.refs(tot)}</h4><div class="cc-list" id="pncl"></div>${tot>cnt?`<div class="sub">${esc(T.ccSample(cnt))}</div>`:""}<button class="tog" id="pnm" type="button" hidden>${T.ccMore}</button></div>`+
+    `<div class="lxp-sec lxp-cc" id="pncc"><h4>${P.refs(tot)}</h4></div>`+
     (row?lxMemoHTML("p:"+pid):"")+`<div class="lxp-sec dict-sec"></div>`+pxh+axp+more+`<div class="lxp-src">${P.src}</div>`;
   box.hidden=false;box.scrollTop=0;
-  const dss=new Set((e.nm||[]).map(x=>x[2]));let shown=0;
-  const draw=()=>{const end=Math.min(cnt,shown+(shown?80:40));let h="";
-    for(let j=shown;j<end;j++){const b=parseInt(packed.substr(j*6,2),36),c=parseInt(packed.substr(j*6+2,2),36),r=parseInt(packed.substr(j*6+4,2),36);
-      h+=`<button class="cc${b===S.b&&c===S.c&&r===v?" cur":""}" type="button" data-r="${b},${c},${r}">${esc(bookAbbr(b)+" "+c+":"+r)}</button>`;}
-    $("pncl").insertAdjacentHTML("beforeend",h);shown=end;$("pnm").hidden=shown>=cnt;};
-  draw();$("pnm").onclick=draw;
+  const dss=new Set((e.nm||[]).map(x=>x[2]));
+  drawPnRefs($("pncc"),pid,packed,v);
   box.onclick=ev=>{if(ev.target.closest("#lxx")){closeLx();return;}
     const t=ev.target.closest(".orp-def .tog");if(t){t.parentNode.classList.add("open");t.remove();return;}
     const km=ev.target.closest(".pn-km");if(km){km.parentNode.classList.add("open");km.remove();return;}
@@ -2066,7 +2104,19 @@ async function showPerson(pid,w,keep){const sh=await loadPP(pid).catch(()=>null)
       showPerson(p.dataset.p,PNW,true);
       return;}
     if(ev.target.closest(".peek"))return;
-    const r=ev.target.closest("#pncl .cc");if(r){const [b,c,vv]=r.dataset.r.split(",").map(Number);const a="v"+vv;
+    const sec=$("pncc");
+    // 책을 누르면 장별로 펼친다. 다시 누르면 접는다.
+    const bk=ev.target.closest("#pncc .cc.bk");
+    if(bk){const b=+bk.dataset.bk;const old=sec.querySelector(".cc-exp");const was=old&&+old.dataset.b===b;
+      sec.querySelectorAll(".cc-exp,.peek").forEach(x=>x.remove());sec.querySelectorAll(".cc.bk.open").forEach(x=>x.classList.remove("open"));
+      if(was)return;bk.classList.add("open");
+      const byc=new Map();PNREF.filter(x=>x[0]===b).forEach(([,c,r])=>{const o=byc.get(c);if(o)o[1]++;else byc.set(c,[r,1]);});
+      const lab=(c,n)=>T.ccChap(/^(ko|ja|zh)$/.test(UL)?"":bookAbbr(b),c,n.toLocaleString()).trim();
+      bk.parentNode.insertAdjacentHTML("afterend",`<div class="cc-exp" data-b="${b}"><div class="cc-list">${[...byc].map(([c,[r,n]])=>
+        `<button class="cc ch${b===S.b&&c===S.c?" here":""}" type="button" data-r="${b},${c},${r}">${esc(lab(c,n))}</button>`).join("")}</div></div>`);
+      return;}
+    // 절 칩, 또는 장 칩(그 장에서 처음 나오는 절)을 누르면 그 절을 미리 보이고 '이동' 단추를 준다
+    const r=ev.target.closest("#pncc .cc[data-r]");if(r){const [b,c,vv]=r.dataset.r.split(",").map(Number);const a="v"+vv;
       peek(r,b,c,a,personMark(b,c,a,dss),false,async()=>{closeLx();if(b!==S.b||c!==S.c){S.b=b;S.c=c;save();await render();}toVerse(a);
         const mk=await personMark(b,c,a,dss);const rw=document.querySelector(`#table .row[data-a="${a}"]`);if(!rw||!mk)return;clearHl();rw.classList.add("active");
         for(const l of ALL)(mk(l)||[]).forEach(i=>{const el=rw.querySelector(`.w[data-l="${l}"][data-i="${i}"]`);if(el)el.classList.add("hl");});});}};

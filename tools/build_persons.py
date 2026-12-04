@@ -18,7 +18,7 @@ D = os.path.join(HERE, '..', 'web', 'data') + '/'
 STEP = sys.argv[1]
 SC = 'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split()
 BI = {c: i for i, c in enumerate(SC)}
-CAP = 240
+CAP = 10**6   # 모든 구절을 다 싣는다. 인물 팝업이 책·장별로 묶어 세려면 표본이 아니라 전부가 있어야 한다.
 def b36(n): return '0123456789abcdefghijklmnopqrstuvwxyz'[n // 36] + '0123456789abcdefghijklmnopqrstuvwxyz'[n % 36]
 def clean(t):
     t = re.sub(r'<br\s*/?>', '\n', t or '', flags=re.I)
@@ -204,6 +204,10 @@ for v in range(2, 17):
         if a and c and a != c and c in PP and not has_line(c, a):
             PP[c].setdefault('ln', []).append(a); added.append((names[a][0], names[c][0]))
 print('Matthew 1 lines added', added, file=sys.stderr)
+# 본문 꼬리표는 뒷글자 없는 번호(G5095)인데 인물 자료의 열쇠는 뒷글자가 붙은 번호(G5095G)인 경우.
+# d 는 본디 번호를 대표 번호로 옮기는 표이므로 여기에 이어 준다 — 디모데·엘리사벳·헬리·유니게.
+for bare, full in (('G5095', 'G5095G'), ('G1665', 'G1665G'), ('G2242', 'G2242G'), ('G2131', 'G2131G')):
+    if bare not in index and full in index: index[bare] = index[full]
 json.dump({'d': index, 'n': names}, open(f'{D}pi.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(shards[0], open(f'{D}pp.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('people', len(P), 'dStrongs', len(index), 'sizes KB', os.path.getsize(f'{D}pi.json') // 1024,
