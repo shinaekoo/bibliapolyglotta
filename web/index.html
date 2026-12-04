@@ -125,8 +125,9 @@ button,select,input{font:inherit;color:inherit}
   -webkit-mask:url(wordmark.png) no-repeat left center/contain;
   mask:url(wordmark.png) no-repeat left center/contain}
 /* 베타 딱지 — 정식판이 되면 BETA 를 false 로 */
-.beta{font:600 9.5px/1 var(--f-ui,system-ui);letter-spacing:.06em;color:var(--rubric);border:1px solid currentColor;
-  border-radius:3px;padding:2px 4px 1px;margin-left:-4px;opacity:.85;text-transform:uppercase}
+/* 로고 오른쪽 위에 작게 붙인다 */
+.beta{font:600 7px/1 var(--f-ui,system-ui);letter-spacing:.06em;color:var(--rubric);border:1px solid currentColor;
+  border-radius:2px;padding:1px 2px 0;margin-left:-3px;opacity:.85;text-transform:uppercase;align-self:flex-start;margin-top:1px}
 .beta[hidden]{display:none}
 .st-beta{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0 0 6px}
 @media (max-width:1240px){.brand{width:104px;height:15px}}
