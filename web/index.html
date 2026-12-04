@@ -30,6 +30,14 @@ html[data-ed="web"]{--tabh:0px}
    휴대폰: 로고 / 장절 이동 + 글씨 크기 / 언어 / 검색
    데스크톱: 로고(크게, 왼쪽) ··· 검색(오른쪽)  /  장절 이동 | 언어 | 글씨 크기 */
 .brk{display:none}
+/* 앱(태블릿·넓은 화면): 장절 이동 | 언어 | 글씨 크기 를 나란히, 검색은 오른쪽 끝 */
+@media (min-width:981px){
+  [data-ed="app"] .nav{order:1}
+  [data-ed="app"] .cols{order:2;margin-left:0;flex:0 1 auto}
+  [data-ed="app"] .size{order:3}
+  [data-ed="app"] .cols,[data-ed="app"] .size{border-left:1px solid var(--line);padding-left:12px}
+  [data-ed="app"] .search{order:4;margin-left:auto}
+}
 @media (max-width:980px){
   [data-ed="web"] .size{order:1}
   [data-ed="web"] .cols{order:2}
