@@ -849,6 +849,21 @@ main .head{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,58
   margin-top:-20px;padding-top:12px;padding-bottom:10px;margin-bottom:4px;
   box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -1px);border-bottom:1px solid var(--line)}
 .row.hd{position:static!important}
+
+/* 웹페이지판, 내려 읽는 중(html.scrolled): 로고·책 이름을 줄여 위에 붙이고, 번역 이름 줄도 이름만 남겨 따라오게 */
+html[data-ed="web"].scrolled .bar{padding-block:6px}
+html[data-ed="web"].scrolled .bar-in{row-gap:6px}
+html[data-ed="web"].scrolled .brand{width:150px;height:21px}
+html[data-ed="web"].scrolled .beta{font-size:7px;padding:1px 2px 0}
+html[data-ed="web"].scrolled #webSet,html[data-ed="web"].scrolled #webDl{top:4px}
+html[data-ed="web"].scrolled main .head{padding-top:6px;padding-bottom:6px;margin-bottom:0}
+html[data-ed="web"].scrolled .head h1{font-size:18px}
+html[data-ed="web"].scrolled .head .cbtn{font-size:18px}
+html[data-ed="web"].scrolled .head .bkbulb svg{width:14px;height:14px}
+html[data-ed="web"].scrolled .row.hd{position:sticky!important;top:calc(env(safe-area-inset-top,0px) + var(--barh,58px) + var(--headh,40px));z-index:2}
+html[data-ed="web"].scrolled .row.hd .cell{padding-block:6px}
+html[data-ed="web"].scrolled .row.hd .cell span{display:none}
+@media (max-width:980px){html[data-ed="web"].scrolled .brand{width:110px;height:16px}}
 </style>
 
 <div class="bar" id="bar"><button id="webDl" type="button" aria-label="앱 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 13.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></svg></button><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
@@ -3834,6 +3849,15 @@ if(WEB){
   dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".ad-x"))shut();};
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.hidden)shut();});
   $("stX").onclick=()=>setView("read");
+  // 내려 읽으면 머리를 줄인다. 오르내림이 잦지 않게 문턱을 둘로(90px 넘으면 줄이고 20px 아래로 오면 편다).
+  // 막대와 책 이름 줄의 높이가 바뀌면 --barh·--headh 를 맞춰 아래 줄들이 그 밑에 붙게 한다.
+  {const R=document.documentElement,hd=document.querySelector("main .head");let on=false;
+   const fit=()=>{R.style.setProperty("--barh",$("bar").offsetHeight+"px");if(hd)R.style.setProperty("--headh",hd.offsetHeight+"px");};
+   const chk=()=>{const y=scrollY,was=on;if(!on&&y>90)on=true;else if(on&&y<20)on=false;
+     if(on!==was){R.classList.toggle("scrolled",on);fit();}};
+   addEventListener("scroll",chk,{passive:true});
+   if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe($("bar"));if(hd)ro.observe(hd);}
+   fit();chk();}
   // 맨 아래 요한복음 15:5 — 메뉴 언어의 번역 본문을 자료에서 그대로 읽는다(없으면 KJV)
   (async()=>{try{const k=CN[UL]?UL:"en";await Promise.all(needFiles(k,42).map(([p,i])=>tryLoad(p,i)));
     let tx="";for(const [a,t] of rowsOf(k,42,15))if(a==="v5"){tx=t;break;}
