@@ -501,8 +501,8 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .au-btn:hover,.au-btn:focus-visible{border-color:var(--rubric)}
 .au-btn.on{background:var(--rubric);border-color:var(--rubric);color:#fff}
 @media (prefers-reduced-motion:no-preference){.au-btn.on{transition:background .12s}}
-.xr-btn{display:block;margin:3px auto 0;width:24px;height:22px;padding:2px;border:0;border-radius:6px;background:none;color:var(--ref);cursor:pointer;opacity:.75}
-.xr-btn svg{display:block;width:20px;height:18px}
+.xr-btn{display:block;margin:6px auto 0;width:24px;height:24px;padding:3px;border:0;border-radius:6px;background:none;color:var(--ref);cursor:pointer;opacity:.75}
+.xr-btn svg{display:block;width:18px;height:18px}
 .xr-btn:hover,.xr-btn:focus-visible{opacity:1;background:var(--bg)}
 .xr-btn[aria-expanded="true"]{opacity:1;background:var(--bg)}
 .xrp{border-top:1px solid var(--line);background:color-mix(in srgb,var(--ref) 9%,transparent);padding:4px 14px 8px 44px}
@@ -3082,7 +3082,8 @@ const XRSL={ko:{t:"인용 성구",on:"구약 인용 단추 보이기",hl:"인용
   id:{t:"Kutipan Kitab Suci",on:"Tampilkan tombol kutipan Perjanjian Lama",hl:"Selalu warnai ayat yang dikutip",sub:"Tempat Perjanjian Baru mengutip Perjanjian Lama. Hanya hubungan yang dipastikan oleh sumber dan perbandingan teks yang ditampilkan.",comp:n=>`${n} sumber Perjanjian Lama`,src:"Sumber",auto:"perbandingan teks otomatis",hand:"diperiksa editor",ctx:"Lihat konteks",noctx:"Kutipannya saja",back:"Kembali ke tempat membaca"}};
 const XRS=()=>XRSL[UL]||XRSL.en;
 const xrAt=(m,bi,c,a)=>(a&&a[0]==="v"&&m&&m[bi]&&m[bi][c]&&m[bi][c][+a.slice(1)])||[];
-const XICON='<svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path d="M9.6 3.1 8 5.8a4.4 4.4 0 0 0-.8 2.5v.4h2.2v7H2.2v-6.4c0-2.2.6-4.1 1.9-5.7l1.2-1.6zM21.8 3.1 20.2 5.8a4.4 4.4 0 0 0-.8 2.5v.4h2.2v7h-7.2v-6.4c0-2.2.6-4.1 1.9-5.7l1.2-1.6z"/></svg>';
+// 따옴표 단추 — 연필(MICON)과 같은 굵기(1.8)·크기(24 격자, 18px)의 선 아이콘
+const XICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5h5.5V18H4z"/><path d="M4 11.5c0-3.3 1.7-5.6 4.6-6.5"/><path d="M13.5 11.5H19V18h-5.5z"/><path d="M13.5 11.5c0-3.3 1.7-5.6 4.6-6.5"/></svg>';
 function xrBtn(a){if(S.xrOn===false)return "";const o=xrAt(XRF,S.b,S.c,a).length,i=xrAt(XRR,S.b,S.c,a).length;
   if(!o&&!i)return "";const lb=o?T.xrOut:T.xrIn;
   return `<button class="xr-btn" type="button" data-xa="${a}" aria-label="${esc(lb)}" title="${esc(lb)}" aria-expanded="false">${XICON}</button>`;}
