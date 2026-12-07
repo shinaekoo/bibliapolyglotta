@@ -502,7 +502,7 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .au-btn.on{background:var(--rubric);border-color:var(--rubric);color:#fff}
 @media (prefers-reduced-motion:no-preference){.au-btn.on{transition:background .12s}}
 .xr-btn{display:block;margin:6px auto 0;width:24px;height:24px;padding:3px;border:0;border-radius:6px;background:none;color:var(--ref);cursor:pointer;opacity:.75}
-.xr-btn svg{display:block;width:18px;height:18px}
+.xr-btn svg{display:block;width:16px;height:16px;margin:1px}
 .xr-btn:hover,.xr-btn:focus-visible{opacity:1;background:var(--bg)}
 .xr-btn[aria-expanded="true"]{opacity:1;background:var(--bg)}
 .xrp{border-top:1px solid var(--line);background:color-mix(in srgb,var(--ref) 9%,transparent);padding:4px 14px 8px 44px}
@@ -3082,8 +3082,8 @@ const XRSL={ko:{t:"인용 성구",on:"구약 인용 단추 보이기",hl:"인용
   id:{t:"Kutipan Kitab Suci",on:"Tampilkan tombol kutipan Perjanjian Lama",hl:"Selalu warnai ayat yang dikutip",sub:"Tempat Perjanjian Baru mengutip Perjanjian Lama. Hanya hubungan yang dipastikan oleh sumber dan perbandingan teks yang ditampilkan.",comp:n=>`${n} sumber Perjanjian Lama`,src:"Sumber",auto:"perbandingan teks otomatis",hand:"diperiksa editor",ctx:"Lihat konteks",noctx:"Kutipannya saja",back:"Kembali ke tempat membaca"}};
 const XRS=()=>XRSL[UL]||XRSL.en;
 const xrAt=(m,bi,c,a)=>(a&&a[0]==="v"&&m&&m[bi]&&m[bi][c]&&m[bi][c][+a.slice(1)])||[];
-// 따옴표 단추 — 연필(MICON)과 같은 굵기(1.8)·크기(24 격자, 18px)의 선 아이콘
-const XICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5h5.5V18H4z"/><path d="M4 11.5c0-3.3 1.7-5.6 4.6-6.5"/><path d="M13.5 11.5H19V18h-5.5z"/><path d="M13.5 11.5c0-3.3 1.7-5.6 4.6-6.5"/></svg>';
+// 따옴표 단추 — 여는 큰따옴표와 닫는 큰따옴표(“ ”)를 붙여, 숫자 66 으로 읽히지 않게. 동그란 공에 가늘어지는 꼬리
+const XICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path transform="translate(2.9 14)" d="M-2.5 0a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 0 0-2.5-2.5C0-3.9 1-5.3 2.9-6.2L2.5-7.3C-0.7-6.2-2.5-3.6-2.5 0z"/><path transform="translate(8.4 14)" d="M-2.5 0a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 0 0-2.5-2.5C0-3.9 1-5.3 2.9-6.2L2.5-7.3C-0.7-6.2-2.5-3.6-2.5 0z"/><path transform="translate(15.6 10) rotate(180)" d="M-2.5 0a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 0 0-2.5-2.5C0-3.9 1-5.3 2.9-6.2L2.5-7.3C-0.7-6.2-2.5-3.6-2.5 0z"/><path transform="translate(21.1 10) rotate(180)" d="M-2.5 0a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 0 0-2.5-2.5C0-3.9 1-5.3 2.9-6.2L2.5-7.3C-0.7-6.2-2.5-3.6-2.5 0z"/></svg>';
 function xrBtn(a){if(S.xrOn===false)return "";const o=xrAt(XRF,S.b,S.c,a).length,i=xrAt(XRR,S.b,S.c,a).length;
   if(!o&&!i)return "";const lb=o?T.xrOut:T.xrIn;
   return `<button class="xr-btn" type="button" data-xa="${a}" aria-label="${esc(lb)}" title="${esc(lb)}" aria-expanded="false">${XICON}</button>`;}
