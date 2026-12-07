@@ -3951,7 +3951,7 @@ if(WEB){
 // 자동 검사(webdriver) 중일 때. 묵상 내용과 신고에 쓴 글은 보내지 않는다(글자 수·갈래만).
 // 대륙·나라는 PostHog 가 접속 IP 로 붙이고, IP 자체는 프로젝트 설정에서 버리게 한다.
 const PH_KEY="", PH_HOST="https://us.i.posthog.com";
-const TRK={q:[],tm:0,id:null,sid:null,hid:0,pop:null,ch:null,cfg:"",scr:"read",prev:"read",err:new Set()};
+const TRK={sc:null,dw:{},q:[],tm:0,id:null,sid:null,hid:0,pop:null,ch:null,cfg:"",scr:"read",prev:"read",err:new Set()};
 const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function trOn(){return !!PH_KEY&&lsG("bp_stats")!=="off"&&!navigator.webdriver;}
@@ -4008,7 +4008,22 @@ addEventListener("error",e=>{try{const at=String(e.filename||"").split("/").pop(
 // 지금 보고 있는 화면 이름 — 이탈 지점·후원 직전 화면에 쓴다
 function trScreen(){if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
   return VIEW==="set"?"settings":VIEW==="memo"?"memo":"read";}
-function trMark(){const s=trScreen();if(s!==TRK.scr){if(TRK.scr!=="settings")TRK.prev=TRK.scr;TRK.scr=s;}}
+function trMark(){const s=trScreen();if(s!==TRK.scr){if(TRK.scr!=="settings")TRK.prev=TRK.scr;TRK.scr=s;}trSeg();}
+
+// ── 화면별 체류 시간: 한 화면(성경 읽기·묵상·설정·검색 결과·팝업 하나)을 볼 때마다 한 건.
+//    화면이 실제로 보이는 동안만 센다. 팝업은 같은 갈래라도 다른 낱말·인물이면 따로 센다.
+//    갈래(type): bible · memo · settings · search · popup  /  화면(screen): popup:person 처럼 자세히
+function trSeg(){const id=TRK.pop?TRK.pop.id:"",sc=trScreen(),k=sc+"|"+id;if(TRK.sc&&TRK.sc.k===k)return;
+  trSegEnd();TRK.sc={k,s:sc,id,ref:trRef(S.b,S.c),ms:0,t0:document.visibilityState==="visible"?Date.now():0};}
+function trSegEnd(){const c=TRK.sc;if(!c)return;TRK.sc=null;if(c.t0)c.ms+=Date.now()-c.t0;
+  const ty=c.s==="read"?"bible":c.s.split(":")[0];TRK.dw[ty]=(TRK.dw[ty]||0)+c.ms;
+  const sec=Math.round(c.ms/1000);if(sec<1)return;     // 1초도 안 본 것은 넘긴다(팝업을 잘못 누른 것은 popup_close 의 quick 으로 본다)
+  tr("screen_time",{type:ty,screen:c.s,id:c.id,ref:c.ref,visible_s:sec,over_10s:sec>=10,over_1m:sec>=60,over_5m:sec>=300});}
+// 검색 결과 창은 여러 곳에서 열고 닫으므로, 보이고 숨는 것을 지켜본다
+try{const sp=$("sp");if(sp&&window.MutationObserver)new MutationObserver(()=>{try{trMark();}catch(e){}}).observe(sp,{attributes:true,attributeFilter:["hidden"]});}catch(e){}
+// 앱을 열어 두고 실제로 본 시간(한 번 들어왔다 나갈 때까지). 하루 체류 시간은 이것을 더하면 된다.
+function trVisit(){const d=TRK.dw,sec=k=>Math.round((d[k]||0)/1000),o={visit_s:sec("bible")+sec("memo")+sec("settings")+sec("search")+sec("popup")};
+  for(const k of["bible","memo","settings","search","popup"])o[k+"_s"]=sec(k);TRK.dw={};return o;}
 
 // ── 장 노출 시간: 읽기 화면이 실제로 보이는 동안만 센다 ──
 const trVisible=()=>document.visibilityState==="visible"&&VIEW==="read";
@@ -4032,14 +4047,14 @@ function trSession(){TRK.sid=uuid7();}
 function trBoot(){
   trId();TRK.cfg=JSON.stringify(trCfg());
   tr("app_open",Object.assign({load_ms:Math.round(performance.now())},trStreak()));
-  trChap();
+  trChap();trSeg();
   if(trOn()&&trqLoad().length)setTimeout(trFlush,3000);   // 지난번에 못 보낸 것
 }
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="hidden"){trChapEnd();trMark();tr("app_leave",{last_screen:TRK.scr});trFlush(true);TRK.hid=Date.now();return;}
+  if(document.visibilityState==="hidden"){trChapEnd();trMark();trSegEnd();tr("app_leave",Object.assign({last_screen:TRK.scr},trVisit()));trFlush(true);TRK.hid=Date.now();return;}
   // 30분 넘게 비웠다 돌아오면 새 세션으로 본다
   if(TRK.hid&&Date.now()-TRK.hid>30*60e3&&TRK.id){trSession();tr("app_open",Object.assign({load_ms:0,resume:true},trStreak()));}
-  TRK.hid=0;trChap();});
+  TRK.hid=0;trChap();trSeg();});
 
 // ── 기존 함수에 덧대기: 본래 동작은 그대로 두고 기록만 더한다 ──
 const _render=render;render=async function(){const r=await _render.apply(this,arguments);try{trChap();trMark();}catch(e){}return r;};

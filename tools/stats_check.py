@@ -42,7 +42,7 @@ w.click();await W(200);vis('hidden');await W(500);vis('visible');await W(200);
 navigator.sendBeacon=()=>false;w.click();await W(200);vis('hidden');await W(800);
 E.push('fail: kept='+JSON.parse(localStorage.getItem('bp_trq')||'[]').length);window.fetch=_ff;localStorage.removeItem('bp_trq');
 vis('hidden');await W(500);
-document.title='TR '+JSON.stringify({ev:__tr.map(e=>e.event),err:E,sample:__tr.filter(e=>['app_open','word_tap','popup_close','search','search_click','donate_tap','memo_save'].includes(e.event)).map(e=>e.properties)});}catch(x){document.title='TR '+JSON.stringify({ev:__tr.map(e=>e.event),err:[...E,'PROBE '+x.message],sample:[]});}})();</script>"""
+document.title='TR '+JSON.stringify({ev:__tr.map(e=>e.event),err:E,sample:__tr.filter(e=>['app_open','word_tap','popup_close','search','search_click','donate_tap','memo_save','screen_time','app_leave'].includes(e.event)).map(e=>e.properties)});}catch(x){document.title='TR '+JSON.stringify({ev:__tr.map(e=>e.event),err:[...E,'PROBE '+x.message],sample:[]});}})();</script>"""
 tmp=os.path.join(ROOT,'_tr.html');io.open(tmp,'w',encoding='utf-8').write(src.replace('</body>',probe+'</body>'))
 srv,port=smoke.serve()
 try:

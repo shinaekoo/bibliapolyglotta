@@ -10,7 +10,7 @@ Connect Bible는 이름·이메일 같은 개인정보를 수집하지 않습니
 - **기기 안에만 저장.** 메모, 화면 언어, 글자 크기, 표시할 번역 같은 설정은 사용자의 기기 안(앱 저장소)에만 저장되며, 개발자나 다른 서버로 전송되지 않습니다. 앱을 삭제하면 함께 삭제됩니다.
 - **광고 없음.** 광고나 광고용 추적 도구를 쓰지 않습니다.
 - **사용 통계.** 앱을 고치는 데 쓰려고 이름 없는 사용 기록을 PostHog(분석 서비스)로 보냅니다.
-  - 보내는 것: 읽은 장과 머문 시간, 누른 기능(낱말·팝업·지도·연관 구절·검색·하이라이트·신고 갈래 등), 검색어(30자까지), 앱 오류 내용(80자까지), 묵상의 글자 수, 앱 설정(메뉴 언어·켜 둔 번역·글자 크기), 기기 종류·앱 판·기기 시각의 시(時)·요일, 기기마다 무작위로 만든 번호, 대륙과 나라.
+  - 보내는 것: 읽은 장과 머문 시간, 화면별(성경·묵상·설정·검색·팝업) 본 시간, 누른 기능(낱말·팝업·지도·연관 구절·검색·하이라이트·신고 갈래 등), 검색어(30자까지), 앱 오류 내용(80자까지), 묵상의 글자 수, 앱 설정(메뉴 언어·켜 둔 번역·글자 크기), 기기 종류·앱 판·기기 시각의 시(時)·요일, 기기마다 무작위로 만든 번호, 대륙과 나라.
   - 인터넷이 없을 때: 보내지 못한 통계는 기기 안에 최대 30일(1,000건까지) 보관했다가 연결되면 보냅니다. 통계를 끄면 보관분도 지웁니다.
   - 보내지 않는 것: 묵상 내용, 신고에 직접 쓴 설명, 이름·이메일·전화번호 등 사람을 알 수 있는 정보.
   - 대륙·나라는 접속 IP 주소로 정하며, IP 주소 자체는 저장하지 않습니다.
@@ -32,7 +32,7 @@ Connect Bible does not collect personal data such as your name or email. To impr
 - **Stored on your device only.** Notes and settings (display language, text size, translations shown) are kept only in the app's storage on your device. They are never sent to the developer or any server, and they are deleted when you uninstall the app.
 - **No ads.** The app contains no advertising or ad tracking.
 - **Usage statistics.** To improve the app, anonymous usage events are sent to PostHog (an analytics service).
-  - Sent: chapters read and time spent, features used (word taps, pop-ups, maps, related verses, search, highlights, report categories), search terms (up to 30 characters), app error messages (up to 80 characters), the length of your notes, app settings (menu language, translations shown, text size), device type, app version, local hour and weekday, a random ID created on your device, and your continent and country.
+  - Sent: chapters read and time spent, time spent on each screen (Bible, notes, settings, search, pop-ups), features used (word taps, pop-ups, maps, related verses, search, highlights, report categories), search terms (up to 30 characters), app error messages (up to 80 characters), the length of your notes, app settings (menu language, translations shown, text size), device type, app version, local hour and weekday, a random ID created on your device, and your continent and country.
   - When offline: unsent statistics are kept on the device for up to 30 days (at most 1,000 events) and sent when the connection returns. Turning statistics off deletes them.
   - Not sent: the text of your notes, anything you type into a report, or anything that identifies you such as name, email or phone number.
   - Continent and country are derived from your IP address; the IP address itself is not stored.
