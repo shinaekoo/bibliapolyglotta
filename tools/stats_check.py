@@ -28,7 +28,20 @@ window.open=()=>null;document.getElementById('stGive').click();await W(300);
 const sw=document.getElementById('stStats');sw.checked=false;sw.dispatchEvent(new Event('change'));await W(300);
 document.querySelector('#tabs button[data-tab="read"]').click();await W(300);w.click();await W(500);
 sw.checked=true;sw.dispatchEvent(new Event('change'));
-Object.defineProperty(document,'visibilityState',{get:()=>'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));await W(500);
+// 오프라인: 보내지 않고 기기에 보관했다가, 연결되면 보낸다
+const vis=v=>{Object.defineProperty(document,'visibilityState',{get:()=>v,configurable:true});document.dispatchEvent(new Event('visibilitychange'));};
+Object.defineProperty(navigator,'onLine',{get:()=>false,configurable:true});
+const n0=__tr.length;w.click();await W(200);vis('hidden');await W(500);
+const kept=JSON.parse(localStorage.getItem('bp_trq')||'[]').length;E.push('offline: sent='+(__tr.length-n0)+' kept='+kept);
+vis('visible');await W(200);Object.defineProperty(navigator,'onLine',{get:()=>true,configurable:true});
+const n1=__tr.length;dispatchEvent(new Event('online'));await W(800);
+E.push('online: sent='+(__tr.length-n1)+' left='+(localStorage.getItem('bp_trq')?'yes':'no')+' uuid='+__tr.every(e=>e.uuid));
+// 보내기 실패(연결 끊김) → 보관
+const _ff=window.fetch;window.fetch=(u,o)=>String(u).includes('posthog')?Promise.reject(new TypeError('net')):_ff(u,o);
+w.click();await W(200);vis('hidden');await W(500);vis('visible');await W(200);
+navigator.sendBeacon=()=>false;w.click();await W(200);vis('hidden');await W(800);
+E.push('fail: kept='+JSON.parse(localStorage.getItem('bp_trq')||'[]').length);window.fetch=_ff;localStorage.removeItem('bp_trq');
+vis('hidden');await W(500);
 document.title='TR '+JSON.stringify({ev:__tr.map(e=>e.event),err:E,sample:__tr.filter(e=>['app_open','word_tap','popup_close','search','search_click','donate_tap','memo_save'].includes(e.event)).map(e=>e.properties)});}catch(x){document.title='TR '+JSON.stringify({ev:__tr.map(e=>e.event),err:[...E,'PROBE '+x.message],sample:[]});}})();</script>"""
 tmp=os.path.join(ROOT,'_tr.html');io.open(tmp,'w',encoding='utf-8').write(src.replace('</body>',probe+'</body>'))
 srv,port=smoke.serve()

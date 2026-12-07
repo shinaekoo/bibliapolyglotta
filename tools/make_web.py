@@ -25,17 +25,23 @@ ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
 ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
 a = ap.parse_args()
+GFONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">'''
 OUT = os.path.abspath(a.out)
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 # 시험용으로 만든 web/_*.html 은 싣지 않는다
-shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*'))
+# 웹페이지판은 앱에 넣은 글꼴(web/fonts, 약 9MB) 대신 Google Fonts 를 쓴다 — 필요한 글자 조각만 받아 첫 화면이 가볍다
+shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*', 'fonts'))
 
 p = os.path.join(OUT, 'index.html')
 s = open(p, encoding='utf-8').read()
 old = '<html lang="ko" data-ed="app">'
 assert s.count(old) == 1, '판 표시(data-ed)를 찾지 못했다'
 s = s.replace(old, '<html lang="ko" data-ed="web">')
+FONT_LOCAL = '<link rel="stylesheet" href="fonts/fonts.css">'
+assert s.count(FONT_LOCAL) == 1, '글꼴 링크를 찾지 못했다'
+s = s.replace(FONT_LOCAL, GFONTS)
 
 # 애드센스 심사: 게시자 번호만 있으면 <head> 에 확인 코드를 넣고 ads.txt 를 만든다(광고 칸은 아직 없음).
 if a.ad_client:

@@ -95,8 +95,8 @@ html[data-ed="web"]{--tabh:0px}
 </script>
 <title>Connect Bible</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<!-- 글꼴은 앱에 들어 있다(tools/build_fonts.py). 웹페이지판은 make_web.py 가 Google Fonts 로 바꾼다 -->
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: sticky reading-desk bar on top; below, one row per verse with three translations side by side (stacked when columns get too narrow). Rubric red marks verse numbers like a manuscript; tapping a word lights its counterparts in gold. */
 :root{
@@ -909,6 +909,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
   <div class="table hlhost" id="table"></div>
   <div class="pager"><button class="btn" id="prev2">‹ 이전 장</button><button class="btn" id="next2">다음 장 ›</button></div>
   <p class="foot">원어 본문: 히브리어 구약(레닌그라드 사본, WLC)과 헬라어 신약(공인본문 Textus Receptus, 스크리브너 1894)은 STEPBible.org(Tyndale House)의 TAHOT·TAGNT 자료(CC BY 4.0)를 썼으며, 히브리어 악센트 기호는 읽기 쉽게 뺐습니다. 다음 번역은 퍼블릭 도메인입니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(KJV, 1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(和合本 번체, 1919), 스페인어 레이나-발레라(1909), 이탈리아어 리베두타(1927), 러시아어 시노달역(1876), 일본어 구어역(口語訳, 1955), 포르투갈어 주앙 페헤이라 지 알메이다역. 번역마다 본문 자료에 들어 있지 않은 절이 조금씩 있어 그 줄은 비워 둡니다. 스페인어·이탈리아어·러시아어·일본어 본문은 open-bibles·eBible에서 받아 KJV 장절 체계에 맞췄고, 단어 대응은 STEPBible이 원어 단어마다 붙인 영어 번역어와 통계 정렬로 만들었습니다(스트롱 번호 태깅은 쓰지 않음). 영어 동의어는 Princeton WordNet 3.0(WordNet 3.0 © 2006 Princeton University), 일본어 기본형은 UniDic(© UniDic Consortium, BSD 라이선스)으로 맞췄습니다. 단어를 누르면 같은 절에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 영어 단어를 두 번 누르면 그 낱말의 뜻이 나옵니다. 웹스터 개정 무삭제판(Webster’s Revised Unabridged Dictionary, 1913, 노아 포터 편, 퍼블릭 도메인)에서 KJV에 쓰인 낱말만 뽑았고, KJV의 옛 어미와 철자(publisheth, morter, honour)는 표제어로 되돌려 찾습니다.  이 대응은 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 가끔 틀리고, 영어를 기준으로 연결하므로 다른 언어끼리의 대응도 KJV를 거쳐 찾습니다. 중국어는 원문에 표시된 낱말 단위로, 일본어는 형태소 분석(janome)으로 나눈 어절 단위로 누를 수 있습니다. 불가타는 시편을 칠십인역 번호로, 루터역은 히브리어 번호로 세기 때문에, 두 본문은 만들 때 KJV 절 번호로 옮겨 둡니다. 판본마다 한 절을 나누는 자리가 조금씩 달라, 라틴어·독일어에서는 두 절이 한 줄에 함께 들어가거나 KJV 절 옆이 비는 자리가 생기기도 합니다. 불가타에만 있는 절(다니엘 3장의 세 젊은이의 노래, 수산나, 벨, 에스더 추가분)은 그 장의 KJV 절 뒤에 ᴸ 표시로 붙입니다. 라틴어 단어를 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됨) 낱말 풀이(기본형, 어간과 어미, 문법, 뜻)가 나옵니다. 형태 분석은 Whitaker's Words(William Whitaker, 자유 이용) 자료로 했습니다. 창세기 1장은 문맥을 직접 확인했고, 나머지는 Whitaker's Words가 내놓는 분석 가운데 앞뒤 낱말과, 그 라틴어 단어에 대응하는 히브리어·헬라어 단어의 문법(STEPBible)을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 90% 정도 맞습니다(신약 기준). 낱말 풀이 창에는 Whitaker의 영어 뜻과, 그 절에서 이어진 원어 단어의 STEPBible 사전 뜻이 나옵니다. 한국어 뜻과 문법 설명은 이 도구에서 붙였습니다. 위쪽 검색창에서 모든 번역을 단어나 문장으로 찾을 수 있습니다. 글자를 보고 언어를 자동으로 고르며(한글→개역한글, 한자→화합본, 로마자→라틴어·영어·독일어·프랑스어), 대소문자와 악센트는 구분하지 않습니다. 결과를 누르면 그 장이 열리고 해당 절로 이동합니다. 검색창을 다시 누르면 결과 목록이 다시 열립니다. ← → 키로 장을 넘기고, / 키로 검색창에 들어가며, Esc로 표시를 지웁니다.</p>
+  <p class="foot foot-f">Fonts: Source Serif 4, EB Garamond, Gentium Book Plus, Noto Serif Hebrew · TC · JP, Gowun Batang, IBM Plex Sans KR — SIL Open Font License 1.1</p>
   <footer class="cofoot" id="cofoot"><div class="cf-row"><a class="cf-ci" href="https://branchandfruits.com" target="_blank" rel="noopener"><img src="img/company.png" alt="Branch and Fruits" width="64" height="40" loading="lazy"></a><p class="cf-v" id="cfV"></p></div><p class="cf-l" id="cfL"></p></footer>
 </div></main>
 <div class="toast" id="toast" hidden></div>
@@ -3592,7 +3593,7 @@ function drawSettings(){
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button><button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
-    `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p>${trSwitchHTML()}</details>`;
+    `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p><p class="st-about">${document.querySelector(".foot-f").innerHTML}</p>${trSwitchHTML()}</details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
     $("stHlL").setAttribute("aria-pressed",String(!v));
@@ -3971,14 +3972,39 @@ function trCommon(){const d=new Date();
     device:Math.min(innerWidth,innerHeight)>=600?"tablet":"mobile",local_hour:d.getHours(),weekday:d.getDay()},trCfg());}
 function trId(){if(TRK.id)return;TRK.id=lsG("bp_anon")||(()=>{const v=uuid7();lsS("bp_anon",v);return v;})();trSession();}
 function tr(ev,p){if(!trOn())return;trId();
-  TRK.q.push({event:ev,timestamp:new Date().toISOString(),properties:Object.assign(trCommon(),p||{})});
+  TRK.q.push({event:ev,uuid:uuid7(),timestamp:new Date().toISOString(),properties:Object.assign(trCommon(),p||{})});
   if(TRK.q.length>=20)trFlush();else if(!TRK.tm)TRK.tm=setTimeout(trFlush,15000);}
 // 모아 둔 것을 한꺼번에 보낸다. 앱이 숨을 때는 sendBeacon 으로(창이 닫혀도 간다).
 // text/plain 으로 보내 사전 요청(CORS preflight) 없이 간다.
-function trFlush(beacon){clearTimeout(TRK.tm);TRK.tm=0;if(!TRK.q.length)return;
-  const body=JSON.stringify({api_key:PH_KEY,batch:TRK.q.splice(0)});const url=PH_HOST+"/batch/";
-  try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:"text/plain"})))return;
-      fetch(url,{method:"POST",body,keepalive:true,headers:{"Content-Type":"text/plain"}}).catch(()=>{});}catch(e){}}
+// 인터넷이 끊겼거나 보내기에 실패하면 버리지 않고 기기에 보관(bp_trq)했다가, 연결이 돌아오거나 앱을 다시 열 때 보낸다.
+// 사건마다 uuid 를 붙여 두어, 혹시 두 번 가도 PostHog 가 하나로 친다.
+const TRQ_MAX=1000,TRQ_DAYS=30;
+function trqLoad(){try{const a=JSON.parse(lsG("bp_trq")||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
+function trqSave(a){const lim=Date.now()-TRQ_DAYS*864e5;   // 너무 오래된 것·너무 많은 것은 오래된 쪽부터 버린다
+  a=a.filter(e=>Date.parse(e.timestamp)>lim).slice(-TRQ_MAX);
+  try{if(a.length)lsS("bp_trq",JSON.stringify(a));else localStorage.removeItem("bp_trq");}catch(e){}}
+function trqKeep(evs){if(evs.length)trqSave(trqLoad().concat(evs));}
+function trFlush(beacon){clearTimeout(TRK.tm);TRK.tm=0;if(!trOn())return;
+  const evs=TRK.q.splice(0);
+  if(navigator.onLine===false){trqKeep(evs);return;}        // 끊겨 있으면 보관만
+  const old=TRK.sending?[]:trqLoad();                         // 보관해 둔 것도 함께(보내는 중이면 겹치지 않게 빼 둔다)
+  if(old.length)trqSave([]);
+  const all=old.concat(evs);if(!all.length)return;
+  const url=PH_HOST+"/batch/";
+  for(let i=0;i<all.length;i+=100){const part=all.slice(i,i+100);
+    const body=JSON.stringify({api_key:PH_KEY,batch:part});
+    try{
+      if(beacon&&navigator.sendBeacon&&body.length<60000&&navigator.sendBeacon(url,new Blob([body],{type:"text/plain"})))continue;
+      TRK.sending=(TRK.sending||0)+1;
+      fetch(url,{method:"POST",body,keepalive:body.length<60000,headers:{"Content-Type":"text/plain"}})
+        .then(r=>{if(r.status>=500||r.status===429)trqKeep(part);})   // 서버 쪽 문제면 나중에 다시. 4xx(키 오류 등)는 버린다
+        .catch(()=>trqKeep(part))                                   // 연결 실패 → 보관
+        .finally(()=>{TRK.sending--;});
+    }catch(e){trqKeep(part);}}}
+addEventListener("online",()=>{if(trOn()&&trqLoad().length)trFlush();});
+// 앱 오류: 어디서 멈추는지 알려고. 같은 오류는 한 번만, 내용은 80자까지(사용자 글은 담기지 않는다)
+addEventListener("error",e=>{try{const at=String(e.filename||"").split("/").pop()+":"+e.lineno,k="js:"+at;
+  if(!TRK.err.has(k)){TRK.err.add(k);tr("js_error",{msg:String(e.message||"").slice(0,80),at});}}catch(_){}});
 // 지금 보고 있는 화면 이름 — 이탈 지점·후원 직전 화면에 쓴다
 function trScreen(){if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
   return VIEW==="set"?"settings":VIEW==="memo"?"memo":"read";}
@@ -4007,6 +4033,7 @@ function trBoot(){
   trId();TRK.cfg=JSON.stringify(trCfg());
   tr("app_open",Object.assign({load_ms:Math.round(performance.now())},trStreak()));
   trChap();
+  if(trOn()&&trqLoad().length)setTimeout(trFlush,3000);   // 지난번에 못 보낸 것
 }
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="hidden"){trChapEnd();trMark();tr("app_leave",{last_screen:TRK.scr});trFlush(true);TRK.hid=Date.now();return;}
@@ -4045,6 +4072,8 @@ const _ccPeek=ccPeek;ccPeek=function(btn,b,c,r){try{const all=[...document.query
   return _ccPeek.apply(this,arguments);};
 const _xrGo=xrGo;xrGo=function(b,c,v){try{tr("related_click",{from:trRef(S.b,S.c),kind:"quote",to:trRef(b,c,v)});}catch(e){}
   return _xrGo.apply(this,arguments);};
+// 묵상 전체 복사(내보내기) — 글자 수·내용은 보내지 않고 몇 개를 복사했는지만
+{const mc=$("mmCopy");if(mc)mc.addEventListener("click",()=>{try{tr("memo_copy",{entries:Object.keys(MEMO).length});}catch(e){}});}
 // 검색 — 검색어는 30자까지만
 const _runSearch=runSearch;runSearch=async function(){const r=await _runSearch.apply(this,arguments);
   try{const q=$("q").value.trim();if(SR&&SR.q===q)tr("search",{query:q.slice(0,30),lang:SR.langs.join("+"),scope:$("sl").value,results:SR.hits.length,zero:!SR.hits.length});trMark();}catch(e){}
@@ -4090,7 +4119,7 @@ function trSwitchHTML(){const t=TRT[UL]||TRT.en;
 function trSwitchBind(){const e=$("stStats");if(!e)return;e.onchange=()=>{
   if(e.checked){lsS("bp_stats","on");tr("stats_on",{});}
   // 끄기 직전에 한 번만 알리고(몇 명이 끄는지 알아야 하므로) 그 뒤로는 보내지 않는다
-  else{tr("stats_off",{});trFlush(true);TRK.q=[];lsS("bp_stats","off");}};}
+  else{tr("stats_off",{});trFlush(true);TRK.q=[];lsS("bp_stats","off");try{localStorage.removeItem("bp_trq");}catch(e){}}};}
 
 renderCols();syncBar();render().then(trBoot,trBoot);
 })();

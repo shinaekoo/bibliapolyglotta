@@ -1,0 +1,2 @@
+google/fonts @ 4662aa00aa3cbe69de11428b65ead922c2ab9683
+글자 15883자로 서브셋. 만든 도구: tools/build_fonts.py
