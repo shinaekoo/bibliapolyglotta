@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""신약이 구약을 인용한 자리를 web/data/xref.json으로 만든다.
+"""신약이 구약을 인용한 자리 — 사람이 본문을 대조해 적은 목록(Q).
+
+(xref.json 은 tools/build_quotes.py 가 이 목록과 바깥 원자료를 함께 검증해 만든다.)
 
 목록은 이 파일에 손으로 적는다. 바깥에서 받아 온 자료가 아니라 "히브리서 1:5가
 시편 2:7을 인용한다"는 사실 정보를 적어 둔 것이어서 새로 따를 라이선스가 없다.
@@ -182,4 +184,11 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # 이제 xref.json 은 바깥 원자료와 이 손 목록을 함께 검증하는 build_quotes.py 가 만든다.
+    # 이 파일의 Q 는 사람이 대조한 목록(verified·human)으로 그쪽에 그대로 들어간다.
+    # 손 목록만 따로 점검하려면 --hand-only.
+    if '--hand-only' in sys.argv:
+        main()
+    else:
+        import build_quotes
+        build_quotes.main()

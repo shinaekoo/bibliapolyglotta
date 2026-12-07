@@ -84,7 +84,7 @@ tools/csv_links.py in 파일.csv 로 들여오면 tools/fix_links.py 에 항목�
 - 지도: Natural Earth (퍼블릭 도메인) 해안선·호수·강을 성경 지역만 잘라 앱에 넣음(data/map.json, 인터넷 없이 표시). 만드는 스크립트: tools/build_map.py
 - 지명: STEPBible.org TIPNR (CC BY 4.0) + 오늘날 위치 OpenBible.info. 만드는 스크립트: tools/build_geo.py
 - 지명·위치: OpenBible.info Bible Geocoding Data — CC BY 4.0 (https://www.openbible.info/geo/). 지명 내력 설명은 앱 제작 중 정리한 것으로 검토 중입니다.
-- 구약 인용: 바깥에서 받아 온 자료가 아니라 "히브리서 1:5가 시편 2:7을 인용한다"는 사실을 tools/build_xref.py에 손으로 적어 둔 목록입니다. 따로 따를 라이선스가 없습니다. 지금은 히브리서만 들어 있고(36곳), 절 번호만 믿지 않도록 신약·구약 양쪽에 그 자리에 반드시 있어야 하는 영어 낱말을 함께 적어 빌드 때마다 본문과 대조합니다 — 못 찾으면 빌드가 멈춥니다. 칠십인역을 인용해 히브리어 본문과 달라진 자리의 설명은 앱 제작 중 정리한 것으로, 지금은 한국어로만 보여 줍니다.
+- 구약 인용: tools/build_quotes.py 가 만든다(build_xref.py 를 돌려도 같다). 원자료는 tools/data/quotes/ 에 넣어 두었다 — Bible Quotation Database(Luke Plant, 퍼블릭 도메인 선언, 그 안의 kalvesmaki.com·bible-researcher.com 두 갈래)와 World English Bible(퍼블릭 도메인) 본문의 교차참조, 그리고 tools/build_xref.py 의 손 검토 목록(히브리서 36곳, 칠십인역 설명 포함). 앱에는 장·절 연결만 들어가고 두 사이트의 문장·표는 옮기지 않는다. 원자료 하나 이상 + KJV 본문 낱말 대조를 통과한 관계(verified)만 앱에 넣고, 나머지는 tools/data/quotes/review.csv 에 검토 사유와 함께 남긴다. 받은 커밋·라이선스는 tools/data/quotes/SOURCES.json, 검증 수치와 사람이 확인할 것은 tools/data/quotes/report.md. 원자료를 다시 받을 때만 `--fetch`.
 
 ### tools/survey_word.py
 영어 낱말 하나를 한국어와 맞댄 자리가 빈 곳을 전수 조사한다.

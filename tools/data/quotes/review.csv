@@ -1,0 +1,704 @@
+﻿인용ID,신약 책(ID),신약 책,신약 장절,구약 책(ID),구약 책,구약 장절,인용 유형,단락,데이터 출처,출처 수,출처 간 일치,본문 대조(겹친 내용어/가장 긴 연속),검증 상태,검증 방법,사람 확인,앱 탑재,부분 강조 가능,범위 메모,검토 필요 사유
+Q00001,MAT,마태복음,1:23,ISA,이사야,7:14,direct_quote,1,WEB · bible_researcher · kalvesmaki,3,일치,14:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00002,MAT,마태복음,2:6,2SA,사무엘하,5:2,direct_quote,,bible_researcher,1,일치,2:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00003,MAT,마태복음,2:6,MIC,미가,5:2,direct_quote,2,WEB · bible_researcher · kalvesmaki,3,일치,2:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00004,MAT,마태복음,2:15,HOS,호세아,11:1,direct_quote,3,WEB · bible_researcher · kalvesmaki,3,일치,1:4/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00005,MAT,마태복음,2:18,JER,예레미야,31:15,direct_quote,4,WEB · bible_researcher · kalvesmaki,3,일치,15:6/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00006,MAT,마태복음,2:23,JDG,사사기,13:5,allusion,,bible_researcher,1,일치,5:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00007,MAT,마태복음,2:23,ISA,이사야,11:1,allusion,,bible_researcher,1,일치,1:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00008,MAT,마태복음,3:3,ISA,이사야,40:3,direct_quote,5,WEB · bible_researcher · kalvesmaki,3,범위 다름,3:7/11,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(3, 3-5) 본문 대조로 3 로 정함",
+Q00009,MAT,마태복음,3:17,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00010,MAT,마태복음,3:17,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00011,MAT,마태복음,3:17,ISA,이사야,42:1,allusion,,bible_researcher,1,일치,1:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00012,MAT,마태복음,4:4,DEU,신명기,8:3,direct_quote,6,WEB · bible_researcher · kalvesmaki,3,일치,3:7/11,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00013,MAT,마태복음,4:6,PSA,시편,91:11-12,direct_quote,7,WEB · bible_researcher · kalvesmaki,3,범위 다름,11:3/6 12:7/7,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00014,MAT,마태복음,4:7,DEU,신명기,6:16,direct_quote,8,WEB · bible_researcher · kalvesmaki,3,일치,16:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00015,MAT,마태복음,4:10,DEU,신명기,6:13,direct_quote,9,WEB · bible_researcher · kalvesmaki,3,일치,13:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00016,MAT,마태복음,4:15-16,ISA,이사야,9:1-2,direct_quote,10,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:6/8 2:7/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00017,MAT,마태복음,5:3,ISA,이사야,57:15,allusion,,WEB,1,일치,15:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00018,MAT,마태복음,5:3,ISA,이사야,66:2,allusion,,WEB,1,일치,2:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00019,MAT,마태복음,5:4,ISA,이사야,61:2,allusion,,WEB,1,일치,2:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00020,MAT,마태복음,5:4,ISA,이사야,66:10,allusion,,WEB,1,일치,10:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00021,MAT,마태복음,5:4,ISA,이사야,66:13,allusion,,WEB,1,일치,13:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00022,MAT,마태복음,5:5,PSA,시편,37:11,direct_quote,11,WEB · bible_researcher,2,일치,11:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00023,MAT,마태복음,5:21,EXO,출애굽기,20:13,direct_quote,12,WEB · bible_researcher,2,일치,13:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00024,MAT,마태복음,5:21,DEU,신명기,5:17,direct_quote,,bible_researcher,1,일치,17:1/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00025,MAT,마태복음,5:27,EXO,출애굽기,20:14,direct_quote,13,WEB · bible_researcher,2,일치,14:2/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00026,MAT,마태복음,5:27,DEU,신명기,5:18,allusion,,bible_researcher,1,일치,18:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00027,MAT,마태복음,5:31,DEU,신명기,24:1,direct_quote,,WEB · bible_researcher,2,일치,1:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00028,MAT,마태복음,5:33,LEV,레위기,19:12,allusion,,bible_researcher,1,일치,12:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00029,MAT,마태복음,5:33,NUM,민수기,30:2,direct_quote,,WEB · bible_researcher,2,일치,2:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00030,MAT,마태복음,5:33,DEU,신명기,23:21,allusion,,WEB,1,일치,21:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00031,MAT,마태복음,5:33,ECC,전도서,5:4,allusion,,WEB,1,일치,4:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00032,MAT,마태복음,5:34-35,ISA,이사야,66:1,allusion,,bible_researcher,1,일치,1:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00033,MAT,마태복음,5:35,PSA,시편,48:2,direct_quote,,bible_researcher,1,일치,2:4/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00034,MAT,마태복음,5:38,EXO,출애굽기,21:24,direct_quote,,WEB · bible_researcher,2,일치,24:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00035,MAT,마태복음,5:38,LEV,레위기,24:20,direct_quote,,WEB · bible_researcher,2,일치,20:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00036,MAT,마태복음,5:38,DEU,신명기,19:21,direct_quote,,WEB · bible_researcher,2,일치,21:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00037,MAT,마태복음,5:43,LEV,레위기,19:18,direct_quote,,bible_researcher,1,일치,18:2/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00038,MAT,마태복음,7:23,PSA,시편,6:8,allusion,,bible_researcher,1,일치,8:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00039,MAT,마태복음,8:17,ISA,이사야,53:4,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,4:0/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00040,MAT,마태복음,9:13,HOS,호세아,6:6,direct_quote,14,WEB · bible_researcher · kalvesmaki,3,일치,6:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00041,MAT,마태복음,10:35-36,MIC,미가,7:6,direct_quote,15,WEB · bible_researcher · kalvesmaki,3,일치,6:7/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00042,MAT,마태복음,11:5,ISA,이사야,35:5,allusion,,WEB,1,일치,5:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00043,MAT,마태복음,11:5,ISA,이사야,61:1-4,direct_quote,,WEB · bible_researcher,2,일치,1:1/2 2:0/2 3:0/1 4:0/1,disputed,source_compare,아니오,아니오,아니오(절 단위),,출처마다 범위가 다르고 본문 대조로도 정하지 못함
+Q00044,MAT,마태복음,11:10,EXO,출애굽기,23:20,direct_quote,,bible_researcher,1,일치,20:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00045,MAT,마태복음,11:10,MAL,말라기,3:1,direct_quote,16,WEB · bible_researcher · kalvesmaki,3,일치,1:5/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00046,MAT,마태복음,11:23,ISA,이사야,14:13,allusion,,bible_researcher,1,일치,13:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00047,MAT,마태복음,11:23,ISA,이사야,14:15,direct_quote,,bible_researcher,1,일치,15:3/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00048,MAT,마태복음,11:29,JER,예레미야,6:16,direct_quote,,bible_researcher,1,일치,16:3/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00049,MAT,마태복음,12:4,1SA,사무엘상,21:3-6,allusion,,WEB,1,일치,3:0/1 4:0/1 5:0/1 6:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00050,MAT,마태복음,12:7,HOS,호세아,6:6,direct_quote,17,WEB · bible_researcher,2,일치,6:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00051,MAT,마태복음,12:18-21,ISA,이사야,42:1-4,direct_quote,18,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:7/5 2:3/3 3:8/8 4:2/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00052,MAT,마태복음,12:40,JON,요나,1:17,direct_quote,,bible_researcher,1,일치,17:4/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00053,MAT,마태복음,13:14-15,ISA,이사야,6:9-10,direct_quote,19,WEB · bible_researcher · kalvesmaki,3,범위 다름,9:5/3 10:10/10,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00054,MAT,마태복음,13:35,PSA,시편,78:2,direct_quote,20,WEB · bible_researcher · kalvesmaki,3,일치,2:3/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00055,MAT,마태복음,14:25,JOB,욥기,9:8,allusion,,WEB,1,일치,8:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00056,MAT,마태복음,15:4,EXO,출애굽기,20:12,composite_quote,21,WEB · bible_researcher · kalvesmaki,3,일치,12:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00057,MAT,마태복음,15:4,EXO,출애굽기,21:17,composite_quote,21,WEB · bible_researcher · kalvesmaki,3,일치,17:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00058,MAT,마태복음,15:4,LEV,레위기,20:9,allusion,,WEB,1,일치,9:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00059,MAT,마태복음,15:4,DEU,신명기,5:16,composite_quote,21,WEB · bible_researcher · kalvesmaki,3,일치,16:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00060,MAT,마태복음,15:8-9,ISA,이사야,29:13,direct_quote,22,WEB · bible_researcher · kalvesmaki,3,일치,13:8/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00061,MAT,마태복음,16:27,PSA,시편,62:12,direct_quote,,bible_researcher,1,일치,12:3/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00062,MAT,마태복음,16:27,PRO,잠언,24:12,direct_quote,,bible_researcher,1,일치,12:3/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00063,MAT,마태복음,17:5,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00064,MAT,마태복음,17:5,DEU,신명기,18:15,allusion,,bible_researcher,1,일치,15:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00065,MAT,마태복음,17:5,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00066,MAT,마태복음,17:5,ISA,이사야,42:1,allusion,,bible_researcher,1,일치,1:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00067,MAT,마태복음,18:16,DEU,신명기,19:15,direct_quote,23,WEB · bible_researcher · kalvesmaki,3,일치,15:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00068,MAT,마태복음,19:4,GEN,창세기,1:27,direct_quote,,WEB · bible_researcher,2,일치,27:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00069,MAT,마태복음,19:4,GEN,창세기,5:2,allusion,,bible_researcher,1,일치,2:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00070,MAT,마태복음,19:5,GEN,창세기,2:24,direct_quote,24,WEB · bible_researcher · kalvesmaki,3,일치,24:7/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00071,MAT,마태복음,19:7,DEU,신명기,24:1,allusion,,bible_researcher,1,일치,1:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00072,MAT,마태복음,19:18-19,EXO,출애굽기,20:12-16,composite_quote,25,WEB · bible_researcher,2,범위 다름,12:3/6 13:0/3 14:2/5 15:1/4 16:4/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00073,MAT,마태복음,19:18-19,DEU,신명기,5:16-20,composite_quote,25,WEB · bible_researcher,2,범위 다름,16:3/6 17:0/3 18:2/2 19:1/1 20:4/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00074,MAT,마태복음,19:19,LEV,레위기,19:18,composite_quote,25,WEB · bible_researcher,2,일치,18:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00075,MAT,마태복음,21:5,ISA,이사야,62:11,allusion,,bible_researcher,1,일치,11:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00076,MAT,마태복음,21:5,ZEC,스가랴,9:9,direct_quote,26,WEB · bible_researcher · kalvesmaki,3,일치,9:6/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00077,MAT,마태복음,21:9,PSA,시편,118:26,direct_quote,27,WEB · bible_researcher · kalvesmaki,3,범위 다름,26:4/9,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(25, 26) 본문 대조로 26 로 정함",
+Q00078,MAT,마태복음,21:13,ISA,이사야,56:7,composite_quote,28,WEB · bible_researcher · kalvesmaki,3,일치,7:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00079,MAT,마태복음,21:13,JER,예레미야,7:11,composite_quote,28,WEB · bible_researcher · kalvesmaki,3,일치,11:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00080,MAT,마태복음,21:16,PSA,시편,8:2,direct_quote,29,WEB · bible_researcher · kalvesmaki,3,일치,2:5/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00081,MAT,마태복음,21:33,ISA,이사야,5:2,direct_quote,,bible_researcher,1,범위 다름,2:5/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(1, 2) 본문 대조로 2 로 정함",bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00082,MAT,마태복음,21:42,PSA,시편,118:22-23,direct_quote,30,WEB · bible_researcher · kalvesmaki,3,범위 다름,22:5/5 23:3/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00083,MAT,마태복음,22:24,GEN,창세기,38:8,direct_quote,,bible_researcher,1,일치,8:5/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00084,MAT,마태복음,22:24,DEU,신명기,25:5,direct_quote,,bible_researcher · kalvesmaki,2,일치,5:4/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00085,MAT,마태복음,22:32,EXO,출애굽기,3:6,direct_quote,31,WEB · bible_researcher · kalvesmaki,3,일치,6:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00086,MAT,마태복음,22:32,EXO,출애굽기,3:15,direct_quote,,bible_researcher,1,일치,15:4/9,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00087,MAT,마태복음,22:37,DEU,신명기,6:5,direct_quote,32,WEB · bible_researcher · kalvesmaki,3,일치,5:5/10,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00088,MAT,마태복음,22:37,DEU,신명기,10:12,direct_quote,,kalvesmaki,1,일치,12:5/13,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00089,MAT,마태복음,22:37,DEU,신명기,30:6,direct_quote,,kalvesmaki,1,일치,6:5/7,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00090,MAT,마태복음,22:39,LEV,레위기,19:18,direct_quote,33,WEB · bible_researcher · kalvesmaki,3,일치,18:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00091,MAT,마태복음,22:44,PSA,시편,8:6,allusion,,bible_researcher,1,일치,6:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00092,MAT,마태복음,22:44,PSA,시편,110:1,direct_quote,34,WEB · bible_researcher · kalvesmaki,3,일치,1:7/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00093,MAT,마태복음,23:38,JER,예레미야,22:5,allusion,,bible_researcher,1,일치,5:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00094,MAT,마태복음,23:39,PSA,시편,118:26,direct_quote,35,WEB · bible_researcher,2,일치,26:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00095,MAT,마태복음,24:15,DAN,다니엘,9:27,allusion,,WEB,1,일치,27:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00096,MAT,마태복음,24:15,DAN,다니엘,11:31,direct_quote,,WEB · bible_researcher,2,일치,31:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00097,MAT,마태복음,24:15,DAN,다니엘,12:11,direct_quote,,WEB · bible_researcher,2,일치,11:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00098,MAT,마태복음,24:29,ISA,이사야,13:10,composite_quote,36,WEB,1,일치,10:7/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00099,MAT,마태복음,24:29,ISA,이사야,34:4,composite_quote,36,WEB,1,일치,4:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00100,MAT,마태복음,24:30,DAN,다니엘,7:13,direct_quote,,bible_researcher,1,일치,13:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00101,MAT,마태복음,26:15,ZEC,스가랴,11:12-13,direct_quote,,bible_researcher,1,범위 다름,12:4/4 13:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00102,MAT,마태복음,26:31,ZEC,스가랴,13:7,direct_quote,37,WEB · bible_researcher · kalvesmaki,3,일치,7:4/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00103,MAT,마태복음,26:64,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00104,MAT,마태복음,26:64,DAN,다니엘,7:13,direct_quote,,bible_researcher,1,일치,13:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00105,MAT,마태복음,27:9-10,ZEC,스가랴,11:12-13,direct_quote,38,WEB · bible_researcher · kalvesmaki,3,범위 다름,12:4/4 13:7/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00106,MAT,마태복음,27:10,JER,예레미야,19:1-13,allusion,,WEB,1,일치,1:2/2 2:0/1 3:1/2 4:0/1 5:0/1 6:1/2 7:0/2 8:0/1 9:0/1 10:0/1 11:2/2 12:1/2 13:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00107,MAT,마태복음,27:10,JER,예레미야,32:6-9,allusion,,WEB,1,일치,6:1/2 7:1/2 8:2/2 9:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00108,MAT,마태복음,27:35,PSA,시편,22:18,direct_quote,39,bible_researcher · kalvesmaki,2,일치,18:6/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00109,MAT,마태복음,27:46,PSA,시편,22:1,direct_quote,40,WEB · bible_researcher · kalvesmaki,3,일치,1:3/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00110,MAT,마태복음,27:48,PSA,시편,69:21,allusion,,bible_researcher,1,일치,21:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00111,MRK,마가복음,1:2,EXO,출애굽기,23:20,direct_quote,,bible_researcher,1,일치,20:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00112,MRK,마가복음,1:2-3,ISA,이사야,40:3,composite_quote,41,WEB · bible_researcher · kalvesmaki,3,범위 다름,3:7/11,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(3, 3-5) 본문 대조로 3 로 정함",
+Q00113,MRK,마가복음,1:2,MAL,말라기,3:1,composite_quote,41,WEB · bible_researcher · kalvesmaki,3,일치,1:5/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00114,MRK,마가복음,1:11,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00115,MRK,마가복음,1:11,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00116,MRK,마가복음,1:11,ISA,이사야,42:1,allusion,,bible_researcher,1,일치,1:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00117,MRK,마가복음,4:12,ISA,이사야,6:9-10,direct_quote,,WEB · bible_researcher · kalvesmaki,3,범위 다름,9:4/1 10:5/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00118,MRK,마가복음,4:29,JOL,요엘,3:13,direct_quote,,bible_researcher,1,일치,13:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00119,MRK,마가복음,6:34,NUM,민수기,27:17,allusion,,bible_researcher,1,일치,17:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00120,MRK,마가복음,6:34,1KI,열왕기상,22:17,direct_quote,,bible_researcher,1,일치,17:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00121,MRK,마가복음,6:34,EZK,에스겔,34:5,allusion,,bible_researcher,1,일치,5:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00122,MRK,마가복음,6:48,JOB,욥기,9:8,allusion,,WEB,1,일치,8:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00123,MRK,마가복음,7:6-7,ISA,이사야,29:13,direct_quote,42,WEB · bible_researcher · kalvesmaki,3,일치,13:6/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00124,MRK,마가복음,7:10,EXO,출애굽기,20:12,composite_quote,43,WEB · bible_researcher · kalvesmaki,3,일치,12:3/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00125,MRK,마가복음,7:10,EXO,출애굽기,21:17,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,17:4/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00126,MRK,마가복음,7:10,LEV,레위기,20:9,allusion,,WEB,1,일치,9:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00127,MRK,마가복음,7:10,DEU,신명기,5:16,composite_quote,43,WEB · bible_researcher · kalvesmaki,3,일치,16:3/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00128,MRK,마가복음,8:18,JER,예레미야,5:21,allusion,,bible_researcher,1,일치,21:4/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00129,MRK,마가복음,8:18,EZK,에스겔,12:2,allusion,,bible_researcher,1,일치,2:4/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00130,MRK,마가복음,9:7,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00131,MRK,마가복음,9:7,DEU,신명기,18:15,allusion,,bible_researcher,1,일치,15:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00132,MRK,마가복음,9:7,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00133,MRK,마가복음,9:44,ISA,이사야,66:24,direct_quote,,WEB · kalvesmaki,2,일치,24:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00134,MRK,마가복음,9:48,ISA,이사야,66:24,direct_quote,,WEB · bible_researcher,2,일치,24:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00135,MRK,마가복음,10:4,DEU,신명기,24:1,direct_quote,,bible_researcher,1,일치,1:3/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00136,MRK,마가복음,10:6,GEN,창세기,1:27,direct_quote,44,WEB · bible_researcher · kalvesmaki,3,일치,27:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00137,MRK,마가복음,10:6,GEN,창세기,5:2,allusion,,bible_researcher,1,일치,2:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00138,MRK,마가복음,10:7-8,GEN,창세기,2:24,direct_quote,45,WEB · bible_researcher · kalvesmaki,3,일치,24:7/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00139,MRK,마가복음,10:19,EXO,출애굽기,20:12-16,direct_quote,46,WEB · bible_researcher,2,범위 다름,12:3/4 13:1/2 14:2/3 15:1/2 16:3/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00140,MRK,마가복음,10:19,DEU,신명기,5:16-20,direct_quote,,WEB,1,일치,16:3/4 17:1/2 18:2/2 19:1/1 20:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00141,MRK,마가복음,11:9-10,PSA,시편,118:26,direct_quote,47,WEB · bible_researcher · kalvesmaki,3,범위 다름,26:4/9,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(25, 25-26, 26) 본문 대조로 26 로 정함",
+Q00142,MRK,마가복음,11:17,ISA,이사야,56:7,composite_quote,48,WEB · bible_researcher · kalvesmaki,3,일치,7:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00143,MRK,마가복음,11:17,JER,예레미야,7:11,composite_quote,48,WEB · bible_researcher · kalvesmaki,3,일치,11:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00144,MRK,마가복음,12:1,ISA,이사야,5:2,direct_quote,,bible_researcher,1,범위 다름,2:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(1, 2) 본문 대조로 2 로 정함",bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00145,MRK,마가복음,12:10-11,PSA,시편,118:22-23,direct_quote,49,WEB · bible_researcher · kalvesmaki,3,범위 다름,22:5/5 23:3/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00146,MRK,마가복음,12:19,GEN,창세기,38:8,direct_quote,,bible_researcher,1,일치,8:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00147,MRK,마가복음,12:19,DEU,신명기,25:5,allusion,,bible_researcher,1,일치,5:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00148,MRK,마가복음,12:26,EXO,출애굽기,3:6,direct_quote,50,WEB · bible_researcher · kalvesmaki,3,일치,6:5/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00149,MRK,마가복음,12:26,EXO,출애굽기,3:15,direct_quote,,bible_researcher,1,일치,15:5/9,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00150,MRK,마가복음,12:29-30,DEU,신명기,6:4-5,direct_quote,51,WEB · bible_researcher · kalvesmaki,3,범위 다름,4:4/10 5:5/10,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00151,MRK,마가복음,12:30,DEU,신명기,10:12,direct_quote,,kalvesmaki,1,일치,12:5/13,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00152,MRK,마가복음,12:30,DEU,신명기,30:6,direct_quote,,kalvesmaki,1,일치,6:5/7,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00153,MRK,마가복음,12:31,LEV,레위기,19:18,direct_quote,52,WEB · bible_researcher · kalvesmaki,3,일치,18:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00154,MRK,마가복음,12:32,DEU,신명기,4:35,allusion,,bible_researcher,1,일치,35:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00155,MRK,마가복음,12:33,LEV,레위기,19:18,allusion,,bible_researcher,1,일치,18:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00156,MRK,마가복음,12:33,DEU,신명기,6:5,direct_quote,,bible_researcher,1,일치,5:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00157,MRK,마가복음,12:36,PSA,시편,110:1,direct_quote,53,WEB · bible_researcher · kalvesmaki,3,일치,1:8/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00158,MRK,마가복음,13:14,DAN,다니엘,9:17,allusion,,WEB,1,일치,17:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00159,MRK,마가복음,13:14,DAN,다니엘,11:31,direct_quote,,WEB · bible_researcher,2,일치,31:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00160,MRK,마가복음,13:14,DAN,다니엘,12:11,direct_quote,,WEB · bible_researcher,2,일치,11:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00161,MRK,마가복음,13:25,ISA,이사야,13:10,direct_quote,54,WEB,1,일치,10:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00162,MRK,마가복음,13:25,ISA,이사야,34:4,allusion,,WEB,1,일치,4:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00163,MRK,마가복음,13:26,DAN,다니엘,7:13,direct_quote,,bible_researcher,1,일치,13:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00164,MRK,마가복음,14:27,ZEC,스가랴,13:7,direct_quote,55,WEB · bible_researcher · kalvesmaki,3,일치,7:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00165,MRK,마가복음,14:62,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00166,MRK,마가복음,14:62,DAN,다니엘,7:13,direct_quote,,bible_researcher,1,일치,13:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00167,MRK,마가복음,15:24,PSA,시편,22:18,direct_quote,,bible_researcher,1,일치,18:4/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00168,MRK,마가복음,15:28,ISA,이사야,53:12,direct_quote,56,kalvesmaki,1,일치,12:2/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00169,MRK,마가복음,15:34,PSA,시편,22:1,direct_quote,57,WEB · bible_researcher · kalvesmaki,3,일치,1:3/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00170,MRK,마가복음,15:36,PSA,시편,69:21,allusion,,bible_researcher,1,일치,21:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00171,MRK,마가복음,16:19,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00172,LUK,누가복음,1:17,MAL,말라기,4:6,direct_quote,58,WEB · bible_researcher · kalvesmaki,3,범위 다름,6:4/11,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(5, 6) 본문 대조로 6 로 정함",
+Q00173,LUK,누가복음,1:48,1SA,사무엘상,1:11,allusion,,bible_researcher,1,일치,11:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00174,LUK,누가복음,1:50,PSA,시편,103:17,direct_quote,,bible_researcher,1,일치,17:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00175,LUK,누가복음,1:76,MAL,말라기,3:1,allusion,,bible_researcher,1,일치,1:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00176,LUK,누가복음,1:79,ISA,이사야,9:2,direct_quote,,bible_researcher,1,일치,2:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00177,LUK,누가복음,2:23,EXO,출애굽기,13:2,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,2:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00178,LUK,누가복음,2:23,EXO,출애굽기,13:12,direct_quote,,WEB · bible_researcher,2,일치,12:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00179,LUK,누가복음,2:23,EXO,출애굽기,13:15,allusion,,bible_researcher,1,일치,15:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00180,LUK,누가복음,2:24,LEV,레위기,12:8,direct_quote,59,WEB · bible_researcher · kalvesmaki,3,일치,8:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00181,LUK,누가복음,2:52,1SA,사무엘상,2:26,allusion,,bible_researcher,1,일치,26:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00182,LUK,누가복음,3:4-6,ISA,이사야,40:3-5,direct_quote,60,WEB · bible_researcher · kalvesmaki,3,범위 다름,3:8/11 4:8/11 5:3/5,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00183,LUK,누가복음,3:10,MAL,말라기,3:7,allusion,,bible_researcher,1,일치,7:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00184,LUK,누가복음,3:22,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00185,LUK,누가복음,3:22,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00186,LUK,누가복음,3:22,ISA,이사야,42:1,allusion,,bible_researcher,1,일치,1:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00187,LUK,누가복음,4:4,DEU,신명기,8:3,direct_quote,61,WEB · bible_researcher · kalvesmaki,3,일치,3:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00188,LUK,누가복음,4:8,DEU,신명기,6:13,direct_quote,62,WEB · bible_researcher · kalvesmaki,3,일치,13:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00189,LUK,누가복음,4:10-11,PSA,시편,91:11-12,direct_quote,63,WEB · bible_researcher · kalvesmaki,3,범위 다름,11:5/11 12:7/7,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00190,LUK,누가복음,4:12,DEU,신명기,6:16,direct_quote,64,WEB · bible_researcher,2,일치,16:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00191,LUK,누가복음,4:18,ISA,이사야,58:6,allusion,,bible_researcher,1,일치,6:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00192,LUK,누가복음,4:18-19,ISA,이사야,61:1-2,direct_quote,65,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:8/5 2:3/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00193,LUK,누가복음,7:22,ISA,이사야,35:5,allusion,,bible_researcher,1,범위 다름,5:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(5, 6) 본문 대조로 5 로 정함",출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00194,LUK,누가복음,7:22,ISA,이사야,61:1,allusion,,bible_researcher,1,일치,1:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00195,LUK,누가복음,7:27,EXO,출애굽기,23:20,direct_quote,,bible_researcher,1,일치,20:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00196,LUK,누가복음,7:27,MAL,말라기,3:1,direct_quote,66,WEB · bible_researcher · kalvesmaki,3,일치,1:5/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00197,LUK,누가복음,8:10,ISA,이사야,6:9,direct_quote,67,WEB · bible_researcher · kalvesmaki,3,일치,9:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00198,LUK,누가복음,8:24,PSA,시편,107:29,allusion,,WEB,1,일치,29:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00199,LUK,누가복음,9:35,DEU,신명기,18:15,allusion,,bible_researcher,1,일치,15:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00200,LUK,누가복음,9:35,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00201,LUK,누가복음,9:35,ISA,이사야,42:1,allusion,,bible_researcher,1,일치,1:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00202,LUK,누가복음,9:54,2KI,열왕기하,1:10,direct_quote,,bible_researcher,1,일치,10:5/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00203,LUK,누가복음,9:54,2KI,열왕기하,1:12,direct_quote,,bible_researcher,1,일치,12:5/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00204,LUK,누가복음,10:15,ISA,이사야,14:13,allusion,,bible_researcher,1,일치,13:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00205,LUK,누가복음,10:15,ISA,이사야,14:15,allusion,,bible_researcher,1,일치,15:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00206,LUK,누가복음,10:27,LEV,레위기,19:18,composite_quote,68,WEB · bible_researcher,2,일치,18:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00207,LUK,누가복음,10:27,DEU,신명기,6:5,composite_quote,68,WEB · bible_researcher · kalvesmaki,3,일치,5:5/10,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00208,LUK,누가복음,10:27,DEU,신명기,10:12,direct_quote,,kalvesmaki,1,일치,12:5/13,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00209,LUK,누가복음,10:27,DEU,신명기,30:6,direct_quote,,kalvesmaki,1,일치,6:5/7,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00210,LUK,누가복음,12:53,MIC,미가,7:6,direct_quote,69,WEB · bible_researcher,2,일치,6:6/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00211,LUK,누가복음,13:27,PSA,시편,6:8,direct_quote,,bible_researcher,1,일치,8:3/8,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00212,LUK,누가복음,13:35,PSA,시편,118:26,direct_quote,70,WEB · bible_researcher · kalvesmaki,3,일치,26:5/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00213,LUK,누가복음,13:35,JER,예레미야,22:5,allusion,,bible_researcher,1,일치,5:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00214,LUK,누가복음,18:20,EXO,출애굽기,20:12-16,composite_quote,71,WEB · bible_researcher,2,범위 다름,12:3/6 13:1/2 14:2/3 15:1/2 16:3/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00215,LUK,누가복음,18:20,DEU,신명기,5:16-20,composite_quote,71,WEB · bible_researcher,2,범위 다름,16:3/6 17:1/2 18:2/2 19:1/1 20:3/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00216,LUK,누가복음,19:38,PSA,시편,118:26,direct_quote,72,WEB · bible_researcher · kalvesmaki,3,일치,26:4/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00217,LUK,누가복음,19:46,ISA,이사야,56:7,direct_quote,,WEB · bible_researcher,2,일치,7:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00218,LUK,누가복음,19:46,JER,예레미야,7:11,direct_quote,,WEB · bible_researcher,2,일치,11:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00219,LUK,누가복음,20:9,ISA,이사야,5:1,allusion,,bible_researcher,1,일치,1:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00220,LUK,누가복음,20:17,PSA,시편,118:22,direct_quote,73,WEB · bible_researcher · kalvesmaki,3,일치,22:5/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00221,LUK,누가복음,20:28,GEN,창세기,38:8,direct_quote,,bible_researcher,1,일치,8:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00222,LUK,누가복음,20:28,DEU,신명기,25:5,allusion,,bible_researcher,1,일치,5:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00223,LUK,누가복음,20:37,EXO,출애굽기,3:6,direct_quote,74,WEB · bible_researcher,2,일치,6:5/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00224,LUK,누가복음,20:37,EXO,출애굽기,3:15,direct_quote,,bible_researcher,1,일치,15:6/9,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00225,LUK,누가복음,20:42-43,PSA,시편,110:1,direct_quote,75,WEB · bible_researcher · kalvesmaki,3,일치,1:9/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00226,LUK,누가복음,21:27,DAN,다니엘,7:13,direct_quote,,bible_researcher,1,일치,13:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00227,LUK,누가복음,21:35,ISA,이사야,24:17,allusion,,bible_researcher,1,일치,17:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00228,LUK,누가복음,22:37,ISA,이사야,53:12,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,12:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00229,LUK,누가복음,22:69,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00230,LUK,누가복음,23:30,HOS,호세아,10:8,direct_quote,76,WEB · bible_researcher · kalvesmaki,3,일치,8:4/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00231,LUK,누가복음,23:34,PSA,시편,22:18,direct_quote,,bible_researcher,1,일치,18:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00232,LUK,누가복음,23:46,PSA,시편,31:5,direct_quote,,bible_researcher · kalvesmaki,2,일치,5:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00233,JHN,요한복음,1:14,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00234,JHN,요한복음,1:23,ISA,이사야,40:3,direct_quote,77,WEB · bible_researcher · kalvesmaki,3,범위 다름,3:6/5,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(3, 3-5) 본문 대조로 3 로 정함",
+Q00235,JHN,요한복음,1:51,GEN,창세기,28:12,direct_quote,,bible_researcher,1,일치,12:5/7,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00236,JHN,요한복음,2:17,PSA,시편,69:9,direct_quote,78,WEB · bible_researcher · kalvesmaki,3,일치,9:3/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00237,JHN,요한복음,6:19,JOB,욥기,9:8,allusion,,WEB,1,일치,8:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00238,JHN,요한복음,6:31,EXO,출애굽기,16:4,direct_quote,,WEB · bible_researcher,2,일치,4:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00239,JHN,요한복음,6:31,NEH,느헤미야,9:15,direct_quote,79,WEB,1,일치,15:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00240,JHN,요한복음,6:31,PSA,시편,78:24,direct_quote,,WEB · bible_researcher,2,일치,24:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(24, 24-25) 본문 대조로 24 로 정함",두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00241,JHN,요한복음,6:45,ISA,이사야,54:13,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,13:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00242,JHN,요한복음,6:45,JER,예레미야,31:33,direct_quote,,bible_researcher,1,범위 다름,33:1/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(33, 34) 본문 대조로 33 로 정함",bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00243,JHN,요한복음,7:38,PRO,잠언,18:4,allusion,,bible_researcher,1,일치,4:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00244,JHN,요한복음,7:42,2SA,사무엘하,7:12,direct_quote,,WEB · bible_researcher,2,일치,12:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00245,JHN,요한복음,7:42,MIC,미가,5:2,direct_quote,,WEB · bible_researcher,2,일치,2:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00246,JHN,요한복음,7:52,ISA,이사야,9:1,allusion,,WEB,1,일치,1:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00247,JHN,요한복음,8:5,LEV,레위기,20:10,allusion,,WEB,1,일치,10:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00248,JHN,요한복음,8:5,DEU,신명기,22:22,allusion,,WEB,1,일치,22:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00249,JHN,요한복음,8:12,ISA,이사야,60:1,allusion,,WEB,1,일치,1:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00250,JHN,요한복음,8:17,DEU,신명기,17:6,allusion,,WEB,1,일치,6:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00251,JHN,요한복음,8:17,DEU,신명기,19:15,allusion,,WEB,1,일치,15:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00252,JHN,요한복음,8:32,PSA,시편,119:45,allusion,,WEB,1,일치,45:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00253,JHN,요한복음,8:58,EXO,출애굽기,3:14,allusion,,WEB,1,일치,14:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00254,JHN,요한복음,9:31,PSA,시편,66:18,allusion,,WEB,1,일치,18:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00255,JHN,요한복음,9:31,PRO,잠언,15:29,allusion,,WEB,1,일치,29:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00256,JHN,요한복음,9:31,PRO,잠언,28:9,allusion,,WEB,1,일치,9:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00257,JHN,요한복음,10:11,ISA,이사야,40:11,allusion,,WEB,1,일치,11:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00258,JHN,요한복음,10:11,EZK,에스겔,34:11-12,allusion,,WEB,1,일치,11:1/1 12:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00259,JHN,요한복음,10:11,EZK,에스겔,34:22,allusion,,WEB,1,일치,22:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00260,JHN,요한복음,10:16,ISA,이사야,56:8,allusion,,WEB,1,일치,8:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00261,JHN,요한복음,10:17,ISA,이사야,53:7-8,allusion,,WEB,1,일치,7:0/0 8:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00262,JHN,요한복음,10:21,EXO,출애굽기,4:11,allusion,,WEB,1,일치,11:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00263,JHN,요한복음,10:34,PSA,시편,82:6,direct_quote,80,WEB · bible_researcher · kalvesmaki,3,일치,6:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00264,JHN,요한복음,12:13,PSA,시편,118:26,direct_quote,81,WEB · bible_researcher · kalvesmaki,3,범위 다름,26:4/8,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(25, 25-26, 26) 본문 대조로 26 로 정함",
+Q00265,JHN,요한복음,12:15,ISA,이사야,40:9,allusion,,bible_researcher,1,일치,9:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00266,JHN,요한복음,12:15,ZEC,스가랴,9:9,direct_quote,82,WEB · bible_researcher · kalvesmaki,3,일치,9:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00267,JHN,요한복음,12:34,PSA,시편,89:36,allusion,,bible_researcher,1,일치,36:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00268,JHN,요한복음,12:34,ISA,이사야,9:7,allusion,,WEB,1,일치,7:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00269,JHN,요한복음,12:34,ISA,이사야,53:8,allusion,,WEB,1,일치,8:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00270,JHN,요한복음,12:34,DAN,다니엘,2:44,allusion,,WEB,1,일치,44:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00271,JHN,요한복음,12:38,ISA,이사야,53:1,direct_quote,83,WEB · bible_researcher · kalvesmaki,3,일치,1:5/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00272,JHN,요한복음,12:40,ISA,이사야,6:10,direct_quote,84,WEB · bible_researcher · kalvesmaki,3,범위 다름,10:6/5,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(9, 10) 본문 대조로 10 로 정함",
+Q00273,JHN,요한복음,12:41,ISA,이사야,6:1,allusion,,WEB,1,일치,1:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00274,JHN,요한복음,13:18,PSA,시편,41:9,direct_quote,85,WEB · bible_researcher · kalvesmaki,3,일치,9:5/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00275,JHN,요한복음,15:25,PSA,시편,35:19,composite_quote,86,WEB · bible_researcher,2,일치,19:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00276,JHN,요한복음,15:25,PSA,시편,69:4,composite_quote,86,WEB · bible_researcher · kalvesmaki,3,일치,4:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00277,JHN,요한복음,17:17,PSA,시편,119:142,allusion,,WEB,1,일치,142:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00278,JHN,요한복음,19:24,PSA,시편,22:18,direct_quote,87,WEB · bible_researcher · kalvesmaki,3,일치,18:5/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00279,JHN,요한복음,19:28-29,PSA,시편,69:21,allusion,,bible_researcher,1,일치,21:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00280,JHN,요한복음,19:36,EXO,출애굽기,12:46,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,46:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00281,JHN,요한복음,19:36,NUM,민수기,9:12,direct_quote,,WEB · bible_researcher,2,일치,12:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00282,JHN,요한복음,19:36,PSA,시편,34:20,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,20:1/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00283,JHN,요한복음,19:37,ZEC,스가랴,12:10,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,10:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00284,ACT,사도행전,1:20,PSA,시편,69:25,direct_quote,88,WEB · bible_researcher · kalvesmaki,3,일치,25:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00285,ACT,사도행전,1:20,PSA,시편,109:8,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,8:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00286,ACT,사도행전,2:17-21,JOL,요엘,2:28-32,direct_quote,89,WEB · bible_researcher · kalvesmaki,3,범위 다름,28:15/13 29:5/3 30:7/6 31:10/13 32:6/18,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00287,ACT,사도행전,2:25-28,PSA,시편,16:8-11,direct_quote,90,WEB · bible_researcher · kalvesmaki,3,범위 다름,8:6/4 9:5/4 10:8/18 11:4/2,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00288,ACT,사도행전,2:30,2SA,사무엘하,7:12,allusion,,bible_researcher,1,일치,12:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00289,ACT,사도행전,2:30,PSA,시편,89:3-4,direct_quote,,bible_researcher,1,범위 다름,3:1/1 4:1/1,disputed,source_compare,아니오,아니오,아니오(절 단위),,출처마다 범위가 다르고 본문 대조로도 정하지 못함
+Q00290,ACT,사도행전,2:30,PSA,시편,132:11,direct_quote,,bible_researcher,1,일치,11:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00291,ACT,사도행전,2:31,PSA,시편,16:10,direct_quote,,bible_researcher,1,일치,10:5/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00292,ACT,사도행전,2:34-35,PSA,시편,110:1,direct_quote,91,WEB · bible_researcher · kalvesmaki,3,일치,1:8/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00293,ACT,사도행전,3:13,EXO,출애굽기,3:6,direct_quote,,bible_researcher,1,일치,6:5/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00294,ACT,사도행전,3:13,EXO,출애굽기,3:15,direct_quote,,bible_researcher,1,일치,15:5/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00295,ACT,사도행전,3:22-23,DEU,신명기,18:15-16,composite_quote,92,WEB · bible_researcher · kalvesmaki,3,범위 다름,15:6/4 16:3/2,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00296,ACT,사도행전,3:22-23,DEU,신명기,18:18-19,composite_quote,92,WEB · bible_researcher · kalvesmaki,3,범위 다름,18:5/3 19:2/7,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00297,ACT,사도행전,3:25,GEN,창세기,12:3,direct_quote,,bible_researcher,1,일치,3:2/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00298,ACT,사도행전,3:25,GEN,창세기,22:18,composite_quote,93,WEB · bible_researcher · kalvesmaki,3,일치,18:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00299,ACT,사도행전,3:25,GEN,창세기,26:4,composite_quote,93,WEB · bible_researcher · kalvesmaki,3,일치,4:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00300,ACT,사도행전,3:25,GEN,창세기,28:14,composite_quote,93,bible_researcher · kalvesmaki,2,일치,14:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00301,ACT,사도행전,4:11,PSA,시편,118:22,direct_quote,94,WEB · bible_researcher · kalvesmaki,3,일치,22:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00302,ACT,사도행전,4:24,EXO,출애굽기,20:11,direct_quote,,bible_researcher,1,일치,11:5/8,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00303,ACT,사도행전,4:24,PSA,시편,146:6,direct_quote,,bible_researcher,1,일치,6:4/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00304,ACT,사도행전,4:25-26,PSA,시편,2:1-2,direct_quote,95,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:5/7 2:6/7,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00305,ACT,사도행전,7:3,GEN,창세기,12:1,direct_quote,96,WEB · bible_researcher · kalvesmaki,3,일치,1:6/11,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00306,ACT,사도행전,7:5,GEN,창세기,13:15,allusion,,bible_researcher,1,일치,15:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00307,ACT,사도행전,7:5,GEN,창세기,17:8,allusion,,bible_researcher,1,일치,8:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00308,ACT,사도행전,7:6-7,GEN,창세기,15:13-14,direct_quote,97,WEB · bible_researcher · kalvesmaki,3,범위 다름,13:6/3 14:4/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00309,ACT,사도행전,7:7,EXO,출애굽기,3:12,direct_quote,,bible_researcher · kalvesmaki,2,일치,12:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00310,ACT,사도행전,7:14,GEN,창세기,46:27,allusion,,bible_researcher,1,일치,27:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00311,ACT,사도행전,7:14,EXO,출애굽기,1:5,allusion,,bible_researcher,1,일치,5:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00312,ACT,사도행전,7:18,EXO,출애굽기,1:8,direct_quote,,bible_researcher,1,일치,8:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00313,ACT,사도행전,7:27-29,EXO,출애굽기,2:13-15,direct_quote,98,WEB · bible_researcher · kalvesmaki,3,범위 다름,13:2/2 14:6/5 15:3/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00314,ACT,사도행전,7:32-34,EXO,출애굽기,3:5-8,composite_quote,99,WEB · bible_researcher · kalvesmaki,3,범위 다름,5:8/5 6:6/11 7:6/7 8:4/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00315,ACT,사도행전,7:32,EXO,출애굽기,3:15,direct_quote,,bible_researcher,1,일치,15:6/9,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00316,ACT,사도행전,7:34,EXO,출애굽기,2:24,direct_quote,,bible_researcher,1,일치,24:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00317,ACT,사도행전,7:34,EXO,출애굽기,3:10,composite_quote,99,WEB · bible_researcher,2,일치,10:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00318,ACT,사도행전,7:37,DEU,신명기,18:15,direct_quote,100,WEB · bible_researcher · kalvesmaki,3,일치,15:6/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00319,ACT,사도행전,7:37,DEU,신명기,18:18-19,direct_quote,,kalvesmaki,1,일치,18:4/3 19:0/1,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00320,ACT,사도행전,7:40,EXO,출애굽기,32:1,composite_quote,101,WEB · bible_researcher · kalvesmaki,3,일치,1:11/14,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00321,ACT,사도행전,7:40,EXO,출애굽기,32:23,composite_quote,101,bible_researcher · kalvesmaki,2,일치,23:10/14,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00322,ACT,사도행전,7:42-43,AMO,아모스,5:25-27,direct_quote,102,WEB · bible_researcher · kalvesmaki,3,범위 다름,25:7/3 26:5/5 27:3/1,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00323,ACT,사도행전,7:49-50,ISA,이사야,66:1-2,direct_quote,103,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:9/6 2:4/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00324,ACT,사도행전,8:32-33,ISA,이사야,53:7-8,direct_quote,104,WEB · bible_researcher · kalvesmaki,3,범위 다름,7:8/4 8:4/7,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00325,ACT,사도행전,13:18,DEU,신명기,1:31,allusion,,bible_researcher,1,일치,31:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00326,ACT,사도행전,13:19,DEU,신명기,7:1,allusion,,bible_researcher,1,일치,1:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00327,ACT,사도행전,13:22,1SA,사무엘상,13:14,composite_quote,105,bible_researcher · kalvesmaki,2,일치,14:4/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00328,ACT,사도행전,13:22,PSA,시편,89:20,composite_quote,105,bible_researcher · kalvesmaki,2,일치,20:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00329,ACT,사도행전,13:22,ISA,이사야,44:28,allusion,,bible_researcher,1,일치,28:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00330,ACT,사도행전,13:33,PSA,시편,2:7,direct_quote,106,WEB · bible_researcher · kalvesmaki,3,일치,7:3/10,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00331,ACT,사도행전,13:34,ISA,이사야,55:3,direct_quote,107,WEB · bible_researcher · kalvesmaki,3,일치,3:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00332,ACT,사도행전,13:35,PSA,시편,16:10,direct_quote,108,WEB · bible_researcher · kalvesmaki,3,범위 다름,10:4/7,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(8-11, 10) 본문 대조로 10 로 정함",
+Q00333,ACT,사도행전,13:36,1KI,열왕기상,2:10,allusion,,bible_researcher,1,일치,10:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00334,ACT,사도행전,13:41,HAB,하박국,1:5,direct_quote,109,WEB · bible_researcher · kalvesmaki,3,일치,5:5/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00335,ACT,사도행전,13:47,ISA,이사야,42:6,direct_quote,,kalvesmaki,1,일치,6:3/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00336,ACT,사도행전,13:47,ISA,이사야,49:6,direct_quote,110,WEB · bible_researcher · kalvesmaki,3,일치,6:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00337,ACT,사도행전,14:15,EXO,출애굽기,20:11,direct_quote,,bible_researcher,1,일치,11:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00338,ACT,사도행전,14:15,PSA,시편,146:6,direct_quote,,bible_researcher,1,일치,6:5/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00339,ACT,사도행전,15:16-18,AMO,아모스,9:11-12,direct_quote,111,WEB · bible_researcher · kalvesmaki,3,범위 다름,11:6/4 12:3/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00340,ACT,사도행전,15:17-18,ISA,이사야,45:21,allusion,,bible_researcher,1,일치,21:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00341,ACT,사도행전,17:31,PSA,시편,9:8,direct_quote,,bible_researcher,1,일치,8:3/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00342,ACT,사도행전,23:5,EXO,출애굽기,22:28,direct_quote,112,WEB · bible_researcher · kalvesmaki,3,일치,28:2/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00343,ACT,사도행전,28:26-27,ISA,이사야,6:9-10,direct_quote,113,WEB · bible_researcher · kalvesmaki,3,범위 다름,9:5/3 10:10/15,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00344,ACT,사도행전,28:28,PSA,시편,67:2,allusion,,bible_researcher,1,일치,2:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00345,ROM,로마서,1:17,HAB,하박국,2:4,direct_quote,114,WEB · bible_researcher · kalvesmaki,3,범위 다름,4:3/5,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(3, 4) 본문 대조로 4 로 정함",
+Q00346,ROM,로마서,1:23,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00347,ROM,로마서,1:23,PSA,시편,106:20,allusion,,bible_researcher,1,일치,20:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00348,ROM,로마서,2:6,PSA,시편,62:12,composite_quote,115,WEB · bible_researcher · kalvesmaki,3,일치,12:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00349,ROM,로마서,2:6,PRO,잠언,24:12,composite_quote,115,WEB · bible_researcher · kalvesmaki,3,일치,12:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00350,ROM,로마서,2:24,ISA,이사야,52:5,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,5:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00351,ROM,로마서,2:24,EZK,에스겔,36:22,allusion,,WEB,1,일치,22:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00352,ROM,로마서,3:4,PSA,시편,51:4,direct_quote,116,WEB · bible_researcher · kalvesmaki,3,일치,4:2/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00353,ROM,로마서,3:10-18,PSA,시편,5:9,composite_quote,117,WEB · bible_researcher · kalvesmaki,3,일치,9:4/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00354,ROM,로마서,3:10-18,PSA,시편,10:7,composite_quote,117,WEB · bible_researcher · kalvesmaki,3,일치,7:5/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00355,ROM,로마서,3:10-18,PSA,시편,14:1-3,composite_quote,117,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:3/6 2:3/1 3:5/9,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00356,ROM,로마서,3:10-18,PSA,시편,36:1,composite_quote,117,WEB · bible_researcher · kalvesmaki,3,일치,1:4/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00357,ROM,로마서,3:10-18,PSA,시편,53:1-3,composite_quote,117,WEB · kalvesmaki,2,일치,1:3/6 2:3/1 3:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00358,ROM,로마서,3:10-18,PSA,시편,140:3,composite_quote,117,WEB · bible_researcher · kalvesmaki,3,일치,3:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00359,ROM,로마서,3:10-18,PRO,잠언,1:16,direct_quote,,kalvesmaki,1,일치,16:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00360,ROM,로마서,3:10,ECC,전도서,7:20,allusion,,bible_researcher,1,일치,20:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00361,ROM,로마서,3:10-18,ISA,이사야,59:7-8,composite_quote,117,WEB · bible_researcher · kalvesmaki,3,범위 다름,7:4/3 8:2/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00362,ROM,로마서,3:12,ECC,전도서,7:20,allusion,,WEB,1,일치,20:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00363,ROM,로마서,3:20,PSA,시편,143:2,allusion,,bible_researcher,1,일치,2:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00364,ROM,로마서,4:3,GEN,창세기,15:6,direct_quote,118,WEB · bible_researcher · kalvesmaki,3,일치,6:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00365,ROM,로마서,4:7-8,PSA,시편,32:1-2,direct_quote,119,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:4/2 2:3/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00366,ROM,로마서,4:9,GEN,창세기,15:6,allusion,,bible_researcher,1,일치,6:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00367,ROM,로마서,4:17,GEN,창세기,17:5,direct_quote,120,WEB · bible_researcher · kalvesmaki,3,일치,5:5/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00368,ROM,로마서,4:18,GEN,창세기,15:5,direct_quote,121,WEB · bible_researcher · kalvesmaki,3,일치,5:1/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00369,ROM,로마서,4:22,GEN,창세기,15:6,direct_quote,122,WEB · bible_researcher · kalvesmaki,3,일치,6:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00370,ROM,로마서,7:7,EXO,출애굽기,20:17,direct_quote,123,WEB · bible_researcher,2,일치,17:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00371,ROM,로마서,7:7,DEU,신명기,5:21,direct_quote,,WEB · bible_researcher,2,일치,21:1/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00372,ROM,로마서,8:36,PSA,시편,44:22,direct_quote,124,WEB · bible_researcher · kalvesmaki,3,일치,22:6/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00373,ROM,로마서,9:7,GEN,창세기,21:12,direct_quote,125,WEB · bible_researcher · kalvesmaki,3,일치,12:4/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00374,ROM,로마서,9:9,GEN,창세기,18:10,composite_quote,126,WEB · bible_researcher · kalvesmaki,3,일치,10:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00375,ROM,로마서,9:9,GEN,창세기,18:14,composite_quote,126,WEB · kalvesmaki,2,일치,14:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00376,ROM,로마서,9:12,GEN,창세기,25:23,direct_quote,127,WEB · bible_researcher · kalvesmaki,3,일치,23:3/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00377,ROM,로마서,9:13,MAL,말라기,1:2,direct_quote,,WEB · bible_researcher · kalvesmaki,3,범위 다름,2:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(2, 2-3, 3) 본문 대조로 2 로 정함",두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00378,ROM,로마서,9:15,EXO,출애굽기,33:19,direct_quote,128,WEB · bible_researcher · kalvesmaki,3,일치,19:1/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00379,ROM,로마서,9:17,EXO,출애굽기,9:16,direct_quote,129,WEB · bible_researcher · kalvesmaki,3,일치,16:7/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00380,ROM,로마서,9:20,ISA,이사야,29:16,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,16:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00381,ROM,로마서,9:20,ISA,이사야,45:9,direct_quote,130,WEB · bible_researcher · kalvesmaki,3,일치,9:0/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00382,ROM,로마서,9:21,JER,예레미야,18:6,allusion,,bible_researcher,1,일치,6:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00383,ROM,로마서,9:25-27,HOS,호세아,1:10,composite_quote,131,WEB · bible_researcher · kalvesmaki,3,일치,10:11/22,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00384,ROM,로마서,9:25,HOS,호세아,2:23,composite_quote,131,WEB · bible_researcher · kalvesmaki,3,일치,23:1/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00385,ROM,로마서,9:27-28,ISA,이사야,10:22,composite_quote,131,WEB · bible_researcher · kalvesmaki,3,범위 다름,22:6/8,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(22, 22-23, 23) 본문 대조로 22 로 정함",
+Q00386,ROM,로마서,9:29,ISA,이사야,1:9,direct_quote,132,WEB · bible_researcher · kalvesmaki,3,일치,9:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00387,ROM,로마서,9:33,ISA,이사야,8:14,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,14:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00388,ROM,로마서,9:33,ISA,이사야,28:16,direct_quote,133,WEB · bible_researcher · kalvesmaki,3,일치,16:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00389,ROM,로마서,10:5,LEV,레위기,18:5,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,5:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00390,ROM,로마서,10:6,DEU,신명기,9:4,direct_quote,,bible_researcher,1,일치,4:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00391,ROM,로마서,10:6-8,DEU,신명기,30:14,direct_quote,134,WEB · bible_researcher · kalvesmaki,3,범위 다름,14:4/8,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(12, 12-14, 13, 14) 본문 대조로 14 로 정함",
+Q00392,ROM,로마서,10:11,ISA,이사야,8:14,allusion,,kalvesmaki,1,일치,14:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00393,ROM,로마서,10:11,ISA,이사야,28:16,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,16:1/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00394,ROM,로마서,10:13,JOL,요엘,2:32,direct_quote,135,WEB · bible_researcher · kalvesmaki,3,범위 다름,32:4/7,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(28-32, 31, 32) 본문 대조로 32 로 정함",
+Q00395,ROM,로마서,10:15,ISA,이사야,52:7,direct_quote,136,WEB · bible_researcher · kalvesmaki,3,일치,7:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00396,ROM,로마서,10:15,NAM,나훔,1:15,direct_quote,,bible_researcher,1,일치,15:4/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00397,ROM,로마서,10:16,ISA,이사야,53:1,direct_quote,137,WEB · bible_researcher · kalvesmaki,3,일치,1:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00398,ROM,로마서,10:18,PSA,시편,19:4,direct_quote,138,WEB · bible_researcher · kalvesmaki,3,일치,4:3/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00399,ROM,로마서,10:19,DEU,신명기,32:21,direct_quote,139,bible_researcher · kalvesmaki,2,일치,21:6/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00400,ROM,로마서,10:19,DEU,신명기,32:31,allusion,,WEB,1,일치,31:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00401,ROM,로마서,10:20-21,ISA,이사야,65:1-2,direct_quote,140,WEB · bible_researcher · kalvesmaki,3,범위 다름,1:3/8 2:4/2,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00402,ROM,로마서,11:2,1SA,사무엘상,12:22,allusion,,bible_researcher,1,일치,22:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00403,ROM,로마서,11:2,PSA,시편,94:14,allusion,,bible_researcher,1,일치,14:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00404,ROM,로마서,11:3,1KI,열왕기상,19:10,composite_quote,141,WEB · bible_researcher · kalvesmaki,3,일치,10:7/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00405,ROM,로마서,11:3,1KI,열왕기상,19:14,composite_quote,141,WEB · kalvesmaki,2,일치,14:7/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00406,ROM,로마서,11:4,1KI,열왕기상,19:18,direct_quote,142,WEB · bible_researcher · kalvesmaki,3,일치,18:4/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00407,ROM,로마서,11:8,DEU,신명기,29:4,direct_quote,143,WEB · bible_researcher · kalvesmaki,3,범위 다름,4:6/4,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(3, 4) 본문 대조로 4 로 정함",
+Q00408,ROM,로마서,11:8,ISA,이사야,29:10,direct_quote,,WEB · bible_researcher,2,일치,10:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00409,ROM,로마서,11:9-10,PSA,시편,69:22-23,direct_quote,144,WEB · bible_researcher · kalvesmaki,3,범위 다름,22:3/3 23:3/7,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00410,ROM,로마서,11:26-27,ISA,이사야,59:20-21,direct_quote,145,WEB · bible_researcher · kalvesmaki,3,범위 다름,20:3/2 21:2/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00411,ROM,로마서,11:27,ISA,이사야,27:9,direct_quote,,WEB · bible_researcher,2,일치,9:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00412,ROM,로마서,11:27,JER,예레미야,31:33-34,direct_quote,,WEB · bible_researcher,2,범위 다름,33:1/1 34:0/1,disputed,source_compare,아니오,아니오,아니오(절 단위),,출처마다 범위가 다르고 본문 대조로도 정하지 못함
+Q00413,ROM,로마서,11:34,ISA,이사야,40:13,direct_quote,146,WEB · bible_researcher · kalvesmaki,3,일치,13:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00414,ROM,로마서,11:35,JOB,욥기,41:11,direct_quote,,WEB · bible_researcher,2,일치,11:0/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00415,ROM,로마서,12:17,PRO,잠언,3:4,direct_quote,,bible_researcher,1,일치,4:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00416,ROM,로마서,12:19,DEU,신명기,32:35,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,35:1/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00417,ROM,로마서,12:20,PRO,잠언,25:21-22,direct_quote,147,WEB · bible_researcher · kalvesmaki,3,범위 다름,21:3/3 22:4/6,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00418,ROM,로마서,13:9,EXO,출애굽기,20:13-15,composite_quote,148,WEB · bible_researcher,2,범위 다름,13:1/4 14:2/5 15:1/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00419,ROM,로마서,13:9,EXO,출애굽기,20:17,composite_quote,148,WEB · bible_researcher,2,일치,17:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00420,ROM,로마서,13:9,LEV,레위기,19:18,composite_quote,148,WEB · bible_researcher · kalvesmaki,3,일치,18:4/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00421,ROM,로마서,13:9,DEU,신명기,5:17-19,composite_quote,148,WEB · bible_researcher,2,범위 다름,17:1/4 18:2/2 19:1/1,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00422,ROM,로마서,13:9,DEU,신명기,5:21,direct_quote,,WEB · bible_researcher,2,일치,21:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00423,ROM,로마서,14:11,ISA,이사야,45:23,direct_quote,149,WEB · bible_researcher · kalvesmaki,3,일치,23:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00424,ROM,로마서,14:11,ISA,이사야,49:18,direct_quote,,bible_researcher,1,일치,18:2/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00425,ROM,로마서,15:3,PSA,시편,69:9,direct_quote,150,WEB · bible_researcher · kalvesmaki,3,일치,9:1/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00426,ROM,로마서,15:9,2SA,사무엘하,22:50,composite_quote,151,WEB · bible_researcher · kalvesmaki,3,일치,50:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00427,ROM,로마서,15:9,PSA,시편,18:49,composite_quote,151,WEB · bible_researcher · kalvesmaki,3,일치,49:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00428,ROM,로마서,15:10,DEU,신명기,32:43,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,43:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00429,ROM,로마서,15:11,PSA,시편,117:1,direct_quote,152,WEB · bible_researcher · kalvesmaki,3,일치,1:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00430,ROM,로마서,15:12,ISA,이사야,11:10,direct_quote,153,WEB · bible_researcher · kalvesmaki,3,일치,10:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00431,ROM,로마서,15:21,ISA,이사야,52:15,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,15:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00432,1CO,고린도전서,1:19,ISA,이사야,29:14,direct_quote,154,WEB · bible_researcher · kalvesmaki,3,일치,14:4/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00433,1CO,고린도전서,1:31,JER,예레미야,9:24,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,24:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00434,1CO,고린도전서,2:9,ISA,이사야,52:15,allusion,,bible_researcher,1,일치,15:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00435,1CO,고린도전서,2:9,ISA,이사야,64:4,direct_quote,155,WEB · bible_researcher · kalvesmaki,3,일치,4:7/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00436,1CO,고린도전서,2:9,JER,예레미야,3:16,allusion,,bible_researcher,1,일치,16:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00437,1CO,고린도전서,2:16,ISA,이사야,40:13,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,13:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00438,1CO,고린도전서,3:19,JOB,욥기,5:13,direct_quote,156,WEB · bible_researcher · kalvesmaki,3,일치,13:4/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00439,1CO,고린도전서,3:20,PSA,시편,94:11,direct_quote,157,WEB · bible_researcher · kalvesmaki,3,일치,11:3/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00440,1CO,고린도전서,5:13,DEU,신명기,17:7,direct_quote,158,WEB · bible_researcher · kalvesmaki,3,일치,7:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00441,1CO,고린도전서,5:13,DEU,신명기,19:19,direct_quote,,WEB,1,일치,19:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00442,1CO,고린도전서,5:13,DEU,신명기,21:21,direct_quote,,WEB,1,일치,21:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00443,1CO,고린도전서,5:13,DEU,신명기,22:21,direct_quote,,WEB,1,일치,21:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00444,1CO,고린도전서,5:13,DEU,신명기,24:7,direct_quote,,WEB,1,일치,7:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00445,1CO,고린도전서,6:16-17,GEN,창세기,2:24,direct_quote,159,WEB · bible_researcher · kalvesmaki,3,일치,24:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00446,1CO,고린도전서,9:9,DEU,신명기,25:4,direct_quote,160,WEB · bible_researcher · kalvesmaki,3,일치,4:4/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00447,1CO,고린도전서,10:5,NUM,민수기,14:16,allusion,,bible_researcher,1,일치,16:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00448,1CO,고린도전서,10:7,EXO,출애굽기,32:6,direct_quote,161,WEB · bible_researcher · kalvesmaki,3,일치,6:7/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00449,1CO,고린도전서,10:20,DEU,신명기,32:17,allusion,,bible_researcher,1,일치,17:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00450,1CO,고린도전서,10:22,DEU,신명기,32:21,allusion,,bible_researcher,1,일치,21:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00451,1CO,고린도전서,10:26,DEU,신명기,10:14,allusion,,kalvesmaki,1,일치,14:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00452,1CO,고린도전서,10:26,PSA,시편,24:1,direct_quote,162,WEB · bible_researcher · kalvesmaki,3,일치,1:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00453,1CO,고린도전서,10:28,DEU,신명기,10:14,allusion,,kalvesmaki,1,일치,14:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00454,1CO,고린도전서,10:28,PSA,시편,24:1,direct_quote,163,kalvesmaki,1,일치,1:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00455,1CO,고린도전서,11:7,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00456,1CO,고린도전서,14:21,ISA,이사야,28:11,direct_quote,,WEB · bible_researcher · kalvesmaki,3,범위 다름,11:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(11, 11-12, 12) 본문 대조로 11 로 정함",두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00457,1CO,고린도전서,14:34,DEU,신명기,27:9,allusion,,WEB,1,일치,9:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00458,1CO,고린도전서,15:25,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00459,1CO,고린도전서,15:27,PSA,시편,8:6,direct_quote,164,WEB · bible_researcher · kalvesmaki,3,범위 다름,6:4/6,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(4-6, 6) 본문 대조로 6 로 정함",
+Q00460,1CO,고린도전서,15:32,ISA,이사야,22:13,direct_quote,165,WEB · bible_researcher · kalvesmaki,3,일치,13:4/9,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00461,1CO,고린도전서,15:45,GEN,창세기,2:7,direct_quote,166,WEB · bible_researcher · kalvesmaki,3,일치,7:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00462,1CO,고린도전서,15:47,GEN,창세기,2:7,allusion,,bible_researcher,1,일치,7:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00463,1CO,고린도전서,15:49,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00464,1CO,고린도전서,15:54,ISA,이사야,25:8,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,8:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00465,1CO,고린도전서,15:55,HOS,호세아,13:14,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,14:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00466,2CO,고린도후서,3:7,EXO,출애굽기,34:34,direct_quote,,bible_researcher,1,일치,34:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00467,2CO,고린도후서,3:13,EXO,출애굽기,34:35,direct_quote,,bible_researcher,1,일치,35:6/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00468,2CO,고린도후서,3:16,EXO,출애굽기,34:34,allusion,,bible_researcher,1,일치,34:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00469,2CO,고린도후서,3:18,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00470,2CO,고린도후서,4:4,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00471,2CO,고린도후서,4:6,GEN,창세기,1:3,allusion,,WEB,1,일치,3:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00472,2CO,고린도후서,4:13,PSA,시편,116:10,direct_quote,167,WEB · bible_researcher · kalvesmaki,3,일치,10:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00473,2CO,고린도후서,6:2,ISA,이사야,49:8,direct_quote,168,WEB · bible_researcher · kalvesmaki,3,일치,8:4/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00474,2CO,고린도후서,6:16,EXO,출애굽기,29:45,direct_quote,,kalvesmaki,1,일치,45:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00475,2CO,고린도후서,6:16,LEV,레위기,26:12,composite_quote,169,WEB · bible_researcher · kalvesmaki,3,일치,12:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00476,2CO,고린도후서,6:16,JER,예레미야,30:22,direct_quote,,kalvesmaki,1,일치,22:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00477,2CO,고린도후서,6:16,JER,예레미야,31:1,direct_quote,,kalvesmaki,1,일치,1:2/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00478,2CO,고린도후서,6:16,JER,예레미야,32:38,composite_quote,169,WEB · kalvesmaki,2,일치,38:2/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00479,2CO,고린도후서,6:16,EZK,에스겔,37:27,composite_quote,169,WEB · bible_researcher · kalvesmaki,3,일치,27:2/11,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00480,2CO,고린도후서,6:16,ZEC,스가랴,8:8,direct_quote,,kalvesmaki,1,일치,8:3/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00481,2CO,고린도후서,6:17,ISA,이사야,52:11,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,11:4/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00482,2CO,고린도후서,6:17,JER,예레미야,31:9,allusion,,kalvesmaki,1,일치,9:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00483,2CO,고린도후서,6:17,JER,예레미야,51:45,allusion,,bible_researcher,1,일치,45:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00484,2CO,고린도후서,6:17,EZK,에스겔,20:34,direct_quote,,WEB · bible_researcher,2,일치,34:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00485,2CO,고린도후서,6:17,EZK,에스겔,20:41,allusion,,WEB,1,일치,41:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00486,2CO,고린도후서,6:18,2SA,사무엘하,7:8,direct_quote,,WEB · bible_researcher,2,일치,8:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00487,2CO,고린도후서,6:18,2SA,사무엘하,7:14,direct_quote,,WEB · bible_researcher,2,일치,14:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00488,2CO,고린도후서,6:18,ISA,이사야,43:6,allusion,,bible_researcher,1,일치,6:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00489,2CO,고린도후서,8:15,EXO,출애굽기,16:8,allusion,,WEB,1,일치,8:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00490,2CO,고린도후서,8:15,EXO,출애굽기,16:18,direct_quote,170,bible_researcher · kalvesmaki,2,일치,18:6/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00491,2CO,고린도후서,8:21,PRO,잠언,3:4,direct_quote,,bible_researcher,1,일치,4:1/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00492,2CO,고린도후서,9:7,PRO,잠언,22:8,allusion,,bible_researcher,1,일치,8:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00493,2CO,고린도후서,9:9,PSA,시편,112:9,direct_quote,171,WEB · bible_researcher · kalvesmaki,3,일치,9:5/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00494,2CO,고린도후서,10:17,JER,예레미야,9:24,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,24:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00495,2CO,고린도후서,13:1,DEU,신명기,19:15,direct_quote,172,WEB · bible_researcher · kalvesmaki,3,일치,15:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00496,GAL,갈라디아서,1:15,ISA,이사야,49:1,allusion,,bible_researcher,1,일치,1:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00497,GAL,갈라디아서,1:15,JER,예레미야,1:5,allusion,,bible_researcher,1,일치,5:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00498,GAL,갈라디아서,2:16,PSA,시편,143:2,allusion,,bible_researcher,1,일치,2:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00499,GAL,갈라디아서,3:6,GEN,창세기,15:6,direct_quote,173,bible_researcher · kalvesmaki,2,일치,6:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00500,GAL,갈라디아서,3:8,GEN,창세기,12:3,direct_quote,174,WEB · bible_researcher,2,일치,3:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00501,GAL,갈라디아서,3:8,GEN,창세기,18:18,allusion,,WEB,1,일치,18:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00502,GAL,갈라디아서,3:8,GEN,창세기,22:18,direct_quote,,WEB · kalvesmaki,2,일치,18:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00503,GAL,갈라디아서,3:8,GEN,창세기,26:4,allusion,,kalvesmaki,1,일치,4:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00504,GAL,갈라디아서,3:8,GEN,창세기,28:14,allusion,,kalvesmaki,1,일치,14:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00505,GAL,갈라디아서,3:10,DEU,신명기,27:26,direct_quote,175,WEB · bible_researcher · kalvesmaki,3,일치,26:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00506,GAL,갈라디아서,3:11,HAB,하박국,2:4,direct_quote,176,WEB · bible_researcher · kalvesmaki,3,범위 다름,4:3/5,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(3, 4) 본문 대조로 4 로 정함",
+Q00507,GAL,갈라디아서,3:12,LEV,레위기,18:5,direct_quote,177,WEB · bible_researcher · kalvesmaki,3,일치,5:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00508,GAL,갈라디아서,3:13,DEU,신명기,21:23,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,23:2/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00509,GAL,갈라디아서,3:16,GEN,창세기,12:7,allusion,,WEB,1,일치,7:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00510,GAL,갈라디아서,3:16,GEN,창세기,13:15,direct_quote,178,WEB · bible_researcher,2,일치,15:1/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00511,GAL,갈라디아서,3:16,GEN,창세기,17:7,direct_quote,,bible_researcher,1,일치,7:1/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00512,GAL,갈라디아서,3:16,GEN,창세기,24:7,allusion,,WEB,1,일치,7:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00513,GAL,갈라디아서,4:27,ISA,이사야,54:1,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,1:9/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00514,GAL,갈라디아서,4:30,GEN,창세기,21:10,direct_quote,179,WEB · bible_researcher · kalvesmaki,3,일치,10:5/8,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00515,GAL,갈라디아서,5:14,LEV,레위기,19:18,direct_quote,180,WEB · bible_researcher · kalvesmaki,3,일치,18:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00516,EPH,에베소서,1:20,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00517,EPH,에베소서,1:22,PSA,시편,8:6,direct_quote,,bible_researcher,1,일치,6:5/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00518,EPH,에베소서,2:17,ISA,이사야,57:19,allusion,,bible_researcher,1,일치,19:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00519,EPH,에베소서,4:8,PSA,시편,68:18,direct_quote,181,WEB · bible_researcher · kalvesmaki,3,일치,18:7/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00520,EPH,에베소서,4:25,ZEC,스가랴,8:16,direct_quote,,bible_researcher · kalvesmaki,2,일치,16:4/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00521,EPH,에베소서,4:26,PSA,시편,4:4,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,4:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00522,EPH,에베소서,5:14,ISA,이사야,60:1,allusion,,kalvesmaki,1,일치,1:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00523,EPH,에베소서,5:18,PRO,잠언,23:31,allusion,,bible_researcher,1,일치,31:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00524,EPH,에베소서,5:31,GEN,창세기,2:24,direct_quote,182,WEB · bible_researcher · kalvesmaki,3,일치,24:6/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00525,EPH,에베소서,6:2-3,EXO,출애굽기,20:12,composite_quote,183,bible_researcher · kalvesmaki,2,일치,12:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00526,EPH,에베소서,6:2-3,DEU,신명기,5:16,composite_quote,183,WEB · bible_researcher · kalvesmaki,3,일치,16:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00527,EPH,에베소서,6:14,ISA,이사야,11:5,allusion,,bible_researcher,1,일치,5:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00528,EPH,에베소서,6:14,ISA,이사야,59:17,allusion,,bible_researcher,1,일치,17:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00529,EPH,에베소서,6:15,ISA,이사야,52:7,allusion,,bible_researcher,1,일치,7:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00530,EPH,에베소서,6:17,ISA,이사야,11:4,allusion,,bible_researcher,1,일치,4:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00531,EPH,에베소서,6:17,ISA,이사야,49:2,allusion,,bible_researcher,1,일치,2:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00532,EPH,에베소서,6:17,ISA,이사야,59:17,allusion,,bible_researcher,1,일치,17:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00533,EPH,에베소서,6:17,HOS,호세아,6:5,allusion,,bible_researcher,1,일치,5:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00534,PHP,빌립보서,1:19,JOB,욥기,13:16,allusion,,bible_researcher,1,일치,16:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00535,PHP,빌립보서,2:10-11,ISA,이사야,45:23,direct_quote,,bible_researcher · kalvesmaki,2,일치,23:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00536,COL,골로새서,2:22,ISA,이사야,29:13,allusion,,bible_researcher,1,일치,13:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00537,COL,골로새서,3:1,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00538,COL,골로새서,3:10,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:3/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00539,1TH,데살로니가전서,5:8,ISA,이사야,59:17,allusion,,bible_researcher,1,일치,17:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00540,2TH,데살로니가후서,1:8,PSA,시편,79:6,allusion,,bible_researcher,1,일치,6:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00541,2TH,데살로니가후서,1:8,ISA,이사야,66:15,allusion,,bible_researcher,1,일치,15:3/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00542,2TH,데살로니가후서,1:8,JER,예레미야,10:25,allusion,,bible_researcher,1,일치,25:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00543,2TH,데살로니가후서,1:9,ISA,이사야,2:19,direct_quote,,bible_researcher,1,일치,19:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00544,2TH,데살로니가후서,2:4,EZK,에스겔,28:2,allusion,,bible_researcher,1,일치,2:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00545,2TH,데살로니가후서,2:4,DAN,다니엘,11:36,allusion,,bible_researcher,1,일치,36:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00546,2TH,데살로니가후서,2:8,ISA,이사야,11:4,direct_quote,,bible_researcher,1,일치,4:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00547,1TI,디모데전서,5:18,LEV,레위기,19:13,allusion,,WEB,1,일치,13:0/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00548,1TI,디모데전서,5:18,DEU,신명기,25:4,direct_quote,184,WEB · bible_researcher · kalvesmaki,3,일치,4:4/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00549,1TI,디모데전서,5:19,DEU,신명기,19:15,allusion,,bible_researcher,1,일치,15:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00550,2TI,디모데후서,2:19,NUM,민수기,16:5,direct_quote,,WEB · bible_researcher,2,일치,5:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00551,2TI,디모데후서,4:14,PSA,시편,62:12,direct_quote,,bible_researcher,1,일치,12:3/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00552,2TI,디모데후서,4:14,PRO,잠언,24:12,direct_quote,,bible_researcher,1,일치,12:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00553,TIT,디도서,2:14,DEU,신명기,14:2,direct_quote,,bible_researcher,1,일치,2:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00554,TIT,디도서,2:14,PSA,시편,130:8,allusion,,bible_researcher,1,일치,8:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00555,TIT,디도서,2:14,EZK,에스겔,37:23,allusion,,bible_researcher,1,일치,23:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00556,HEB,히브리서,1:3,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00557,HEB,히브리서,1:5,2SA,사무엘하,7:14,composite_quote,185,WEB · bible_researcher · hand · kalvesmaki,4,일치,14:2/5,verified,human,예,예,아니오(절 단위),,
+Q00558,HEB,히브리서,1:5,1CH,역대상,17:13,direct_quote,,WEB,1,일치,13:2/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00559,HEB,히브리서,1:5,PSA,시편,2:7,composite_quote,185,WEB · bible_researcher · hand · kalvesmaki,4,일치,7:3/10,verified,human,예,예,아니오(절 단위),,
+Q00560,HEB,히브리서,1:6,DEU,신명기,32:43,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,43:0/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00561,HEB,히브리서,1:6,PSA,시편,97:7,direct_quote,186,bible_researcher · hand,2,일치,7:1/2,verified,human,예,예,아니오(절 단위),,
+Q00562,HEB,히브리서,1:7,PSA,시편,104:4,direct_quote,187,WEB · bible_researcher · hand · kalvesmaki,4,일치,4:5/5,verified,human,예,예,아니오(절 단위),,
+Q00563,HEB,히브리서,1:8,PSA,시편,45:6-7,direct_quote,188,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,6:5/9 7:2/1,verified,human,예,예,아니오(절 단위),,
+Q00564,HEB,히브리서,1:10-12,PSA,시편,102:25-27,direct_quote,189,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,25:8/13 26:6/5 27:2/9,verified,human,예,예,아니오(절 단위),,
+Q00565,HEB,히브리서,1:13,PSA,시편,110:1,direct_quote,190,WEB · bible_researcher · hand · kalvesmaki,4,일치,1:7/10,verified,human,예,예,아니오(절 단위),,
+Q00566,HEB,히브리서,2:6-8,PSA,시편,8:4-6,direct_quote,191,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,4:4/9 5:6/7 6:9/11,verified,human,예,예,아니오(절 단위),,
+Q00567,HEB,히브리서,2:12,PSA,시편,22:22,direct_quote,192,WEB · bible_researcher · hand · kalvesmaki,4,일치,22:5/13,verified,human,예,예,아니오(절 단위),,
+Q00568,HEB,히브리서,2:13,2SA,사무엘하,22:3,direct_quote,,bible_researcher · kalvesmaki,2,일치,3:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00569,HEB,히브리서,2:13,ISA,이사야,8:17-18,direct_quote,193,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,17:0/2 18:2/5,verified,human,예,예,아니오(절 단위),,
+Q00570,HEB,히브리서,2:16,ISA,이사야,41:8,direct_quote,,bible_researcher,1,범위 다름,8:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(8, 9) 본문 대조로 8 로 정함",bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00571,HEB,히브리서,3:2,NUM,민수기,12:7,direct_quote,,bible_researcher,1,일치,7:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00572,HEB,히브리서,3:5,NUM,민수기,12:7,direct_quote,,bible_researcher,1,일치,7:4/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00573,HEB,히브리서,3:7-11,PSA,시편,95:7-11,direct_quote,194,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,7:3/8 8:6/8 9:5/11 10:8/11 11:4/5,verified,human,예,예,아니오(절 단위),,
+Q00574,HEB,히브리서,3:15,PSA,시편,95:7-8,direct_quote,195,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,7:3/8 8:4/8,verified,human,예,예,아니오(절 단위),,
+Q00575,HEB,히브리서,3:18,PSA,시편,95:11,direct_quote,,bible_researcher,1,일치,11:3/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00576,HEB,히브리서,4:3,PSA,시편,95:11,direct_quote,196,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,11:3/4,verified,human,예,예,아니오(절 단위),,
+Q00577,HEB,히브리서,4:4,GEN,창세기,2:2,direct_quote,197,WEB · bible_researcher · hand · kalvesmaki,4,일치,2:5/7,verified,human,예,예,아니오(절 단위),,
+Q00578,HEB,히브리서,4:5,PSA,시편,95:11,direct_quote,198,WEB · bible_researcher · kalvesmaki,3,범위 다름,11:2/4,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(7-11, 11) 본문 대조로 11 로 정함",
+Q00579,HEB,히브리서,4:7,PSA,시편,95:7-8,direct_quote,199,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,7:3/8 8:3/4,verified,human,예,예,아니오(절 단위),,
+Q00580,HEB,히브리서,4:10,GEN,창세기,2:2,allusion,,bible_researcher,1,일치,2:3/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00581,HEB,히브리서,4:10,PSA,시편,95:11,allusion,,bible_researcher,1,일치,11:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00582,HEB,히브리서,5:5,PSA,시편,2:7,direct_quote,200,WEB · bible_researcher · hand · kalvesmaki,4,일치,7:3/5,verified,human,예,예,아니오(절 단위),,
+Q00583,HEB,히브리서,5:6,PSA,시편,110:4,direct_quote,201,WEB · bible_researcher · hand · kalvesmaki,4,일치,4:4/10,verified,human,예,예,아니오(절 단위),,
+Q00584,HEB,히브리서,5:10,PSA,시편,110:4,direct_quote,202,kalvesmaki,1,일치,4:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00585,HEB,히브리서,6:8,GEN,창세기,3:18,allusion,,bible_researcher,1,일치,18:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00586,HEB,히브리서,6:14,GEN,창세기,22:17,direct_quote,203,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,17:3/6,verified,human,예,예,아니오(절 단위),,
+Q00587,HEB,히브리서,6:19,LEV,레위기,16:12,allusion,,bible_researcher,1,일치,12:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00588,HEB,히브리서,7:1,GEN,창세기,14:17,direct_quote,,bible_researcher,1,일치,17:3/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00589,HEB,히브리서,7:17,PSA,시편,110:4,direct_quote,204,WEB · bible_researcher · hand · kalvesmaki,4,일치,4:4/10,verified,human,예,예,아니오(절 단위),,
+Q00590,HEB,히브리서,7:21,PSA,시편,110:4,direct_quote,205,WEB · bible_researcher · hand · kalvesmaki,4,일치,4:6/14,verified,human,예,예,아니오(절 단위),,
+Q00591,HEB,히브리서,8:1,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00592,HEB,히브리서,8:5,EXO,출애굽기,25:40,direct_quote,206,WEB · bible_researcher · hand · kalvesmaki,4,일치,40:4/4,verified,human,예,예,아니오(절 단위),,
+Q00593,HEB,히브리서,8:8-12,JER,예레미야,31:31-34,direct_quote,207,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,31:9/17 32:11/14 33:12/21 34:10/14,verified,human,예,예,아니오(절 단위),,
+Q00594,HEB,히브리서,9:20,EXO,출애굽기,24:8,direct_quote,208,WEB · bible_researcher · hand · kalvesmaki,4,일치,8:1/4,verified,human,예,예,아니오(절 단위),,
+Q00595,HEB,히브리서,9:28,ISA,이사야,53:12,allusion,,bible_researcher,1,일치,12:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00596,HEB,히브리서,10:5-7,PSA,시편,40:6-8,direct_quote,209,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,6:5/4 7:4/17 8:1/5,verified,human,예,예,아니오(절 단위),,
+Q00597,HEB,히브리서,10:12-13,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00598,HEB,히브리서,10:16-17,JER,예레미야,31:33-34,direct_quote,210,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,33:8/10 34:3/3,verified,human,예,예,아니오(절 단위),,
+Q00599,HEB,히브리서,10:27,ISA,이사야,26:11,allusion,,bible_researcher,1,일치,11:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00600,HEB,히브리서,10:28,DEU,신명기,17:6,direct_quote,,bible_researcher,1,일치,6:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00601,HEB,히브리서,10:30,DEU,신명기,32:35-36,direct_quote,211,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,35:2/1 36:3/6,verified,human,예,예,아니오(절 단위),,
+Q00602,HEB,히브리서,10:30,PSA,시편,135:14,direct_quote,,WEB,1,일치,14:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00603,HEB,히브리서,10:37,ISA,이사야,26:20,allusion,,bible_researcher,1,일치,20:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00604,HEB,히브리서,10:37-38,HAB,하박국,2:3-4,direct_quote,212,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,3:3/3 4:4/5,verified,human,예,예,아니오(절 단위),,
+Q00605,HEB,히브리서,11:5,GEN,창세기,5:24,direct_quote,213,bible_researcher · hand · kalvesmaki,3,일치,24:2/2,verified,human,예,예,아니오(절 단위),,
+Q00606,HEB,히브리서,11:12,GEN,창세기,22:17,direct_quote,,bible_researcher,1,일치,17:4/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00607,HEB,히브리서,11:18,GEN,창세기,21:12,direct_quote,214,WEB · bible_researcher · hand · kalvesmaki,4,일치,12:3/7,verified,human,예,예,아니오(절 단위),,
+Q00608,HEB,히브리서,11:21,GEN,창세기,47:31,allusion,,bible_researcher,1,일치,31:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00609,HEB,히브리서,11:33,DAN,다니엘,6:22-23,allusion,,WEB,1,일치,22:2/1 23:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00610,HEB,히브리서,11:34,1KI,열왕기상,19:1-3,allusion,,WEB,1,일치,1:1/2 2:0/1 3:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00611,HEB,히브리서,11:34,2KI,열왕기하,6:31-33,allusion,,WEB,1,일치,31:0/1 32:0/1 33:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00612,HEB,히브리서,11:34,DAN,다니엘,3:1-30,allusion,,WEB,1,일치,1:1/1 2:0/2 3:0/2 4:0/1 5:0/2 6:0/1 7:0/2 8:0/1 9:0/1 10:1/2 11:0/1 12:0/2 13:0/1 14:0/1 15:2/2 16:0/1 17:1/2 18:0/1 19:0/1 20:0/1 21:0/2 22:1/2 23:0/2 24:1/2 25:1/2 26:1/2 27:1/2 28:0/1 29:1/1 30:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00613,HEB,히브리서,11:35,1KI,열왕기상,17:17-23,allusion,,WEB,1,일치,17:0/1 18:0/1 19:0/1 20:0/1 21:1/1 22:1/2 23:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00614,HEB,히브리서,11:35,2KI,열왕기하,4:32-37,allusion,,WEB,1,일치,32:1/1 33:0/1 34:0/1 35:0/1 36:0/1 37:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00615,HEB,히브리서,11:37,1KI,열왕기상,19:10,allusion,,WEB,1,일치,10:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00616,HEB,히브리서,11:37,2CH,역대하,24:20-21,allusion,,WEB,1,일치,20:0/1 21:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00617,HEB,히브리서,11:37,JER,예레미야,26:20-23,allusion,,WEB,1,일치,20:0/1 21:0/1 22:0/1 23:1/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00618,HEB,히브리서,12:2,PSA,시편,110:1,allusion,,bible_researcher,1,일치,1:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00619,HEB,히브리서,12:5-6,PRO,잠언,3:11-12,direct_quote,215,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,11:4/5 12:3/6,verified,human,예,예,아니오(절 단위),,
+Q00620,HEB,히브리서,12:12,ISA,이사야,35:3,direct_quote,216,WEB · bible_researcher · kalvesmaki,3,일치,3:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00621,HEB,히브리서,12:13,PRO,잠언,4:26,direct_quote,,WEB · bible_researcher,2,일치,26:2/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00622,HEB,히브리서,12:15,DEU,신명기,29:18,allusion,,bible_researcher,1,일치,18:4/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00623,HEB,히브리서,12:20,EXO,출애굽기,19:12-13,direct_quote,217,WEB · bible_researcher · hand · kalvesmaki,4,범위 다름,12:1/2 13:4/3,verified,human,예,예,아니오(절 단위),,
+Q00624,HEB,히브리서,12:21,DEU,신명기,9:19,direct_quote,218,WEB · bible_researcher · hand · kalvesmaki,4,일치,19:0/1,verified,human,예,예,아니오(절 단위),,
+Q00625,HEB,히브리서,12:24,JER,예레미야,31:31,allusion,,WEB,1,일치,31:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00626,HEB,히브리서,12:26,HAG,학개,2:6,direct_quote,219,WEB · bible_researcher · hand · kalvesmaki,4,일치,6:5/2,verified,human,예,예,아니오(절 단위),,
+Q00627,HEB,히브리서,12:29,DEU,신명기,4:24,direct_quote,220,WEB · bible_researcher · kalvesmaki,3,일치,24:3/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00628,HEB,히브리서,13:5,DEU,신명기,31:6,composite_quote,221,WEB · bible_researcher · hand · kalvesmaki,4,일치,6:1/4,verified,human,예,예,아니오(절 단위),,
+Q00629,HEB,히브리서,13:5,DEU,신명기,31:8,allusion,,kalvesmaki,1,일치,8:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00630,HEB,히브리서,13:5,JOS,여호수아,1:5,composite_quote,221,bible_researcher · hand · kalvesmaki,3,일치,5:1/4,verified,human,예,예,아니오(절 단위),,
+Q00631,HEB,히브리서,13:6,PSA,시편,27:1,direct_quote,,kalvesmaki,1,일치,1:2/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00632,HEB,히브리서,13:6,PSA,시편,118:6,direct_quote,222,WEB · bible_researcher · hand · kalvesmaki,4,일치,6:3/5,verified,human,예,예,아니오(절 단위),,
+Q00633,HEB,히브리서,13:11,LEV,레위기,16:27,direct_quote,223,WEB · bible_researcher,2,일치,27:5/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00634,HEB,히브리서,13:15,PSA,시편,50:23,allusion,,WEB,1,일치,23:3/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00635,JAS,야고보서,1:10-11,ISA,이사야,40:6-7,direct_quote,,bible_researcher,1,범위 다름,6:3/5 7:3/2,needs_review,text_comparison,아니오,아니오,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00636,JAS,야고보서,2:8,LEV,레위기,19:18,direct_quote,224,WEB · bible_researcher · kalvesmaki,3,일치,18:3/7,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00637,JAS,야고보서,2:11,EXO,출애굽기,10:13,allusion,,WEB,1,일치,13:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00638,JAS,야고보서,2:11,EXO,출애굽기,20:14,direct_quote,,WEB · bible_researcher,2,범위 다름,14:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(13, 14) 본문 대조로 14 로 정함",두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00639,JAS,야고보서,2:11,DEU,신명기,5:18,direct_quote,,WEB · bible_researcher,2,범위 다름,18:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(17, 18) 본문 대조로 18 로 정함",두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00640,JAS,야고보서,2:21,GEN,창세기,22:9,direct_quote,,bible_researcher,1,일치,9:4/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00641,JAS,야고보서,2:23,GEN,창세기,15:6,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,6:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00642,JAS,야고보서,2:23,ISA,이사야,41:8,allusion,,bible_researcher,1,일치,8:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00643,JAS,야고보서,3:9,GEN,창세기,1:26,allusion,,bible_researcher,1,일치,26:2/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00644,JAS,야고보서,3:9,GEN,창세기,5:2,allusion,,bible_researcher,1,일치,2:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00645,JAS,야고보서,3:9,GEN,창세기,9:6,allusion,,bible_researcher,1,일치,6:2/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00646,JAS,야고보서,4:6,PRO,잠언,3:34,direct_quote,225,WEB · bible_researcher · kalvesmaki,3,일치,34:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00647,JAS,야고보서,5:4,DEU,신명기,24:15,allusion,,bible_researcher,1,일치,15:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00648,JAS,야고보서,5:4,ISA,이사야,5:9,allusion,,bible_researcher,1,일치,9:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00649,JAS,야고보서,5:11,PSA,시편,103:8,allusion,,bible_researcher,1,일치,8:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00650,1PE,베드로전서,1:16,LEV,레위기,11:44-45,direct_quote,226,WEB · kalvesmaki,2,일치,44:1/5 45:1/5,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00651,1PE,베드로전서,1:16,LEV,레위기,19:2,direct_quote,,bible_researcher · kalvesmaki,2,일치,2:1/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00652,1PE,베드로전서,1:16,LEV,레위기,20:7,direct_quote,,kalvesmaki,1,일치,7:1/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,같은 신약 구절에 더 많은 출처가 받치는 구약 본문이 있음 — 보조 출처 하나뿐
+Q00653,1PE,베드로전서,1:24-25,ISA,이사야,40:6-8,direct_quote,227,WEB · bible_researcher · kalvesmaki,3,범위 다름,6:4/4 7:4/3 8:5/4,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00654,1PE,베드로전서,2:3,PSA,시편,34:8,direct_quote,,bible_researcher,1,일치,8:1/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00655,1PE,베드로전서,2:6,ISA,이사야,8:14,allusion,,kalvesmaki,1,일치,14:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00656,1PE,베드로전서,2:6,ISA,이사야,28:16,direct_quote,228,WEB · bible_researcher · kalvesmaki,3,일치,16:5/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00657,1PE,베드로전서,2:7,PSA,시편,118:22,direct_quote,229,WEB · bible_researcher · kalvesmaki,3,일치,22:4/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00658,1PE,베드로전서,2:8,ISA,이사야,8:14,direct_quote,230,WEB · bible_researcher · kalvesmaki,3,일치,14:4/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00659,1PE,베드로전서,2:8,ISA,이사야,28:16,allusion,,kalvesmaki,1,일치,16:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00660,1PE,베드로전서,2:9,EXO,출애굽기,19:6,allusion,,bible_researcher,1,일치,6:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00661,1PE,베드로전서,2:9,EXO,출애굽기,23:22,allusion,,bible_researcher,1,일치,22:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00662,1PE,베드로전서,2:9,ISA,이사야,43:21,allusion,,bible_researcher,1,일치,21:3/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00663,1PE,베드로전서,2:10,HOS,호세아,2:23,direct_quote,,bible_researcher,1,일치,23:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00664,1PE,베드로전서,2:22,ISA,이사야,53:9,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,9:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00665,1PE,베드로전서,2:24-25,ISA,이사야,53:6,direct_quote,,bible_researcher · kalvesmaki,2,범위 다름,6:3/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),"출처마다 구약 범위가 달라(4, 5, 6) 본문 대조로 6 로 정함",두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00666,1PE,베드로전서,3:6,GEN,창세기,18:12,allusion,,bible_researcher,1,일치,12:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00667,1PE,베드로전서,3:10-12,PSA,시편,34:12-16,direct_quote,231,WEB · bible_researcher · kalvesmaki,3,범위 다름,12:4/2 13:5/4 14:4/4 15:5/9 16:4/11,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00668,1PE,베드로전서,3:14-15,ISA,이사야,8:12-13,direct_quote,232,WEB · bible_researcher · kalvesmaki,3,범위 다름,12:3/1 13:3/3,verified,text_comparison,아니오,예,아니오(절 단위),출처마다 구약 범위가 달랐으나 본문 대조로 넓은 쪽이 맞음,
+Q00669,1PE,베드로전서,4:8,PRO,잠언,10:12,direct_quote,,bible_researcher · kalvesmaki,2,일치,12:2/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00670,1PE,베드로전서,4:14,ISA,이사야,11:2,allusion,,bible_researcher,1,일치,2:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00671,1PE,베드로전서,4:18,PRO,잠언,11:31,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,31:2/3,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00672,1PE,베드로전서,5:5,PRO,잠언,3:34,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,34:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00673,1PE,베드로전서,5:7,PSA,시편,55:22,direct_quote,,bible_researcher · kalvesmaki,2,일치,22:1/1,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00674,2PE,베드로후서,1:17,GEN,창세기,22:2,allusion,,bible_researcher,1,일치,2:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00675,2PE,베드로후서,1:17,PSA,시편,2:7,allusion,,bible_researcher,1,일치,7:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00676,2PE,베드로후서,1:17,ISA,이사야,42:1,allusion,,bible_researcher,1,일치,1:0/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00677,2PE,베드로후서,2:22,PRO,잠언,26:11,direct_quote,,WEB · bible_researcher · kalvesmaki,3,일치,11:2/2,corroborated,source_compare,아니오,아니오,아니오(절 단위),,두 출처 이상이지만 KJV 본문끼리 말이 충분히 겹치지 않음(칠십인역 인용·의역일 수 있음)
+Q00678,2PE,베드로후서,3:8,PSA,시편,90:4,allusion,,bible_researcher,1,일치,4:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00679,2PE,베드로후서,3:13,ISA,이사야,65:17,direct_quote,,bible_researcher,1,일치,17:3/6,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00680,JUD,유다서,1:9,ZEC,스가랴,3:2,direct_quote,233,bible_researcher · kalvesmaki,2,일치,2:2/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00681,REV,요한계시록,1:6,EXO,출애굽기,19:6,allusion,,WEB,1,일치,6:1/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00682,REV,요한계시록,1:6,ISA,이사야,61:6,allusion,,WEB,1,일치,6:3/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00683,REV,요한계시록,1:7,DAN,다니엘,7:13,allusion,,bible_researcher,1,일치,13:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00684,REV,요한계시록,1:7,ZEC,스가랴,12:10,allusion,,bible_researcher,1,일치,10:1/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00685,REV,요한계시록,1:13,DAN,다니엘,7:13,direct_quote,234,WEB,1,일치,13:3/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00686,REV,요한계시록,1:17,ISA,이사야,41:4,allusion,,kalvesmaki,1,일치,4:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00687,REV,요한계시록,1:17,ISA,이사야,44:6,direct_quote,235,kalvesmaki,1,일치,6:2/5,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00688,REV,요한계시록,2:23,JER,예레미야,17:10,allusion,,kalvesmaki,1,일치,10:5/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00689,REV,요한계시록,2:26-27,PSA,시편,2:9,direct_quote,236,WEB · bible_researcher · kalvesmaki,3,범위 다름,9:4/6,verified,text_comparison,아니오,예,아니오(절 단위),"출처마다 구약 범위가 달라(8, 9) 본문 대조로 9 로 정함",
+Q00690,REV,요한계시록,3:7,ISA,이사야,22:22,direct_quote,237,bible_researcher · kalvesmaki,2,일치,22:3/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00691,REV,요한계시록,3:19,PRO,잠언,3:12,allusion,,bible_researcher,1,일치,12:0/1,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00692,REV,요한계시록,4:8,ISA,이사야,6:3,direct_quote,,bible_researcher,1,일치,3:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00693,REV,요한계시록,6:16,HOS,호세아,10:8,allusion,,bible_researcher,1,일치,8:2/3,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보
+Q00694,REV,요한계시록,7:16,ISA,이사야,49:10,direct_quote,238,kalvesmaki,1,일치,10:5/3,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00695,REV,요한계시록,9:20,DAN,다니엘,5:23,direct_quote,,bible_researcher,1,일치,23:8/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00696,REV,요한계시록,10:6,EXO,출애굽기,20:11,direct_quote,,bible_researcher,1,일치,11:3/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00697,REV,요한계시록,10:6,PSA,시편,146:6,direct_quote,,bible_researcher,1,일치,6:5/3,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00698,REV,요한계시록,13:7,DAN,다니엘,7:21,direct_quote,,bible_researcher,1,일치,21:2/5,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00699,REV,요한계시록,14:7,EXO,출애굽기,20:11,direct_quote,,bible_researcher,1,일치,11:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00700,REV,요한계시록,14:7,PSA,시편,146:6,direct_quote,,bible_researcher,1,일치,6:4/4,needs_review,text_comparison,아니오,아니오,아니오(절 단위),,bible-researcher.com 하나뿐(그 표는 암시까지 담는다) — 본문은 겹침
+Q00701,REV,요한계시록,14:14,DAN,다니엘,7:13,direct_quote,239,WEB,1,일치,13:4/4,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00702,REV,요한계시록,19:15,PSA,시편,2:9,direct_quote,240,WEB,1,일치,9:2/6,verified,text_comparison,아니오,예,아니오(절 단위),,
+Q00703,REV,요한계시록,21:23,ISA,이사야,60:20,allusion,,kalvesmaki,1,일치,20:4/2,needs_review,source_only,아니오,아니오,아니오(절 단위),,출처 하나뿐이고 본문끼리 말이 겹치지 않음 — 암시 후보

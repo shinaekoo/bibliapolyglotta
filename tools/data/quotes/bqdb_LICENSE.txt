@@ -1,0 +1,8 @@
+
+The code contained in this repository is hereby placed into the public domain,
+and can be copied freely.
+
+The database contained is a non-creative work, and therefore not protected by
+copyright, so no permission is needed. For the avoidance of doubt for places
+which do protect the contents of databases, the database is also placed into the
+public domain.

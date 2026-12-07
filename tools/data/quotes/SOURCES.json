@@ -1,0 +1,61 @@
+{
+  "checked": "2026-12-07",
+  "sources": [
+    {
+      "id": "A",
+      "name": "Bible Quotation Database (Luke Plant)",
+      "url": "https://github.com/spookylukey/bible-quotation-database",
+      "version": "commit 4ef8a134be76284c7b17f1bfd4f79379c50b3d1a (2026-11-13)",
+      "files": ["bqdb_quotations_range.json", "bqdb_quotations_single.json", "bqdb_LICENSE.txt", "bqdb_README.md"],
+      "license": "코드·DB 퍼블릭 도메인 선언 (LICENSE.txt: DB 는 창작물이 아닌 사실 자료이며 보호하는 곳을 위해 퍼블릭 도메인으로 둔다)",
+      "use": "장·절 연결만 앱에 탑재",
+      "caveat": "레코드는 kalvesmaki.com 과 bible-researcher.com 의 표를 긁어 만든 것이다. 그 두 사이트의 선택·편집에 권리가 남는지는 확인하지 못했다. 두 사이트의 문장·번역문·표는 옮기지 않았다."
+    },
+    {
+      "id": "A1",
+      "name": "kalvesmaki.com NT Chart (A 안의 갈래)",
+      "url": "https://www.kalvesmaki.com/LXX/NTChart.htm",
+      "version": "A 에 담긴 것만 사용 (원 페이지 직접 받지 않음 — 작업 환경에서 403)",
+      "license": "확인하지 못함",
+      "use": "A 를 거쳐 장·절 연결만",
+      "caveat": ""
+    },
+    {
+      "id": "A2",
+      "name": "bible-researcher.com quote02 (A 안의 갈래)",
+      "url": "https://www.bible-researcher.com/quote02.html",
+      "version": "A 에 담긴 것만 사용 (원 페이지 직접 받지 않음 — 작업 환경에서 403)",
+      "license": "확인하지 못함",
+      "use": "A 를 거쳐 장·절 연결만. 이 갈래 하나뿐인 관계는 앱에 넣지 않는다(암시가 섞임)",
+      "caveat": ""
+    },
+    {
+      "id": "B",
+      "name": "World English Bible — USFX (open-bibles 저장소 판)",
+      "url": "https://github.com/seven1m/open-bibles/blob/master/eng-web.usfx.xml",
+      "version": "commit 3c3298f0e12b14f279c3080851e07745d8403d0a (2026-11-27)",
+      "files": ["web_xrefs.json (본문에서 <x> 교차참조만 뽑은 것)"],
+      "license": "퍼블릭 도메인 (World English Bible)",
+      "use": "인용 출처 교차 검증. 번역문은 쓰지 않음",
+      "caveat": "ebible.org 원본은 작업 환경에서 닿지 않아(403) 같은 본문을 담은 GitHub 판을 썼다. WEB 의 <x> 는 인용이 끝나는 절에 붙고, 암시도 일부 섞여 있다."
+    },
+    {
+      "id": "E",
+      "name": "CrossWire QuotingPassages",
+      "url": "https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=QuotingPassages",
+      "version": "받지 못함 (작업 환경에서 403)",
+      "license": "퍼블릭 도메인으로 안내됨 (직접 확인 못 함)",
+      "use": "쓰지 않음",
+      "caveat": ""
+    },
+    {
+      "id": "hand",
+      "name": "손 검토 목록 (tools/build_xref.py 의 Q)",
+      "url": "",
+      "version": "이 저장소",
+      "license": "이 저장소",
+      "use": "사람이 본문을 대조해 적은 히브리서 인용 36곳과 칠십인역 설명",
+      "caveat": ""
+    }
+  ]
+}

@@ -864,6 +864,19 @@ html[data-ed="web"].scrolled .row.hd{position:sticky!important;top:calc(env(safe
 html[data-ed="web"].scrolled .row.hd .cell{padding-block:6px}
 html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 @media (max-width:980px){html[data-ed="web"].scrolled .brand{width:110px;height:16px}}
+
+/* 인용 성구: 펼친 인용의 범위, 늘 강조, 문맥, 출처, 돌아가기 */
+.row.xr-q{background:color-mix(in srgb,var(--ref) 4%,transparent)}
+.row.xr-cur{background:color-mix(in srgb,var(--ref) 10%,transparent)}
+.xr-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xr-b .ctx{margin-top:5px;border:1px solid var(--line);background:none;border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.xr-b .ctxl .cx{color:var(--muted)}
+.xr-b .ctxl .q{color:var(--ink);font-weight:600}
+.xr-b .ctxl sup{font-family:var(--f-ui);font-size:9.5px;color:var(--muted);margin:0 2px 0 3px;font-weight:400}
+.xr-src{margin-top:6px;font-family:var(--f-ui);font-size:11px;color:var(--muted)}
+.xr-back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,0px) + 14px);z-index:44;border:1px solid var(--line);background:var(--paper);color:var(--ref);
+  border-radius:999px;padding:7px 14px;font:600 13px var(--f-ui,system-ui);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xr-back[hidden]{display:none}
 </style>
 
 <div class="bar" id="bar"><button id="webDl" type="button" aria-label="앱 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 13.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></svg></button><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
@@ -1324,7 +1337,7 @@ de:`Urtexte: hebräisches AT (Codex Leningradensis, WLC) und griechisches NT (Te
 fr:`Textes originaux : AT hébreu (Codex de Leningrad, WLC) et NT grec (Textus Receptus, Scrivener 1894), d’après STEPBible.org (Tyndale House) TAHOT et TAGNT, CC BY 4.0 ; les accents de cantillation hébreux sont omis pour la lisibilité. Sont dans le domaine public : Vulgate clémentine latine (1592), King James Version (KJV, 1769), Bible de Luther (1912), Bible Louis Segond (1910), version révisée coréenne (1961), version chinoise de l'Union (traditionnelle, 1919), Reina-Valera espagnole (1909), Riveduta italienne (1927), Bible synodale russe (1876), version japonaise en langue parlée (口語訳, 1955) et Almeida portugaise. Dans chaque traduction, quelques versets manquent dans le fichier source ; ces lignes restent vides. Les textes espagnol, italien, russe et japonais viennent de open-bibles et eBible, alignés sur la numérotation de la KJV ; les correspondances viennent des gloses anglaises de STEPBible et d’un alignement statistique (sans numéros de Strong sur une traduction). Synonymes anglais : Princeton WordNet 3.0 (WordNet 3.0 © 2006 Princeton University) ; formes de base japonaises : UniDic (© UniDic Consortium, licence BSD). La navigation par livre, chapitre et verset suit la version révisée coréenne. Touchez un mot : les mots de même sens dans le même verset s'allument en doré. Un double appui sur un mot anglais en donne le sens : Webster’s Revised Unabridged Dictionary (1913, éd. Noah Porter), domaine public, réduit aux mots de la KJV ; les terminaisons et graphies anciennes de la KJV sont ramenées à l’entrée.  Ces correspondances sont produites automatiquement par alignement statistique d'environ 30 000 versets ; elles sont parfois fausses et passent par le texte anglais, y compris entre les autres langues. Le chinois se touche mot par mot, selon le découpage du texte source, le japonais par groupe de mots (découpé avec l'analyseur janome). La Vulgate numérote les psaumes selon les Septante et la Bible de Luther suit le texte hébreu ; les deux sont ramenées à la numérotation de la KJV lors de la fabrication. Comme les éditions découpent certains versets autrement, deux versets latins ou allemands peuvent tenir sur une même ligne, ou un verset de la KJV rester sans latin en regard. Les versets propres à la Vulgate — le cantique des trois jeunes gens en Daniel 3, Suzanne, Bel, les additions à Esther — suivent les versets de la KJV du chapitre, marqués ᴸ. Un appui long ou un double appui sur un mot latin (clic droit sur ordinateur) ouvre son analyse : forme de base, radical et terminaison, grammaire et sens. L'analyse morphologique provient de Whitaker's Words (William Whitaker, libre d'utilisation). Genèse 1 a été vérifié à la main en contexte ; ailleurs l'analyse est choisie automatiquement parmi celles de Whitaker's Words, d'après les mots voisins et la grammaire du mot hébreu ou grec correspondant (STEPBible) — forme de base juste à environ 95 %, cas ou temps à environ 90 % (Nouveau Testament). La fiche du mot montre les définitions anglaises de Whitaker et l'entrée du lexique STEPBible pour le mot original relié dans ce verset. Le champ de recherche trouve des mots ou des phrases dans toutes les traductions ; la langue est déduite des lettres saisies, sans tenir compte des majuscules ni des accents. Touchez un résultat pour ouvrir le chapitre au verset ; touchez à nouveau le champ pour revoir la liste. Au clavier : ← → changent de chapitre, / ouvre la recherche, Échap efface les surlignages.`,zh:`原文：希伯来文旧约（列宁格勒抄本，WLC）和希腊文新约（公认经文 Textus Receptus，Scrivener 1894）取自 STEPBible.org（Tyndale House）的 TAHOT 与 TAGNT，CC BY 4.0；为方便阅读省略了希伯来文的诵读符号。以下译本属于公有领域：拉丁文克莱门特武加大译本（1592）、英王钦定本（KJV，1769）、路德译本（1912）、路易·瑟贡译本（1910）、韩文改译韩文版（1961）、中文和合本（繁体，1919）、西班牙文雷纳-瓦莱拉（1909）、意大利文 Riveduta（1927）、俄文主教公会译本（1876）、日文口语译（1955）、葡萄牙文阿尔梅达译本。每个译本的原始文件都缺少少数经节，那些行留空。单词对应根据 STEPBible 给原文单词标注的英文译词和统计对齐自动生成（不使用译本的 Strong 编号标注），因此有时会出错；双击英文单词可看该词词义，取自《韦氏修订足本词典》（1913，Noah Porter 编，公有领域），只保留 KJV 用到的词；KJV 的旧词尾和拼法会还原为词条。英文同义词来自 Princeton WordNet 3.0英文同义词来自 Princeton WordNet 3.0（WordNet 3.0 © 2006 Princeton University），日文词形来自 UniDic（© UniDic Consortium，BSD 许可）。书卷、章节按韩文改译本编排。拉丁文形态分析来自 Whitaker's Words（William Whitaker，可自由使用）：创世记第1章经人工核对，其余根据上下文和对应的希伯来文、希腊文语法（STEPBible）自动选择，基本形约 95% 正确，格和时态约 90%（新约）。人物与地名：STEPBible TIPNR（CC BY 4.0）、OpenBible.info（CC BY 4.0）；地图：Natural Earth（公有领域）；圣经辞典：Easton、Smith、Hastings、Schaff、Hitchcock（公有领域，NEUU 整理，CC BY 4.0）。搜索框可在所有译本中查找单词或句子，并根据输入的文字自动选择语言。键盘：← → 翻章，/ 进入搜索，Esc 清除标记。`,ja:`原文：ヘブライ語旧約（レニングラード写本、WLC）とギリシア語新約（公認本文 Textus Receptus、Scrivener 1894）は STEPBible.org（Tyndale House）の TAHOT・TAGNT（CC BY 4.0）を使用し、読みやすさのためヘブライ語のアクセント記号は省きました。次の訳はパブリックドメインです：ラテン語クレメンス版ウルガタ（1592）、欽定訳（KJV、1769）、ルター訳（1912）、ルイ・スゴン訳（1910）、韓国語改訳ハングル版（1961）、中国語和合本（繁体字、1919）、スペイン語レイナ・バレラ訳（1909）、イタリア語リヴェドゥータ訳（1927）、ロシア語シノダル訳（1876）、日本語口語訳（1955）、ポルトガル語アルメイダ訳。どの訳も原資料にない節が少しあり、その行は空けています。単語の対応は、STEPBible が原語の単語に付けた英語の訳語と統計的な整列で自動的に作ったもので（訳のストロング番号付けは使っていません）、ときどき誤ります。英語の単語を二度押すと語義が出ます。ウェブスター改訂大辞典（1913、Noah Porter 編、パブリックドメイン）から KJV に出る語だけを取り、KJV の古い語尾や綴りは見出し語に戻して引きます。英語の類義語は Princeton WordNet 3.0英語の類義語は Princeton WordNet 3.0（WordNet 3.0 © 2006 Princeton University）、日本語の基本形は UniDic（© UniDic Consortium、BSD ライセンス）によります。日本語は形態素解析（janome）で分けた文節ごとに押せます。書・章・節の目次は韓国語改訳に従います。ラテン語の形態分析は Whitaker's Words（William Whitaker、自由に利用可）によります。創世記1章は人の手で確認し、それ以外は前後の語と対応するヘブライ語・ギリシア語の文法（STEPBible）を見て自動で選んだもので、基本形は約95%、格・時制まで約90%（新約）正しいです。人物・地名：STEPBible TIPNR（CC BY 4.0）、OpenBible.info（CC BY 4.0）。地図：Natural Earth（パブリックドメイン）。聖書辞典：Easton、Smith、Hastings、Schaff、Hitchcock（パブリックドメイン、NEUU 整理、CC BY 4.0）。検索欄ではすべての訳から単語や文を探せます。入力した文字から言語を自動で選びます。キーボード：← → で章を移動、/ で検索、Esc で表示を消します。`,es:`Textos originales: el Antiguo Testamento hebreo (Códice de Leningrado, WLC) y el Nuevo Testamento griego (Textus Receptus, Scrivener 1894) proceden de STEPBible.org (Tyndale House), TAHOT y TAGNT, CC BY 4.0; se omiten los signos de cantilación hebreos para facilitar la lectura. Estas traducciones son de dominio público: la Vulgata Clementina latina (1592), la King James Version (KJV, 1769), la Biblia de Lutero (1912), la Louis Segond (1910), la Versión Revisada coreana (1961), la Versión de la Unión china (tradicional, 1919), la Reina-Valera (1909), la Riveduta italiana (1927), la Sinodal rusa (1876), la Versión coloquial japonesa (口語訳, 1955) y la Almeida portuguesa. En cada traducción faltan algunos versículos en el archivo de origen; esas líneas se dejan vacías. Las correspondencias de palabras se hacen automáticamente a partir de las glosas inglesas de STEPBible para el original y de un alineamiento estadístico (sin etiquetado Strong de ninguna traducción), así que a veces fallan. Al pulsar dos veces una palabra inglesa aparece su significado, tomado del Webster’s Revised Unabridged Dictionary (1913, ed. Noah Porter), de dominio público, reducido a las palabras que usa la KJV. Los sinónimos ingleses vienen de Princeton WordNet 3.0Los sinónimos ingleses vienen de Princeton WordNet 3.0 (WordNet 3.0 © 2006 Princeton University) y las formas base japonesas de UniDic (© UniDic Consortium, licencia BSD). La navegación por libros, capítulos y versículos sigue la Versión Revisada coreana. La morfología latina procede de Whitaker's Words (William Whitaker, de uso libre): Génesis 1 se revisó a mano; en lo demás la lectura se elige automáticamente según las palabras vecinas y la gramática de la palabra hebrea o griega correspondiente (STEPBible), con un acierto de alrededor del 95 % en la forma de diccionario y del 90 % en caso o tiempo (Nuevo Testamento). Personas y lugares: STEPBible TIPNR (CC BY 4.0) y OpenBible.info (CC BY 4.0); mapas: Natural Earth (dominio público); diccionarios bíblicos: Easton, Smith, Hastings, Schaff y Hitchcock (dominio público, preparados por NEUU, CC BY 4.0). El buscador encuentra palabras o frases en todas las traducciones y elige el idioma según las letras que escribes. Con teclado: ← → cambian de capítulo, / va a la búsqueda y Esc borra los resaltados.`,pt:`Textos originais: o Antigo Testamento hebraico (Códice de Leningrado, WLC) e o Novo Testamento grego (Textus Receptus, Scrivener 1894) vêm de STEPBible.org (Tyndale House), TAHOT e TAGNT, CC BY 4.0; os sinais de cantilação hebraicos foram omitidos para facilitar a leitura. Estas traduções são de domínio público: a Vulgata Clementina latina (1592), a King James Version (KJV, 1769), a Bíblia de Lutero (1912), a Louis Segond (1910), a Versão Revisada coreana (1961), a Versão da União chinesa (tradicional, 1919), a Reina-Valera espanhola (1909), a Riveduta italiana (1927), a Sinodal russa (1876), a Versão coloquial japonesa (口語訳, 1955) e a Almeida. Em cada tradução faltam alguns versículos no arquivo de origem; essas linhas ficam vazias. As correspondências de palavras são feitas automaticamente a partir das glosas inglesas do STEPBible para o original e de um alinhamento estatístico (sem marcação Strong de nenhuma tradução), por isso às vezes erram. Tocar duas vezes numa palavra inglesa mostra o seu significado, do Webster’s Revised Unabridged Dictionary (1913, ed. Noah Porter), domínio público, reduzido às palavras que a KJV usa. Os sinônimos ingleses vêm do Princeton WordNet 3.0Os sinônimos ingleses vêm do Princeton WordNet 3.0 (WordNet 3.0 © 2006 Princeton University) e as formas básicas japonesas do UniDic (© UniDic Consortium, licença BSD). A navegação por livros, capítulos e versículos segue a Versão Revisada coreana. A morfologia latina vem do Whitaker's Words (William Whitaker, uso livre): Gênesis 1 foi revisado à mão; no resto a leitura é escolhida automaticamente pelas palavras vizinhas e pela gramática da palavra hebraica ou grega correspondente (STEPBible), com cerca de 95 % de acerto na forma de dicionário e 90 % em caso ou tempo (Novo Testamento). Pessoas e lugares: STEPBible TIPNR (CC BY 4.0) e OpenBible.info (CC BY 4.0); mapas: Natural Earth (domínio público); dicionários bíblicos: Easton, Smith, Hastings, Schaff e Hitchcock (domínio público, preparados pela NEUU, CC BY 4.0). A busca encontra palavras ou frases em todas as traduções e escolhe o idioma pelas letras digitadas. No teclado: ← → mudam de capítulo, / vai para a busca e Esc limpa os destaques.`,it:`Testi originali: l’Antico Testamento ebraico (Codice di Leningrado, WLC) e il Nuovo Testamento greco (Textus Receptus, Scrivener 1894) provengono da STEPBible.org (Tyndale House), TAHOT e TAGNT, CC BY 4.0; i segni di cantillazione ebraici sono omessi per facilitare la lettura. Queste traduzioni sono di pubblico dominio: la Vulgata Clementina latina (1592), la King James Version (KJV, 1769), la Bibbia di Lutero (1912), la Louis Segond (1910), la Versione Riveduta coreana (1961), la Versione dell’Unione cinese (tradizionale, 1919), la Reina-Valera spagnola (1909), la Riveduta (1927), la Sinodale russa (1876), la Versione colloquiale giapponese (口語訳, 1955) e l’Almeida portoghese. In ogni traduzione mancano alcuni versetti nel file di origine; quelle righe restano vuote. Le corrispondenze tra parole sono create automaticamente dalle glosse inglesi di STEPBible per l’originale e da un allineamento statistico (senza marcatura Strong di alcuna traduzione), quindi a volte sbagliano. Toccando due volte una parola inglese ne compare il significato, dal Webster’s Revised Unabridged Dictionary (1913, a cura di Noah Porter), pubblico dominio, ridotto alle parole usate dalla KJV. I sinonimi inglesi vengono da Princeton WordNet 3.0I sinonimi inglesi vengono da Princeton WordNet 3.0 (WordNet 3.0 © 2006 Princeton University) e le forme base giapponesi da UniDic (© UniDic Consortium, licenza BSD). La navigazione per libri, capitoli e versetti segue la Versione Riveduta coreana. La morfologia latina viene da Whitaker's Words (William Whitaker, uso libero): Genesi 1 è stata rivista a mano; altrove l’analisi è scelta automaticamente in base alle parole vicine e alla grammatica della parola ebraica o greca corrispondente (STEPBible), con circa il 95 % di esattezza per la forma del dizionario e il 90 % per caso o tempo (Nuovo Testamento). Persone e luoghi: STEPBible TIPNR (CC BY 4.0) e OpenBible.info (CC BY 4.0); mappe: Natural Earth (pubblico dominio); dizionari biblici: Easton, Smith, Hastings, Schaff e Hitchcock (pubblico dominio, preparati da NEUU, CC BY 4.0). La ricerca trova parole o frasi in tutte le traduzioni e sceglie la lingua dalle lettere digitate. Da tastiera: ← → cambiano capitolo, / va alla ricerca ed Esc toglie le evidenziazioni.`,id:`Teks asli: Perjanjian Lama bahasa Ibrani (Kodeks Leningrad, WLC) dan Perjanjian Baru bahasa Yunani (Textus Receptus, Scrivener 1894) berasal dari STEPBible.org (Tyndale House), TAHOT dan TAGNT, CC BY 4.0; tanda kantilasi Ibrani dihilangkan agar mudah dibaca. Terjemahan berikut berada dalam domain publik: Vulgata Clementina Latin (1592), King James Version (KJV, 1769), Alkitab Luther (1912), Louis Segond (1910), Versi Revisi Korea (1961), Versi Uni Tionghoa (tradisional, 1919), Reina-Valera Spanyol (1909), Riveduta Italia (1927), Alkitab Sinodal Rusia (1876), Versi Bahasa Sehari-hari Jepang (口語訳, 1955), dan Almeida Portugis. Setiap terjemahan kehilangan beberapa ayat dalam berkas sumbernya; baris itu dibiarkan kosong. Padanan kata dibuat secara otomatis dari glos bahasa Inggris STEPBible untuk teks asli dan dari penyelarasan statistik (tanpa penandaan Strong pada terjemahan mana pun), jadi kadang keliru. Menekan dua kali kata bahasa Inggris menampilkan artinya, dari Webster’s Revised Unabridged Dictionary (1913, ed. Noah Porter), domain publik, dibatasi pada kata-kata yang dipakai KJV. Sinonim bahasa Inggris berasal dari Princeton WordNet 3.0Sinonim bahasa Inggris berasal dari Princeton WordNet 3.0 (WordNet 3.0 © 2006 Princeton University) dan bentuk dasar bahasa Jepang dari UniDic (© UniDic Consortium, lisensi BSD). Navigasi kitab, pasal, dan ayat mengikuti Versi Revisi Korea. Morfologi Latin berasal dari Whitaker's Words (William Whitaker, bebas digunakan): Kejadian 1 diperiksa secara manual; di bagian lain analisisnya dipilih otomatis berdasarkan kata-kata di sekitarnya dan tata bahasa kata Ibrani atau Yunani yang sepadan (STEPBible), dengan ketepatan sekitar 95% untuk bentuk kamus dan 90% untuk kasus atau kala (Perjanjian Baru). Tokoh dan tempat: STEPBible TIPNR (CC BY 4.0) dan OpenBible.info (CC BY 4.0); peta: Natural Earth (domain publik); kamus Alkitab: Easton, Smith, Hastings, Schaff, dan Hitchcock (domain publik, disusun oleh NEUU, CC BY 4.0). Kotak pencarian menemukan kata atau frasa di semua terjemahan dan memilih bahasa dari huruf yang diketik. Dengan papan ketik: ← → berpindah pasal, / ke pencarian, dan Esc menghapus sorotan.`};
 function applyStatic(){
   const set=(id,p,v)=>{const e=$(id);if(e)e[p]=v;},attr=(id,a,v)=>{const e=$(id);if(e)e.setAttribute(a,v);};
-  attr("book","aria-label",T.book);attr("chap","aria-label",T.chap);attr("verse","aria-label",T.verse);set("go","textContent",T.go);
+  attr("book","aria-label",T.book);attr("webSet","aria-label",T.tabSet);attr("stX","aria-label",T.close||"×");document.querySelectorAll(".ad-x").forEach(b=>b.setAttribute("aria-label",T.close||"×"));attr("webDl","aria-label",({ko:"앱 받기",en:"Get the app",de:"App laden",fr:"Obtenir l’app",zh:"下载应用",ja:"アプリを入手",es:"Obtener la app",pt:"Baixar o app",it:"Scarica l’app",id:"Unduh aplikasi"})[UL]||"Get the app");attr("chap","aria-label",T.chap);attr("verse","aria-label",T.verse);set("go","textContent",T.go);
   attr("q","placeholder",T.qph);attr("q","aria-label",T.qlabel);attr("sl","aria-label",T.sl);
   const so=$("sl").options;so[0].text=T.auto;so[1].text=T.all;set("sgo","textContent",T.search);attr("cols","aria-label",T.cols);
   set("fsm","textContent",T.fsmT);attr("fsm","aria-label",T.fsm);set("fsp","textContent",T.fspT);attr("fsp","aria-label",T.fsp);
@@ -3043,21 +3056,34 @@ function auFill(lang,word,v){
   }).catch(()=>{});
 }
 const AUT={play:"소리 듣기"};
-// ---- 구약 인용 상호참조 (tools/build_xref.py가 만든 data/xref.json) ----
-// 기록 하나 = 인용 한 곳: [신약책,장,절1,절2, 구약책,장,절1,절2, 성격, 설명?]
+// ---- 구약 인용 상호참조 (tools/build_quotes.py 가 만든 data/xref.json) ----
+// 기록 하나 = 인용 관계 하나: [신약책,장,절1,절2, 구약책,장,절1,절2, 성격, 설명, 설명 번역, 단락, 출처 비트, 사람 확인]
+// 앱에는 검증(verified)된 관계만 들어온다. 같은 단락 번호를 가진 기록이 여럿이면 복합 인용이다.
 // 받아서 두 방향 찾기표를 만든다 — XRF 신약 절 → 기록 번호, XRR 구약 절 → 기록 번호.
 // 긴 인용(렘 31:31-34 같은)이 절마다 쪼개져 중복으로 보이지 않도록, 절이 아니라 인용을 가리킨다.
-let XRQ=null,XRF=null,XRR=null,XRPR=null;
+let XRQ=null,XRF=null,XRR=null,XRPR=null,XRM=null;
 function loadXR(){if(XRQ)return Promise.resolve(XRQ);
   if(!XRPR)XRPR=fetch("data/xref.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
-    XRQ=d.q||[];XRF={};XRR={};
+    XRQ=d.q||[];XRM=d.meta||{};XRF={};XRR={};
     const put=(m,b,c,v1,v2,i)=>{const cc=(m[b]=m[b]||{})[c]=(m[b]||{})[c]||{};for(let v=v1;v<=v2;v++)(cc[v]=cc[v]||[]).push(i);};
     XRQ.forEach((q,i)=>{put(XRF,q[0],q[1],q[2],q[3],i);put(XRR,q[4],q[5],q[6],q[7],i);});
     return XRQ;}).catch(e=>{XRPR=null;throw e;});
   return XRPR;}
+// 인용 성구 문구
+const XRSL={ko:{t:"인용 성구",on:"구약 인용 단추 보이기",hl:"인용 구절을 늘 옅게 칠하기",sub:"신약이 구약을 인용한 자리입니다. 원자료와 본문 대조로 확인된 관계만 보입니다.",comp:n=>`구약 인용 ${n}곳`,src:"출처",auto:"자동 본문 대조",hand:"편집자 확인",ctx:"앞뒤 절 보기",noctx:"인용 부분만",back:"읽던 곳으로"},
+  en:{t:"Scripture quotations",on:"Show Old Testament quotation buttons",hl:"Always tint quoted verses",sub:"Places where the New Testament quotes the Old. Only links confirmed by source data and text comparison are shown.",comp:n=>`${n} Old Testament sources`,src:"Sources",auto:"automatic text check",hand:"editor-checked",ctx:"Show context",noctx:"Quoted part only",back:"Back to where you were"},
+  de:{t:"Schriftzitate",on:"Knöpfe für alttestamentliche Zitate zeigen",hl:"Zitierte Verse immer leicht färben",sub:"Stellen, an denen das Neue Testament das Alte zitiert. Gezeigt werden nur durch Quellen und Textvergleich bestätigte Verbindungen.",comp:n=>`${n} alttestamentliche Quellen`,src:"Quellen",auto:"automatischer Textvergleich",hand:"redaktionell geprüft",ctx:"Kontext zeigen",noctx:"Nur das Zitat",back:"Zurück zur Lesestelle"},
+  fr:{t:"Citations bibliques",on:"Afficher les boutons des citations de l’Ancien Testament",hl:"Teinter toujours les versets cités",sub:"Passages où le Nouveau Testament cite l’Ancien. Seuls les liens confirmés par les sources et la comparaison des textes sont affichés.",comp:n=>`${n} sources de l’Ancien Testament`,src:"Sources",auto:"vérification automatique du texte",hand:"vérifié par l’éditeur",ctx:"Voir le contexte",noctx:"Citation seule",back:"Revenir à la lecture"},
+  zh:{t:"经文引用",on:"显示旧约引用按钮",hl:"始终淡色标出被引用的经节",sub:"新约引用旧约之处。只显示经资料和经文比对确认的关联。",comp:n=>`引用旧约 ${n} 处`,src:"来源",auto:"自动经文比对",hand:"编辑核对",ctx:"查看上下文",noctx:"只看引用部分",back:"回到刚才读的地方"},
+  ja:{t:"聖句の引用",on:"旧約引用ボタンを表示",hl:"引用された節を常に薄く色付け",sub:"新約が旧約を引用している箇所です。資料と本文照合で確認された関係だけを表示します。",comp:n=>`旧約の引用 ${n} 箇所`,src:"出典",auto:"本文の自動照合",hand:"編集者確認",ctx:"前後の節を見る",noctx:"引用部分だけ",back:"読んでいた所へ戻る"},
+  es:{t:"Citas bíblicas",on:"Mostrar botones de citas del Antiguo Testamento",hl:"Teñir siempre los versículos citados",sub:"Lugares donde el Nuevo Testamento cita el Antiguo. Solo se muestran los vínculos confirmados por las fuentes y la comparación de textos.",comp:n=>`${n} fuentes del Antiguo Testamento`,src:"Fuentes",auto:"comparación automática",hand:"revisado por el editor",ctx:"Ver contexto",noctx:"Solo la cita",back:"Volver a donde leías"},
+  pt:{t:"Citações bíblicas",on:"Mostrar botões de citações do Antigo Testamento",hl:"Colorir sempre os versículos citados",sub:"Lugares em que o Novo Testamento cita o Antigo. Só aparecem ligações confirmadas pelas fontes e pela comparação dos textos.",comp:n=>`${n} fontes do Antigo Testamento`,src:"Fontes",auto:"comparação automática",hand:"verificado pelo editor",ctx:"Ver contexto",noctx:"Só a citação",back:"Voltar para onde estava"},
+  it:{t:"Citazioni bibliche",on:"Mostra i pulsanti delle citazioni dell’Antico Testamento",hl:"Colora sempre i versetti citati",sub:"Passi in cui il Nuovo Testamento cita l’Antico. Sono mostrati solo i legami confermati dalle fonti e dal confronto dei testi.",comp:n=>`${n} fonti dell’Antico Testamento`,src:"Fonti",auto:"confronto automatico",hand:"verificato dalla redazione",ctx:"Mostra il contesto",noctx:"Solo la citazione",back:"Torna dove leggevi"},
+  id:{t:"Kutipan Kitab Suci",on:"Tampilkan tombol kutipan Perjanjian Lama",hl:"Selalu warnai ayat yang dikutip",sub:"Tempat Perjanjian Baru mengutip Perjanjian Lama. Hanya hubungan yang dipastikan oleh sumber dan perbandingan teks yang ditampilkan.",comp:n=>`${n} sumber Perjanjian Lama`,src:"Sumber",auto:"perbandingan teks otomatis",hand:"diperiksa editor",ctx:"Lihat konteks",noctx:"Kutipannya saja",back:"Kembali ke tempat membaca"}};
+const XRS=()=>XRSL[UL]||XRSL.en;
 const xrAt=(m,bi,c,a)=>(a&&a[0]==="v"&&m&&m[bi]&&m[bi][c]&&m[bi][c][+a.slice(1)])||[];
 const XICON='<svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path d="M9.6 3.1 8 5.8a4.4 4.4 0 0 0-.8 2.5v.4h2.2v7H2.2v-6.4c0-2.2.6-4.1 1.9-5.7l1.2-1.6zM21.8 3.1 20.2 5.8a4.4 4.4 0 0 0-.8 2.5v.4h2.2v7h-7.2v-6.4c0-2.2.6-4.1 1.9-5.7l1.2-1.6z"/></svg>';
-function xrBtn(a){const o=xrAt(XRF,S.b,S.c,a).length,i=xrAt(XRR,S.b,S.c,a).length;
+function xrBtn(a){if(S.xrOn===false)return "";const o=xrAt(XRF,S.b,S.c,a).length,i=xrAt(XRR,S.b,S.c,a).length;
   if(!o&&!i)return "";const lb=o?T.xrOut:T.xrIn;
   return `<button class="xr-btn" type="button" data-xa="${a}" aria-label="${esc(lb)}" title="${esc(lb)}" aria-expanded="false">${XICON}</button>`;}
 const xrRef=(b,c,v1,v2)=>bookAbbr(b)+" "+c+":"+v1+(v2!==v1?"-"+v2:"");
@@ -3069,6 +3095,19 @@ async function xrLines(b,c,v1,v2){
     for(const [aa,tx] of rowsOf(x.k,b,c)){const n=aa[0]==="v"?+aa.slice(1):0;
       if(n>=v1&&n<=v2&&tx)parts.push(v2>v1?`${n} ${tx}`:tx);}
     return parts.length?[x,parts.join(" ")]:null;}).filter(Boolean);}
+// 앞뒤 문맥: 인용 범위 앞뒤 두 절까지, 절마다 번호를 달고 인용된 절은 굵게
+async function xrCtxLines(b,c,v1,v2){
+  const cols=ordCols().filter(x=>x.k==="or"?(b<39?S.show.he:S.show.gr)!==false:S.show[x.k]);
+  await Promise.all(cols.flatMap(x=>needFiles(x.k,b).map(([p,i])=>tryLoad(p,i))));
+  const lo=Math.max(1,v1-2),hi=v2+2;
+  return cols.map(x=>{const parts=[];
+    for(const [aa,tx] of rowsOf(x.k,b,c)){const n=aa[0]==="v"?+aa.slice(1):0;
+      if(n>=lo&&n<=hi&&tx)parts.push(`<span class="${n>=v1&&n<=v2?"q":"cx"}"><sup>${n}</sup>${esc(tx)}</span>`);}
+    return parts.length?[x,parts.join(" ")]:null;}).filter(Boolean);}
+// 이 관계를 받치는 자료 (출처 비트 → 이름)
+function xrSrcLine(q){const bits=q[12]||0,M=(XRM&&XRM.bits)||{},N=(XRM&&XRM.sources)||{},R=XRS();
+  const names=Object.keys(M).filter(k=>bits&M[k]).map(k=>k==="hand"?R.hand:(N[k]||k));
+  return names.length?`<div class="xr-src">${esc(R.src)}: ${esc(names.join(" · "))}${q[13]?"":` · ${esc(R.auto)}`}</div>`:"";}
 async function xrFill(d){
   const box=d.querySelector(".xr-b");if(!box||box.dataset.done)return;box.dataset.done="1";
   const q=XRQ[+d.dataset.q],ot=d.dataset.t==="ot";
@@ -3078,7 +3117,15 @@ async function xrFill(d){
   box.innerHTML=`<div class="xr-tx">`+(ls.length?ls.map(([x,tx])=>{const he=x.k==="or"&&b<39;
       return `<div class="ln ${x.k}${x.k==="or"?(he?" he":" gr"):""}"${he?' dir="rtl" lang="he"':x.k==="or"?' lang="grc"':""}><span class="tg">${x.k==="or"?(he?"HE":"GR"):esc(x.tag)}</span>${esc(tx)}</div>`;}).join("")
     :`<div class="ln"><span class="empty">—</span></div>`)
-    +`</div><button class="go" type="button" data-g="${b},${c},${v1}">${esc(xrRef(b,c,v1,v2))} · ${esc(T.mGoto)} →</button>`;}
+    +`</div><div class="xr-act"><button class="go" type="button" data-g="${b},${c},${v1}">${esc(xrRef(b,c,v1,v2))} · ${esc(T.mGoto)} →</button>`
+    +`<button class="ctx" type="button" data-cx="${b},${c},${v1},${v2}">${esc(XRS().ctx)}</button></div>`+xrSrcLine(q);}
+// 앞뒤 절 보기: 같은 칸을 문맥 본문으로 바꾼다(다시 누르면 인용 범위만)
+async function xrCtx(btn){const box=btn.closest(".xr-b"),tx=box&&box.querySelector(".xr-tx");if(!tx)return;
+  if(btn.dataset.on){btn.removeAttribute("data-on");tx.innerHTML=tx.dataset.orig||"";btn.textContent=XRS().ctx;return;}
+  const [b,c,v1,v2]=btn.dataset.cx.split(",").map(Number);let ls=[];try{ls=await xrCtxLines(b,c,v1,v2);}catch(e){}
+  if(!ls.length)return;tx.dataset.orig=tx.innerHTML;btn.dataset.on="1";btn.textContent=XRS().noctx;
+  tx.innerHTML=ls.map(([x,html])=>{const he=x.k==="or"&&b<39;
+    return `<div class="ln ctxl ${x.k}${x.k==="or"?(he?" he":" gr"):""}"${he?' dir="rtl" lang="he"':x.k==="or"?' lang="grc"':""}><span class="tg">${x.k==="or"?(he?"HE":"GR"):esc(x.tag)}</span>${html}</div>`;}).join("");}
 function xrHTML(a){
   const out=xrAt(XRF,S.b,S.c,a),inn=xrAt(XRR,S.b,S.c,a);
   if(!out.length&&!inn.length)return "";
@@ -3090,7 +3137,10 @@ function xrHTML(a){
     return `<details class="xr-it" data-q="${i}" data-t="${side}"><summary><span class="r">${esc(xrRef(tb,tc,tv1,tv2))}</span>`
       +`<span class="xr-kd ${kd}">${esc((T.xrKd||{})[kd]||"")}</span>${nt}</summary><div class="xr-b"></div></details>`;};
   let h="";
-  if(out.length)h+=`<div class="xr-h">${esc(T.xrOut)}</div>`+out.map(i=>item(i,"ot")).join("");
+  // 같은 단락(복합 인용)의 출처가 여럿이면 "구약 인용 n곳" 으로 알린다
+  const units=new Map();out.forEach(i=>{const u=XRQ[i][11];units.set(u,(units.get(u)||0)+1);});
+  const comp=[...units.values()].some(n=>n>1);
+  if(out.length)h+=`<div class="xr-h">${esc(comp?XRS().comp(out.length):T.xrOut)}</div>`+out.map(i=>item(i,"ot")).join("");
   if(inn.length)h+=`<div class="xr-h">${esc(T.xrIn)}</div>`+inn.map(i=>item(i,"nt")).join("");
   return `<div class="xrp" data-a="${esc(a)}">${h}</div>`;}
 // 따옴표 단추를 누르면 그 줄 아래로 펼치고, 다시 누르면 접는다. 묵상 칸이 열려 있으면 그 아래에 둔다.
@@ -3098,21 +3148,41 @@ function xrToggle(a){
   const row=document.querySelector(`#table .row[data-a="${CSS.escape(a)}"]`);if(!row)return;
   const already=!!document.querySelector(`#table .xrp[data-a="${CSS.escape(a)}"]`);
   document.querySelectorAll("#table .xrp").forEach(n=>n.remove());
+  document.querySelectorAll("#table .row.xr-cur").forEach(r=>r.classList.remove("xr-cur"));
   document.querySelectorAll("#table .xr-btn[aria-expanded]").forEach(b=>b.setAttribute("aria-expanded","false"));
   if(already)return;
   const h=xrHTML(a);if(!h)return;
+  // 이 절이 든 인용 범위(이 장 안)를 모두 옅게 칠해, 여러 절에 걸친 인용이 어디서 어디까지인지 보이게
+  xrSpans(a).forEach(([v1,v2])=>{for(let v=v1;v<=v2;v++){const r=document.querySelector(`#table .row[data-a="v${v}"]`);if(r)r.classList.add("xr-cur");}});
   const nx=row.nextElementSibling;
   (nx&&nx.classList.contains("mnote")?nx:row).insertAdjacentHTML("afterend",h);
   const b=row.querySelector(".xr-btn");if(b)b.setAttribute("aria-expanded","true");
   const box=document.querySelector(`#table .xrp[data-a="${CSS.escape(a)}"]`);
   const its=box?box.querySelectorAll(".xr-it"):[];
   if(its.length===1){its[0].open=true;xrFill(its[0]);}}
-async function xrGo(b,c,v){const a="v"+v;closeLx();
-  if(b!==S.b||c!==S.c){S.b=b;S.c=c;save();await render();}toVerse(a);}
+// 이 장 안에서, 절 a 가 든 인용 범위들 (신약 쪽이면 신약 범위, 구약 쪽이면 구약 범위)
+function xrSpans(a){const o=xrAt(XRF,S.b,S.c,a).map(i=>[XRQ[i][2],XRQ[i][3]]),r=xrAt(XRR,S.b,S.c,a).map(i=>[XRQ[i][6],XRQ[i][7]]);return o.concat(r);}
+// 인용한 자리로 갔다가 읽던 곳으로 돌아오기 — 장·절과 화면 위치를 기억한다(대조 언어 설정은 그대로)
+let XRBACK=null;
+function xrBackShow(){let el=$("xrBack");
+  if(!XRBACK){if(el)el.hidden=true;return;}
+  if(!el){document.body.insertAdjacentHTML("beforeend",`<button id="xrBack" class="xr-back" type="button"></button>`);el=$("xrBack");
+    el.onclick=async()=>{const k=XRBACK;XRBACK=null;xrBackShow();if(!k)return;
+      if(k.b!==S.b||k.c!==S.c){S.b=k.b;S.c=k.c;save();await render();}window.scrollTo(0,k.y);};}
+  el.textContent=`← ${XRS().back} · ${bookAbbr(XRBACK.b)} ${XRBACK.c}:${XRBACK.v}`;el.hidden=false;}
+async function xrGo(b,c,v){const a="v"+v;
+  const from=document.querySelector("#table .xrp");
+  if(!XRBACK)XRBACK={b:S.b,c:S.c,v:from?+from.dataset.a.slice(1)||1:1,y:window.scrollY};
+  closeLx();
+  if(b!==S.b||c!==S.c){S.b=b;S.c=c;save();await render();}toVerse(a);xrBackShow();
+  // 간 쪽에서도 인용 범위를 칠해 둔다
+  setTimeout(()=>{xrSpans(a).forEach(([v1,v2])=>{for(let w=v1;w<=v2;w++){const r=document.querySelector(`#table .row[data-a="v${w}"]`);if(r)r.classList.add("xr-cur");}});},60);}
 // 장을 그린 뒤, 인용이 있는 절의 번호 밑에 따옴표 단추를 붙인다
 function markXref(){loadXR().then(()=>{
   document.querySelectorAll("#table .row[data-a]").forEach(row=>{
-    const a=row.dataset.a;if(!a||a==="t"||row.querySelector(".xr-btn"))return;
+    const a=row.dataset.a;if(!a||a==="t")return;
+    row.classList.toggle("xr-q",!!S.xrHl&&S.xrOn!==false&&(xrAt(XRF,S.b,S.c,a).length+xrAt(XRR,S.b,S.c,a).length)>0);
+    if(row.querySelector(".xr-btn"))return;
     const h=xrBtn(a);if(!h)return;
     const num=row.querySelector(".num");if(num)num.insertAdjacentHTML("beforeend",h);});
   }).catch(()=>{});}
@@ -3515,6 +3585,8 @@ function drawSettings(){
     `<div class="st-sec"><h3>${ALT.t}</h3><label class="st-sw"><input type="checkbox" id="stAlign"${S.align?" checked":""}><span class="tr"></span><span>${ALT.lab}</span></label>`+
       `<div class="st-pv st-apv"><div class="st-pvh" id="stApvH"></div><div id="stApv"></div><div class="st-leg" id="stLeg"></div></div>`+
       `<p class="st-sub">${esc(ALT.sub)}</p></div>`+
+    `<div class="st-sec"><h3>${esc(XRS().t)}</h3><label class="st-sw"><input type="checkbox" id="stXrOn"${S.xrOn!==false?" checked":""}><span class="tr"></span><span>${esc(XRS().on)}</span></label>`+
+      `<label class="st-sw"><input type="checkbox" id="stXrHl"${S.xrHl?" checked":""}><span class="tr"></span><span>${esc(XRS().hl)}</span></label><p class="st-sub">${esc(XRS().sub)}</p></div>`+
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
@@ -3530,6 +3602,9 @@ function drawSettings(){
   drawOrder();
   $("stReset").onclick=()=>{S.show=Object.assign({},DEFSHOW);defineOr();S.order=DEFORDER();save();drawOrder();renderCols();render();toast(ST2.resetDone);};
   $("stAlign").onchange=e=>{S.align=e.target.checked;save();clearHl();drawAlignPv();};
+  // 인용 성구: 따옴표 단추와 늘 강조. 읽기 화면으로 돌아가면 다시 그린다
+  $("stXrOn").onchange=e=>{S.xrOn=e.target.checked;save();document.querySelectorAll("#table .xr-btn,#table .xrp").forEach(n=>n.remove());markXref();};
+  $("stXrHl").onchange=e=>{S.xrHl=e.target.checked;save();markXref();};
   drawAlignPv();trSwitchBind();
   if($("stCopy"))$("stCopy").onclick=()=>$("mmCopy").onclick();
   // 모인 신고 — 복사 / 깃허브로 보내기 / 비우기 (SHOW_REPORT 가 켜졌을 때만)
@@ -3573,6 +3648,8 @@ $("table").addEventListener("click",e=>{
   // 구약 인용 칸: 따옴표 단추, 항목 펼치기, 그 자리로 가기
   const xb=e.target.closest(".xr-btn");
   if(xb){e.stopPropagation();xrToggle(xb.dataset.xa);return;}
+  const xc=e.target.closest(".xr-b .ctx");
+  if(xc){e.stopPropagation();xrCtx(xc);return;}
   const xg=e.target.closest(".xr-b .go");
   if(xg){e.stopPropagation();const[gb,gc,gv]=xg.dataset.g.split(",").map(Number);xrGo(gb,gc,gv);return;}
   // 여닫는 일은 details에 맡기고(여기서 직접 open을 건드리면 기본 동작과 겹쳐 두 번 토글된다)
