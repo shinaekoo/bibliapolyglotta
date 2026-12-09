@@ -20,6 +20,15 @@ html[data-ed="web"]{--tabh:0px}
 #appDlg #stIos[disabled]{opacity:.55;cursor:default}
 #appDlg .ad-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
 [data-ed="web"] #stX{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));z-index:3;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+/* 데스크톱 웹페이지판: 설정은 화면을 다 덮지 않고 오른쪽 위에 휴대폰 크기 팝업으로 띄운다.
+   본문을 보던 흐름이 끊기지 않게 — 바깥을 누르거나 Esc 로 닫는다(아래 stPopClose). */
+@media (min-width:760px){
+  html[data-ed="web"] #st{inset:auto;top:calc(env(safe-area-inset-top,0px) + 52px);right:max(12px,env(safe-area-inset-right,0px));width:390px;max-height:min(760px,calc(100vh - 72px));max-height:min(760px,calc(100dvh - 72px));border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+  html[data-ed="web"] #st.open{opacity:1;transform:none;transition:opacity .16s ease,transform .16s ease}
+  html[data-ed="web"] #st .mm-bar{padding:12px 52px 12px 18px}
+  html[data-ed="web"] #st #stX{top:9px;right:10px}
+}
+@media (min-width:760px) and (prefers-reduced-motion:reduce){html[data-ed="web"] #st,html[data-ed="web"] #st.open{transition:none;transform:none}}
 /* 광고는 설정 화면 맨 아래 한 칸에만 */
 [data-ed="web"].has-ad #adbar{display:flex;justify-content:center;margin:18px auto calc(24px + env(safe-area-inset-bottom,0px));max-width:100%;overflow:hidden}
 .st-app{background:var(--hl2,rgba(31,58,95,.06))}
@@ -3930,6 +3939,10 @@ if(WEB){
   dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".ad-x"))shut();};
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.hidden)shut();});
   $("stX").onclick=()=>setView("read");
+  // 데스크톱 웹페이지판에서는 설정이 팝업이라 바깥을 누르거나 Esc 로 닫는다
+  const stPop=()=>WEB&&VIEW==="set"&&matchMedia("(min-width:760px)").matches;
+  document.addEventListener("pointerdown",e=>{if(stPop()&&!$("st").contains(e.target)&&!$("webSet").contains(e.target)&&!e.target.closest("#appDlg,#rp,.lxp,.sp"))setView("read");},true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stPop())setView("read");});
   // 내려 읽으면 머리를 줄인다. 오르내림이 잦지 않게 문턱을 둘로(90px 넘으면 줄이고 20px 아래로 오면 편다).
   // 막대와 책 이름 줄의 높이가 바뀌면 --barh·--headh 를 맞춰 아래 줄들이 그 밑에 붙게 한다.
   {const R=document.documentElement,hd=document.querySelector("main .head");let on=false;
