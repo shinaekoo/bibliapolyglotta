@@ -5,9 +5,28 @@ plugins {
 // Release signing comes from environment variables (set by GitHub Actions secrets).
 def ks = System.getenv('KEYSTORE_FILE')
 
+// PostHog configuration: real environment variables win, then the project's .env file (see .env.example).
+def dotEnv = [:]
+def dotEnvFile = rootProject.file('.env')
+if (dotEnvFile.exists()) {
+    dotEnvFile.eachLine { line ->
+        def m = line.trim() =~ /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/
+        if (m.matches()) dotEnv[m.group(1)] = m.group(2).trim().replaceAll(/^["']|["']$/, '')
+    }
+}
+def rawPostHogToken = (System.getenv('POSTHOG_PROJECT_TOKEN') ?: dotEnv['POSTHOG_PROJECT_TOKEN'])?.trim()
+// null (not "") when unset, so an unconfigured build never hands an empty key to the SDK
+def postHogTokenLiteral = rawPostHogToken ? "\"${rawPostHogToken}\"" : 'null'
+def rawPostHogHost = (System.getenv('POSTHOG_HOST') ?: dotEnv['POSTHOG_HOST'])?.trim()
+def postHogHost = rawPostHogHost ?: 'https://us.i.posthog.com'
+
 android {
     namespace 'kr.bible.connect'
     compileSdk 36
+
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         applicationId 'kr.bible.connect'
@@ -15,6 +34,8 @@ android {
         targetSdk 36
         versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
         versionName(System.getenv('VERSION_NAME') ?: '1.0')
+        buildConfigField 'String', 'POSTHOG_PROJECT_TOKEN', postHogTokenLiteral
+        buildConfigField 'String', 'POSTHOG_HOST', "\"${postHogHost}\""
     }
 
     signingConfigs {
@@ -44,4 +65,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation 'com.posthog:posthog-android:4.+'
 }
