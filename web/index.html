@@ -18,6 +18,7 @@ html[data-ed="web"]{--tabh:0px}
 #appDlg .st-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 #appDlg .st-row .btn{flex:1 1 100%;height:42px;justify-content:center;align-items:center;font-size:14px;margin:0}
 #appDlg #stApp{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#appDlg #stApp[disabled]{background:transparent;color:var(--ink);border-color:var(--line);opacity:.55;cursor:default}
 #appDlg #stIos[disabled]{opacity:.55;cursor:default}
 #appDlg .ad-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
 [data-ed="web"] #stX{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));z-index:3;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
@@ -3970,7 +3971,9 @@ if(!(S.b>=0&&S.b<NT))S.b=0;if(!(S.c>=1&&S.c<=chapCount(S.b)))S.c=1;
 
 // ---- 웹페이지판 ----
 // 묵상·백업·하이라이트·본문 언어 순서 조정은 모바일 앱에서만. 설정 맨 위에서 앱을 안내한다.
-const APP_URL="https://play.google.com/store/apps/details?id=kr.bible.connect";
+// 구글 플레이에 공개되면 주소를 넣는다: https://play.google.com/store/apps/details?id=kr.bible.connect
+// 비어 있으면 '준비 중' 으로 누를 수 없게 둔다.
+const APP_URL="";
 // iOS 앱이 나오면 주소를 넣는다. 비어 있으면 '준비 중' 으로 누를 수 없게 둔다.
 const IOS_URL="";
 const WAT={ko:{ios:"App Store에서 받기",soon:"준비 중",h:"보고 싶은 번역을 고르세요. 순서 바꾸기는 모바일 앱에서 할 수 있습니다.",t:"모바일 앱",s:"앱을 설치하면 이런 기능을 더 쓸 수 있습니다.",f:["묵상 기록과 백업","하이라이트","본문 언어 순서 조정"],b:"Google Play에서 받기"},
@@ -3984,7 +3987,7 @@ const WAT={ko:{ios:"App Store에서 받기",soon:"준비 중",h:"보고 싶은 �
   it:{ios:"Scarica su App Store",soon:"presto",h:"Scegli le traduzioni da mostrare. L’ordine si cambia nell’app mobile.",t:"App mobile",s:"Installa l’app per avere anche:",f:["Note di meditazione con backup","Evidenziazioni","Ordine delle lingue del testo"],b:"Disponibile su Google Play"},
   id:{ios:"Unduh di App Store",soon:"segera hadir",h:"Pilih terjemahan yang ditampilkan. Urutan dapat diubah di aplikasi seluler.",t:"Aplikasi seluler",s:"Pasang aplikasinya untuk fitur tambahan:",f:["Catatan renungan dan cadangannya","Penanda (highlight)","Mengatur urutan bahasa teks"],b:"Dapatkan di Google Play"}};
 function webAppHTML(){const t=WAT[UL]||WAT.en;
-  return `<div class="st-sec st-app"><h3>${esc(t.t)}</h3><p class="st-sub">${esc(t.s)}</p><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="st-row st-send"><a class="btn" id="stApp" href="${APP_URL}" target="_blank" rel="noopener">${esc(t.b)}</a>`+
+  return `<div class="st-sec st-app"><h3>${esc(t.t)}</h3><p class="st-sub">${esc(t.s)}</p><ul>${t.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="st-row st-send">`+(APP_URL?`<a class="btn" id="stApp" href="${APP_URL}" target="_blank" rel="noopener">${esc(t.b)}</a>`:`<button class="btn" id="stApp" type="button" disabled>${esc(t.b)} · ${esc(t.soon)}</button>`)+
     (IOS_URL?`<a class="btn" id="stIos" href="${IOS_URL}" target="_blank" rel="noopener">${esc(t.ios)}</a>`:`<button class="btn" id="stIos" type="button" disabled>${esc(t.ios)} · ${esc(t.soon)}</button>`)+`</div></div>`;}
 if(WEB){
   // 웹에서는 순서를 바꿀 수 없으므로 늘 기본 순서로 (앱에서 쓰던 기기라도)
