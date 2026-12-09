@@ -553,6 +553,9 @@ main{padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px)
   border-top:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px 16px 18px;
   box-shadow:0 -4px 20px rgba(0,0,0,.22);max-height:72vh;overflow:auto}
 #rpSheet[hidden]{display:none}
+/* 웹페이지판(넓은 화면): 오른쪽 아래 작은 창 — 가로를 다 차지하지 않게 */
+@media (min-width:600px){html[data-ed="web"] #rpSheet{left:auto;right:16px;bottom:16px;width:360px;max-width:calc(100vw - 32px);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.22)}}
 #rpSheet h3{margin:0 0 4px;font-size:15px}
 #rpSheet .rpref{color:var(--muted);font-size:12.5px;margin:0 0 10px;word-break:break-all}
 #rpSheet .rpk{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
