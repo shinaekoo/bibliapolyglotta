@@ -71,6 +71,23 @@ elif a.ad_file:
 else:
     print('광고가 없어 광고 칸은 비워 둔다 (--ad-client/--ad-slot 또는 --ad-file)')
 
+# 공유 미리보기·탭 아이콘 — 웹페이지판에만 넣는다(앱에는 쓸모없어 tools/webassets 에 둔다).
+# 카톡 등에 링크를 보내면 Connect Bible Beta 로고가 뜬다.
+for f in ('og.png', 'favicon.png', 'apple-touch-icon.png'):
+    shutil.copy(os.path.join(HERE, 'webassets', f), os.path.join(OUT, f))
+SITE = 'https://connectbible.app/'
+DESC = '헬라어·히브리어 원어와 라틴어 성경을 함께 보는 12개 언어 성경 — 낱말 단위로 맞대어 읽기, 인물·지도·사전'
+META = (f'<meta name="description" content="{html.escape(DESC)}">'
+        '<meta property="og:type" content="website"><meta property="og:site_name" content="Connect Bible">'
+        '<meta property="og:title" content="Connect Bible Beta">'
+        f'<meta property="og:description" content="{html.escape(DESC)}">'
+        f'<meta property="og:image" content="{SITE}og.png"><meta property="og:image:width" content="1200">'
+        '<meta property="og:image:height" content="630">'
+        f'<meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">'
+        '<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">')
+assert s.count('</head>') == 1, '</head> 를 찾지 못했다'
+s = s.replace('</head>', META + '</head>', 1)
+
 open(p, 'w', encoding='utf-8').write(s)
 n = sum(len(f) for _, _, f in os.walk(OUT))
 mb = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f) / 1e6
