@@ -1,0 +1,16 @@
+// Cloudflare Workers 배포 설정 — connectbible.app (웹페이지판)
+// `wrangler deploy` 가 build.command 로 웹페이지판(dist-web/)을 만든 뒤 그 폴더를 올린다.
+//   - __BPVER__ 를 'web' 으로 채워 신고에 어느 판에서 왔는지 적히게 하고,
+//   - tools/make_web.py 로 <html data-ed="web"> 판(후원 단추·설정 단추·광고 칸)을 만든다.
+// web/ 를 그대로 올리면 앱판이 올라가므로 반드시 이 빌드를 거친다.
+// name 은 Cloudflare 대시보드의 Worker 이름과 같아야 한다.
+{
+  "name": "connectbible",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "sed -i \"s/__BPVER__/web/\" web/index.html && python3 tools/make_web.py dist-web"
+  },
+  "assets": {
+    "directory": "./dist-web"
+  }
+}
