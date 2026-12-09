@@ -3432,7 +3432,9 @@ async function drawAlignPv(){
 //   BETA        머리줄의 Beta 딱지와 설정의 베타 안내
 const SHOW_SEND=true, SHOW_REPORT=true, BETA=true;
 const REPORT_FORM="";
-const DONATE="";
+const DONATE="https://www.paypal.com/ncp/payment/A3HBG27P7BLS6";
+// 후원 단추는 웹페이지판(WEB)에만 둔다 — 구글 플레이는 앱 안에서 외부 결제(페이팔)로
+// 이끄는 것을 막는다(비과세 기부 단체만 예외).
 const MAKER={name:"Branch & Fruits",url:"https://branchandfruits.com"};
 {const b=document.getElementById("betaTag");if(b)b.hidden=!BETA;}   // 딱지는 상수를 선언한 뒤에 켜고 끈다
 const REPO="https://github.com/shinaekoo/bibliapolyglotta";
@@ -3592,7 +3594,7 @@ function drawSettings(){
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
-    (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button><button class="btn" id="stGive" type="button">${esc(HLP().give)}</button><button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
+    (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${!WEB?"":`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
     `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p><p class="st-about">${document.querySelector(".foot-f").innerHTML}</p>${trSwitchHTML()}</details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
@@ -3639,7 +3641,7 @@ function drawSettings(){
   $("stBug").onclick=()=>{trTap("feedback_tap",{kind:"bug"});sendReport("bug");};
   $("stIdea").onclick=()=>{trTap("feedback_tap",{kind:"idea"});sendReport("idea");};
   $("stMaker").onclick=()=>{trTap("about_tap");open(MAKER.url,"_blank","noopener");};
-  $("stGive").onclick=()=>{trTap("donate_tap");if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
+  if($("stGive"))$("stGive").onclick=()=>{trTap("donate_tap");if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
   }
 }
 $("table").addEventListener("click",e=>{
