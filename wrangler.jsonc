@@ -8,7 +8,7 @@
   "name": "connectbible",
   "compatibility_date": "2026-12-01",
   "build": {
-    "command": "sed -i \"s/__BPVER__/web/\" web/index.html && python3 tools/make_web.py dist-web"
+    "command": "sed -i \"s/__BPVER__/web/\" web/index.html && python3 tools/make_web.py dist-web --ad-client ca-pub-5839747360242362"
   },
   "assets": {
     "directory": "./dist-web"
