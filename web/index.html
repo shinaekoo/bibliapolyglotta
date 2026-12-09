@@ -3433,6 +3433,8 @@ async function drawAlignPv(){
 const SHOW_SEND=true, SHOW_REPORT=true, BETA=true;
 const REPORT_FORM="";
 const DONATE="https://www.paypal.com/ncp/payment/A3HBG27P7BLS6";
+// 앱판에서는 그 자리에 웹사이트로 가는 단추를 둔다(SITE). 후원이라는 말은 앱에 쓰지 않는다.
+const SITE="https://connectbible.app";
 // 후원 단추는 웹페이지판(WEB)에만 둔다 — 구글 플레이는 앱 안에서 외부 결제(페이팔)로
 // 이끄는 것을 막는다(비과세 기부 단체만 예외).
 const MAKER={name:"Branch & Fruits",url:"https://branchandfruits.com"};
@@ -3440,7 +3442,7 @@ const MAKER={name:"Branch & Fruits",url:"https://branchandfruits.com"};
 const REPO="https://github.com/shinaekoo/bibliapolyglotta";
 const HELPT={
  ko:{t:"사용법",
-  send:"신고·후원",bug:"오류·버그 신고",idea:"의견 보내기",give:"후원하기",maker:"제작사 소개",
+  send:"신고·후원",bug:"오류·버그 신고",idea:"의견 보내기",give:"후원하기",site:"웹사이트 열기",sendApp:"신고·의견",maker:"제작사 소개",
   giveOff:"후원 창구는 준비 중입니다. 관심 가져 주셔서 고맙습니다.",
   formCopied:"신고 내용을 복사했습니다 — 열리는 폼에 붙여 넣어 주세요",
   beta:"지금은 베타판입니다. 낱말 대응은 자동으로 만든 것이라 틀리거나 빠진 곳이 있습니다. 본문에서 낱말을 누르면 오른쪽 아래에 ⚑ 신고 깃발이 뜹니다 — 담아 두었다가 아래 '오류·버그 신고'로 보내 주시면 고치겠습니다.",
@@ -3455,7 +3457,7 @@ const HELPT={
 <p><b>알아 둘 것</b> — 시편은 불가타가 칠십인역 번호를 따르므로 자동으로 맞추고, 라틴어·독일어가 표제를 절로 센 경우 표제 줄로 따로 뺍니다. 루터역은 요엘·말라기 등 몇몇 곳의 장·절 구분이 달라 줄이 어긋날 수 있습니다. 다니엘 3장에서 불가타에만 있는 24–90절(세 젊은이의 노래)은 ᴸ 표시를 붙여 따로 보여 줍니다.</p>
 <p><b>자판</b> — ← → 로 장을 넘기고, / 로 검색창에 들어가며, Esc 로 표시를 지웁니다.</p>`},
  en:{t:"How to use",
-  send:"Report & support",bug:"Report an error or bug",idea:"Send feedback",give:"Support this work",maker:"About the maker",
+  send:"Report & support",bug:"Report an error or bug",idea:"Send feedback",give:"Support this work",site:"Open the website",sendApp:"Report & feedback",maker:"About the maker",
   giveOff:"A way to give is not set up yet. Thank you for your interest.",
   formCopied:"Report copied — please paste it into the form that opens",
   beta:"This is a beta. The word matches are made automatically, so some are wrong or missing. Tap a word in the text and a ⚑ report flag appears at the bottom right — collect them and send them with 'Report an error or bug' below.",
@@ -3477,7 +3479,7 @@ const HELPT_ADD={
 <p><b>Ursprachliche Wörter, Personen und Orte</b> — tippe auf ein hebräisches oder griechisches Wort für Bedeutung und Grammatik; tippe auf eine Person oder einen Ort für Verwandtschaft, die Verse, in denen sie vorkommen, und die heutige Lage auf einer Karte. Im Hebräerbrief siehst du auch die zitierten Stellen des Alten Testaments. Zu jedem Vers kannst du eine Notiz anlegen.</p>
 <p><b>Suche</b> — durchsuche alle Übersetzungen über das Feld oben nach Wort oder Wendung. Die Sprache wird aus den eingegebenen Buchstaben erkannt; Groß- und Kleinschreibung sowie Akzente werden nicht beachtet. Tippe auf ein Ergebnis, um das Kapitel an diesem Vers zu öffnen; tippe wieder ins Feld, um die Liste zurückzuholen.</p>
 <p><b>Gut zu wissen</b> — in den Psalmen folgt die Vulgata der Zählung der Septuaginta, die automatisch angeglichen wird; wo Latein oder Deutsch die Überschrift als Vers zählt, steht sie in einer eigenen Zeile. Luther teilt an einigen Stellen Kapitel und Verse anders ein (Joel, Maleachi), daher können die Zeilen dort nicht zusammenpassen. In Daniel 3 sind die Verse 24–90 der Vulgata (der Gesang der drei jungen Männer) mit ᴸ gekennzeichnet und gesondert gezeigt.</p>
-<p><b>Tasten</b> — ← → wechselt das Kapitel, / sucht, Esc löscht die Markierungen.</p>`,t:"Anleitung",send:"Melden & unterstützen",bug:"Fehler melden",idea:"Feedback senden",give:"Unterstützen",maker:"Über den Hersteller",
+<p><b>Tasten</b> — ← → wechselt das Kapitel, / sucht, Esc löscht die Markierungen.</p>`,t:"Anleitung",send:"Melden & unterstützen",bug:"Fehler melden",idea:"Feedback senden",give:"Unterstützen",site:"Website öffnen",sendApp:"Melden & Feedback",maker:"Über den Hersteller",
   giveOff:"Eine Möglichkeit zu spenden gibt es noch nicht. Danke für dein Interesse.",formCopied:"Meldung kopiert – bitte in das sich öffnende Formular einfügen",
   beta:"Dies ist eine Beta-Version. Die Wortzuordnungen sind automatisch erstellt, daher sind manche falsch oder fehlen. Tippe im Text auf ein Wort, dann erscheint unten rechts eine ⚑-Meldeflagge – sammle Meldungen und sende sie unten mit „Fehler melden“.",
   bugT:"[Fehler] ",ideaT:"[Feedback] ",bugB:"Wo (Buch Kapitel:Vers):\nWas ist falsch:\nWie sollte es sein:\n\nGerät und App-Version: ",ideaB:"Was du dir wünschst:\nWarum es helfen würde:\n\nGerät und App-Version: "},
@@ -3487,7 +3489,7 @@ const HELPT_ADD={
 <p><b>Mots originaux, personnes et lieux</b> — touchez un mot hébreu ou grec pour son sens et sa grammaire ; touchez une personne ou un lieu pour la parenté, les versets où il apparaît et sa position actuelle sur une carte. Dans l’épître aux Hébreux, vous voyez aussi les passages de l’Ancien Testament qu’elle cite. Vous pouvez garder une note sur chaque verset.</p>
 <p><b>Recherche</b> — cherchez dans toutes les traductions depuis le champ en haut, par mot ou par expression. La langue est déduite des lettres saisies ; majuscules et accents sont ignorés. Touchez un résultat pour ouvrir ce chapitre à ce verset ; touchez de nouveau le champ pour retrouver la liste.</p>
 <p><b>Bon à savoir</b> — dans les Psaumes, la Vulgate suit la numérotation de la Septante, alignée automatiquement ; là où le latin ou l’allemand compte le titre comme un verset, il est placé sur une ligne à part. Luther découpe chapitres et versets autrement à quelques endroits (Joël, Malachie), si bien que les lignes peuvent ne pas se correspondre. En Daniel 3, les versets 24–90 de la Vulgate (le Cantique des trois jeunes gens) sont marqués ᴸ et présentés à part.</p>
-<p><b>Touches</b> — ← → pour changer de chapitre, / pour chercher, Échap pour effacer les marques.</p>`,t:"Mode d’emploi",send:"Signaler & soutenir",bug:"Signaler une erreur",idea:"Envoyer un avis",give:"Soutenir",maker:"À propos de l’éditeur",
+<p><b>Touches</b> — ← → pour changer de chapitre, / pour chercher, Échap pour effacer les marques.</p>`,t:"Mode d’emploi",send:"Signaler & soutenir",bug:"Signaler une erreur",idea:"Envoyer un avis",give:"Soutenir",site:"Ouvrir le site web",sendApp:"Signaler & avis",maker:"À propos de l’éditeur",
   giveOff:"Le moyen de faire un don n’est pas encore prêt. Merci de votre intérêt.",formCopied:"Signalement copié — collez-le dans le formulaire qui s’ouvre",
   beta:"Ceci est une version bêta. Les correspondances de mots sont automatiques : certaines sont fausses ou manquent. Touchez un mot du texte et un drapeau ⚑ apparaît en bas à droite — rassemblez vos signalements et envoyez-les avec « Signaler une erreur » ci-dessous.",
   bugT:"[erreur] ",ideaT:"[avis] ",bugB:"Où (livre chapitre:verset) :\nCe qui ne va pas :\nCe que ce devrait être :\n\nAppareil et version de l’appli : ",ideaB:"Ce que vous souhaitez :\nPourquoi ce serait utile :\n\nAppareil et version de l’appli : "},
@@ -3497,7 +3499,7 @@ const HELPT_ADD={
 <p><b>原文词语、人物和地名</b> — 点希伯来文或希腊文词语可看意思和语法；点人物或地名可看亲属关系、出现的经文，以及今天在地图上的位置。在希伯来书中还能看到它所引用的旧约经文。每一节都可以写笔记。</p>
 <p><b>搜索</b> — 在顶部的搜索框按词或短语搜索所有译本。语言根据输入的文字自动判断，不分大小写和重音。点结果可打开那一章并跳到那一节；再点搜索框可找回结果列表。</p>
 <p><b>须知</b> — 诗篇中武加大译本采用七十士译本的编号，已自动对齐；拉丁文或德文把标题算作一节时，标题单独成行。路德译本在少数地方（约珥书、玛拉基书）分章分节不同，那里的各行可能对不上。但以理书第3章中，武加大译本第24–90节（三青年之歌）标有 ᴸ 并单独显示。</p>
-<p><b>按键</b> — ← → 换章，/ 搜索，Esc 清除标记。</p>`,t:"使用说明",send:"报告与支持",bug:"报告错误",idea:"发送意见",give:"支持我们",maker:"关于制作方",
+<p><b>按键</b> — ← → 换章，/ 搜索，Esc 清除标记。</p>`,t:"使用说明",send:"报告与支持",bug:"报告错误",idea:"发送意见",give:"支持我们",site:"打开网站",sendApp:"报告与意见",maker:"关于制作方",
   giveOff:"捐助渠道尚在准备中。谢谢你的关心。",formCopied:"报告已复制——请粘贴到打开的表单中",
   beta:"这是测试版。词语对应是自动生成的，有些会出错或缺漏。点经文中的词语，右下角会出现 ⚑ 报告旗——收集后请用下面的“报告错误”发送。",
   bugT:"[错误] ",ideaT:"[意见] ",bugB:"位置（书卷 章:节）：\n哪里有错：\n应该是什么：\n\n设备与应用版本：",ideaB:"你希望：\n为什么有帮助：\n\n设备与应用版本："},
@@ -3507,7 +3509,7 @@ const HELPT_ADD={
 <p><b>原語・人物・地名</b> — ヘブライ語やギリシア語の語を押すと意味と文法が、人物や地名を押すと家族関係、出てくる節、地図上の今の位置が見られます。ヘブル書では引用している旧約の箇所も見られます。どの節にもメモを残せます。</p>
 <p><b>検索</b> — 上の検索欄から、語や句ですべての翻訳を検索できます。言語は入力した文字から判断し、大文字小文字やアクセントは区別しません。結果を押すとその章のその節が開き、検索欄をもう一度押すと一覧が戻ります。</p>
 <p><b>知っておくと便利なこと</b> — 詩篇ではウルガタが七十人訳の番号に従っており、自動で合わせています。ラテン語やドイツ語が表題を一節と数える箇所では、表題を別の行に置きます。ルター訳は数か所（ヨエル書、マラキ書）で章と節の分け方が異なるため、そこでは行がそろわないことがあります。ダニエル書3章のウルガタ24–90節（三人の若者の賛歌）は ᴸ を付けて別に示します。</p>
-<p><b>キー</b> — ← → で章を移動、/ で検索、Esc で印を消します。</p>`,t:"使い方",send:"報告と支援",bug:"誤りを報告",idea:"ご意見を送る",give:"支援する",maker:"制作者について",
+<p><b>キー</b> — ← → で章を移動、/ で検索、Esc で印を消します。</p>`,t:"使い方",send:"報告と支援",bug:"誤りを報告",idea:"ご意見を送る",give:"支援する",site:"ウェブサイトを開く",sendApp:"報告と意見",maker:"制作者について",
   giveOff:"支援の窓口は準備中です。関心をお寄せいただきありがとうございます。",formCopied:"報告をコピーしました — 開くフォームに貼り付けてください",
   beta:"これはベータ版です。語の対応は自動で作ったため、誤りや抜けがあります。本文の語を押すと右下に ⚑ 報告の旗が出ます — ためておいて、下の「誤りを報告」から送ってください。",
   bugT:"[誤り] ",ideaT:"[ご意見] ",bugB:"場所（書 章:節）：\n何が誤っているか：\nどうあるべきか：\n\n端末とアプリの版：",ideaB:"ご希望：\nなぜ役立つか：\n\n端末とアプリの版："},
@@ -3517,7 +3519,7 @@ const HELPT_ADD={
 <p><b>Palabras originales, personas y lugares</b> — toca una palabra hebrea o griega para ver su significado y gramática; toca una persona o un lugar para ver su parentela, los versículos donde aparece y su ubicación actual en un mapa. En Hebreos también puedes ver los pasajes del Antiguo Testamento que cita. Puedes guardar una nota en cualquier versículo.</p>
 <p><b>Búsqueda</b> — busca en todas las traducciones desde el cuadro superior, por palabra o frase. La lengua se deduce de las letras que escribes; no se distinguen mayúsculas ni tildes. Toca un resultado para abrir ese capítulo en ese versículo; vuelve a tocar el cuadro para recuperar la lista.</p>
 <p><b>Conviene saber</b> — en los Salmos la Vulgata sigue la numeración de la Septuaginta, que se ajusta automáticamente; donde el latín o el alemán cuentan el título como versículo, va en una línea aparte. Lutero divide capítulos y versículos de otro modo en algunos lugares (Joel, Malaquías), así que allí las líneas pueden no coincidir. En Daniel 3, los versículos 24–90 de la Vulgata (el Cántico de los tres jóvenes) están marcados con ᴸ y se muestran aparte.</p>
-<p><b>Teclas</b> — ← → para cambiar de capítulo, / para buscar, Esc para borrar las marcas.</p>`,t:"Cómo usar",send:"Informar y apoyar",bug:"Informar de un error",idea:"Enviar comentarios",give:"Apoyar",maker:"Sobre el autor",
+<p><b>Teclas</b> — ← → para cambiar de capítulo, / para buscar, Esc para borrar las marcas.</p>`,t:"Cómo usar",send:"Informar y apoyar",bug:"Informar de un error",idea:"Enviar comentarios",give:"Apoyar",site:"Abrir el sitio web",sendApp:"Informar y opinar",maker:"Sobre el autor",
   giveOff:"Aún no hay una forma de donar. Gracias por tu interés.",formCopied:"Informe copiado: pégalo en el formulario que se abre",
   beta:"Esta es una versión beta. Las correspondencias de palabras se hicieron automáticamente, así que algunas fallan o faltan. Toca una palabra del texto y aparecerá una bandera ⚑ abajo a la derecha: reúne los informes y envíalos con «Informar de un error» abajo.",
   bugT:"[error] ",ideaT:"[comentario] ",bugB:"Dónde (libro capítulo:versículo):\nQué está mal:\nCómo debería ser:\n\nDispositivo y versión de la app: ",ideaB:"Lo que te gustaría:\nPor qué ayudaría:\n\nDispositivo y versión de la app: "},
@@ -3527,7 +3529,7 @@ const HELPT_ADD={
 <p><b>Palavras originais, pessoas e lugares</b> — toque numa palavra hebraica ou grega para ver o significado e a gramática; toque numa pessoa ou lugar para ver os laços de família, os versículos em que aparece e a localização atual num mapa. Em Hebreus também se veem as passagens do Antigo Testamento que ela cita. Você pode guardar uma nota em qualquer versículo.</p>
 <p><b>Busca</b> — pesquise em todas as traduções pela caixa no topo, por palavra ou expressão. A língua é deduzida das letras digitadas; maiúsculas e acentos são ignorados. Toque num resultado para abrir esse capítulo nesse versículo; toque de novo na caixa para trazer a lista de volta.</p>
 <p><b>Bom saber</b> — nos Salmos a Vulgata segue a numeração da Septuaginta, ajustada automaticamente; onde o latim ou o alemão contam o título como versículo, ele fica numa linha à parte. Lutero divide capítulos e versículos de outro modo em alguns lugares (Joel, Malaquias), por isso ali as linhas podem não coincidir. Em Daniel 3, os versículos 24–90 da Vulgata (o Cântico dos três jovens) são marcados com ᴸ e mostrados à parte.</p>
-<p><b>Teclas</b> — ← → para mudar de capítulo, / para buscar, Esc para limpar as marcas.</p>`,t:"Como usar",send:"Relatar e apoiar",bug:"Relatar um erro",idea:"Enviar opinião",give:"Apoiar",maker:"Sobre o autor",
+<p><b>Teclas</b> — ← → para mudar de capítulo, / para buscar, Esc para limpar as marcas.</p>`,t:"Como usar",send:"Relatar e apoiar",bug:"Relatar um erro",idea:"Enviar opinião",give:"Apoiar",site:"Abrir o site",sendApp:"Relatar e opinar",maker:"Sobre o autor",
   giveOff:"Ainda não há uma forma de doar. Obrigado pelo interesse.",formCopied:"Relato copiado — cole-o no formulário que se abre",
   beta:"Esta é uma versão beta. As correspondências de palavras foram feitas automaticamente, por isso algumas estão erradas ou faltam. Toque numa palavra do texto e aparece uma bandeira ⚑ no canto inferior direito — junte os relatos e envie-os com “Relatar um erro” abaixo.",
   bugT:"[erro] ",ideaT:"[opinião] ",bugB:"Onde (livro capítulo:versículo):\nO que está errado:\nComo deveria ser:\n\nAparelho e versão do app: ",ideaB:"O que você gostaria:\nPor que ajudaria:\n\nAparelho e versão do app: "},
@@ -3537,7 +3539,7 @@ const HELPT_ADD={
 <p><b>Parole originali, persone e luoghi</b> — tocca una parola ebraica o greca per significato e grammatica; tocca una persona o un luogo per i legami di famiglia, i versetti in cui compare e la posizione odierna su una mappa. Nella lettera agli Ebrei puoi vedere anche i passi dell’Antico Testamento che cita. Puoi tenere una nota su qualsiasi versetto.</p>
 <p><b>Ricerca</b> — cerca in tutte le traduzioni dalla casella in alto, per parola o frase. La lingua si ricava dalle lettere digitate; maiuscole e accenti sono ignorati. Tocca un risultato per aprire quel capitolo a quel versetto; tocca di nuovo la casella per riavere l’elenco.</p>
 <p><b>Da sapere</b> — nei Salmi la Vulgata segue la numerazione della Settanta, allineata automaticamente; dove il latino o il tedesco contano il titolo come versetto, esso sta su una riga a sé. Lutero divide capitoli e versetti diversamente in alcuni punti (Gioele, Malachia), per cui lì le righe possono non corrispondere. In Daniele 3 i versetti 24–90 della Vulgata (il Cantico dei tre giovani) sono segnati con ᴸ e mostrati a parte.</p>
-<p><b>Tasti</b> — ← → per cambiare capitolo, / per cercare, Esc per togliere i segni.</p>`,t:"Come si usa",send:"Segnala e sostieni",bug:"Segnala un errore",idea:"Invia un parere",give:"Sostieni",maker:"Chi l’ha realizzato",
+<p><b>Tasti</b> — ← → per cambiare capitolo, / per cercare, Esc per togliere i segni.</p>`,t:"Come si usa",send:"Segnala e sostieni",bug:"Segnala un errore",idea:"Invia un parere",give:"Sostieni",site:"Apri il sito web",sendApp:"Segnala e commenta",maker:"Chi l’ha realizzato",
   giveOff:"Non c’è ancora un modo per donare. Grazie per l’interesse.",formCopied:"Segnalazione copiata: incollala nel modulo che si apre",
   beta:"Questa è una versione beta. Le corrispondenze tra parole sono automatiche, quindi alcune sono sbagliate o mancano. Tocca una parola del testo e in basso a destra compare una bandierina ⚑: raccogli le segnalazioni e inviale con «Segnala un errore» qui sotto.",
   bugT:"[errore] ",ideaT:"[parere] ",bugB:"Dove (libro capitolo:versetto):\nChe cosa non va:\nCome dovrebbe essere:\n\nDispositivo e versione dell’app: ",ideaB:"Che cosa vorresti:\nPerché sarebbe utile:\n\nDispositivo e versione dell’app: "},
@@ -3547,7 +3549,7 @@ const HELPT_ADD={
 <p><b>Kata asli, tokoh, dan tempat</b> — ketuk kata Ibrani atau Yunani untuk arti dan tata bahasanya; ketuk tokoh atau tempat untuk hubungan keluarga, ayat-ayat tempat ia muncul, dan letaknya sekarang di peta. Di kitab Ibrani kamu juga dapat melihat nas Perjanjian Lama yang dikutipnya. Kamu dapat menyimpan catatan pada ayat mana pun.</p>
 <p><b>Pencarian</b> — cari di semua terjemahan dari kotak di atas, berdasarkan kata atau frasa. Bahasanya ditebak dari huruf yang kamu ketik; huruf besar-kecil dan aksen diabaikan. Ketuk sebuah hasil untuk membuka pasal itu pada ayat itu; ketuk kotak lagi untuk memunculkan daftar.</p>
 <p><b>Perlu diketahui</b> — dalam Mazmur, Vulgata mengikuti penomoran Septuaginta, yang disesuaikan otomatis; bila bahasa Latin atau Jerman menghitung judul sebagai ayat, judul itu diletakkan di baris tersendiri. Luther membagi pasal dan ayat secara berbeda di beberapa tempat (Yoël, Maleakhi), sehingga baris di sana mungkin tidak sejajar. Dalam Daniel 3, ayat 24–90 Vulgata (Nyanyian Tiga Pemuda) ditandai ᴸ dan ditampilkan terpisah.</p>
-<p><b>Tombol</b> — ← → untuk berganti pasal, / untuk mencari, Esc untuk menghapus tanda.</p>`,t:"Cara pakai",send:"Lapor & dukung",bug:"Laporkan kesalahan",idea:"Kirim masukan",give:"Dukung",maker:"Tentang pembuat",
+<p><b>Tombol</b> — ← → untuk berganti pasal, / untuk mencari, Esc untuk menghapus tanda.</p>`,t:"Cara pakai",send:"Lapor & dukung",bug:"Laporkan kesalahan",idea:"Kirim masukan",give:"Dukung",site:"Buka situs web",sendApp:"Lapor & masukan",maker:"Tentang pembuat",
   giveOff:"Saluran dukungan belum tersedia. Terima kasih atas perhatianmu.",formCopied:"Laporan disalin — tempelkan di formulir yang terbuka",
   beta:"Ini versi beta. Padanan kata dibuat otomatis, jadi sebagian salah atau hilang. Ketuk sebuah kata di teks, lalu bendera ⚑ muncul di kanan bawah — kumpulkan laporan dan kirim lewat “Laporkan kesalahan” di bawah.",
   bugT:"[kesalahan] ",ideaT:"[masukan] ",bugB:"Di mana (kitab pasal:ayat):\nApa yang salah:\nSeharusnya:\n\nPerangkat dan versi aplikasi: ",ideaB:"Yang kamu inginkan:\nMengapa membantu:\n\nPerangkat dan versi aplikasi: "}};
@@ -3594,7 +3596,7 @@ function drawSettings(){
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
-    (SHOW_SEND?`<div class="st-sec"><h3>${HLP().send}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${!WEB?"":`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
+    (SHOW_SEND?`<div class="st-sec"><h3>${WEB?HLP().send:HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${WEB?`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`:SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
     `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p><p class="st-about">${document.querySelector(".foot-f").innerHTML}</p>${trSwitchHTML()}</details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
@@ -3641,6 +3643,7 @@ function drawSettings(){
   $("stBug").onclick=()=>{trTap("feedback_tap",{kind:"bug"});sendReport("bug");};
   $("stIdea").onclick=()=>{trTap("feedback_tap",{kind:"idea"});sendReport("idea");};
   $("stMaker").onclick=()=>{trTap("about_tap");open(MAKER.url,"_blank","noopener");};
+  if($("stSite"))$("stSite").onclick=()=>{trTap("site_tap");open(SITE,"_blank","noopener");};
   if($("stGive"))$("stGive").onclick=()=>{trTap("donate_tap");if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
   }
 }
