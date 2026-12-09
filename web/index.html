@@ -3486,7 +3486,7 @@ const REPORT_FORM="";
 // null 이면 예전처럼 깃허브 이슈로 보낸다.
 const FORM=null;
 const RPF={ko:"이 내용 오류 신고",en:"Report a problem here",de:"Fehler hier melden",fr:"Signaler une erreur ici",zh:"回報此處錯誤",ja:"この内容の誤りを報告",es:"Informar de un error aquí",pt:"Relatar um erro aqui",it:"Segnala un errore qui",id:"Laporkan kesalahan di sini"};
-const formPlat=()=>WEB?"web":(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":"android");
+const formPlat=()=>WEB?"web":location.protocol==="cbapp:"?"ios":"android";
 const formRef=(b,c,v)=>{const r=v?`${c}:${v}`:`${c}`;let en="";try{en=trRef(b,c,v);}catch(e){}return `${bookName(b)} ${r}`+(en?` · ${en}`:"");};
 // o: {type: content|align|tech|ui|feature|other, ctype: bible|dict|atlas|geo|people|history|xref|other, f: {aRef:…, bWord:…}}
 function formOpen(o){if(!FORM)return false;const E=FORM.e||{},p=new URLSearchParams({usp:"pp_url"});
@@ -4047,7 +4047,7 @@ function trCfg(){const on=trLangs();return {primary_lang:on[0]||"",langs_on:[...
 // 모든 이벤트에 붙는 항목 ('공통 항목' 탭)
 function trCommon(){const d=new Date();
   return Object.assign({distinct_id:TRK.id,$session_id:TRK.sid,$process_person_profile:false,$lib:"connect-bible",
-    ui_lang:UL,platform:location.host==="appassets.androidplatform.net"?"android":WEB?"site":"web",app_version:BPVER,
+    ui_lang:UL,platform:location.host==="appassets.androidplatform.net"?"android":location.protocol==="cbapp:"?"ios":WEB?"site":"web",app_version:BPVER,
     device:Math.min(innerWidth,innerHeight)>=600?"tablet":"mobile",local_hour:d.getHours(),weekday:d.getDay()},trCfg());}
 function trId(){if(TRK.id)return;TRK.id=lsG("bp_anon")||(()=>{const v=uuid7();lsS("bp_anon",v);return v;})();trSession();}
 function tr(ev,p){if(!trOn())return;trId();

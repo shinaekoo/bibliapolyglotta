@@ -108,6 +108,9 @@ public class MainActivity extends Activity {
                         : path.endsWith(".css") ? "text/css"
                         : path.endsWith(".png") ? "image/png"
                         : path.endsWith(".webp") ? "image/webp"
+                        : path.endsWith(".jpg") || path.endsWith(".jpeg") ? "image/jpeg"
+                        : path.endsWith(".woff") ? "font/woff"
+                        : path.endsWith(".txt") ? "text/plain"
                         : path.endsWith(".svg") ? "image/svg+xml" : "text/html";
                 return new WebResourceResponse(mime, "utf-8", in);
             } catch (IOException e) {

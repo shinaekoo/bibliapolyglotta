@@ -1,0 +1,34 @@
+# XcodeGen 설정 — `xcodegen generate` 로 ConnectBible.xcodeproj 를 만든다(.github/workflows/ios.yml).
+# 앱은 web/ 폴더를 통째로 담아 WKWebView 로 보여 준다(안드로이드와 같은 방식).
+name: ConnectBible
+options:
+  bundleIdPrefix: kr.bible
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  ConnectBible:
+    type: application
+    scheme: {}
+    platform: iOS
+    sources:
+      - path: ConnectBible
+      - path: ../web
+        type: folder
+        buildPhase: resources
+        name: web
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: kr.bible.connect
+        PRODUCT_NAME: Connect Bible
+        INFOPLIST_FILE: ConnectBible/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(APPLE_TEAM_ID)
+        ENABLE_BITCODE: NO

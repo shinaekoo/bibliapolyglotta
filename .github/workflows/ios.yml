@@ -1,0 +1,80 @@
+name: iOS build
+
+# ios/ 나 web/ 이 바뀌면 빌드가 되는지만 확인한다(서명 없이 시뮬레이터용).
+# App Store Connect(TestFlight)에 올리려면 Actions › iOS build › Run workflow 에서 upload 를 켠다.
+# 올리기에 필요한 비밀값(Settings › Secrets › Actions):
+#   APPLE_TEAM_ID     — 개발자 계정의 Team ID (10자)
+#   ASC_KEY_ID        — App Store Connect API 키 ID
+#   ASC_ISSUER_ID     — 그 키의 Issuer ID
+#   ASC_KEY_P8_BASE64 — 키 파일(AuthKey_….p8)을 base64 로 바꾼 것
+# 인증서·프로비저닝 프로필은 Xcode 가 이 API 키로 알아서 만든다(-allowProvisioningUpdates).
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: 'App Store Connect(TestFlight)에 올리기'
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Version
+        run: |
+          V="1.0.${GITHUB_RUN_NUMBER}"
+          echo "VERSION_NAME=$V" >> $GITHUB_ENV
+          echo "BUILD_NO=${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV
+          sed -i '' "s/__BPVER__/$V-ios/" web/index.html
+
+      - name: Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Build check (unsigned, simulator)
+        if: ${{ !inputs.upload }}
+        working-directory: ios
+        run: |
+          xcodebuild -project ConnectBible.xcodeproj -scheme ConnectBible -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=$VERSION_NAME CURRENT_PROJECT_VERSION=$BUILD_NO build | tail -20
+
+      - name: Archive and upload to App Store Connect
+        if: ${{ inputs.upload }}
+        working-directory: ios
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64; do
+            [ -n "${!v}" ] || { echo "::error::$v 비밀값이 없습니다"; exit 1; }
+          done
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          echo "$ASC_KEY_P8_BASE64" | base64 -d > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ConnectBible.xcodeproj -scheme ConnectBible -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/CB.xcarchive" \
+            DEVELOPMENT_TEAM=$APPLE_TEAM_ID APPLE_TEAM_ID=$APPLE_TEAM_ID \
+            MARKETING_VERSION=$VERSION_NAME CURRENT_PROJECT_VERSION=$BUILD_NO "${AUTH[@]}" archive | tail -20
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/CB.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" | tail -20
+          echo "올렸습니다: $VERSION_NAME ($BUILD_NO) — App Store Connect › TestFlight 에서 처리되면 보입니다."
