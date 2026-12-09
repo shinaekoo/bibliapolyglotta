@@ -2,13 +2,14 @@
 <style>html,body{margin:0}body{font:14px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}
 /* ---- 웹페이지판 (html data-ed="web") ----
    묵상·하이라이트·본문 언어 순서 조정은 모바일 앱에만. 아래 탭 대신 오른쪽 위 설정 단추. 광고는 설정 화면에만. */
-#webSet,#webDl,#stX,#adbar{display:none}
+#webSet,#webDl,#webHelp,#stX,#adbar{display:none}
 [data-ed="web"] #tabs,[data-ed="web"] .memo-btn,[data-ed="web"] .lxp-memo,[data-ed="web"] #hlb button:not([data-c="cp"]),[data-ed="web"] .so-h{display:none!important}
 html[data-ed="web"]{--tabh:0px}
-[data-ed="web"] #webSet,[data-ed="web"] #webDl{display:flex;position:absolute;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:7;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+[data-ed="web"] #webSet,[data-ed="web"] #webDl,[data-ed="web"] #webHelp{display:flex;position:absolute;top:8px;right:max(10px,env(safe-area-inset-right,0px));z-index:7;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
 [data-ed="web"] #webDl{right:calc(max(10px,env(safe-area-inset-right,0px)) + 38px)}
-[data-ed="web"] #webSet:hover,[data-ed="web"] #webDl:hover{background:var(--line)}
-[data-ed="web"] #webSet svg,[data-ed="web"] #webDl svg{width:22px;height:22px}
+[data-ed="web"] #webHelp{right:calc(max(10px,env(safe-area-inset-right,0px)) + 76px)}
+[data-ed="web"] #webSet:hover,[data-ed="web"] #webDl:hover,[data-ed="web"] #webHelp:hover{background:var(--line)}
+[data-ed="web"] #webSet svg,[data-ed="web"] #webDl svg,[data-ed="web"] #webHelp svg{width:22px;height:22px}
 #appDlg{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.35)}
 #appDlg[hidden]{display:none}
 #appDlg .ad-card{position:relative;width:min(380px,100%);background:var(--paper);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:4px 0 6px}
@@ -76,7 +77,7 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="web"] .cols{order:5;margin-left:4px;flex:0 1 auto}
   [data-ed="web"] .search{order:6;margin-left:auto;flex:0 1 420px!important;min-width:220px;max-width:420px}
   [data-ed="web"] .search input{font-size:14px}
-  [data-ed="web"] #webSet,[data-ed="web"] #webDl{top:14px}
+  [data-ed="web"] #webSet,[data-ed="web"] #webDl,[data-ed="web"] #webHelp{top:14px}
 }
 
 
@@ -864,7 +865,7 @@ html[data-ed="web"].scrolled .bar{padding-block:6px}
 html[data-ed="web"].scrolled .bar-in{row-gap:6px}
 html[data-ed="web"].scrolled .brand{width:150px;height:21px}
 html[data-ed="web"].scrolled .beta{font-size:7px;padding:1px 2px 0}
-html[data-ed="web"].scrolled #webSet,html[data-ed="web"].scrolled #webDl{top:4px}
+html[data-ed="web"].scrolled #webSet,html[data-ed="web"].scrolled #webDl,html[data-ed="web"].scrolled #webHelp{top:4px}
 html[data-ed="web"].scrolled main .head{padding-top:6px;padding-bottom:6px;margin-bottom:0}
 html[data-ed="web"].scrolled .head h1{font-size:18px}
 html[data-ed="web"].scrolled .head .cbtn{font-size:18px}
@@ -886,9 +887,33 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 .xr-back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,0px) + 14px);z-index:44;border:1px solid var(--line);background:var(--paper);color:var(--ref);
   border-radius:999px;padding:7px 14px;font:600 13px var(--f-ui,system-ui);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xr-back[hidden]{display:none}
+/* 처음 안내(온보딩)와 사용법 안내 창 — 안내 글·그림은 web/guide (tools/import_guide.py) */
+.ob{position:fixed;inset:0;z-index:400;background:rgba(14,26,37,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.ob[hidden],.gd[hidden]{display:none}
+.ob-card{background:var(--paper);color:var(--ink);width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.ob-vis{background:#e9eef0;display:flex;align-items:center;justify-content:center;padding:14px;height:min(48vh,400px);flex:0 0 auto}
+.ob-vis img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 3px 14px rgba(21,52,82,.12)}
+.ob-tx{padding:16px 20px 18px}
+.ob-n{font-size:11px;letter-spacing:.14em;color:var(--muted);font-family:var(--f-ui)}
+.ob-tx h2{margin:4px 0 6px;font-size:22px;line-height:1.3;font-family:var(--f-ui)}
+.ob-tx p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;font-family:var(--f-ui)}
+.ob-dots{display:flex;gap:6px;margin:14px 0 12px}
+.ob-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.ob-dots button[aria-current="true"]{background:var(--ink)}
+.ob-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ob-more,.ob-skip{border:0;background:none;color:var(--muted);font-size:13px;padding:8px 6px;cursor:pointer;font-family:var(--f-ui)}
+.ob-more{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ob-skip{margin-left:auto}
+.gd{position:fixed;inset:0;z-index:410;background:var(--paper);display:flex}
+.gd-box{position:relative;flex:1;display:flex}
+.gd iframe{flex:1;border:0;width:100%;height:100%;background:#f7f7f3}
+.gd-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #dcdfda;background:#fff;color:#153452;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+@media(min-width:900px){[data-ed="web"] .ob-card{max-width:680px}}
+@media(min-width:900px){.gd{background:rgba(14,26,37,.55);align-items:center;justify-content:center;padding:3vh 3vw}
+  .gd-box{max-width:1280px;height:94vh;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35)}}
 </style>
 
-<div class="bar" id="bar"><button id="webDl" type="button" aria-label="앱 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 13.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></svg></button><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
+<div class="bar" id="bar"><button id="webHelp" type="button" aria-label="사용법"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button><button id="webDl" type="button" aria-label="앱 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 13.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></svg></button><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
   <span class="brand" role="img" aria-label="Connect Bible"></span><span class="beta" id="betaTag">Beta</span>
   <span class="bref" id="bref" hidden></span>
   <div class="nav">
@@ -940,6 +965,8 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 </div>
 <div class="lxp" id="lxp" hidden role="dialog" aria-label="라틴어 낱말 풀이"></div>
 <div class="sp" id="sp" hidden role="dialog" aria-label="검색 결과"></div>
+<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obT"><div class="ob-card"><div class="ob-vis"><img id="obImg" alt=""></div><div class="ob-tx"><span class="ob-n" id="obN"></span><h2 id="obT"></h2><p id="obD"></p><div class="ob-dots" id="obDots"></div><div class="ob-act"><button class="btn go" id="obNext" type="button"></button><button class="ob-more" id="obMore" type="button"></button><button class="ob-skip" id="obSkip" type="button"></button></div></div></div></div>
+<div class="gd" id="gd" hidden role="dialog" aria-modal="true"><div class="gd-box"><button class="gd-x" id="gdX" type="button">×</button><iframe id="gdF" title=""></iframe></div></div>
 <div id="appDlg" hidden role="dialog" aria-modal="true"><div class="ad-card"><button class="ad-x" type="button" aria-label="닫기">×</button><div id="appDlgBody"></div></div></div>
 <section class="st mm" id="st" aria-hidden="true">
   <button id="stX" type="button" aria-label="닫기">×</button>
@@ -3603,6 +3630,7 @@ function drawSettings(){
     `<div class="st-sec"><h3>${esc(XRS().t)}</h3><label class="st-sw"><input type="checkbox" id="stXrOn"${S.xrOn!==false?" checked":""}><span class="tr"></span><span>${esc(XRS().on)}</span></label>`+
       `<label class="st-sw"><input type="checkbox" id="stXrHl"${S.xrHl?" checked":""}><span class="tr"></span><span>${esc(XRS().hl)}</span></label><p class="st-sub">${esc(XRS().sub)}</p></div>`+
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
+    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button><button class="btn" id="stObAgain" type="button">${OB().again}</button></div></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${WEB?HLP().send:HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${WEB?`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`:SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
@@ -4024,7 +4052,7 @@ addEventListener("online",()=>{if(trOn()&&trqLoad().length)trFlush();});
 addEventListener("error",e=>{try{const at=String(e.filename||"").split("/").pop()+":"+e.lineno,k="js:"+at;
   if(!TRK.err.has(k)){TRK.err.add(k);tr("js_error",{msg:String(e.message||"").slice(0,80),at});}}catch(_){}});
 // 지금 보고 있는 화면 이름 — 이탈 지점·후원 직전 화면에 쓴다
-function trScreen(){if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
+function trScreen(){{const g=document.getElementById("gd"),o=document.getElementById("ob");if(g&&!g.hidden)return "guide";if(o&&!o.hidden)return "onboard";}if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
   return VIEW==="set"?"settings":VIEW==="memo"?"memo":"read";}
 function trMark(){const s=trScreen();if(s!==TRK.scr){if(TRK.scr!=="settings")TRK.prev=TRK.scr;TRK.scr=s;}trSeg();}
 
@@ -4040,8 +4068,8 @@ function trSegEnd(){const c=TRK.sc;if(!c)return;TRK.sc=null;if(c.t0)c.ms+=Date.n
 // 검색 결과 창은 여러 곳에서 열고 닫으므로, 보이고 숨는 것을 지켜본다
 try{const sp=$("sp");if(sp&&window.MutationObserver)new MutationObserver(()=>{try{trMark();}catch(e){}}).observe(sp,{attributes:true,attributeFilter:["hidden"]});}catch(e){}
 // 앱을 열어 두고 실제로 본 시간(한 번 들어왔다 나갈 때까지). 하루 체류 시간은 이것을 더하면 된다.
-function trVisit(){const d=TRK.dw,sec=k=>Math.round((d[k]||0)/1000),o={visit_s:sec("bible")+sec("memo")+sec("settings")+sec("search")+sec("popup")};
-  for(const k of["bible","memo","settings","search","popup"])o[k+"_s"]=sec(k);TRK.dw={};return o;}
+function trVisit(){const d=TRK.dw,sec=k=>Math.round((d[k]||0)/1000),o={visit_s:Math.round(Object.values(d).reduce((x,y)=>x+y,0)/1000)};
+  for(const k of["bible","memo","settings","search","popup","guide","onboard"])o[k+"_s"]=sec(k);TRK.dw={};return o;}
 
 // ── 장 노출 시간: 읽기 화면이 실제로 보이는 동안만 센다 ──
 const trVisible=()=>document.visibilityState==="visible"&&VIEW==="read";
@@ -4154,7 +4182,58 @@ function trSwitchBind(){const e=$("stStats");if(!e)return;e.onchange=()=>{
   // 끄기 직전에 한 번만 알리고(몇 명이 끄는지 알아야 하므로) 그 뒤로는 보내지 않는다
   else{tr("stats_off",{});trFlush(true);TRK.q=[];lsS("bp_stats","off");try{localStorage.removeItem("bp_trq");}catch(e){}}};}
 
-renderCols();syncBar();render().then(trBoot,trBoot);
+// ---- 처음 안내(온보딩)와 사용법 안내 ----
+// 처음 연 사람에게 세 장짜리 안내를 한 번 보여 준다(bp_ob). 자세한 안내는 guide/index.html —
+// 앱판은 web/guide, 웹판은 tools/webassets/guide 를 make_web.py 가 같은 자리에 넣는다. 안내 본문은 아직 한국어뿐.
+// 자동 시험(navigator.webdriver)에서는 띄우지 않는다. ?ob=1 이면 늘 띄운다(화면 확인용).
+const OBT={
+ ko:{s:[["언어를 넘어","원어와 번역본을 함께 읽으며 말씀의 다양한 표현을 발견하세요."],["단어를 연결하다","낱말을 한 번 누르면 다른 언어에서 대응하는 낱말이 강조됩니다."],["말씀을 더 깊이","같은 낱말을 한 번 더 누르면 원어·라틴어 사전, 지도, 인물, 도감이 열립니다."]],next:"다음",start:"시작하기",skip:"건너뛰기",more:"사용법 자세히 보기",help:"사용법",open:"사용법 안내 열기",again:"처음 안내 다시 보기",close:"닫기"},
+ en:{s:[["Beyond one language","Read the original languages and translations side by side, and see how each one says it."],["Words, connected","Tap a word once and the matching words in the other languages light up."],["Go deeper","Tap the same word again to open the Hebrew, Greek and Latin dictionaries, maps, people and the illustrated glossary."]],next:"Next",start:"Get started",skip:"Skip",more:"Full guide (in Korean)",help:"How to use",open:"Open the guide (in Korean)",again:"Show the welcome tour again",close:"Close"},
+ de:{s:[["Über eine Sprache hinaus","Lies Urtext und Übersetzungen nebeneinander und entdecke, wie jede es sagt."],["Wörter verbinden","Tippe ein Wort einmal an, und die passenden Wörter in den anderen Sprachen leuchten auf."],["Tiefer graben","Tippe dasselbe Wort noch einmal: Wörterbücher für Hebräisch, Griechisch und Latein, Karten, Personen und das Bildlexikon öffnen sich."]],next:"Weiter",start:"Los geht’s",skip:"Überspringen",more:"Ausführliche Anleitung (Koreanisch)",help:"Anleitung",open:"Anleitung öffnen (Koreanisch)",again:"Einführung noch einmal zeigen",close:"Schließen"},
+ fr:{s:[["Au-delà d’une langue","Lisez les langues originales et les traductions côte à côte, et voyez comment chacune le dit."],["Des mots reliés","Touchez un mot une fois : les mots correspondants s’allument dans les autres langues."],["Aller plus loin","Touchez de nouveau le même mot pour ouvrir les dictionnaires hébreu, grec et latin, les cartes, les personnages et le glossaire illustré."]],next:"Suivant",start:"Commencer",skip:"Passer",more:"Guide complet (en coréen)",help:"Mode d’emploi",open:"Ouvrir le guide (en coréen)",again:"Revoir la présentation",close:"Fermer"},
+ zh:{s:[["跨越語言","原文與譯本並排閱讀，看看每種語言如何表達。"],["連結字詞","點一下某個字詞，其他語言中對應的字詞就會亮起。"],["深入經文","再點一次同一個字詞，可打開希伯來文、希臘文、拉丁文詞典，以及地圖、人物和圖解詞彙。"]],next:"下一步",start:"開始使用",skip:"略過",more:"完整說明（韓文）",help:"使用說明",open:"打開使用說明（韓文）",again:"再看一次入門介紹",close:"關閉"},
+ ja:{s:[["言語をこえて","原語と訳を並べて読み、それぞれの言い表し方を見つけましょう。"],["ことばをつなぐ","語を一度タップすると、ほかの言語で対応する語が光ります。"],["さらに深く","同じ語をもう一度タップすると、ヘブライ語・ギリシア語・ラテン語の辞書、地図、人物、図解用語集が開きます。"]],next:"次へ",start:"はじめる",skip:"スキップ",more:"詳しい使い方（韓国語）",help:"使い方",open:"使い方を開く（韓国語）",again:"最初の案内をもう一度見る",close:"閉じる"},
+ es:{s:[["Más allá de un idioma","Lee los idiomas originales y las traducciones lado a lado, y descubre cómo lo dice cada una."],["Palabras conectadas","Toca una palabra una vez y se iluminan las palabras que le corresponden en los otros idiomas."],["Más a fondo","Toca otra vez la misma palabra para abrir los diccionarios de hebreo, griego y latín, los mapas, los personajes y el glosario ilustrado."]],next:"Siguiente",start:"Empezar",skip:"Omitir",more:"Guía completa (en coreano)",help:"Cómo usar",open:"Abrir la guía (en coreano)",again:"Ver de nuevo la introducción",close:"Cerrar"},
+ pt:{s:[["Além de uma língua","Leia as línguas originais e as traduções lado a lado e veja como cada uma diz."],["Palavras ligadas","Toque uma palavra uma vez e as palavras correspondentes nas outras línguas se acendem."],["Mais a fundo","Toque de novo a mesma palavra para abrir os dicionários de hebraico, grego e latim, os mapas, as pessoas e o glossário ilustrado."]],next:"Próximo",start:"Começar",skip:"Pular",more:"Guia completo (em coreano)",help:"Como usar",open:"Abrir o guia (em coreano)",again:"Ver a introdução de novo",close:"Fechar"},
+ it:{s:[["Oltre una lingua","Leggi le lingue originali e le traduzioni affiancate e scopri come lo dice ciascuna."],["Parole collegate","Tocca una parola una volta e si illuminano le parole corrispondenti nelle altre lingue."],["Più a fondo","Tocca di nuovo la stessa parola per aprire i dizionari di ebraico, greco e latino, le mappe, i personaggi e il glossario illustrato."]],next:"Avanti",start:"Inizia",skip:"Salta",more:"Guida completa (in coreano)",help:"Come si usa",open:"Apri la guida (in coreano)",again:"Rivedi la presentazione",close:"Chiudi"},
+ id:{s:[["Melampaui satu bahasa","Baca bahasa asli dan terjemahan berdampingan, dan lihat bagaimana masing-masing mengatakannya."],["Kata yang terhubung","Ketuk sebuah kata sekali, dan kata-kata padanannya dalam bahasa lain menyala."],["Lebih dalam","Ketuk kata yang sama sekali lagi untuk membuka kamus Ibrani, Yunani, dan Latin, peta, tokoh, dan glosarium bergambar."]],next:"Lanjut",start:"Mulai",skip:"Lewati",more:"Panduan lengkap (bahasa Korea)",help:"Cara pakai",open:"Buka panduan (bahasa Korea)",again:"Lihat lagi pengenalan",close:"Tutup"}};
+const OB=()=>OBT[UL]||OBT.en;
+const OBK=["03","04b","07b"];   // 안내 그림: guide/img/{판}-{열쇠}.webp
+let obI=0;
+function obDev(){return WEB?(innerWidth<800?"app":"web"):(innerWidth>=700?"tablet":"app");}
+function obDraw(){const o=OB(),[t,d]=o.s[obI];
+  $("obImg").src=`guide/img/${obDev()}-${OBK[obI]}.webp`;$("obImg").alt=t;
+  $("obN").textContent=`0${obI+1} / 0${o.s.length}`;$("obT").textContent=t;$("obD").textContent=d;
+  $("obNext").textContent=obI===o.s.length-1?o.start:o.next+" →";$("obMore").textContent=o.more;$("obSkip").textContent=o.skip;
+  const dots=$("obDots");dots.innerHTML="";o.s.forEach((x,i)=>{const b=document.createElement("button");b.type="button";
+    b.setAttribute("aria-label",`${i+1}`);if(i===obI)b.setAttribute("aria-current","true");b.onclick=()=>{obI=i;obDraw();};dots.appendChild(b);});}
+// 뒤로 가기(안드로이드 뒤로 단추·브라우저 뒤로)로 안내를 닫을 수 있게 기록을 하나 쌓는다
+function obShow(){obI=0;obDraw();$("ob").hidden=false;try{history.pushState({bpov:"ob"},"");}catch(e){}try{trMark();}catch(e){}setTimeout(()=>$("obNext").focus(),50);}
+function obEnd(how,keep){if($("ob").hidden)return;$("ob").hidden=true;if(!keep&&history.state&&history.state.bpov==="ob")history.back();lsS("bp_ob","1");try{tr("onboard",{action:how,step:obI+1});trMark();}catch(e){}}
+$("obNext").onclick=()=>{if(obI<OB().s.length-1){obI++;obDraw();}else obEnd("done");};
+$("obSkip").onclick=()=>obEnd("skip");
+$("obMore").onclick=()=>{obEnd("more",true);gdOpen("onboard",true);};
+function gdOpen(from,swap){const f=$("gdF");f.title=OB().help;$("gdX").setAttribute("aria-label",OB().close);
+  if(!f.src||!/guide\/index\.html/.test(f.src))f.src="guide/index.html?inapp=1";
+  $("gd").hidden=false;try{if(swap&&history.state&&history.state.bpov)history.replaceState({bpov:"gd"},"");else history.pushState({bpov:"gd"},"");}catch(e){}
+  try{tr("guide_open",{from});trMark();}catch(e){}setTimeout(()=>$("gdX").focus(),50);}
+function gdClose(){if($("gd").hidden)return false;$("gd").hidden=true;if(history.state&&history.state.bpov==="gd")history.back();try{trMark();}catch(e){}return true;}
+$("gdX").onclick=gdClose;
+addEventListener("popstate",()=>{const st=history.state&&history.state.bpov;
+  if(!$("gd").hidden&&st!=="gd"){$("gd").hidden=true;try{trMark();}catch(e){}}
+  if(!$("ob").hidden&&st!=="ob")obEnd("back",true);});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("ob").hidden){obEnd("skip");e.stopImmediatePropagation();}
+  else if(gdClose())e.stopImmediatePropagation();},true);
+// 안내 창 안(iframe)에서 Esc 를 눌러도 닫히게
+$("gdF").addEventListener("load",()=>{try{$("gdF").contentWindow.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gdF").contentDocument.querySelector(".lightbox.open"))gdClose();});}catch(e){}});
+{const h=$("webHelp");if(h){h.setAttribute("aria-label",OB().help);h.title=OB().help;h.onclick=()=>gdOpen("button");}}
+// 설정 안의 단추(설정을 그릴 때마다 새로 생기므로 위임)
+document.addEventListener("click",e=>{const b=e.target.closest("#stGuide,#stObAgain");if(!b)return;
+  if(b.id==="stGuide")gdOpen("settings");
+  else if(WEB){setView("read");obShow();}else{setView("read");setTimeout(obShow,400);}});   // 설정을 닫으며 생기는 뒤로 가기가 끝난 뒤에 띄운다
+function obBoot(){const q=new URLSearchParams(location.search).get("ob");
+  if(q==="1"||(!navigator.webdriver&&!lsG("bp_ob")&&q!=="0"))obShow();}
+renderCols();syncBar();render().then(()=>{trBoot();obBoot();},()=>{trBoot();obBoot();});
 })();
 </script>
 </body></html>

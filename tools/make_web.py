@@ -32,7 +32,9 @@ OUT = os.path.abspath(a.out)
 if os.path.exists(OUT): shutil.rmtree(OUT)
 # 시험용으로 만든 web/_*.html 은 싣지 않는다
 # 웹페이지판은 앱에 넣은 글꼴(web/fonts, 약 9MB) 대신 Google Fonts 를 쓴다 — 필요한 글자 조각만 받아 첫 화면이 가볍다
-shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*', 'fonts'))
+# 사용법 안내도 앱판(web/guide)은 빼고 웹판 안내(tools/webassets/guide)를 같은 자리(guide/)에 넣는다
+shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*', 'fonts', 'guide'))
+shutil.copytree(os.path.join(HERE, 'webassets', 'guide'), os.path.join(OUT, 'guide'))
 
 p = os.path.join(OUT, 'index.html')
 s = open(p, encoding='utf-8').read()

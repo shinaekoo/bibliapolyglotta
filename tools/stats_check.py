@@ -24,7 +24,7 @@ document.getElementById('q').value='사랑';document.getElementById('sform').dis
 const sr=document.querySelector('.sr');if(sr)sr.click();await W(2500);
 document.getElementById('q').value='뷁뷁뷁';document.getElementById('sform').dispatchEvent(new Event('submit',{cancelable:true}));await W(3000);
 document.querySelector('#tabs button[data-tab="set"]').click();await W(500);
-window.open=()=>null;document.getElementById('stGive').click();await W(300);
+window.open=()=>null;{const g=document.getElementById('stGive')||document.getElementById('stMaker');if(g)g.click();}await W(300);
 const sw=document.getElementById('stStats');sw.checked=false;sw.dispatchEvent(new Event('change'));await W(300);
 document.querySelector('#tabs button[data-tab="read"]').click();await W(300);w.click();await W(500);
 sw.checked=true;sw.dispatchEvent(new Event('change'));
