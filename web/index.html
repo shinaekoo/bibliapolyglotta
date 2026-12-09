@@ -914,6 +914,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 @media(min-width:900px){[data-ed="web"] .ob-card{max-width:680px}}
 @media(min-width:900px){.gd{background:rgba(14,26,37,.55);align-items:center;justify-content:center;padding:3vh 3vw}
   .gd-box{max-width:1280px;height:94vh;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35)}}
+.lxp-rpf{display:block;margin:18px 0 4px;padding:6px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:var(--f-ui)}
 </style>
 
 <div class="bar" id="bar"><button id="webHelp" type="button" aria-label="사용법"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button><button id="webDl" type="button" aria-label="앱 받기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 13.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></svg></button><button id="webSet" type="button" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="btog" type="button" aria-expanded="true" aria-controls="bar" title="도구 접기">⌃</button><div class="bar-in">
@@ -1751,6 +1752,11 @@ function rpSubmit(){
           word:rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,
           en:SEL1.en,enw:SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",
           kind:RPKIND,note:$("rpNote").value});
+  if(FORM){const ref=formRef(S.b,S.c,SEL1.v),c=CN[SEL1.L],lang=(c?`${c.name} · ${c.sub}`:SEL1.L)+` (${SEL1.L})`,
+      w=rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,enw=SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",note=$("rpNote").value.trim();
+    // 갈래: 본문 오자 → 콘텐츠(본문), 낱말풀이 → 콘텐츠(사전), 나머지 → 단어 연결
+    if(RPKIND==="본문 오자"||RPKIND==="낱말풀이")formOpen({type:"content",ctype:RPKIND==="본문 오자"?"bible":"dict",f:{aRef:ref,aLang:lang,aDesc:`“${w}” — ${note}`}});
+    else formOpen({type:"align",f:{bRef:ref,bLang:lang,bWord:w+(enw?` ↔ en “${enw}”`:""),bDesc:RPKIND+(note?` — ${note}`:"")}});}
   $("rpSheet").hidden=true;rpChipShow(false);toast(RT().done(RPT.length));
 }
 document.addEventListener("DOMContentLoaded",()=>{
@@ -3471,6 +3477,22 @@ async function drawAlignPv(){
 //   BETA        머리줄의 Beta 딱지와 설정의 베타 안내
 const SHOW_SEND=true, SHOW_REPORT=true, BETA=true;
 const REPORT_FORM="";
+// 오류 신고·의견 구글 폼(tools/feedback_form.gs). setup 이 로그에 찍는 CONFIG {…} 를 그대로 넣는다.
+// 들어 있으면 설정의 신고·의견 단추, 낱말 깃발(⚑), 팝업 아래 '이 내용 오류 신고'가 이 폼을 칸이 미리 채워진 채로 연다.
+// null 이면 예전처럼 깃허브 이슈로 보낸다.
+const FORM=null;
+const RPF={ko:"이 내용 오류 신고",en:"Report a problem here",de:"Fehler hier melden",fr:"Signaler une erreur ici",zh:"回報此處錯誤",ja:"この内容の誤りを報告",es:"Informar de un error aquí",pt:"Relatar um erro aqui",it:"Segnala un errore qui",id:"Laporkan kesalahan di sini"};
+const formPlat=()=>WEB?"web":(/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":"android");
+const formRef=(b,c,v)=>{const r=v?`${c}:${v}`:`${c}`;let en="";try{en=trRef(b,c,v);}catch(e){}return `${bookName(b)} ${r}`+(en?` · ${en}`:"");};
+// o: {type: content|align|tech|ui|feature|other, ctype: bible|dict|atlas|geo|people|history|xref|other, f: {aRef:…, bWord:…}}
+function formOpen(o){if(!FORM)return false;const E=FORM.e||{},p=new URLSearchParams({usp:"pp_url"});
+  const put=(k,v)=>{if(E[k]&&v!=null&&v!=="")p.set(E[k],String(v).slice(0,1500));};
+  put("type",FORM.types[o.type]);put("info",`${BPVER} · ${formPlat()} · ${UL} · ${navigator.userAgent}`.slice(0,300));
+  if(o.ctype)put("aType",FORM.ctypes[o.ctype]);
+  if(o.type==="tech"){put("cPlat",FORM.plats[formPlat()]);put("cVer",BPVER);}
+  for(const k in o.f||{})put(k,o.f[k]);
+  open(FORM.url+"?"+p.toString(),"_blank","noopener");
+  try{tr("report_form",{type:o.type,ctype:o.ctype||""});}catch(e){}return true;}
 const DONATE="https://www.paypal.com/ncp/payment/A3HBG27P7BLS6";
 // 앱판에서는 그 자리에 웹사이트로 가는 단추를 둔다(SITE). 후원이라는 말은 앱에 쓰지 않는다.
 const SITE="https://connectbible.app";
@@ -3603,6 +3625,7 @@ async function copyText(t){
 // 폼은 글을 미리 채워 열 수 없으므로(칸 번호가 폼마다 다르다) 붙여 넣게 한다.
 async function sendReport(kind){
   const h=HLP();
+  if(FORM)return formOpen({type:kind==="bug"?"tech":"feature"});
   if(!REPORT_FORM)return ghIssue(kind);
   let t=(kind==="bug"?h.bugT+"\n"+h.bugB:h.ideaT+"\n"+h.ideaB)+BPVER+"\n"+navigator.userAgent;
   if(kind==="bug"&&RPT.length)t+="\n\n"+rptText();
@@ -3665,6 +3688,7 @@ function drawSettings(){
     toast(RT().copied);
   };
   $("stRpGh").onclick=()=>{
+    if(FORM&&RPT.length)return formOpen({type:"align",f:{bRef:"여러 곳 / multiple",bLang:"여러 언어 / multiple",bWord:`${RPT.length}`,bDesc:rptText()}});
     if(REPORT_FORM)return sendReport("bug");
     const body=(RPT.length?rptText():"")+"\n"+navigator.userAgent;
     open(`${REPO}/issues/new?labels=bug&title=${encodeURIComponent("[오류] 모은 신고 "+RPT.length+"건")}`
@@ -4127,6 +4151,20 @@ showPerson=trPop("person",showPerson,pid=>String(pid));
 showPlace=trPop("place",showPlace,pid=>String(pid));
 showThing=trPop("thing",showThing,pid=>String(pid));
 showBook=trPop("book",showBook,()=>B[S.b][3]);
+// 팝업 아래 '이 내용 오류 신고' — 폼이 있을 때만. 팝업 내용이 다시 그려져도 붙도록 #lxp 를 지켜본다.
+let RPCTX=null;
+{const K={orig:"dict",latin:"dict",english:"dict",person:"people",place:"geo",thing:"atlas",book:"history"};
+ const wrap=(kind,fn)=>function(){try{const w=arguments[kind==="person"||kind==="place"||kind==="thing"?1:0];
+   const lab=kind==="book"?bookName(S.b):(w&&w.textContent)||String(arguments[0]||"");
+   RPCTX={ctype:K[kind],kind,label:lab,v:w&&w.dataset?+w.dataset.v||0:0};}catch(e){}return fn.apply(this,arguments);};
+ showOr=wrap("orig",showOr);showLx=wrap("latin",showLx);showEn=wrap("english",showEn);showPerson=wrap("person",showPerson);
+ showPlace=wrap("place",showPlace);showThing=wrap("thing",showThing);showBook=wrap("book",showBook);
+ const lx=$("lxp");
+ if(lx&&window.MutationObserver)new MutationObserver(()=>{if(!FORM||lx.hidden||!RPCTX||lx.querySelector(".lxp-rpf"))return;
+   const b=document.createElement("button");b.type="button";b.className="lxp-rpf";b.textContent="⚑ "+(RPF[UL]||RPF.en);
+   const ctx=RPCTX;b.onclick=()=>formOpen({type:"content",ctype:ctx.ctype,f:{aRef:formRef(S.b,S.c,ctx.v||null),aLang:UL,aDesc:`[${ctx.kind}: ${ctx.label}] `}});
+   lx.appendChild(b);}).observe(lx,{childList:true});}
+{const _cl=closeLx;closeLx=function(){RPCTX=null;return _cl.apply(this,arguments);};}
 const _closeLx=closeLx;closeLx=function(){try{if(TRK.pop&&!$("lxp").hidden)trPopEnd();}catch(e){}
   const r=_closeLx.apply(this,arguments);try{if($("lxp").hidden)TRK.pop=null;trMark();}catch(e){}return r;};
 const _drawMap=drawMap;drawMap=function(box,pid){try{tr("map_view",{id:String(pid)});}catch(e){}return _drawMap.apply(this,arguments);};
