@@ -17,6 +17,10 @@ import android.webkit.WebViewClient;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+import com.posthog.PostHog;
 
 /** Shows the bundled web app (assets/index.html + assets/data) in a WebView. */
 public class MainActivity extends Activity {
@@ -94,6 +98,19 @@ public class MainActivity extends Activity {
         else super.onBackPressed();
     }
 
+    /** Records that the user followed a link out of the app. Only host and scheme are sent, never the full URL. */
+    private static void captureOutboundLink(Uri u) {
+        try {
+            Map<String, Object> props = new HashMap<>();
+            if (u.getHost() != null) props.put("link_host", u.getHost());
+            if (u.getScheme() != null) props.put("link_scheme", u.getScheme());
+            PostHog.Companion.capture("outbound_link_opened", null, props, null, null, null, null, null);
+            PostHog.Companion.getLogger().info("outbound link opened", props);
+        } catch (Throwable ignored) {
+            // analytics must never affect the app
+        }
+    }
+
     private class Client extends WebViewClient {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
@@ -111,6 +128,13 @@ public class MainActivity extends Activity {
                         : path.endsWith(".svg") ? "image/svg+xml" : "text/html";
                 return new WebResourceResponse(mime, "utf-8", in);
             } catch (IOException e) {
+                try {
+                    Map<String, Object> logProps = new HashMap<>();
+                    logProps.put("asset_path", path);
+                    PostHog.Companion.getLogger().warn("bundled asset not found", logProps);
+                } catch (Throwable ignored) {
+                    // logging must never affect the app
+                }
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
             }
         }
@@ -119,7 +143,10 @@ public class MainActivity extends Activity {
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
             Uri u = req.getUrl();
             if (HOST.equals(u.getHost())) return false;
-            try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, u));
+                captureOutboundLink(u);
+            } catch (Exception ignored) { }
             return true;
         }
     }
