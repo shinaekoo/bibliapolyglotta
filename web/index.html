@@ -3968,7 +3968,7 @@ if(WEB){
 // 아무것도 보내지 않는 때: PH_KEY 가 비었을 때, 사용자가 설정 › 정보에서 껐을 때,
 // 자동 검사(webdriver) 중일 때. 묵상 내용과 신고에 쓴 글은 보내지 않는다(글자 수·갈래만).
 // 대륙·나라는 PostHog 가 접속 IP 로 붙이고, IP 자체는 프로젝트 설정에서 버리게 한다.
-const PH_KEY="", PH_HOST="https://us.i.posthog.com";
+const PH_KEY="phc_vDBicNqsSM8fBDqVGoGQhqSFXjFopTmiYxdPcvMtLajb", PH_HOST="https://us.i.posthog.com";   // 공개용 프로젝트 키(앱에 들어가도 되는 키)
 const TRK={sc:null,dw:{},q:[],tm:0,id:null,sid:null,hid:0,pop:null,ch:null,cfg:"",scr:"read",prev:"read",err:new Set()};
 const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
