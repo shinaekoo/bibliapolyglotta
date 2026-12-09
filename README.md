@@ -500,3 +500,18 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
 `python3 tools/build_fonts.py` 가 google/fonts 저장소의 OFL 글꼴 8가족을 받아, 본문 자료와 화면에 쓰인 글자
 (+ 한글 완성형 2,350자·가나·라틴)만 남겨 만듭니다. 본문 자료에 새 글자가 생기면 다시 돌립니다.
 웹페이지판(`tools/make_web.py`)은 이 글꼴 대신 Google Fonts 를 씁니다.
+
+## 처음 안내와 사용법 안내
+
+- 처음 열면 세 장짜리 안내가 한 번 뜬다(`bp_ob`). 설정 맨 위에서 다시 볼 수 있다.
+- 자세한 사용법은 `guide/{메뉴 언어}.html` 을 창 안에 연다(웹판은 오른쪽 위 ? 단추도).
+- `python3 tools/build_guide.py` 가 지금 앱을 띄워 메뉴 언어 10개 × 휴대폰·태블릿·데스크톱 웹·모바일 웹
+  화면을 찍고, 반짝이는 '누를 곳'의 좌표를 실제 요소 자리에서 잰다. 화면이 바뀌면 다시 돌린다.
+  한 판만: `--only app --lang en`, 찍지 않고 HTML 만: `--html`. 글은 `tools/guide/i18n.py`,
+  모양·움직임은 `tools/guide/guide.css`·`guide.js`(받은 안내 v2 의 것을 그대로 씀).
+  앱판은 `web/guide/`, 웹판은 `tools/webassets/guide/`(make_web.py 가 dist-web/guide 로 옮김).
+
+## 광고(웹페이지판)
+
+애드센스 게시자 번호는 `wrangler.jsonc` 의 빌드 명령에 있다(`--ad-client`). 확인 코드와 ads.txt 가 들어간다.
+승인 뒤 광고 단위를 만들면 `--ad-slot`(설정 화면)·`--ad-foot-slot`(바닥글 말씀 옆)을 더한다.
