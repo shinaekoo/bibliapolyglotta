@@ -11,6 +11,7 @@ usage:
   python3 tools/make_web.py [출력폴더] --ad-client ca-pub-…                 # 애드센스 심사용(확인 코드·ads.txt만)
   python3 tools/make_web.py [출력폴더] [--ad-client ca-pub-… --ad-slot 1234567890]
   python3 tools/make_web.py [출력폴더] [--ad-file 광고.html]   # 카카오 애드핏 등 다른 광고의 붙여넣기 코드
+  python3 tools/make_web.py [출력폴더] --ad-client ca-pub-… --ad-foot-slot 2345678901   # 바닥글(말씀 옆) 광고
   출력폴더를 주지 않으면 dist-web/
 """
 import argparse, html, os, re, shutil
@@ -24,6 +25,7 @@ ap.add_argument('out', nargs='?', default=os.path.join(R, 'dist-web'))
 ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
 ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
+ap.add_argument('--ad-foot-slot', default='', help='바닥글(말씀 옆) 애드센스 광고 단위 번호 — --ad-client 와 함께')
 a = ap.parse_args()
 GFONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">'''
@@ -72,6 +74,16 @@ elif a.ad_file:
     print('광고: 파일', a.ad_file)
 else:
     print('광고가 없어 광고 칸은 비워 둔다 (--ad-client/--ad-slot 또는 --ad-file)')
+# 바닥글 광고: 말씀 옆에 작은 띠(넓은 화면 300×50, 좁은 화면에서는 말씀 아래 가운데)
+if a.ad_client and a.ad_foot_slot:
+    assert re.fullmatch(r'\d+', a.ad_foot_slot), '광고 단위 번호는 숫자'
+    c, sl = html.escape(a.ad_client), html.escape(a.ad_foot_slot)
+    ad = (f'<div id="adfoot"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:50px" '
+          f'data-ad-client="{c}" data-ad-slot="{sl}"></ins>'
+          f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
+    assert s.count('<div id="adfoot"></div>') == 1
+    s = s.replace('<div id="adfoot"></div>', ad)
+    print('바닥글 광고:', c, sl)
 
 # 공유 미리보기·탭 아이콘 — 웹페이지판에만 넣는다(앱에는 쓸모없어 tools/webassets 에 둔다).
 # 카톡 등에 링크를 보내면 Connect Bible Beta 로고가 뜬다.

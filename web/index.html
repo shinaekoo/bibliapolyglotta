@@ -86,6 +86,9 @@ html[data-ed="web"]{--tabh:0px}
 [data-ed="web"] .cofoot{display:block;margin:28px auto 32px;padding-top:18px;border-top:1px solid var(--line);max-width:720px}
 .cf-row{display:flex;align-items:center;gap:14px}
 .cf-ci{flex:0 0 auto;line-height:0}
+/* 바닥글 광고 — make_web.py --ad-foot-slot 을 줄 때만 채워진다. 비면 자리도 없다 */
+#adfoot{flex:0 0 auto;line-height:0}#adfoot:empty{display:none}
+@media (max-width:720px){.cf-row:has(#adfoot:not(:empty)){flex-wrap:wrap}#adfoot{flex-basis:100%;display:flex;justify-content:center}}
 .cofoot img{width:64px;height:auto;opacity:.85}
 .cf-v{margin:0;font-size:12px;line-height:1.65;color:var(--muted);opacity:.75}
 .cf-v .r{margin-left:6px;white-space:nowrap;font-size:11px}
@@ -887,7 +890,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 .xr-back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,0px) + 14px);z-index:44;border:1px solid var(--line);background:var(--paper);color:var(--ref);
   border-radius:999px;padding:7px 14px;font:600 13px var(--f-ui,system-ui);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xr-back[hidden]{display:none}
-/* 처음 안내(온보딩)와 사용법 안내 창 — 안내 글·그림은 web/guide (tools/import_guide.py) */
+/* 처음 안내(온보딩)와 사용법 안내 창 — 안내 글·그림은 web/guide (tools/build_guide.py) */
 .ob{position:fixed;inset:0;z-index:400;background:rgba(14,26,37,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .ob[hidden],.gd[hidden]{display:none}
 .ob-card{background:var(--paper);color:var(--ink);width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
@@ -944,7 +947,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
   <div class="pager"><button class="btn" id="prev2">‹ 이전 장</button><button class="btn" id="next2">다음 장 ›</button></div>
   <p class="foot">원어 본문: 히브리어 구약(레닌그라드 사본, WLC)과 헬라어 신약(공인본문 Textus Receptus, 스크리브너 1894)은 STEPBible.org(Tyndale House)의 TAHOT·TAGNT 자료(CC BY 4.0)를 썼으며, 히브리어 악센트 기호는 읽기 쉽게 뺐습니다. 다음 번역은 퍼블릭 도메인입니다. 라틴어 클레멘스판 불가타(1592), 킹제임스 흠정역(KJV, 1769), 루터 성경(1912), 루이 스공 성경(1910), 개역한글(1961), 중국어 화합본(和合本 번체, 1919), 스페인어 레이나-발레라(1909), 이탈리아어 리베두타(1927), 러시아어 시노달역(1876), 일본어 구어역(口語訳, 1955), 포르투갈어 주앙 페헤이라 지 알메이다역. 번역마다 본문 자료에 들어 있지 않은 절이 조금씩 있어 그 줄은 비워 둡니다. 스페인어·이탈리아어·러시아어·일본어 본문은 open-bibles·eBible에서 받아 KJV 장절 체계에 맞췄고, 단어 대응은 STEPBible이 원어 단어마다 붙인 영어 번역어와 통계 정렬로 만들었습니다(스트롱 번호 태깅은 쓰지 않음). 영어 동의어는 Princeton WordNet 3.0(WordNet 3.0 © 2006 Princeton University), 일본어 기본형은 UniDic(© UniDic Consortium, BSD 라이선스)으로 맞췄습니다. 단어를 누르면 같은 절에서 뜻이 대응하는 단어가 금색으로 표시됩니다. 영어 단어를 두 번 누르면 그 낱말의 뜻이 나옵니다. 웹스터 개정 무삭제판(Webster’s Revised Unabridged Dictionary, 1913, 노아 포터 편, 퍼블릭 도메인)에서 KJV에 쓰인 낱말만 뽑았고, KJV의 옛 어미와 철자(publisheth, morter, honour)는 표제어로 되돌려 찾습니다.  이 대응은 3만여 절을 통계적으로 정렬해 자동으로 만든 것이라 가끔 틀리고, 영어를 기준으로 연결하므로 다른 언어끼리의 대응도 KJV를 거쳐 찾습니다. 중국어는 원문에 표시된 낱말 단위로, 일본어는 형태소 분석(janome)으로 나눈 어절 단위로 누를 수 있습니다. 불가타는 시편을 칠십인역 번호로, 루터역은 히브리어 번호로 세기 때문에, 두 본문은 만들 때 KJV 절 번호로 옮겨 둡니다. 판본마다 한 절을 나누는 자리가 조금씩 달라, 라틴어·독일어에서는 두 절이 한 줄에 함께 들어가거나 KJV 절 옆이 비는 자리가 생기기도 합니다. 불가타에만 있는 절(다니엘 3장의 세 젊은이의 노래, 수산나, 벨, 에스더 추가분)은 그 장의 KJV 절 뒤에 ᴸ 표시로 붙입니다. 라틴어 단어를 길게 누르거나 두 번 누르면(PC는 오른쪽 클릭도 됨) 낱말 풀이(기본형, 어간과 어미, 문법, 뜻)가 나옵니다. 형태 분석은 Whitaker's Words(William Whitaker, 자유 이용) 자료로 했습니다. 창세기 1장은 문맥을 직접 확인했고, 나머지는 Whitaker's Words가 내놓는 분석 가운데 앞뒤 낱말과, 그 라틴어 단어에 대응하는 히브리어·헬라어 단어의 문법(STEPBible)을 보고 자동으로 고른 것이라 기본형은 약 95%, 격·시제까지는 약 90% 정도 맞습니다(신약 기준). 낱말 풀이 창에는 Whitaker의 영어 뜻과, 그 절에서 이어진 원어 단어의 STEPBible 사전 뜻이 나옵니다. 한국어 뜻과 문법 설명은 이 도구에서 붙였습니다. 위쪽 검색창에서 모든 번역을 단어나 문장으로 찾을 수 있습니다. 글자를 보고 언어를 자동으로 고르며(한글→개역한글, 한자→화합본, 로마자→라틴어·영어·독일어·프랑스어), 대소문자와 악센트는 구분하지 않습니다. 결과를 누르면 그 장이 열리고 해당 절로 이동합니다. 검색창을 다시 누르면 결과 목록이 다시 열립니다. ← → 키로 장을 넘기고, / 키로 검색창에 들어가며, Esc로 표시를 지웁니다.</p>
   <p class="foot foot-f">Fonts: Source Serif 4, EB Garamond, Gentium Book Plus, Noto Serif Hebrew · TC · JP, Gowun Batang, IBM Plex Sans KR — SIL Open Font License 1.1</p>
-  <footer class="cofoot" id="cofoot"><div class="cf-row"><a class="cf-ci" href="https://branchandfruits.com" target="_blank" rel="noopener"><img src="img/company.png" alt="Branch and Fruits" width="64" height="40" loading="lazy"></a><p class="cf-v" id="cfV"></p></div><p class="cf-l" id="cfL"></p></footer>
+  <footer class="cofoot" id="cofoot"><div class="cf-row"><a class="cf-ci" href="https://branchandfruits.com" target="_blank" rel="noopener"><img src="img/company.png" alt="Branch and Fruits" width="64" height="40" loading="lazy"></a><p class="cf-v" id="cfV"></p><div id="adfoot"></div></div><p class="cf-l" id="cfL"></p></footer>
 </div></main>
 <div class="toast" id="toast" hidden></div>
 <div id="hlb" hidden role="toolbar">
@@ -4200,7 +4203,7 @@ const OBT={
 const OB=()=>OBT[UL]||OBT.en;
 const OBK=["03","04b","07b"];   // 안내 그림: guide/img/{판}-{열쇠}.webp
 let obI=0;
-function obDev(){return WEB?(innerWidth<800?"app":"web"):(innerWidth>=700?"tablet":"app");}
+function obDev(){return WEB?(innerWidth<800?"mweb":"web"):(innerWidth>=700?"tablet":"app");}
 function obDraw(){const o=OB(),[t,d]=o.s[obI];
   $("obImg").src=`guide/img/${obDev()}-${OBK[obI]}.webp`;$("obImg").alt=t;
   $("obN").textContent=`0${obI+1} / 0${o.s.length}`;$("obT").textContent=t;$("obD").textContent=d;
