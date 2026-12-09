@@ -6,8 +6,8 @@
   python3 tools/build_guide.py --only app # 한 판만 다시 찍기 (app·tablet·web·mweb)
   python3 tools/build_guide.py --html     # 찍어 둔 그림으로 HTML 만 다시
 
-처음 안을 Connect Bible 사용자 안내 v2(ChatGPT 로 만든 독립 HTML)에서 받아, 모양(tools/guide/guide.css)과
-움직임(tools/guide/guide.js)은 그대로 쓰고 다음을 바꿨다.
+처음 안은 Connect Bible 사용자 안내 v2(ChatGPT 로 만든 독립 HTML)였다. 지금은 그림을 옆으로 넘겨 보는
+카로셀(tools/guide/guide.css·guide.js)이다 — 단계마다 화면이 위아래로 뛰던 것이 헷갈린다고 해서 바꿨다.
   - 그림은 이 도구가 지금 앱을 띄워 찍는다. 반짝이는 표시(누를 곳)의 좌표도 손으로 적지 않고
     그 순간 요소의 실제 자리에서 잰다 → 화면이 바뀌면 이 도구만 다시 돌리면 맞는다.
   - 모바일 웹(800px 이하)은 앱 화면을 빌려 쓰지 않고 웹페이지판을 휴대폰 크기로 찍는다.
@@ -307,31 +307,21 @@ def build(ed):
             tops[d] = tl
         main = tops['web' if web else 'app']
         e = html.escape
-        nav_ = ''.join(f'<a href="#t{t["no"]}"><span>{t["no"]}</span>{e(t["name"])}</a>' for t in main)
-        secs = ''.join(
-            f'<section class="topic" id="t{t["no"]}" data-topic="{t["no"]}"><div class="topic-head"><span class="eyebrow">{t["no"]} / {e(t["name"])}</span>'
-            f'<h2>{e(t["title"])}</h2><p>{e(t["desc"])}</p></div><div class="stepbar" aria-label="{e(X["steps_aria"])}"></div><div class="stage"><div class="shot">'
-            f'<img data-key="{t["steps"][0][2]}" alt="{e(t["name"])}" loading="lazy" tabindex="0" role="button" aria-label="{e(X["zoom_aria"])}">'
-            f'<button type="button" class="zoom">{e(X["zoom"])}</button></div><div class="instruction" aria-live="polite"><span class="num">1</span>'
-            f'<div><strong></strong><p></p></div></div></div></section>' for t in main)
-        kind = 'Web' if web else 'App'
-        hero = (f'<section class="hero" id="top"><div><span class="eyebrow">Connect Bible / {kind} User Guide</span><h1>{X["h1"]}</h1>'
-                f'<p>{e(X["hero_web" if web else "hero_app"])}</p><a class="primary" href="#guide">{e(X["cta"])}</a></div>'
-                + ('<div class="hero-visual"><img data-key="04b" alt=""></div>' if web else '') + '</section>')
-        extra = '' if web else (f'<div class="device" aria-label="{e(X["device_aria"])}"><button class="on" data-device="app" aria-pressed="true">{e(X["phone"])}</button>'
-                                f'<button data-device="tablet" aria-pressed="false">{e(X["tablet"])}</button></div><p class="note">{e(X["note"])}</p>')
-        G_ = {k: X[k] for k in ('tryit', 'hint_next', 'hint_last', 'done', 'practice')}
-        data = (f'const G={json.dumps(G_, ensure_ascii=False)},topics={json.dumps(main, ensure_ascii=False)},'
+        dev = '' if web else (f'<div class="device" aria-label="{e(X["device_aria"])}"><button class="on" data-device="app" aria-pressed="true">{e(X["phone"])}</button>'
+                              f'<button data-device="tablet" aria-pressed="false">{e(X["tablet"])}</button></div>')
+        data = (f'const topics={json.dumps(main, ensure_ascii=False)},'
                 + (f'topicsM={json.dumps(tops["mweb"], ensure_ascii=False)},' if web else '')
                 + f'images={json.dumps(images)},targets={json.dumps(targets, ensure_ascii=False)};\n')
         hl = {'zh': 'zh-Hant'}.get(lang, lang)
         doc = (f'<!doctype html><html lang="{hl}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                f'<title>Connect Bible | {e(X["title_web" if web else "title_app"])}</title>'
                '<script>if(/[?&]inapp=1/.test(location.search))document.documentElement.classList.add("inapp")</script>'
-               f'<style>\n{css}</style></head><body class="{"desktop" if web else "mobile"}">'
-               f'<header class="top"><img src="img/wordmark.png" alt="Connect Bible" style="width:156px;height:auto;display:block"><small>{X["small_web" if web else "small_app"]}</small></header>'
-               f'{hero}{extra}<main class="layout" id="guide"><nav class="nav"><p class="nav-title">{e(X["index"])}</p>{nav_}</nav>'
-               f'<div class="guide">{secs}</div></main><footer class="foot">{e(X["foot"])}<br>{e(X["foot_web" if web else "foot_app"])}<br><a href="#top">{e(X["top"])}</a></footer>'
+               f'<style>\n{css}</style></head><body class="{"desktop" if web else "mobile"}"><div class="app">'
+               f'<header class="top"><img src="img/wordmark.png" alt="Connect Bible">{dev}<small>{e(X["title_web" if web else "title_app"])}</small></header>'
+               f'<nav class="chips" aria-label="{e(X["index"])}"></nav><div class="track" aria-roledescription="carousel" aria-live="polite"></div>'
+               f'<div class="cap"><div class="where"></div><h2></h2><p></p><div class="nav"><button type="button" class="prev" aria-label="{e(X["prev"])}">‹</button>'
+               f'<span class="bar"><b></b></span><span class="n"></span><button type="button" class="next" aria-label="{e(X["next"])}">›</button></div>'
+               f'<div class="foot">{e(X["foot_web" if web else "foot_app"])}</div></div></div>'
                f'<div class="lightbox" role="dialog" aria-label="{e(X["lb"])}" aria-hidden="true"><button aria-label="{e(X["close"])}">×</button><img alt=""></div>'
                f'<script>\n{data}{js}'
                'if(document.documentElement.classList.contains("inapp")&&innerWidth>=700){const b=document.querySelector(\'[data-device="tablet"]\');if(b)b.click();}\n'

@@ -13,6 +13,7 @@
 L = {}
 
 L['ko'] = dict(
+    prev='이전', next='다음',
     T_app='누르세요', T_web='클릭하세요', t_app='누르', t_web='클릭하',
     title_app='앱 사용법', title_web='웹 사용법', small_app='APP HELP / KO', small_web='WEB USER GUIDE / KO',
     h1='말씀을 읽고,<br>언어를 연결하다.',
@@ -69,6 +70,7 @@ L['ko'] = dict(
      'setting': ('읽기 환경 조정', '메뉴 언어, 글자 크기, 본문 언어와 표시 방식을 바꿀 수 있습니다.')})
 
 L['en'] = dict(
+    prev='Previous', next='Next',
     T_app='tap', T_web='click', t_app='tap', t_web='click',
     title_app='How to use the app', title_web='How to use the website', small_app='APP HELP / EN', small_web='WEB USER GUIDE / EN',
     h1='Read the Word,<br>connect the languages.',
@@ -125,6 +127,7 @@ L['en'] = dict(
      'setting': ('Adjust your reading', 'Change the menu language, text size, text languages and display options.')})
 
 L['de'] = dict(
+    prev='Zurück', next='Weiter',
     T_app='tippe auf', T_web='klicke auf', t_app='tippe', t_web='klicke',
     title_app='So benutzt du die App', title_web='So benutzt du die Website', small_app='APP HELP / DE', small_web='WEB USER GUIDE / DE',
     h1='Das Wort lesen,<br>Sprachen verbinden.',
@@ -181,6 +184,7 @@ L['de'] = dict(
      'setting': ('Lesen anpassen', 'Menüsprache, Schriftgröße, Textsprachen und Anzeige ändern.')})
 
 L['fr'] = dict(
+    prev='Précédent', next='Suivant',
     T_app='touchez', T_web='cliquez sur', t_app='touchez', t_web='cliquez sur',
     title_app='Mode d’emploi de l’app', title_web='Mode d’emploi du site', small_app='APP HELP / FR', small_web='WEB USER GUIDE / FR',
     h1='Lire la Parole,<br>relier les langues.',
@@ -237,6 +241,7 @@ L['fr'] = dict(
      'setting': ('Adapter la lecture', 'Langue des menus, taille du texte, langues du texte et affichage.')})
 
 L['zh'] = dict(
+    prev='上一步', next='下一步',
     T_app='點', T_web='點擊', t_app='點', t_web='點擊',
     title_app='App 使用說明', title_web='網站使用說明', small_app='APP HELP / ZH', small_web='WEB USER GUIDE / ZH',
     h1='閱讀聖言，<br>連結語言。',
@@ -293,6 +298,7 @@ L['zh'] = dict(
      'setting': ('調整閱讀環境', '可更改選單語言、字體大小、經文語言和顯示方式。')})
 
 L['ja'] = dict(
+    prev='前へ', next='次へ',
     T_app='タップします', T_web='クリックします', t_app='タップ', t_web='クリック',
     title_app='アプリの使い方', title_web='ウェブ版の使い方', small_app='APP HELP / JA', small_web='WEB USER GUIDE / JA',
     h1='みことばを読み、<br>言語をつなぐ。',
@@ -349,6 +355,7 @@ L['ja'] = dict(
      'setting': ('読み方を調整', 'メニュー言語、文字の大きさ、本文の言語、表示方法を変えられます。')})
 
 L['es'] = dict(
+    prev='Anterior', next='Siguiente',
     T_app='toca', T_web='haz clic en', t_app='toca', t_web='haz clic en',
     title_app='Cómo usar la app', title_web='Cómo usar el sitio', small_app='APP HELP / ES', small_web='WEB USER GUIDE / ES',
     h1='Leer la Palabra,<br>unir los idiomas.',
@@ -405,6 +412,7 @@ L['es'] = dict(
      'setting': ('Ajustar la lectura', 'Cambia el idioma del menú, el tamaño del texto, los idiomas del texto y la presentación.')})
 
 L['pt'] = dict(
+    prev='Anterior', next='Próximo',
     T_app='toque em', T_web='clique em', t_app='toque em', t_web='clique em',
     title_app='Como usar o app', title_web='Como usar o site', small_app='APP HELP / PT', small_web='WEB USER GUIDE / PT',
     h1='Ler a Palavra,<br>ligar as línguas.',
@@ -461,6 +469,7 @@ L['pt'] = dict(
      'setting': ('Ajustar a leitura', 'Mude o idioma do menu, o tamanho do texto, as línguas do texto e a exibição.')})
 
 L['it'] = dict(
+    prev='Indietro', next='Avanti',
     T_app='tocca', T_web='fai clic su', t_app='tocca', t_web='fai clic su',
     title_app='Come usare l’app', title_web='Come usare il sito', small_app='APP HELP / IT', small_web='WEB USER GUIDE / IT',
     h1='Leggere la Parola,<br>collegare le lingue.',
@@ -517,6 +526,7 @@ L['it'] = dict(
      'setting': ('Regolare la lettura', 'Cambia la lingua dei menu, la dimensione del testo, le lingue del testo e la visualizzazione.')})
 
 L['id'] = dict(
+    prev='Sebelumnya', next='Berikutnya',
     T_app='ketuk', T_web='klik', t_app='ketuk', t_web='klik',
     title_app='Cara memakai aplikasi', title_web='Cara memakai situs', small_app='APP HELP / ID', small_web='WEB USER GUIDE / ID',
     h1='Membaca Firman,<br>menghubungkan bahasa.',
