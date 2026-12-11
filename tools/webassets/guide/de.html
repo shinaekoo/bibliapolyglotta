@@ -1,107 +1,125 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Bible | So benutzt du die Website</title><script>if(/[?&]inapp=1/.test(location.search))document.documentElement.classList.add("inapp")</script><style>
-/* 사용법 안내 — 그림 넘겨 보기(카로셀). 화면이 위아래로 움직이지 않고, 옆으로만 넘긴다. */
-:root{--ink:#153452;--text:#202a32;--muted:#626d75;--paper:#f7f7f3;--line:#e2e5e4;--gold:#f4b932;--chip:#e7edf1}
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Connect Bible · Anleitung</title><script>if(/[?&]inapp=1/.test(location.search))document.documentElement.classList.add("inapp")</script><style>
+/* Connect Bible 사용법 — 카드 넘겨 보기. 위아래로 움직이지 않는다. */
+:root{--ink:#153452;--text:#25313b;--muted:#68737c;--paper:#f6f5f0;--card:#fff;--line:#e3e5e2;--gold:#e9a923;--goldsoft:rgba(233,169,35,.28);
+  --person:#6a4a9c;--place:#13706b;--rubric:#16355c;--gold2:#8a6a1e}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--text);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--text);-webkit-text-size-adjust:100%;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC",sans-serif}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid #ab7b28;outline-offset:2px}
-.app{height:100%;display:flex;flex-direction:column}
-.top{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
-.top img{height:22px;width:auto;display:block}
-.top small{font-size:10px;letter-spacing:.12em;color:var(--muted);margin-left:auto}
-.inapp .top{padding-right:60px}
-@media(max-width:560px){.top small{display:none}.device{margin-left:auto}}            /* 앱의 닫기 단추 자리 */
-.device{display:flex;gap:3px;background:#e5e9eb;padding:3px;border-radius:8px}
-.device button{white-space:nowrap;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:12px;padding:5px 10px}
-.device button.on{background:#fff;color:var(--ink);font-weight:700}
-/* 주제 고르기 — 옆으로 굴러가는 한 줄 */
-.chips{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
-.chips button span{font-size:11px;margin-right:5px;opacity:.7;font-variant-numeric:tabular-nums}
-.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:650}
-/* 그림 띠 */
-.track{flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:14px 14px 6px;background:#edf0f1}
-.frame{position:relative;line-height:0}
-.frame img{display:block;max-width:100%;max-height:var(--ih,60vh);width:auto;height:auto;border:1px solid #d5dadb;border-radius:8px;box-shadow:0 6px 20px rgba(21,52,82,.12);background:#fff;cursor:zoom-in}
-/* 누를 곳 — 움직이지 않는 테두리와 이름표(살짝 빛나기만) */
-.mark{position:absolute;transform:translate(-50%,-50%);border:2.5px solid var(--gold);border-radius:7px;box-shadow:0 0 0 2px var(--ink),0 0 0 7px rgba(255,213,111,.45);pointer-events:none;animation:glow 1.8s ease-in-out infinite}
-.mark i{position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;font-style:normal;line-height:1.3;
-  background:var(--ink);color:#fff;border:1px solid #e3b854;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.mark.up i{top:auto;bottom:calc(100% + 9px)}
-.mark.r i{left:auto;right:-6px;transform:none}.mark.l i{left:-6px;transform:none}
-@keyframes glow{50%{box-shadow:0 0 0 2px var(--ink),0 0 0 11px rgba(255,206,76,.55)}}
-@media(prefers-reduced-motion:reduce){.mark{animation:none}.track{scroll-behavior:auto}}
-/* 설명과 넘기기 */
-.cap{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);padding:12px 16px 10px}
-.cap .where{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-.cap h2{margin:3px 0 4px;font-size:17px;line-height:1.35;color:var(--ink)}
-.cap p{margin:0;font-size:14px;line-height:1.6;color:#3d4851;min-height:3.2em}
-.cap mark{background:#f7e0a0;color:var(--ink);border-radius:3px;padding:0 2px;font-weight:700}
-.nav{display:flex;align-items:center;gap:10px;margin-top:10px}
-.nav button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;width:42px;height:42px;font-size:22px;line-height:1}
-.nav button:disabled{opacity:.3;cursor:default}
-.nav .bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
-.nav .bar b{display:block;height:100%;background:var(--ink);width:0;transition:width .2s}
-.nav .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center}
-.foot{font-size:11px;color:var(--muted);margin-top:6px}
-@media(min-width:900px){.cap{padding:14px 28px 12px}.cap h2{font-size:19px}.cap p{font-size:15px}.cap,.chips{padding-left:max(28px,calc((100vw - 1100px)/2));padding-right:max(28px,calc((100vw - 1100px)/2))}}
+button:focus-visible{outline:3px solid #b9861f;outline-offset:2px}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.inapp body{padding-top:calc(env(safe-area-inset-top) + 52px)}     /* 앱의 닫기 단추 자리 */
+.deck{flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;min-height:0;padding:8px 18px 0}
+/* 그림 자리 */
+.vis{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px}
+.vis.stack{flex-direction:column;gap:6px}
+.pane{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0}
+.fig{position:relative;line-height:0;border-radius:12px;overflow:visible;background:#fff;box-shadow:0 1px 2px rgba(21,52,82,.08),0 8px 24px rgba(21,52,82,.10)}
+.fig img{display:block;border-radius:12px;max-width:100%;height:auto;cursor:zoom-in}
+.cap{margin-top:8px;font-size:12.5px;font-weight:650;color:var(--ink);text-align:center;line-height:1.3}
+.cap b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;margin-right:5px;vertical-align:1px}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--text)}
+.keys span{display:inline-flex;align-items:center;gap:5px}
+.keys b{font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.04em;color:var(--ink);border:1px solid #b7c0c8;border-radius:4px;padding:3px 5px;background:#fff}
+.mk.key{border:2px solid var(--ink);border-radius:5px}
+.arrow{flex:0 0 auto;color:#a8b0b6;font-size:22px;line-height:1}
+/* 덧그림 */
+.mk{position:absolute;pointer-events:none;border-radius:8px}
+.mk.tap{border:3px solid var(--gold);box-shadow:0 0 0 4px var(--goldsoft);animation:pulse 1.6s ease-in-out infinite}
+.mk.ring{border:2px solid var(--ink);border-radius:6px}
+.mk i{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);font-style:normal;white-space:nowrap;line-height:1.25;
+  background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.mk.tap i{background:var(--gold);color:#2b1d00}
+.mk.below i{bottom:auto;top:calc(100% + 7px)}
+.mk.left i{left:auto;right:calc(100% + 6px);bottom:auto;top:50%;transform:translateY(-50%)}
+.mk.right i{left:calc(100% + 6px);bottom:auto;top:50%;transform:translateY(-50%)}
+.mk.edgeR i{left:auto;right:-4px;transform:none}.mk.edgeL i{left:-4px;transform:none}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(233,169,35,.12)}}
+@media(prefers-reduced-motion:reduce){.mk.tap{animation:none}}
+/* 밑줄 보기 */
+.legend{list-style:none;margin:0;padding:6px 0;width:min(520px,100%);display:flex;flex-direction:column;gap:10px}
+.legend li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.legend .ex{flex:0 0 7.5em;font-family:"Iowan Old Style","Noto Serif KR","Noto Serif","Times New Roman",serif;font-size:21px;color:#1b232b;text-underline-offset:5px;text-decoration-thickness:1.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend .pn{text-decoration:underline dotted var(--person)}
+.legend .pl{text-decoration:underline solid var(--place)}
+.legend .tm{text-decoration:underline wavy color-mix(in srgb,var(--rubric) 60%,transparent);text-decoration-thickness:1px}
+.legend .la{text-decoration:underline dotted color-mix(in srgb,var(--rubric) 55%,transparent);text-decoration-thickness:1px}
+.legend .ot{text-decoration:underline dashed var(--gold2)}
+.legend span:last-child{font-size:14px;color:var(--text);line-height:1.4}
+/* 글 */
+.txt{flex:0 0 auto;padding:14px 4px 8px;max-width:640px;width:100%;margin:0 auto}
+.txt .n{font-size:12px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.txt h2{margin:4px 0 6px;font-size:22px;line-height:1.3;color:var(--ink);letter-spacing:-.01em}
+.txt p{margin:0;font-size:15px;line-height:1.6;color:#3a4650}
+/* 넘기기 */
+.ctl{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));max-width:680px;width:100%;margin:0 auto}
+.ctl .dots{flex:1;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:nowrap;min-width:0}
+.ctl .dots button{flex:0 0 auto;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#cfd4d7}
+.ctl .dots button[aria-selected="true"]{width:18px;border-radius:4px;background:var(--ink)}
+.ctl .prev,.ctl .next{flex:0 0 auto;height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;padding:0 14px}
+.ctl .next{background:var(--ink);border-color:var(--ink);color:#fff}
+.ctl .next.done{font-size:15px;font-weight:700;padding:0 20px}
+.ctl .prev:disabled{opacity:.35;cursor:default}
+@media(min-width:900px){.card{padding:20px 40px 0}.txt h2{font-size:26px}.txt p{font-size:16px}.vis{gap:22px}.arrow{font-size:28px}}
 /* 크게 보기 */
-.lightbox{position:fixed;inset:0;z-index:50;background:rgba(14,26,37,.94);display:none;align-items:center;justify-content:center;padding:40px 12px}
-.lightbox.open{display:flex}
-.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
-.lightbox button{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:20px}
-</style></head><body class="desktop"><div class="app"><header class="top"><img src="img/wordmark.png" alt="Connect Bible"><small>So benutzt du die Website</small></header><nav class="chips" aria-label="INHALT"></nav><div class="track" aria-roledescription="carousel" aria-live="polite"></div><div class="cap"><div class="where"></div><h2></h2><p></p><div class="nav"><button type="button" class="prev" aria-label="Zurück">‹</button><span class="bar"><b></b></span><span class="n"></span><button type="button" class="next" aria-label="Weiter">›</button></div><div class="foot">Die Website hat keine Notizen, Markierungen und kein Umsortieren der Sprachen. Das gibt es in der App.</div></div></div><div class="lightbox" role="dialog" aria-label="Vergrößerter Bildschirm" aria-hidden="true"><button aria-label="Schließen">×</button><img alt=""></div><script>
-const topics=[{"no": "01", "name": "Erste Schritte", "title": "Das Wort aufschlagen", "desc": "Wähle Buch, Kapitel und Vers, um zur gewünschten Stelle zu gehen.", "steps": [["Text lesen", "Klicke auf ‘Los’, nachdem du oben Buch, Kapitel und Vers gewählt hast.", "01"], ["Anderes Kapitel", "Mit ‹ › neben dem Buchnamen blätterst du durch die Kapitel.", "01"]]}, {"no": "02", "name": "Textsprachen", "title": "Sprachen hinzufügen", "desc": "Lies Urtext und viele Übersetzungen auf einem Bildschirm.", "steps": [["Spracheinstellungen öffnen", "Öffne die Einstellungen mit dem Zahnrad oben rechts.", "01"], ["Sprachen wählen", "Hake die Sprachen an, die du lesen willst, zum Beispiel Französisch.", "02a"], ["Hinzugefügter Text", "Die gewählte Sprache wird dem Text hinzugefügt.", "02b"]]}, {"no": "03", "name": "Sprachen vergleichen", "title": "Ein Wort, viele Sprachen", "desc": "Lies denselben Vers in mehreren Sprachen und vergleiche die Übersetzungen.", "steps": [["Nebeneinander", "Johannes 1 in mehreren Sprachen. Auf breiten Bildschirmen hat jede Sprache eine eigene Spalte.", "03"]]}, {"no": "04", "name": "Wortverknüpfung", "title": "Wörter über Sprachen hinweg", "desc": "Wähle ein Wort, und die passenden Wörter in den anderen Sprachen leuchten mit auf.", "steps": [["Wort wählen", "Klicke auf in Johannes 3:16 einmal ‘geliebt’.", "04a"], ["Entsprechungen sehen", "Die passenden Wörter werden in allen Sprachen hervorgehoben. Die Verknüpfung ist automatisch und kann Fehler oder Lücken haben.", "04b"]]}, {"no": "05", "name": "Ursprachen-Wörterbuch", "title": "Den Wurzeln nachgehen", "desc": "Bedeutung, Grammatik und Gebrauch hebräischer und griechischer Wörter.", "steps": [["Urtextwort wählen", "Klicke in Johannes 1:1 einmal auf das griechische λόγος, um es hervorzuheben, dann noch einmal.", "05a"], ["Wörterbuch öffnen", "Grundform, Bedeutung, Grammatik, Wiedergabe in Übersetzungen und Vorkommen öffnen sich.", "05b"]]}, {"no": "06", "name": "Latein-Wörterbuch", "title": "Den lateinischen Text genau lesen", "desc": "Bedeutung, Aufbau und Entsprechungen eines Wortes der Vulgata.", "steps": [["Lateinisches Wort wählen", "Klicke in Genesis 1:1 einmal auf creavit (gepunktet unterstrichen), dann noch einmal.", "06a"], ["Wörterbuch öffnen", "Aufbau, Entsprechungen in diesem Vers und Vorkommen öffnen sich.", "06b"]]}, {"no": "07", "name": "Biblische Orte", "title": "Dorthin, wo es geschah", "desc": "Wo ein biblischer Ort liegt und welche Stellen ihn nennen.", "steps": [["Ort wählen", "Klicke in Matthäus 2:1 einmal auf das unterstrichene ‘Bethlehem’, dann noch einmal.", "07a"], ["Karte öffnen", "Erklärung, heutige Lage und eine Karte öffnen sich.", "07b"]]}, {"no": "08", "name": "Biblische Personen", "title": "Den Menschen der Bibel begegnen", "desc": "Wer jemand ist, seine Familie und wo er vorkommt.", "steps": [["Person wählen", "Klicke in Matthäus 2:1 einmal auf ‘Herodes’ (gepunktet unterstrichen), dann noch einmal.", "08a"], ["Person öffnen", "Wer es ist, die Familie und die Bibelstellen öffnen sich.", "08b"]]}, {"no": "09", "name": "Bildlexikon", "title": "Fremde Wörter anschaulich", "desc": "Hintergrund biblischer Gegenstände und Begriffe mit Erklärung und Bild.", "steps": [["Wellenlinie finden", "Klicke in Exodus 25:10 zweimal auf ‘אֲרוֹן’ (Wellenlinie).", "09a"], ["Bildlexikon öffnen", "Eine Erklärung des Begriffs und passende Verse öffnen sich.", "09b"], ["Bild und Quelle", "Weiter unten stehen das Bild, die Sammlung und die Lizenz.", "09c"]]}, {"no": "10", "name": "Tiefer graben", "title": "Verbindungen über den Text hinaus", "desc": "Buchinfos, Zeitumfeld und alttestamentliche Zitate im Neuen Testament.", "steps": [["Buchinfo öffnen", "Klicke auf die Glühbirne neben dem Buchnamen.", "01"], ["Buchinfo", "Verfasser, Zeit und eine Zeitleiste im Vergleich mit anderen Büchern.", "10a"], ["Zitat-Knopf", "Unter alttestamentlichen Versen, die im Neuen Testament zitiert werden, steht ein Anführungszeichen-Knopf. Klicke auf den unter Jesaja 7:14.", "10c0"], ["Wo es zitiert wird", "Die neutestamentlichen Verse, die es zitieren, öffnen sich.", "10c"]]}, {"no": "11", "name": "Einstellungen", "title": "Lesen nach deinem Geschmack", "desc": "Menüsprache, Schriftgröße, Textsprachen und mehr ändern.", "steps": [["Einstellungen öffnen", "Klicke auf das Zahnrad oben rechts.", "01"], ["Lesen anpassen", "Menüsprache, Schriftgröße, Textsprachen und Anzeige ändern.", "10b"]]}],topicsM=[{"no": "01", "name": "Erste Schritte", "title": "Das Wort aufschlagen", "desc": "Wähle Buch, Kapitel und Vers, um zur gewünschten Stelle zu gehen.", "steps": [["Text lesen", "Tippe auf ‘Los’, nachdem du oben Buch, Kapitel und Vers gewählt hast.", "01"], ["Anderes Kapitel", "Mit ‹ › neben dem Buchnamen blätterst du durch die Kapitel.", "01"]]}, {"no": "02", "name": "Textsprachen", "title": "Sprachen hinzufügen", "desc": "Lies Urtext und viele Übersetzungen auf einem Bildschirm.", "steps": [["Spracheinstellungen öffnen", "Öffne die Einstellungen mit dem Zahnrad oben rechts.", "01"], ["Sprachen wählen", "Hake die Sprachen an, die du lesen willst, zum Beispiel Französisch.", "02a"], ["Hinzugefügter Text", "Die gewählte Sprache wird dem Text hinzugefügt.", "02b"]]}, {"no": "03", "name": "Sprachen vergleichen", "title": "Ein Wort, viele Sprachen", "desc": "Lies denselben Vers in mehreren Sprachen und vergleiche die Übersetzungen.", "steps": [["Nebeneinander", "Johannes 1 in mehreren Sprachen. Auf breiten Bildschirmen hat jede Sprache eine eigene Spalte.", "03"]]}, {"no": "04", "name": "Wortverknüpfung", "title": "Wörter über Sprachen hinweg", "desc": "Wähle ein Wort, und die passenden Wörter in den anderen Sprachen leuchten mit auf.", "steps": [["Wort wählen", "Tippe auf in Johannes 3:16 einmal ‘geliebt’.", "04a"], ["Entsprechungen sehen", "Die passenden Wörter werden in allen Sprachen hervorgehoben. Die Verknüpfung ist automatisch und kann Fehler oder Lücken haben.", "04b"]]}, {"no": "05", "name": "Ursprachen-Wörterbuch", "title": "Den Wurzeln nachgehen", "desc": "Bedeutung, Grammatik und Gebrauch hebräischer und griechischer Wörter.", "steps": [["Urtextwort wählen", "Tippe in Johannes 1:1 einmal auf das griechische λόγος, um es hervorzuheben, dann noch einmal.", "05a"], ["Wörterbuch öffnen", "Grundform, Bedeutung, Grammatik, Wiedergabe in Übersetzungen und Vorkommen öffnen sich.", "05b"]]}, {"no": "06", "name": "Latein-Wörterbuch", "title": "Den lateinischen Text genau lesen", "desc": "Bedeutung, Aufbau und Entsprechungen eines Wortes der Vulgata.", "steps": [["Lateinisches Wort wählen", "Tippe in Genesis 1:1 einmal auf creavit (gepunktet unterstrichen), dann noch einmal.", "06a"], ["Wörterbuch öffnen", "Aufbau, Entsprechungen in diesem Vers und Vorkommen öffnen sich.", "06b"]]}, {"no": "07", "name": "Biblische Orte", "title": "Dorthin, wo es geschah", "desc": "Wo ein biblischer Ort liegt und welche Stellen ihn nennen.", "steps": [["Ort wählen", "Tippe in Matthäus 2:1 einmal auf das unterstrichene ‘Bethlehem’, dann noch einmal.", "07a"], ["Karte öffnen", "Erklärung, heutige Lage und eine Karte öffnen sich.", "07b"]]}, {"no": "08", "name": "Biblische Personen", "title": "Den Menschen der Bibel begegnen", "desc": "Wer jemand ist, seine Familie und wo er vorkommt.", "steps": [["Person wählen", "Tippe in Matthäus 2:1 einmal auf ‘Herodes’ (gepunktet unterstrichen), dann noch einmal.", "08a"], ["Person öffnen", "Wer es ist, die Familie und die Bibelstellen öffnen sich.", "08b"]]}, {"no": "09", "name": "Bildlexikon", "title": "Fremde Wörter anschaulich", "desc": "Hintergrund biblischer Gegenstände und Begriffe mit Erklärung und Bild.", "steps": [["Wellenlinie finden", "Tippe in Exodus 25:10 zweimal auf ‘אֲרוֹן’ (Wellenlinie).", "09a"], ["Bildlexikon öffnen", "Eine Erklärung des Begriffs und passende Verse öffnen sich.", "09b"], ["Bild und Quelle", "Weiter unten stehen das Bild, die Sammlung und die Lizenz.", "09c"]]}, {"no": "10", "name": "Tiefer graben", "title": "Verbindungen über den Text hinaus", "desc": "Buchinfos, Zeitumfeld und alttestamentliche Zitate im Neuen Testament.", "steps": [["Buchinfo öffnen", "Tippe auf die Glühbirne neben dem Buchnamen.", "01"], ["Buchinfo", "Verfasser, Zeit und eine Zeitleiste im Vergleich mit anderen Büchern.", "10a"], ["Zitat-Knopf", "Unter alttestamentlichen Versen, die im Neuen Testament zitiert werden, steht ein Anführungszeichen-Knopf. Tippe auf den unter Jesaja 7:14.", "10c0"], ["Wo es zitiert wird", "Die neutestamentlichen Verse, die es zitieren, öffnen sich.", "10c"]]}, {"no": "11", "name": "Einstellungen", "title": "Lesen nach deinem Geschmack", "desc": "Menüsprache, Schriftgröße, Textsprachen und mehr ändern.", "steps": [["Einstellungen öffnen", "Tippe auf das Zahnrad oben rechts.", "01"], ["Lesen anpassen", "Menüsprache, Schriftgröße, Textsprachen und Anzeige ändern.", "10b"]]}],images={"web": {"01": "img/de-web-01.webp", "02a": "img/de-web-02a.webp", "02b": "img/de-web-02b.webp", "03": "img/de-web-03.webp", "04a": "img/de-web-04a.webp", "04b": "img/de-web-04b.webp", "05a": "img/de-web-05a.webp", "05b": "img/de-web-05b.webp", "06a": "img/de-web-06a.webp", "06b": "img/de-web-06b.webp", "07a": "img/de-web-07a.webp", "07b": "img/de-web-07b.webp", "08a": "img/de-web-08a.webp", "08b": "img/de-web-08b.webp", "09a": "img/de-web-09a.webp", "09b": "img/de-web-09b.webp", "09c": "img/de-web-09c.webp", "10a": "img/de-web-10a.webp", "10b": "img/de-web-10b.webp", "10c": "img/de-web-10c.webp", "10c0": "img/de-web-10c0.webp"}, "app": {"01": "img/de-mweb-01.webp", "02a": "img/de-mweb-02a.webp", "02b": "img/de-mweb-02b.webp", "03": "img/de-mweb-03.webp", "04a": "img/de-mweb-04a.webp", "04b": "img/de-mweb-04b.webp", "05a": "img/de-mweb-05a.webp", "05b": "img/de-mweb-05b.webp", "06a": "img/de-mweb-06a.webp", "06b": "img/de-mweb-06b.webp", "07a": "img/de-mweb-07a.webp", "07b": "img/de-mweb-07b.webp", "08a": "img/de-mweb-08a.webp", "08b": "img/de-mweb-08b.webp", "09a": "img/de-mweb-09a.webp", "09b": "img/de-mweb-09b.webp", "09c": "img/de-mweb-09c.webp", "10a": "img/de-mweb-10a.webp", "10b": "img/de-mweb-10b.webp", "10c": "img/de-mweb-10c.webp", "10c0": "img/de-mweb-10c0.webp"}},targets={"web": {"01:0": [21.7, 9.4, 3.9, 4.7, "Los"], "01:1": [97.8, 15.4, 3.1, 4.9, "Nächstes Kapitel"], "02:0": [98.1, 3.4, 3.2, 5.1, "Einstellungen"], "02:1": [76.5, 48.0, 2.1, 3.3, "Französisch"], "04:0": [89.5, 17.2, 4.1, 3.4, "geliebt"], "05:0": [11.8, 27.2, 3.5, 3.3, "λόγος"], "06:0": [35.9, 27.3, 4.1, 3.4, "creavit"], "07:0": [91.6, 27.3, 6.0, 3.4, "Bethlehem"], "08:0": [78.8, 33.9, 4.8, 3.4, "Herodes"], "09:0": [22.7, 17.2, 2.9, 3.6, "אֲרוֹן"], "10:0": [9.4, 15.4, 3.6, 5.8, "Buchinfo"], "10:2": [1.5, 19.7, 2.5, 4.0, "AT-Zitat"], "11:0": [98.1, 3.4, 3.2, 5.1, "Einstellungen"]}, "app": {"01:0": [57.0, 7.7, 13.4, 5.0, "Los"], "01:1": [91.8, 22.2, 11.3, 5.2, "Nächstes Kapitel"], "02:0": [93.1, 3.0, 11.8, 5.5, "Einstellungen"], "02:1": [16.2, 52.5, 7.7, 3.6, "Französisch"], "04:0": [64.8, 67.5, 15.1, 3.7, "geliebt"], "05:0": [46.4, 28.8, 12.7, 3.6, "λόγος"], "06:0": [45.9, 33.9, 15.1, 3.7, "creavit"], "07:0": [72.7, 63.2, 22.3, 3.7, "Bethlehem"], "08:0": [83.4, 66.7, 17.8, 3.7, "Herodes"], "09:0": [73.9, 26.6, 10.6, 3.8, "אֲרוֹן"], "10:0": [31.2, 22.2, 13.3, 6.2, "Buchinfo"], "10:2": [3.8, 29.1, 9.2, 4.3, "AT-Zitat"], "11:0": [93.1, 3.0, 11.8, 5.5, "Einstellungen"]}};
-// 사용법 안내 — 그림 넘겨 보기. 자료(G·topics·topicsM·images·targets)는 tools/build_guide.py 가 앞에 넣는다.
-// 화면은 옆으로만 넘어가고(손가락으로 밀기·‹ ›·키보드 ←→), 위아래로 뛰지 않는다.
-const isWeb=document.body.classList.contains('desktop');const narrow=matchMedia('(max-width: 800px)');
-let device=isWeb?(narrow.matches?'app':'web'):'app';
-const track=document.querySelector('.track'),chips=document.querySelector('.chips');
-const $c=s=>document.querySelector('.cap '+s);
-let slides=[],cur=0;
-function list(){const T=(isWeb&&device==='app'&&typeof topicsM!=='undefined')?topicsM:topics;const out=[];
-  T.forEach(t=>t.steps.forEach((s,n)=>out.push({t,n,name:s[0],text:s[1],key:s[2],tg:targets[device]&&targets[device][t.no+':'+n]})));return out;}
-function fit(){const h=track.clientHeight-22;document.documentElement.style.setProperty('--ih',Math.max(160,h)+'px');}
-function build(){slides=list();track.innerHTML='';
-  slides.forEach((s,i)=>{const d=document.createElement('div');d.className='slide';d.setAttribute('role','group');
-    d.setAttribute('aria-label',`${i+1} / ${slides.length}`);
-    const f=document.createElement('div');f.className='frame';const img=document.createElement('img');
-    img.src=images[device][s.key];img.alt=s.t.name+' — '+s.name;img.loading=Math.abs(i-cur)<3?'eager':'lazy';img.onclick=()=>zoom(img);f.append(img);
-    if(s.tg){const [x,y,w,h,label]=s.tg;const m=document.createElement('span');m.className='mark'+(y>78?' up':'')+(x>82?' r':x<18?' l':'');
-      m.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;const tag=document.createElement('i');tag.textContent=label;m.append(tag);f.append(m);}
-    d.append(f);track.append(d);});
-  chips.innerHTML='';const T=(isWeb&&device==='app'&&typeof topicsM!=='undefined')?topicsM:topics;
-  T.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.no=t.no;b.innerHTML=`<span>${t.no}</span>`;
-    b.append(document.createTextNode(t.name));b.onclick=()=>go(slides.findIndex(s=>s.t.no===t.no));chips.append(b);});
-  fit();track.scrollLeft=cur*track.clientWidth;show(cur);}
-function go(i,smooth=true){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth,behavior:smooth?'smooth':'auto'});show(i);}
-function show(i){cur=i;const s=slides[i];if(!s)return;
-  $c('.where').textContent=`${s.t.no} · ${s.t.name}`+(s.t.steps.length>1?` · ${s.n+1}/${s.t.steps.length}`:'');
-  $c('h2').textContent=s.name;const p=$c('p');p.textContent='';
-  const lab=s.tg&&s.tg[4],k=lab?s.text.indexOf(lab):-1;
-  if(k>=0){p.append(s.text.slice(0,k));const m=document.createElement('mark');m.textContent=lab;p.append(m,s.text.slice(k+lab.length));}else p.textContent=s.text;
-  document.querySelector('.nav .n').textContent=`${i+1} / ${slides.length}`;
-  document.querySelector('.nav .bar b').style.width=((i+1)/slides.length*100)+'%';
-  document.querySelector('.prev').disabled=i===0;document.querySelector('.next').disabled=i===slides.length-1;
-  chips.querySelectorAll('button').forEach(b=>{const on=b.dataset.no===s.t.no;b.classList.toggle('on',on);
-    if(on){const L=b.offsetLeft-chips.clientWidth/2+b.offsetWidth/2;chips.scrollTo({left:L,behavior:'smooth'});}});   // 줄만 옆으로
-  track.querySelectorAll('img').forEach((im,j)=>{if(Math.abs(j-i)<3)im.loading='eager';});}
-let st=0;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur)show(i);},60);},{passive:true});
-document.querySelector('.prev').onclick=()=>go(cur-1);document.querySelector('.next').onclick=()=>go(cur+1);
-document.addEventListener('keydown',e=>{if(document.querySelector('.lightbox.open')){if(e.key==='Escape')unzoom();return;}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(10,20,30,.92);display:flex;align-items:center;justify-content:center;padding:44px 12px 20px}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.zoom button{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px}
+</style></head><body class="web"><main class="deck" aria-roledescription="carousel" aria-label="Anleitung"></main><nav class="ctl"><button type="button" class="prev" aria-label="Zurück">‹</button><div class="dots" role="tablist"></div><button type="button" class="next" aria-label="Weiter">›</button></nav><div class="zoom" hidden><button type="button" aria-label="Schließen">×</button><img alt=""></div><script>const D={"cards": [{"key": "parallel", "title": "Urtext und Übersetzungen nebeneinander", "body": "Jeder Vers zeigt den Urtext zusammen mit mehreren Übersetzungen. Mit den Sprachknöpfen oben schaltest du Sprachen ein und aus.", "panels": [{"src": "img/de-web-parallel.webp", "w": 1100, "h": 88, "marks": [], "cap": ""}]}, {"key": "tap1", "title": "Ein Wort einmal antippen", "body": "Die passenden Wörter in den anderen Sprachen leuchten mit auf. Die Verknüpfung ist automatisch und kann Fehler enthalten.", "panels": [{"src": "img/de-web-tap1b.webp", "w": 1100, "h": 159, "marks": [[89.15, 10.76, 4.3, 14.52, "Einmal tippen", "tap"]], "cap": ""}]}, {"key": "tap2", "title": "Noch einmal tippen für die Bedeutung", "body": "Tippe dasselbe Wort noch einmal an: Das Wörterbuch zeigt Bedeutung, Grammatik, Wiedergabe in den Übersetzungen und Vorkommen.", "panels": [{"src": "img/de-web-dict2.webp", "w": 1100, "h": 550, "marks": [], "cap": ""}]}, {"key": "lines", "title": "Unterstreichungen führen weiter", "body": "Tippe ein unterstrichenes Wort zweimal an, dann öffnet sich:", "panels": []}, {"key": "place", "title": "Orte öffnen eine Karte", "body": "Klicke einen unterstrichenen Ort wie „Bethlehem“ zweimal an, um ihn auf der Karte zu sehen.", "panels": [{"src": "img/de-web-place.webp", "w": 1100, "h": 550, "marks": [], "cap": ""}]}, {"key": "person", "title": "Personen mit ihrer Familie", "body": "Klicke einen Namen wie „Herodes“ zweimal an: Steckbrief, Familie und Bibelstellen.", "panels": [{"src": "img/de-web-person.webp", "w": 1100, "h": 550, "marks": [], "cap": ""}]}, {"key": "atlas", "title": "Fremde Wörter mit Bild", "body": "Klicke ein Wort mit Wellenlinie (etwa „אֲרוֹן“) zweimal an für Bild und Erklärung.", "panels": [{"src": "img/de-web-atlas.webp", "w": 1100, "h": 550, "marks": [], "cap": ""}]}, {"key": "langs", "title": "Sprachen wählen", "body": "Öffne mit dem Zahnrad oben rechts die Einstellungen und hake unter Textsprachen die Sprachen an.", "panels": [{"src": "img/de-web-langs_btn.webp", "w": 608, "h": 124, "marks": [[84.21, 16.13, 13.82, 67.74, "Einstellungen", "tap"]], "cap": "Öffnen"}, {"src": "img/de-web-langs_list.webp", "w": 800, "h": 902, "marks": [[14.0, 71.6, 6.5, 5.76, "Französisch", "tap"]], "cap": "Anhaken"}]}, {"key": "deeper", "title": "Buchinfo und Zitate", "body": "Klicke die Glühbirne neben dem Buchnamen an für Verfasser, Zeit und Zeitleiste. Das Anführungszeichen unter einem Vers zeigt, wo das Neue Testament ihn zitiert.", "panels": [{"src": "img/de-web-bulb.webp", "w": 1100, "h": 55, "marks": [[7.86, 12.7, 3.82, 76.19, "Buchinfo", "tap"]], "cap": "Buchinfo"}, {"src": "img/de-web-quote.webp", "w": 1100, "h": 134, "marks": [[0.47, 25.55, 2.5, 20.44, "Zitiert in", "tap"]], "cap": "AT im NT zitiert"}]}, {"key": "more", "title": "Mehr in der App", "body": "In der App gibt es außerdem Notizen mit Sicherung, Markierungen und das Umsortieren der Sprachen. Lade sie über den Knopf oben rechts.", "panels": [{"src": "img/de-web-appdl.webp", "w": 760, "h": 504, "marks": [], "cap": ""}]}, {"key": "help", "title": "Einen Fehler gefunden?", "body": "Wenn du ein Wort wählst, erscheint unten ein ⚑-Melden-Knopf. Sag uns Bescheid, wir verbessern es. Diese Anleitung findest du oben in den Einstellungen.", "panels": [{"src": "img/de-web-report.webp", "w": 1100, "h": 518, "marks": [[91.8, 91.71, 7.58, 6.96, "Melden", "tap"]], "cap": ""}]}], "legend": [["pn", "Herodes", "Person — Steckbrief und Familie"], ["pl", "Bethlehem", "Ort — Karte und heutige Lage"], ["tm", "אֲרוֹן", "Bildlexikon — Bild und Erklärung"], ["la", "Verbum", "Latein — Latein-Wörterbuch"], ["ot", "Ἄρτεμις", "Name eines Gottes oder Engels — Erklärung"]], "ui": {"prev": "Zurück", "next": "Weiter", "of": "/", "done": "Los geht’s", "twice": "zweimal"}};
+// Connect Bible 사용법 — 카드 넘겨 보기. 자료 D(cards·legend·ui)는 tools/build_help.py 가 앞에 넣는다.
+const deck=document.querySelector('.deck'),dots=document.querySelector('.dots'),prev=document.querySelector('.prev'),next=document.querySelector('.next');
+const N=D.cards.length;let cur=0;
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function mark(m,r){const [x,y,w,h,lab,kind]=m;const s=el('span','mk '+kind);
+  s.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+  if(lab&&kind!=='key'){const i=el('i',null,lab);s.append(i);
+    if(r>3.2)s.classList.add(x+w/2>50?'left':'right');   // 납작한 그림: 이름표를 옆에
+    else{if(y<16)s.classList.add('below');            // 위쪽 끝이면 이름표를 아래로
+      if(x+w/2>80)s.classList.add('edgeR');else if(x+w/2<20)s.classList.add('edgeL');}}
+  return s;}
+D.cards.forEach((c,ci)=>{const card=el('section','card');card.setAttribute('role','group');card.setAttribute('aria-label',`${ci+1} / ${N}`);
+  const vis=el('div','vis');
+  if(c.key==='lines'){const ul=el('ul','legend');D.legend.forEach(([k,w,t])=>{const li=el('li');li.append(el('span','ex '+k,w),el('span',null,t));ul.append(li);});vis.append(ul);}
+  // 그림이 둘이면 옆으로 놓을지 위아래로 놓을지는 fit() 이 더 크게 보이는 쪽으로 고른다
+  c.panels.forEach((p,pi)=>{if(pi)vis.append(el('span','arrow','→'));
+    const pane=el('div','pane'),fig=el('div','fig'),img=el('img');img.src=p.src;img.alt=p.cap||c.title;img.width=p.w;img.height=p.h;
+    img.loading=ci<2?'eager':'lazy';img.onclick=()=>zoom(p.src);fig.append(img);p.marks.forEach(m=>fig.append(mark(m,p.w/p.h)));pane.append(fig);
+    // 꼬리표 범례: 'HE 원문 · LA 라틴어 …'
+    const keys=p.marks.filter(m=>m[5]==='key');
+    if(keys.length){const k=el('div','keys');keys.forEach(m=>{const [t,n]=m[4].split('|');const it=el('span');it.append(el('b',null,t),n);k.append(it);});pane.append(k);}
+    if(p.cap){const cap=el('div','cap');if(c.panels.length>1)cap.append(el('b',null,String(pi+1)));cap.append(p.cap);pane.append(cap);}
+    pane.dataset.r=p.w/p.h;vis.append(pane);});
+  const t=el('div','txt');t.append(el('div','n',`${ci+1} ${D.ui.of} ${N}`),el('h2',null,c.title),el('p',null,c.body));
+  card.append(vis,t);deck.append(card);
+  const d=el('button');d.type='button';d.setAttribute('role','tab');d.setAttribute('aria-label',`${ci+1}`);d.onclick=()=>go(ci);dots.append(d);});
+// 그림 크기: 카드의 그림 자리에 꼭 맞게. 둘이면 옆으로·위아래로 중 더 크게 보이는 쪽.
+function fit(){document.querySelectorAll('.card').forEach(card=>{const vis=card.querySelector('.vis'),panes=[...vis.querySelectorAll('.pane')];if(!panes.length)return;
+  const W=vis.clientWidth,H=vis.clientHeight,rs=panes.map(p=>+p.dataset.r);
+  const extra=p=>(p.querySelector('.cap')?28:0)+(p.querySelector('.keys')?34:0);
+  const ex=Math.max(...panes.map(extra)),n=panes.length;
+  // 옆으로: 높이 h 를 함께 쓴다
+  const hRow=Math.min(H-ex,(W-(n-1)*40)/rs.reduce((a,b)=>a+b,0));
+  // 위아래로: 너비를 꽉 채우고 높이를 나눈다
+  const exs=panes.map(extra).reduce((a,b)=>a+b,0),hCol=(H-exs-(n-1)*34)/rs.reduce((a,r)=>a+1/r,0);
+  const wCol=Math.min(W,hCol);           // 위아래로 놓을 때 각 그림 너비(=높이×비율 의 공통 크기)
+  const areaRow=rs.reduce((a,r)=>a+hRow*hRow*r,0),areaCol=rs.reduce((a,r)=>a+wCol*wCol/r,0);
+  const stack=n>1&&areaCol>areaRow;vis.classList.toggle('stack',stack);
+  vis.querySelectorAll('.arrow').forEach(a=>a.textContent=stack?'↓':'→');
+  panes.forEach((p,k)=>{const w=stack?wCol:hRow*rs[k];p.querySelector('img').style.width=Math.max(60,Math.floor(w))+'px';});});}
+function go(i,smooth=true){i=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:smooth?'smooth':'auto'});show(i);}
+function show(i){cur=i;[...dots.children].forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)));prev.disabled=i===0;
+  const last=i===N-1;next.classList.toggle('done',last);next.textContent=last?D.ui.done:'›';next.setAttribute('aria-label',last?D.ui.done:D.ui.next);}
+let st=0;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)show(i);},60);},{passive:true});
+prev.onclick=()=>go(cur-1);
+// 마지막 장의 '시작하기' — 앱 안이면 창을 닫아 달라고 알린다
+next.onclick=()=>{if(cur<N-1)return go(cur+1);try{parent.postMessage('bp-guide-close','*');}catch(e){}if(parent===window)go(0);};
+document.addEventListener('keydown',e=>{const z=document.querySelector('.zoom');if(!z.hidden){if(e.key==='Escape')z.hidden=true;return;}
   if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
-addEventListener('resize',()=>{fit();track.scrollLeft=cur*track.clientWidth;});
-const lb=document.querySelector('.lightbox');
-function zoom(img){lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');lb.querySelector('button').focus();}
-function unzoom(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');}
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')unzoom();});
-document.querySelectorAll('[data-device]').forEach(b=>b.addEventListener('click',()=>{device=b.dataset.device;
-  document.querySelectorAll('[data-device]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});build();}));
-if(isWeb)narrow.addEventListener('change',e=>{const no=slides[cur]&&slides[cur].t.no;device=e.matches?'app':'web';build();});
-build();
-if(document.documentElement.classList.contains("inapp")&&innerWidth>=700){const b=document.querySelector('[data-device="tablet"]');if(b)b.click();}
+const Z=document.querySelector('.zoom');function zoom(src){Z.querySelector('img').src=src;Z.hidden=false;Z.querySelector('button').focus();}
+Z.addEventListener('click',e=>{if(e.target===Z||e.target.tagName==='BUTTON')Z.hidden=true;});
+addEventListener('resize',()=>{fit();deck.scrollLeft=cur*deck.clientWidth;});
+fit();show(0);
 </script></body></html>

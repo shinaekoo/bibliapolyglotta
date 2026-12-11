@@ -501,15 +501,15 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
 (+ 한글 완성형 2,350자·가나·라틴)만 남겨 만듭니다. 본문 자료에 새 글자가 생기면 다시 돌립니다.
 웹페이지판(`tools/make_web.py`)은 이 글꼴 대신 Google Fonts 를 씁니다.
 
-## 처음 안내와 사용법 안내
+## 사용법 안내
 
-- 처음 열면 세 장짜리 안내가 한 번 뜬다(`bp_ob`). 설정 맨 위에서 다시 볼 수 있다.
-- 자세한 사용법은 `guide/{메뉴 언어}.html` 을 창 안에 연다(웹판은 오른쪽 위 ? 단추도).
-- `python3 tools/build_guide.py` 가 지금 앱을 띄워 메뉴 언어 10개 × 휴대폰·태블릿·데스크톱 웹·모바일 웹
-  화면을 찍고, 반짝이는 '누를 곳'의 좌표를 실제 요소 자리에서 잰다. 화면이 바뀌면 다시 돌린다.
-  한 판만: `--only app --lang en`, 찍지 않고 HTML 만: `--html`. 글은 `tools/guide/i18n.py`,
-  모양·움직임은 `tools/guide/guide.css`·`guide.js`(받은 안내 v2 의 것을 그대로 씀).
+- 처음 열면 사용법 안내(카드 11장)가 바로 뜬다(`bp_ob`). 설정 맨 위 '사용법 안내 열기', 웹판은 오른쪽 위 ? 단추로 다시 연다.
+  마지막 장의 '시작하기'는 안내 창을 닫는다(postMessage `bp-guide-close`).
+- `python3 tools/build_help.py` 가 지금 앱을 띄워 기능 부분(절 한 줄, 사전 창, 단추 둘레)만 잘라 찍고,
+  누를 곳의 자리를 실제 요소에서 재어 덧그린다. 메뉴 언어 10개 × 앱(휴대폰)·웹(데스크톱).
+  글은 `tools/guide/help_i18n.py`, 모양은 `tools/guide/help.css`·`help.js`. 찍지 않고 HTML 만: `--html`.
   앱판은 `web/guide/`, 웹판은 `tools/webassets/guide/`(make_web.py 가 dist-web/guide 로 옮김).
+- 스토어 스크린샷(`tools/build_store.py`)은 `tools/build_guide.py` 의 장면을 쓴다.
 
 ## 광고(웹페이지판)
 

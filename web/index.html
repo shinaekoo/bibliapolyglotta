@@ -3660,7 +3660,7 @@ function drawSettings(){
     `<div class="st-sec"><h3>${esc(XRS().t)}</h3><label class="st-sw"><input type="checkbox" id="stXrOn"${S.xrOn!==false?" checked":""}><span class="tr"></span><span>${esc(XRS().on)}</span></label>`+
       `<label class="st-sw"><input type="checkbox" id="stXrHl"${S.xrHl?" checked":""}><span class="tr"></span><span>${esc(XRS().hl)}</span></label><p class="st-sub">${esc(XRS().sub)}</p></div>`+
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
-    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button><button class="btn" id="stObAgain" type="button">${OB().again}</button></div></div>`+
+    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button></div></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${WEB?HLP().send:HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${WEB?`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`:SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
@@ -4245,9 +4245,9 @@ const OBT={
  it:{s:[["Oltre una lingua","Leggi le lingue originali e le traduzioni affiancate e scopri come lo dice ciascuna."],["Parole collegate","Tocca una parola una volta e si illuminano le parole corrispondenti nelle altre lingue."],["Più a fondo","Tocca di nuovo la stessa parola per aprire i dizionari di ebraico, greco e latino, le mappe, i personaggi e il glossario illustrato."]],next:"Avanti",start:"Inizia",skip:"Salta",more:"Guida completa",help:"Come si usa",open:"Apri la guida",again:"Rivedi la presentazione",close:"Chiudi"},
  id:{s:[["Melampaui satu bahasa","Baca bahasa asli dan terjemahan berdampingan, dan lihat bagaimana masing-masing mengatakannya."],["Kata yang terhubung","Ketuk sebuah kata sekali, dan kata-kata padanannya dalam bahasa lain menyala."],["Lebih dalam","Ketuk kata yang sama sekali lagi untuk membuka kamus Ibrani, Yunani, dan Latin, peta, tokoh, dan glosarium bergambar."]],next:"Lanjut",start:"Mulai",skip:"Lewati",more:"Panduan lengkap",help:"Cara pakai",open:"Buka panduan",again:"Lihat lagi pengenalan",close:"Tutup"}};
 const OB=()=>OBT[UL]||OBT.en;
-const OBK=["03","04b","07b"];   // 안내 그림: guide/img/{판}-{열쇠}.webp
+const OBK=["parallel","tap1b","dict2"];   // 안내 그림: guide/img/{언어}-{app|web}-{열쇠}.webp (tools/build_help.py)
 let obI=0;
-function obDev(){return WEB?(innerWidth<800?"mweb":"web"):(innerWidth>=700?"tablet":"app");}
+function obDev(){return WEB?"web":"app";}
 function obDraw(){const o=OB(),[t,d]=o.s[obI];
   $("obImg").src=`guide/img/${UL}-${obDev()}-${OBK[obI]}.webp`;$("obImg").alt=t;
   $("obN").textContent=`0${obI+1} / 0${o.s.length}`;$("obT").textContent=t;$("obD").textContent=d;
@@ -4266,6 +4266,7 @@ function gdOpen(from,swap){const f=$("gdF");f.title=OB().help;$("gdX").setAttrib
   try{tr("guide_open",{from});trMark();}catch(e){}setTimeout(()=>$("gdX").focus(),50);}
 function gdClose(){if($("gd").hidden)return false;$("gd").hidden=true;if(history.state&&history.state.bpov==="gd")history.back();try{trMark();}catch(e){}return true;}
 $("gdX").onclick=gdClose;
+addEventListener("message",e=>{if(e.data==="bp-guide-close")gdClose();});   // 안내 마지막 장의 '시작하기'
 addEventListener("popstate",()=>{const st=history.state&&history.state.bpov;
   if(!$("gd").hidden&&st!=="gd"){$("gd").hidden=true;try{trMark();}catch(e){}}
   if(!$("ob").hidden&&st!=="ob")obEnd("back",true);});
@@ -4278,8 +4279,9 @@ $("gdF").addEventListener("load",()=>{try{$("gdF").contentWindow.addEventListene
 document.addEventListener("click",e=>{const b=e.target.closest("#stGuide,#stObAgain");if(!b)return;
   if(b.id==="stGuide")gdOpen("settings");
   else if(WEB){setView("read");obShow();}else{setView("read");setTimeout(obShow,400);}});   // 설정을 닫으며 생기는 뒤로 가기가 끝난 뒤에 띄운다
+// 처음 열면 사용법 안내(카드 11장)를 바로 띄운다. ?ob=1 이면 늘, ?ob=0 이면 안 띄운다.
 function obBoot(){const q=new URLSearchParams(location.search).get("ob");
-  if(q==="1"||(!navigator.webdriver&&!lsG("bp_ob")&&q!=="0"))obShow();}
+  if(q==="1"||(!navigator.webdriver&&!lsG("bp_ob")&&q!=="0")){lsS("bp_ob","1");gdOpen("first");}}
 renderCols();syncBar();render().then(()=>{trBoot();obBoot();},()=>{trBoot();obBoot();});
 })();
 </script>
