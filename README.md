@@ -503,7 +503,8 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
 
 ## 사용법 안내
 
-- **웹페이지판**은 이미지 5장 소개(`tools/webassets/intro/1~5.webp`, make_web.py 가 dist-web/intro 로 옮김)를 쓴다.
+- **웹페이지판**은 이미지 5장 소개(`tools/webassets/intro/{언어}/1~5.webp`, 10개 언어, 없는 언어는 영어)를 쓴다.
+  한국어는 디자인 원본, 다른 언어는 `tools/intro/`(capture.py → compose.py)로 같은 스타일로 만든다.
   처음 들어오면(탭을 새로 열 때마다 한 번) 띄우고, '다시 보지 않기'를 누르면 다시 띄우지 않는다(`bp_wi_hide`).
   ? 단추·설정의 '사용법 안내 열기'도 이 소개를 연다. 아래 카드 11장은 앱판 안내다.
 
