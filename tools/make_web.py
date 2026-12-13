@@ -39,8 +39,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 # 사용법 안내도 앱판(web/guide)은 빼고 웹판 안내(tools/webassets/guide)를 같은 자리(guide/)에 넣는다
 shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*', 'fonts', 'guide'))
 shutil.copytree(os.path.join(HERE, 'webassets', 'guide'), os.path.join(OUT, 'guide'))
-# 웹 첫 화면 소개(이미지 5장) — 처음 들어올 때·? 단추로 띄운다
-shutil.copytree(os.path.join(HERE, 'webassets', 'intro'), os.path.join(OUT, 'intro'))
+# 소개 이미지(web/intro/{언어}/1~5.webp)는 앱·웹이 함께 쓰므로 web/ 을 복사할 때 따라간다
 
 p = os.path.join(OUT, 'index.html')
 s = open(p, encoding='utf-8').read()

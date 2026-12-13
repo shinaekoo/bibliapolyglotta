@@ -3738,7 +3738,7 @@ function drawSettings(){
     `<div class="st-sec"><h3>${esc(XRS().t)}</h3><label class="st-sw"><input type="checkbox" id="stXrOn"${S.xrOn!==false?" checked":""}><span class="tr"></span><span>${esc(XRS().on)}</span></label>`+
       `<label class="st-sw"><input type="checkbox" id="stXrHl"${S.xrHl?" checked":""}><span class="tr"></span><span>${esc(XRS().hl)}</span></label><p class="st-sub">${esc(XRS().sub)}</p></div>`+
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
-    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button></div></div>`+
+    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button><button class="btn" id="stGuideMore" type="button">${OB().more}</button></div></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${WEB?HLP().send:HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${WEB?`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`:SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
@@ -4340,7 +4340,7 @@ function obShow(){obI=0;obDraw();$("ob").hidden=false;try{history.pushState({bpo
 function obEnd(how,keep){if($("ob").hidden)return;$("ob").hidden=true;if(!keep&&history.state&&history.state.bpov==="ob")history.back();lsS("bp_ob","1");try{tr("onboard",{action:how,step:obI+1});trMark();}catch(e){}}
 $("obNext").onclick=()=>{if(obI<OB().s.length-1){obI++;obDraw();}else obEnd("done");};
 $("obSkip").onclick=()=>obEnd("skip");
-$("obMore").onclick=()=>{obEnd("more",true);gdOpen("onboard",true);};
+$("obMore").onclick=()=>{obEnd("more",true);gdOpen("more",true);};
 // ---- 웹 첫 화면 소개 (이미지 5장) ----
 // 처음 들어오면 띄우고(한 번의 방문에 한 번), '다시 보지 않기'를 누르면 다시 띄우지 않는다(bp_wi_hide).
 // ? 단추·설정의 '사용법 안내 열기'로는 언제든 다시 연다. 이미지는 웹페이지판에만 있다(intro/).
@@ -4385,7 +4385,8 @@ addEventListener("keydown",e=>{if($("wi").hidden)return;
   else if(e.key==="ArrowRight"){wiGo(wiI+1,true);e.preventDefault();}else if(e.key==="ArrowLeft"){wiGo(wiI-1,true);e.preventDefault();}},true);
 addEventListener("resize",()=>{if(!$("wi").hidden)wiGo(wiI);});
 addEventListener("popstate",()=>{if(!$("wi").hidden&&!(history.state&&history.state.bpov==="wi")){$("wi").hidden=true;try{trMark();}catch(e){}}});
-function gdOpen(from,swap){if(WEB)return wiOpen(from,swap);const f=$("gdF");f.title=OB().help;$("gdX").setAttribute("aria-label",OB().close);
+// 사용법은 소개 이미지 5장을 연다(앱·웹 같음). '자세한 사용법'(카드 안내)만 예전 안내 창으로.
+function gdOpen(from,swap){if(from!=="more")return wiOpen(from,swap);const f=$("gdF");f.title=OB().help;$("gdX").setAttribute("aria-label",OB().close);
   const want=`guide/${UL}.html?inapp=1`;if(!f.src||!f.src.endsWith(want))f.src=want;
   $("gd").hidden=false;try{if(swap&&history.state&&history.state.bpov)history.replaceState({bpov:"gd"},"");else history.pushState({bpov:"gd"},"");}catch(e){}
   try{tr("guide_open",{from});trMark();}catch(e){}setTimeout(()=>$("gdX").focus(),50);}
@@ -4401,10 +4402,11 @@ addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("ob").hidden){ob
 $("gdF").addEventListener("load",()=>{try{$("gdF").contentWindow.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gdF").contentDocument.querySelector(".lightbox.open"))gdClose();});}catch(e){}});
 {const h=$("webHelp");if(h){h.setAttribute("aria-label",OB().help);h.title=OB().help;h.onclick=()=>gdOpen("button");}}
 // 설정 안의 단추(설정을 그릴 때마다 새로 생기므로 위임)
-document.addEventListener("click",e=>{const b=e.target.closest("#stGuide,#stObAgain");if(!b)return;
+document.addEventListener("click",e=>{const b=e.target.closest("#stGuide,#stGuideMore,#stObAgain");if(!b)return;
   if(b.id==="stGuide")gdOpen("settings");
+  else if(b.id==="stGuideMore")gdOpen("more");
   else if(WEB){setView("read");obShow();}else{setView("read");setTimeout(obShow,400);}});   // 설정을 닫으며 생기는 뒤로 가기가 끝난 뒤에 띄운다
-// 처음 열면 사용법 안내(카드 11장)를 바로 띄운다. ?ob=1 이면 늘, ?ob=0 이면 안 띄운다.
+// 처음 열면 사용법 안내(이미지 5장)를 바로 띄운다. ?ob=1 이면 늘, ?ob=0 이면 안 띄운다.
 // 웹은 소개 이미지: '다시 보지 않기'를 누를 때까지 방문마다(탭을 새로 열 때마다) 한 번 띄운다.
 function obBoot(){const q=new URLSearchParams(location.search).get("ob");
   if(WEB){let seen=false;try{seen=sessionStorage.getItem("bp_wi_s")==="1";}catch(e){}
