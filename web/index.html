@@ -1756,7 +1756,7 @@ function rpSubmit(){
           word:rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,
           en:SEL1.en,enw:SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",
           kind:RPKIND,note:$("rpNote").value});
-  if(FORM){const ref=formRef(S.b,S.c,SEL1.v),c=CN[SEL1.L],lang=(c?`${c.name} · ${c.sub}`:SEL1.L)+` (${SEL1.L})`,
+  if(FORM||BUG_FORM){const ref=formRef(S.b,S.c,SEL1.v),c=CN[SEL1.L],lang=(c?`${c.name} · ${c.sub}`:SEL1.L)+` (${SEL1.L})`,
       w=rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,enw=SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",note=$("rpNote").value.trim();
     // 갈래: 본문 오자 → 콘텐츠(본문), 낱말풀이 → 콘텐츠(사전), 나머지 → 단어 연결
     if(RPKIND==="본문 오자"||RPKIND==="낱말풀이")formOpen({type:"content",ctype:RPKIND==="본문 오자"?"bible":"dict",f:{aRef:ref,aLang:lang,aDesc:`“${w}” — ${note}`}});
@@ -3485,11 +3485,19 @@ const REPORT_FORM="";
 // 들어 있으면 설정의 신고·의견 단추, 낱말 깃발(⚑), 팝업 아래 '이 내용 오류 신고'가 이 폼을 칸이 미리 채워진 채로 연다.
 // null 이면 예전처럼 깃허브 이슈로 보낸다.
 const FORM=null;
+// 칸 미리 채우기 없이 그냥 여는 오류 신고 폼. FORM 이 없을 때 쓴다 — 신고할 내용은 클립보드에 복사해 두고 폼을 연다.
+const BUG_FORM="https://docs.google.com/forms/d/e/1FAIpQLSezHzuW_BIs2ZsZXo0rpu-fkFK7jWTkZmb9LSlaT3SXtvOHsg/viewform";
+// '의견 보내기'는 이 주소로 메일을 쓰게 한다.
+const MAIL="support@branchandfruits.com";
 const RPF={ko:"이 내용 오류 신고",en:"Report a problem here",de:"Fehler hier melden",fr:"Signaler une erreur ici",zh:"回報此處錯誤",ja:"この内容の誤りを報告",es:"Informar de un error aquí",pt:"Relatar um erro aqui",it:"Segnala un errore qui",id:"Laporkan kesalahan di sini"};
 const formPlat=()=>WEB?"web":location.protocol==="cbapp:"?"ios":"android";
 const formRef=(b,c,v)=>{const r=v?`${c}:${v}`:`${c}`;let en="";try{en=trRef(b,c,v);}catch(e){}return `${bookName(b)} ${r}`+(en?` · ${en}`:"");};
 // o: {type: content|align|tech|ui|feature|other, ctype: bible|dict|atlas|geo|people|history|xref|other, f: {aRef:…, bWord:…}}
-function formOpen(o){if(!FORM)return false;const E=FORM.e||{},p=new URLSearchParams({usp:"pp_url"});
+function formOpen(o){if(!FORM){if(!BUG_FORM)return false;
+  const t=[...Object.values(o.f||{}),`${BPVER} · ${formPlat()} · ${UL} · ${navigator.userAgent}`].filter(Boolean).join("\n");
+  if(o.f&&Object.keys(o.f).length){copyText(t.slice(0,8000));toast(HLP().formCopied);}
+  open(BUG_FORM,"_blank","noopener");try{tr("report_form",{type:o.type,ctype:o.ctype||""});}catch(e){}return true;}
+const E=FORM.e||{},p=new URLSearchParams({usp:"pp_url"});
   const put=(k,v)=>{if(E[k]&&v!=null&&v!=="")p.set(E[k],String(v).slice(0,1500));};
   put("type",FORM.types[o.type]);put("info",`${BPVER} · ${formPlat()} · ${UL} · ${navigator.userAgent}`.slice(0,300));
   if(o.ctype)put("aType",FORM.ctypes[o.ctype]);
@@ -3629,7 +3637,9 @@ async function copyText(t){
 // 폼은 글을 미리 채워 열 수 없으므로(칸 번호가 폼마다 다르다) 붙여 넣게 한다.
 async function sendReport(kind){
   const h=HLP();
-  if(FORM)return formOpen({type:kind==="bug"?"tech":"feature"});
+  if(kind==="idea"&&MAIL){   // 의견은 메일로 — 제목과 기기 정보만 채워 둔다
+    location.href=`mailto:${MAIL}?subject=${encodeURIComponent("[Connect Bible] "+h.ideaT.trim())}&body=${encodeURIComponent("\n\n\n— "+BPVER+" · "+formPlat()+" · "+UL)}`;return;}
+  if(FORM||BUG_FORM)return formOpen({type:kind==="bug"?"tech":"feature"});
   if(!REPORT_FORM)return ghIssue(kind);
   let t=(kind==="bug"?h.bugT+"\n"+h.bugB:h.ideaT+"\n"+h.ideaB)+BPVER+"\n"+navigator.userAgent;
   if(kind==="bug"&&RPT.length)t+="\n\n"+rptText();
@@ -3692,7 +3702,7 @@ function drawSettings(){
     toast(RT().copied);
   };
   $("stRpGh").onclick=()=>{
-    if(FORM&&RPT.length)return formOpen({type:"align",f:{bRef:"여러 곳 / multiple",bLang:"여러 언어 / multiple",bWord:`${RPT.length}`,bDesc:rptText()}});
+    if((FORM||BUG_FORM)&&RPT.length)return formOpen({type:"align",f:{bRef:"여러 곳 / multiple",bLang:"여러 언어 / multiple",bWord:`${RPT.length}`,bDesc:rptText()}});
     if(REPORT_FORM)return sendReport("bug");
     const body=(RPT.length?rptText():"")+"\n"+navigator.userAgent;
     open(`${REPO}/issues/new?labels=bug&title=${encodeURIComponent("[오류] 모은 신고 "+RPT.length+"건")}`
@@ -4166,7 +4176,7 @@ let RPCTX=null;
  showOr=wrap("orig",showOr);showLx=wrap("latin",showLx);showEn=wrap("english",showEn);showPerson=wrap("person",showPerson);
  showPlace=wrap("place",showPlace);showThing=wrap("thing",showThing);showBook=wrap("book",showBook);
  const lx=$("lxp");
- if(lx&&window.MutationObserver)new MutationObserver(()=>{if(!FORM||lx.hidden||!RPCTX||lx.querySelector(".lxp-rpf"))return;
+ if(lx&&window.MutationObserver)new MutationObserver(()=>{if(!(FORM||BUG_FORM)||lx.hidden||!RPCTX||lx.querySelector(".lxp-rpf"))return;
    const b=document.createElement("button");b.type="button";b.className="lxp-rpf";b.textContent="⚑ "+(RPF[UL]||RPF.en);
    const ctx=RPCTX;b.onclick=()=>formOpen({type:"content",ctype:ctx.ctype,f:{aRef:formRef(S.b,S.c,ctx.v||null),aLang:UL,aDesc:`[${ctx.kind}: ${ctx.label}] `}});
    lx.appendChild(b);}).observe(lx,{childList:true});}
