@@ -523,3 +523,13 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
 접수 알림 메일·주간 보고·회신 메일 트리거가 함께 만들어진다. 로그의 `CONFIG {…}` 를 `web/index.html` 의
 `const FORM=` 에 넣으면 설정의 신고·의견 단추, 낱말 깃발(⚑), 팝업 아래 '이 내용 오류 신고'가
 구절·언어·낱말·앱 판이 미리 채워진 폼을 연다. 비어 있으면 깃허브 이슈로 보낸다.
+
+## 오류 신고·의견
+
+- 구글 폼 주소는 `web/report_links.js` 한 곳에서만 관리한다(GENERAL, BIBLE_TEXT, WORD_ALIGNMENT, DICTIONARY,
+  ENCYCLOPEDIA, CROSS_REFERENCE, BUG_IOS/ANDROID/WEB). Apps Script 로그의 미리 채우기 주소를 그대로 붙여 넣는다.
+- 주소 속 `CB_REFERENCE` `CB_VERSION` `CB_LANGUAGE` `CB_WORD` `CB_STRONG` `CB_OS` `CB_APP_VERSION` `CB_FEATURE` 는
+  신고 순간의 값으로 바꾸고(UTF-8 인코딩), 값이 없으면 그 칸을 뺀다. 비운 종류는 GENERAL → FALLBACK 순으로 연다.
+- 신고하는 곳: 설정 '오류·버그 신고'(BUG_기기), 낱말 ⚑(본문 오자 → BIBLE_TEXT, 낱말풀이 → DICTIONARY, 나머지 → WORD_ALIGNMENT),
+  팝업 아래 '이 내용 오류 신고'(사전 → DICTIONARY, 인물·지명·도감 → ENCYCLOPEDIA, 책 정보 → GENERAL), 관주 칸 아래(CROSS_REFERENCE).
+- '의견 보내기'는 support@branchandfruits.com 으로 메일. 메모·기록·기기 식별자·이메일은 보내지 않는다.

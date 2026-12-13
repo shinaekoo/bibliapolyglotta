@@ -100,6 +100,7 @@ html[data-ed="web"]{--tabh:0px}
 </style>
 </head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
 <div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
+<script src="report_links.js"></script>
 <script>
 // App launch screen (Android app only): full logo until the first chapter is drawn.
 (()=>{if(location.host!=="appassets.androidplatform.net")return;const el=document.getElementById("launch");el.hidden=false;const t0=Date.now();
@@ -918,6 +919,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 @media(min-width:900px){[data-ed="web"] .ob-card{max-width:680px}}
 @media(min-width:900px){.gd{background:rgba(14,26,37,.55);align-items:center;justify-content:center;padding:3vh 3vw}
   .gd-box{max-width:1280px;height:94vh;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35)}}
+.xr-rpf{margin:8px 0 2px!important}
 .lxp-rpf{display:block;margin:18px 0 4px;padding:6px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:var(--f-ui)}
 </style>
 
@@ -1756,11 +1758,15 @@ function rpSubmit(){
           word:rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,
           en:SEL1.en,enw:SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",
           kind:RPKIND,note:$("rpNote").value});
-  if(FORM||BUG_FORM){const ref=formRef(S.b,S.c,SEL1.v),c=CN[SEL1.L],lang=(c?`${c.name} · ${c.sub}`:SEL1.L)+` (${SEL1.L})`,
-      w=rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,enw=SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",note=$("rpNote").value.trim();
-    // 갈래: 본문 오자 → 콘텐츠(본문), 낱말풀이 → 콘텐츠(사전), 나머지 → 단어 연결
-    if(RPKIND==="본문 오자"||RPKIND==="낱말풀이")formOpen({type:"content",ctype:RPKIND==="본문 오자"?"bible":"dict",f:{aRef:ref,aLang:lang,aDesc:`“${w}” — ${note}`}});
-    else formOpen({type:"align",f:{bRef:ref,bLang:lang,bWord:w+(enw?` ↔ en “${enw}”`:""),bDesc:RPKIND+(note?` — ${note}`:"")}});}
+  if(HAS_FORM){const el=SEL1.row&&SEL1.row.querySelector(`.w[data-l="${SEL1.L}"][data-i="${SEL1.i}"]`);
+    let st="";try{st=el?dsOfWord(el).join(", "):"";}catch(e){}
+    const w=rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,enw=SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",note=$("rpNote").value.trim();
+    // 갈래: 본문 오자 → 본문, 낱말풀이 → 사전, 나머지 → 낱말 연결
+    const kind=RPKIND==="본문 오자"?"BIBLE_TEXT":RPKIND==="낱말풀이"?"DICTIONARY":"WORD_ALIGNMENT";
+    cbOpen(kind,{ref:cbRef(S.b,S.c,SEL1.v),version:cbVer(SEL1.L),language:cbLang(SEL1.L),
+      word:w+(kind==="WORD_ALIGNMENT"&&enw?` ↔ en “${enw}”`:""),strong:st,
+      feature:kind==="BIBLE_TEXT"?"bible-text":kind==="DICTIONARY"?"word-note":"word-alignment",
+      note:[RPKIND,note].filter(Boolean).join(" — ")});}
   $("rpSheet").hidden=true;rpChipShow(false);toast(RT().done(RPT.length));
 }
 document.addEventListener("DOMContentLoaded",()=>{
@@ -3209,6 +3215,9 @@ function xrToggle(a){
   (nx&&nx.classList.contains("mnote")?nx:row).insertAdjacentHTML("afterend",h);
   const b=row.querySelector(".xr-btn");if(b)b.setAttribute("aria-expanded","true");
   const box=document.querySelector(`#table .xrp[data-a="${CSS.escape(a)}"]`);
+  if(box&&HAS_FORM){const rb=document.createElement("button");rb.type="button";rb.className="lxp-rpf xr-rpf";
+    rb.textContent="⚑ "+(XRPF[UL]||XRPF.en);const v=+String(a).replace(/\D/g,"")||null;
+    rb.onclick=()=>cbOpen("CROSS_REFERENCE",{ref:cbRef(S.b,S.c,v),feature:"cross-reference"});box.appendChild(rb);}
   const its=box?box.querySelectorAll(".xr-it"):[];
   if(its.length===1){its[0].open=true;xrFill(its[0]);}}
 // 이 장 안에서, 절 a 가 든 인용 범위들 (신약 쪽이면 신약 범위, 구약 쪽이면 구약 범위)
@@ -3484,27 +3493,53 @@ const REPORT_FORM="";
 // 오류 신고·의견 구글 폼(tools/feedback_form.gs). setup 이 로그에 찍는 CONFIG {…} 를 그대로 넣는다.
 // 들어 있으면 설정의 신고·의견 단추, 낱말 깃발(⚑), 팝업 아래 '이 내용 오류 신고'가 이 폼을 칸이 미리 채워진 채로 연다.
 // null 이면 예전처럼 깃허브 이슈로 보낸다.
-const FORM=null;
-// 칸 미리 채우기 없이 그냥 여는 오류 신고 폼. FORM 이 없을 때 쓴다 — 신고할 내용은 클립보드에 복사해 두고 폼을 연다.
-const BUG_FORM="https://docs.google.com/forms/d/e/1FAIpQLSezHzuW_BIs2ZsZXo0rpu-fkFK7jWTkZmb9LSlaT3SXtvOHsg/viewform";
 // '의견 보내기'는 이 주소로 메일을 쓰게 한다.
 const MAIL="support@branchandfruits.com";
-const RPF={ko:"이 내용 오류 신고",en:"Report a problem here",de:"Fehler hier melden",fr:"Signaler une erreur ici",zh:"回報此處錯誤",ja:"この内容の誤りを報告",es:"Informar de un error aquí",pt:"Relatar um erro aqui",it:"Segnala un errore qui",id:"Laporkan kesalahan di sini"};
+// 오류 신고 폼 주소는 report_links.js(window.CB_FORMS)에서만 관리한다.
+const CBF=window.CB_FORMS||{};
+const HAS_FORM=!!(CBF.GENERAL||CBF.FALLBACK||Object.values(CBF).some(Boolean));
+const RPF={ko:"이 내용 오류 신고",en:"Report a content error",de:"Inhaltsfehler melden",fr:"Signaler une erreur de contenu",zh:"回報內容錯誤",ja:"内容の誤りを報告",es:"Informar de un error de contenido",pt:"Relatar um erro de conteúdo",it:"Segnala un errore di contenuto",id:"Laporkan kesalahan konten"};
+const XRPF={ko:"관주 오류 신고",en:"Report a cross-reference error",de:"Fehler bei Querverweis melden",fr:"Signaler une erreur de renvoi",zh:"回報串珠錯誤",ja:"引照の誤りを報告",es:"Informar de un error de referencia",pt:"Relatar um erro de referência",it:"Segnala un errore di rimando",id:"Laporkan kesalahan rujukan silang"};
+// 인터넷이 끊겼을 때 — 무엇이 안 됐고 어떻게 다시 하는지
+const CBOFF={ko:"인터넷에 연결되어 있지 않아 신고 폼을 열 수 없습니다. 연결한 뒤 다시 눌러 주세요.",en:"You're offline, so the report form can't open. Connect to the internet and tap again.",de:"Keine Internetverbindung – das Formular kann nicht geöffnet werden. Verbinde dich und tippe erneut.",fr:"Pas de connexion : le formulaire ne peut pas s'ouvrir. Connectez-vous puis touchez à nouveau.",zh:"目前沒有網路，無法開啟回報表單。連線後請再點一次。",ja:"オフラインのため報告フォームを開けません。接続してからもう一度押してください。",es:"Sin conexión, el formulario no puede abrirse. Conéctate y vuelve a tocar.",pt:"Sem conexão, o formulário não pode abrir. Conecte-se e toque de novo.",it:"Sei offline: il modulo non si può aprire. Connettiti e tocca di nuovo.",id:"Sedang offline, formulir tidak bisa dibuka. Sambungkan internet lalu ketuk lagi."};
 const formPlat=()=>WEB?"web":location.protocol==="cbapp:"?"ios":"android";
-const formRef=(b,c,v)=>{const r=v?`${c}:${v}`:`${c}`;let en="";try{en=trRef(b,c,v);}catch(e){}return `${bookName(b)} ${r}`+(en?` · ${en}`:"");};
-// o: {type: content|align|tech|ui|feature|other, ctype: bible|dict|atlas|geo|people|history|xref|other, f: {aRef:…, bWord:…}}
-function formOpen(o){if(!FORM){if(!BUG_FORM)return false;
-  const t=[...Object.values(o.f||{}),`${BPVER} · ${formPlat()} · ${UL} · ${navigator.userAgent}`].filter(Boolean).join("\n");
-  if(o.f&&Object.keys(o.f).length){copyText(t.slice(0,8000));toast(HLP().formCopied);}
-  open(BUG_FORM,"_blank","noopener");try{tr("report_form",{type:o.type,ctype:o.ctype||""});}catch(e){}return true;}
-const E=FORM.e||{},p=new URLSearchParams({usp:"pp_url"});
-  const put=(k,v)=>{if(E[k]&&v!=null&&v!=="")p.set(E[k],String(v).slice(0,1500));};
-  put("type",FORM.types[o.type]);put("info",`${BPVER} · ${formPlat()} · ${UL} · ${navigator.userAgent}`.slice(0,300));
-  if(o.ctype)put("aType",FORM.ctypes[o.ctype]);
-  if(o.type==="tech"){put("cPlat",FORM.plats[formPlat()]);put("cVer",BPVER);}
-  for(const k in o.f||{})put(k,o.f[k]);
-  open(FORM.url+"?"+p.toString(),"_blank","noopener");
-  try{tr("report_form",{type:o.type,ctype:o.ctype||""});}catch(e){}return true;}
+const cbRef=(b,c,v)=>`${bookName(b)} ${c}${v?":"+v:""}`+(()=>{try{const e=trRef(b,c,v);return e?` (${e})`:"";}catch(_){return "";}})();
+// 번역본: 이름과 판(예 "개역한글 (한국어 · 1961)"), 언어: 언어 이름과 코드(원어는 HE/GR)
+const cbVer=L=>{const c=CN[L];return c?`${c.name} (${c.sub})`:(L||"");};
+const cbLang=L=>{const c=CN[L];if(!c)return L||"";return `${String(c.sub).split(" · ")[0]} (${L==="or"?c.tag:L})`;};
+// 운영체제와 버전(웹이면 브라우저도). 기기 식별자는 넣지 않는다.
+function cbOS(){const u=navigator.userAgent||"";let m,os="",br="";
+  if(m=u.match(/Android ([\d.]+)/))os="Android "+m[1];
+  else if(m=u.match(/(?:iPhone|iPad|CPU) OS ([\d_]+)/))os=(/iPad/.test(u)?"iPadOS ":"iOS ")+m[1].replace(/_/g,".");
+  else if(m=u.match(/Windows NT ([\d.]+)/))os="Windows NT "+m[1];
+  else if(m=u.match(/Mac OS X ([\d_.]+)/))os="macOS "+m[1].replace(/_/g,".");
+  else if(/CrOS/.test(u))os="ChromeOS"; else if(/Linux/.test(u))os="Linux";
+  if(WEB){if(m=u.match(/Edg\/([\d]+)/))br="Edge "+m[1];else if(m=u.match(/Firefox\/([\d]+)/))br="Firefox "+m[1];
+    else if(m=u.match(/Chrome\/([\d]+)/))br="Chrome "+m[1];else if(m=u.match(/Version\/([\d.]+).*Safari/))br="Safari "+m[1];}
+  return [os,br].filter(Boolean).join(" · ");}
+// 폼 열기. kind: report_links.js 의 종류 이름. d: {ref, version, language, word, strong, feature, note}
+// 자리표시를 실제 값으로 바꾸고(UTF-8 인코딩), 값이 비면 그 칸은 주소에서 뺀다.
+function cbOpen(kind,d){d=d||{};
+  if(navigator.onLine===false){toast(CBOFF[UL]||CBOFF.en);return false;}
+  const tpl=CBF[kind]||CBF.GENERAL||CBF.FALLBACK;if(!tpl)return false;
+  const val={CB_REFERENCE:d.ref,CB_VERSION:d.version,CB_LANGUAGE:d.language,CB_WORD:d.word,CB_STRONG:d.strong,
+             CB_OS:cbOS(),CB_APP_VERSION:BPVER,CB_FEATURE:d.feature};
+  let url=tpl;const qi=tpl.indexOf("?");
+  if(qi>=0){const base=tpl.slice(0,qi),parts=[];
+    for(const kv of tpl.slice(qi+1).split("&")){if(!kv)continue;const e=kv.indexOf("=");
+      const k=e<0?kv:kv.slice(0,e);let v=e<0?"":kv.slice(e+1);
+      try{v=decodeURIComponent(v.replace(/\+/g," "));}catch(_){}
+      const had=/CB_[A-Z_]+/.test(v);
+      v=v.replace(/CB_[A-Z_]+/g,m=>{const x=val[m];return x==null||x===undefined?"":String(x);}).trim();
+      if(had&&!v)continue;                       // 값이 없으면 칸을 아예 뺀다
+      parts.push(k+"="+encodeURIComponent(v.slice(0,1500)));}
+    url=base+(parts.length?"?"+parts.join("&"):"");}
+  // 사용자가 적은 설명은 폼에 칸이 없으므로 클립보드에 넣어 두고 알린다
+  if(d.note){copyText(String(d.note).slice(0,8000));toast(HLP().formCopied);}
+  open(url,"_blank","noopener");
+  try{tr("report_form",{type:kind,feature:d.feature||""});}catch(e){}return true;}
+// 지금 기기에 맞는 버그 신고 종류
+const cbBug=()=>({ios:"BUG_IOS",android:"BUG_ANDROID",web:"BUG_WEB"})[formPlat()];
 const DONATE="https://www.paypal.com/ncp/payment/A3HBG27P7BLS6";
 // 앱판에서는 그 자리에 웹사이트로 가는 단추를 둔다(SITE). 후원이라는 말은 앱에 쓰지 않는다.
 const SITE="https://connectbible.app";
@@ -3639,7 +3674,7 @@ async function sendReport(kind){
   const h=HLP();
   if(kind==="idea"&&MAIL){   // 의견은 메일로 — 제목과 기기 정보만 채워 둔다
     location.href=`mailto:${MAIL}?subject=${encodeURIComponent("[Connect Bible] "+h.ideaT.trim())}&body=${encodeURIComponent("\n\n\n— "+BPVER+" · "+formPlat()+" · "+UL)}`;return;}
-  if(FORM||BUG_FORM)return formOpen({type:kind==="bug"?"tech":"feature"});
+  if(HAS_FORM)return cbOpen(kind==="bug"?cbBug():"GENERAL",{feature:"settings"});
   if(!REPORT_FORM)return ghIssue(kind);
   let t=(kind==="bug"?h.bugT+"\n"+h.bugB:h.ideaT+"\n"+h.ideaB)+BPVER+"\n"+navigator.userAgent;
   if(kind==="bug"&&RPT.length)t+="\n\n"+rptText();
@@ -3702,7 +3737,7 @@ function drawSettings(){
     toast(RT().copied);
   };
   $("stRpGh").onclick=()=>{
-    if((FORM||BUG_FORM)&&RPT.length)return formOpen({type:"align",f:{bRef:"여러 곳 / multiple",bLang:"여러 언어 / multiple",bWord:`${RPT.length}`,bDesc:rptText()}});
+    if(HAS_FORM&&RPT.length)return cbOpen("WORD_ALIGNMENT",{feature:"saved-reports",note:rptText()});
     if(REPORT_FORM)return sendReport("bug");
     const body=(RPT.length?rptText():"")+"\n"+navigator.userAgent;
     open(`${REPO}/issues/new?labels=bug&title=${encodeURIComponent("[오류] 모은 신고 "+RPT.length+"건")}`
@@ -4172,13 +4207,16 @@ let RPCTX=null;
 {const K={orig:"dict",latin:"dict",english:"dict",person:"people",place:"geo",thing:"atlas",book:"history"};
  const wrap=(kind,fn)=>function(){try{const w=arguments[kind==="person"||kind==="place"||kind==="thing"?1:0];
    const lab=kind==="book"?bookName(S.b):(w&&w.textContent)||String(arguments[0]||"");
-   RPCTX={ctype:K[kind],kind,label:lab,v:w&&w.dataset?+w.dataset.v||0:0};}catch(e){}return fn.apply(this,arguments);};
+   let st="";try{st=w&&w.dataset&&w.dataset.l?dsOfWord(w).join(", "):"";}catch(_){}
+   RPCTX={ctype:K[kind],kind,label:lab,v:w&&w.dataset?+w.dataset.v||0:0,L:w&&w.dataset?w.dataset.l||"":"",strong:st};}catch(e){}return fn.apply(this,arguments);};
  showOr=wrap("orig",showOr);showLx=wrap("latin",showLx);showEn=wrap("english",showEn);showPerson=wrap("person",showPerson);
  showPlace=wrap("place",showPlace);showThing=wrap("thing",showThing);showBook=wrap("book",showBook);
  const lx=$("lxp");
- if(lx&&window.MutationObserver)new MutationObserver(()=>{if(!(FORM||BUG_FORM)||lx.hidden||!RPCTX||lx.querySelector(".lxp-rpf"))return;
+ if(lx&&window.MutationObserver)new MutationObserver(()=>{if(!HAS_FORM||lx.hidden||!RPCTX||lx.querySelector(".lxp-rpf"))return;
    const b=document.createElement("button");b.type="button";b.className="lxp-rpf";b.textContent="⚑ "+(RPF[UL]||RPF.en);
-   const ctx=RPCTX;b.onclick=()=>formOpen({type:"content",ctype:ctx.ctype,f:{aRef:formRef(S.b,S.c,ctx.v||null),aLang:UL,aDesc:`[${ctx.kind}: ${ctx.label}] `}});
+   const ctx=RPCTX;b.onclick=()=>{const dict=ctx.ctype==="dict",kind=dict?"DICTIONARY":ctx.kind==="book"?"GENERAL":"ENCYCLOPEDIA";
+     cbOpen(kind,{ref:cbRef(S.b,S.c,ctx.v||null),version:ctx.L?cbVer(ctx.L):"",language:ctx.L?cbLang(ctx.L):"",
+       word:ctx.kind==="book"?"":ctx.label,strong:ctx.strong||"",feature:ctx.kind});};
    lx.appendChild(b);}).observe(lx,{childList:true});}
 {const _cl=closeLx;closeLx=function(){RPCTX=null;return _cl.apply(this,arguments);};}
 const _closeLx=closeLx;closeLx=function(){try{if(TRK.pop&&!$("lxp").hidden)trPopEnd();}catch(e){}
