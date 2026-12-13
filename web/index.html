@@ -55,8 +55,10 @@ html[data-ed="web"]{--tabh:0px}
   /* 로고는 늘 혼자 한 줄 — 화면 너비에 따라 장절 이동이 로고 줄로 올라와 오른쪽 위 아이콘과 겹치지 않게 */
   [data-ed="web"] .brk{display:block;order:0;flex:0 0 100%;height:0}
   [data-ed="web"] .nav{order:1}
-  [data-ed="web"] .size{order:2;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
-  [data-ed="web"] .cols{order:3}
+  /* 장절 이동 / 언어 + 글씨 크기 / 검색. 글씨 크기는 언어 바로 옆에 두고,
+     언어 단추가 많아 자리가 모자라면 저절로 다음 줄로 내려간다(줄바꿈 flex) */
+  [data-ed="web"] .cols{order:2;flex:0 1 auto;min-width:0}
+  [data-ed="web"] .size{order:3;margin-left:6px}
   [data-ed="web"] .search{order:4}
   /* 로고 줄 오른쪽은 아이콘 셋(34px×3 + 사이) 자리로 비워 둔다 */
   [data-ed="web"] .brand{max-width:calc(100% - 132px)}
@@ -67,22 +69,22 @@ html[data-ed="web"]{--tabh:0px}
   [data-ed="web"] .nav{flex:0 1 auto;min-width:0}
   [data-ed="web"] #book{flex:0 1 auto;min-width:64px;width:70px}
   [data-ed="web"] #chap,[data-ed="web"] #verse{width:52px}
-  [data-ed="web"] .size{margin-left:2px;padding-left:7px}
+  [data-ed="web"] .size{margin-left:4px}
   [data-ed="web"] .nav .btn{padding:0 8px}
   [data-ed="web"] .size .btn{padding:0 5px}
 }
 @media (min-width:981px){
-  /* 데스크톱 웹페이지판 (스크롤 전):
-     윗줄 — 큰 로고(BETA 는 오른쪽 위) ········· 앱 받기·설정
-     아랫줄 — 장절 이동 | 글씨 크기  언어 ········· 검색(오른쪽 끝) */
+  /* 데스크톱 웹페이지판:
+     윗줄 — 큰 로고(BETA 는 오른쪽 위) ········· 사용법·앱 받기·설정
+     아랫줄 — 장절 이동 | 언어 | 글씨 크기 | 검색 을 한 줄로 (검색은 남는 폭을 채우고, 좁으면 줄어든다) */
   [data-ed="web"] .bar-in{flex-wrap:wrap;overflow:visible;row-gap:12px;column-gap:14px;padding-right:0}
   [data-ed="web"] .brand{width:250px;height:36px}
   [data-ed="web"] .beta{font-size:9px;padding:2px 3px 1px;margin-top:0}
   [data-ed="web"] .brk{display:block;order:2;flex:0 0 100%;height:0}
   [data-ed="web"] .nav{order:3}
-  [data-ed="web"] .size{order:4;border-left:1px solid var(--line);padding-left:14px}
-  [data-ed="web"] .cols{order:5;margin-left:4px;flex:0 1 auto}
-  [data-ed="web"] .search{order:6;margin-left:auto;flex:0 1 420px!important;min-width:220px;max-width:420px}
+  [data-ed="web"] .cols{order:4;margin-left:0;flex:0 1 auto;border-left:1px solid var(--line);padding-left:14px}
+  [data-ed="web"] .size{order:5;border-left:1px solid var(--line);padding-left:14px}
+  [data-ed="web"] .search{order:6;margin-left:0;flex:1 1 240px!important;min-width:170px;max-width:none;border-left:1px solid var(--line);padding-left:14px}
   [data-ed="web"] .search input{font-size:14px}
   [data-ed="web"] #webSet,[data-ed="web"] #webDl,[data-ed="web"] #webHelp{top:14px}
 }
