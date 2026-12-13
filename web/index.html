@@ -1774,7 +1774,7 @@ function rpSubmit(){
     const w=rpLabel(SEL1.L,SEL1.i,SEL1.row)||SEL1.word,enw=SEL1.en!=null?rpLabel("en",SEL1.en,SEL1.row):"",note=$("rpNote").value.trim();
     // 갈래: 본문 오자 → 본문, 낱말풀이 → 사전, 나머지 → 낱말 연결
     const kind=RPKIND==="본문 오자"?"BIBLE_TEXT":RPKIND==="낱말풀이"?"DICTIONARY":"WORD_ALIGNMENT";
-    cbOpen(kind,{ref:cbRef(S.b,S.c,SEL1.v),version:cbVer(SEL1.L),language:cbLang(SEL1.L),
+    cbOpen(kind,{ctype:kind==="BIBLE_TEXT"?"bible":kind==="DICTIONARY"?"dict":"",ref:cbRef(S.b,S.c,SEL1.v),version:cbVer(SEL1.L),language:cbLang(SEL1.L),
       word:w+(kind==="WORD_ALIGNMENT"&&enw?` ↔ en “${enw}”`:""),strong:st,
       feature:kind==="BIBLE_TEXT"?"bible-text":kind==="DICTIONARY"?"word-note":"word-alignment",
       note:[RPKIND,note].filter(Boolean).join(" — ")});}
@@ -3228,7 +3228,7 @@ function xrToggle(a){
   const box=document.querySelector(`#table .xrp[data-a="${CSS.escape(a)}"]`);
   if(box&&HAS_FORM){const rb=document.createElement("button");rb.type="button";rb.className="lxp-rpf xr-rpf";
     rb.textContent="⚑ "+(XRPF[UL]||XRPF.en);const v=+String(a).replace(/\D/g,"")||null;
-    rb.onclick=()=>cbOpen("CROSS_REFERENCE",{ref:cbRef(S.b,S.c,v),feature:"cross-reference"});box.appendChild(rb);}
+    rb.onclick=()=>cbOpen("CROSS_REFERENCE",{ctype:"xref",ref:cbRef(S.b,S.c,v),feature:"cross-reference"});box.appendChild(rb);}
   const its=box?box.querySelectorAll(".xr-it"):[];
   if(its.length===1){its[0].open=true;xrFill(its[0]);}}
 // 이 장 안에서, 절 a 가 든 인용 범위들 (신약 쪽이면 신약 범위, 구약 쪽이면 구약 범위)
@@ -3534,7 +3534,7 @@ function cbOpen(kind,d){d=d||{};
   if(navigator.onLine===false){toast(CBOFF[UL]||CBOFF.en);return false;}
   const tpl=CBF[kind]||CBF.GENERAL||CBF.FALLBACK;if(!tpl)return false;
   const val={CB_REFERENCE:d.ref,CB_VERSION:d.version,CB_LANGUAGE:d.language,CB_WORD:d.word,CB_STRONG:d.strong,
-             CB_OS:cbOS(),CB_APP_VERSION:BPVER,CB_FEATURE:d.feature};
+             CB_OS:cbOS(),CB_APP_VERSION:BPVER,CB_FEATURE:d.feature,CB_CTYPE:d.ctype?((window.CB_CTYPES||{})[d.ctype]||""):""};
   let url=tpl;const qi=tpl.indexOf("?");
   if(qi>=0){const base=tpl.slice(0,qi),parts=[];
     for(const kv of tpl.slice(qi+1).split("&")){if(!kv)continue;const e=kv.indexOf("=");
@@ -4225,8 +4225,8 @@ let RPCTX=null;
  const lx=$("lxp");
  if(lx&&window.MutationObserver)new MutationObserver(()=>{if(!HAS_FORM||lx.hidden||!RPCTX||lx.querySelector(".lxp-rpf"))return;
    const b=document.createElement("button");b.type="button";b.className="lxp-rpf";b.textContent="⚑ "+(RPF[UL]||RPF.en);
-   const ctx=RPCTX;b.onclick=()=>{const dict=ctx.ctype==="dict",kind=dict?"DICTIONARY":ctx.kind==="book"?"GENERAL":"ENCYCLOPEDIA";
-     cbOpen(kind,{ref:cbRef(S.b,S.c,ctx.v||null),version:ctx.L?cbVer(ctx.L):"",language:ctx.L?cbLang(ctx.L):"",
+   const ctx=RPCTX;b.onclick=()=>{const kind=ctx.ctype==="dict"?"DICTIONARY":"ENCYCLOPEDIA";
+     cbOpen(kind,{ctype:ctx.ctype,ref:cbRef(S.b,S.c,ctx.v||null),version:ctx.L?cbVer(ctx.L):"",language:ctx.L?cbLang(ctx.L):"",
        word:ctx.kind==="book"?"":ctx.label,strong:ctx.strong||"",feature:ctx.kind});};
    lx.appendChild(b);}).observe(lx,{childList:true});}
 {const _cl=closeLx;closeLx=function(){RPCTX=null;return _cl.apply(this,arguments);};}
