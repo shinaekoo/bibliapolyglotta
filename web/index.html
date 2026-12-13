@@ -52,8 +52,14 @@ html[data-ed="web"]{--tabh:0px}
 @media (max-width:980px){
   /* 로고 줄을 오른쪽 위 아이콘(34px)만큼 높여 아래 줄과 부딪히지 않게 */
   [data-ed="web"] .brand{width:150px;height:22px;margin:6px 0}
-  [data-ed="web"] .size{order:1;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
-  [data-ed="web"] .cols{order:2}
+  /* 로고는 늘 혼자 한 줄 — 화면 너비에 따라 장절 이동이 로고 줄로 올라와 오른쪽 위 아이콘과 겹치지 않게 */
+  [data-ed="web"] .brk{display:block;order:0;flex:0 0 100%;height:0}
+  [data-ed="web"] .nav{order:1}
+  [data-ed="web"] .size{order:2;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
+  [data-ed="web"] .cols{order:3}
+  [data-ed="web"] .search{order:4}
+  /* 로고 줄 오른쪽은 아이콘 셋(34px×3 + 사이) 자리로 비워 둔다 */
+  [data-ed="web"] .brand{max-width:calc(100% - 132px)}
 }
 /* 좁은 휴대폰(360px 안팎)에서도 장절 이동과 글씨 크기가 한 줄에 들어가게 */
 @media (max-width:400px){
@@ -1418,7 +1424,12 @@ async function fillVerses(bi,c,sel){const my=++vseq;let n=0;try{const d=await lo
   if(my!==vseq)return;const s=$("verse");s.innerHTML="";for(let i=1;i<=Math.max(n,1);i++)s.appendChild(new Option(T.vOpt(i),i));s.value=sel||1;}
 function renderCols(){const box=$("cols");box.innerHTML="";
   // 도구 막대: 원어·라틴어·영어·메뉴 언어(와 설정에서 켠 언어)만, 그다음 + 버튼 → 설정의 '본문 언어'
-  const quick=new Set(["or","la","en",UL]);
+  // 한 번 켠 언어는 끄더라도 단추를 남겨 둔다(꺼진 모양으로) — 그래야 다시 눌러 켤 수 있다
+  let pin=[];try{pin=JSON.parse(localStorage.getItem("bp_chips")||"[]");}catch(e){}
+  const pinS=new Set(Array.isArray(pin)?pin:[]);let grew=false;
+  COLS.forEach(c=>{if(S.show[c.k]&&!pinS.has(c.k)){pinS.add(c.k);grew=true;}});
+  if(grew)try{localStorage.setItem("bp_chips",JSON.stringify([...pinS]));}catch(e){}
+  const quick=new Set(["or","la","en",UL,...pinS]);
   ordCols().filter(c=>quick.has(c.k)||S.show[c.k]).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="lt";b.textContent=c.short;b.title=`${c.name} (${c.sub}) ${T.showHide}`;
     b.setAttribute("aria-pressed",S.show[c.k]?"true":"false");
     b.onclick=()=>{S.show[c.k]=!S.show[c.k];save();renderCols();render()};box.appendChild(b);});
