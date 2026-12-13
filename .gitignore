@@ -13,4 +13,3 @@ site/
 web/_*.html
 dist-web/
 tools/guide/shots/
-tools/guide/shots_help/

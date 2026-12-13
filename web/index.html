@@ -3,7 +3,7 @@
 /* ---- 웹페이지판 (html data-ed="web") ----
    묵상·하이라이트·본문 언어 순서 조정은 모바일 앱에만. 아래 탭 대신 오른쪽 위 설정 단추. 광고는 설정 화면에만. */
 #webSet,#webDl,#webHelp,#stX,#adbar{display:none}
-/* 웹 첫 화면 소개 — 이미지 5장 카로셀 (웹페이지판 전용) */
+/* 첫 화면 소개 — 이미지 5장 카로셀 (앱·웹) */
 #wi{position:fixed;inset:0;z-index:95;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;padding:12px}
 #wi[hidden]{display:none}
 #wi .wi-box{--w:min(calc(100vw - 24px),calc((100vh - 140px)*2/3),600px);--w:min(calc(100vw - 24px),calc((100dvh - 140px)*2/3),600px);
@@ -923,29 +923,6 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
   border-radius:999px;padding:7px 14px;font:600 13px var(--f-ui,system-ui);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xr-back[hidden]{display:none}
 /* 처음 안내(온보딩)와 사용법 안내 창 — 안내 글·그림은 web/guide (tools/build_guide.py) */
-.ob{position:fixed;inset:0;z-index:400;background:rgba(14,26,37,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.ob[hidden],.gd[hidden]{display:none}
-.ob-card{background:var(--paper);color:var(--ink);width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
-.ob-vis{background:#e9eef0;display:flex;align-items:center;justify-content:center;padding:14px;height:min(48vh,400px);flex:0 0 auto}
-.ob-vis img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 3px 14px rgba(21,52,82,.12)}
-.ob-tx{padding:16px 20px 18px}
-.ob-n{font-size:11px;letter-spacing:.14em;color:var(--muted);font-family:var(--f-ui)}
-.ob-tx h2{margin:4px 0 6px;font-size:22px;line-height:1.3;font-family:var(--f-ui)}
-.ob-tx p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;font-family:var(--f-ui)}
-.ob-dots{display:flex;gap:6px;margin:14px 0 12px}
-.ob-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
-.ob-dots button[aria-current="true"]{background:var(--ink)}
-.ob-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ob-more,.ob-skip{border:0;background:none;color:var(--muted);font-size:13px;padding:8px 6px;cursor:pointer;font-family:var(--f-ui)}
-.ob-more{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.ob-skip{margin-left:auto}
-.gd{position:fixed;inset:0;z-index:410;background:var(--paper);display:flex}
-.gd-box{position:relative;flex:1;display:flex}
-.gd iframe{flex:1;border:0;width:100%;height:100%;background:#f7f7f3}
-.gd-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #dcdfda;background:#fff;color:#153452;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-@media(min-width:900px){[data-ed="web"] .ob-card{max-width:680px}}
-@media(min-width:900px){.gd{background:rgba(14,26,37,.55);align-items:center;justify-content:center;padding:3vh 3vw}
-  .gd-box{max-width:1280px;height:94vh;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35)}}
 .xr-rpf{margin:8px 0 2px!important}
 .lxp-rpf{display:block;margin:18px 0 4px;padding:6px 0;border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:var(--f-ui)}
 </style>
@@ -1002,9 +979,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 </div>
 <div class="lxp" id="lxp" hidden role="dialog" aria-label="라틴어 낱말 풀이"></div>
 <div class="sp" id="sp" hidden role="dialog" aria-label="검색 결과"></div>
-<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obT"><div class="ob-card"><div class="ob-vis"><img id="obImg" alt=""></div><div class="ob-tx"><span class="ob-n" id="obN"></span><h2 id="obT"></h2><p id="obD"></p><div class="ob-dots" id="obDots"></div><div class="ob-act"><button class="btn go" id="obNext" type="button"></button><button class="ob-more" id="obMore" type="button"></button><button class="ob-skip" id="obSkip" type="button"></button></div></div></div></div>
 <div id="wi" hidden role="dialog" aria-modal="true"><div class="wi-box"><button class="wi-x" id="wiX" type="button">×</button><div class="wi-deck" id="wiDeck"></div><div class="wi-ctl"><button type="button" id="wiPrev">‹</button><div class="wi-dots" id="wiDots"></div><button type="button" id="wiNext">›</button></div><div class="wi-foot"><button type="button" class="wi-hide" id="wiHide"></button><button type="button" class="wi-ok" id="wiOk"></button></div></div></div>
-<div class="gd" id="gd" hidden role="dialog" aria-modal="true"><div class="gd-box"><button class="gd-x" id="gdX" type="button">×</button><iframe id="gdF" title=""></iframe></div></div>
 <div id="appDlg" hidden role="dialog" aria-modal="true"><div class="ad-card"><button class="ad-x" type="button" aria-label="닫기">×</button><div id="appDlgBody"></div></div></div>
 <section class="st mm" id="st" aria-hidden="true">
   <button id="stX" type="button" aria-label="닫기">×</button>
@@ -3738,7 +3713,7 @@ function drawSettings(){
     `<div class="st-sec"><h3>${esc(XRS().t)}</h3><label class="st-sw"><input type="checkbox" id="stXrOn"${S.xrOn!==false?" checked":""}><span class="tr"></span><span>${esc(XRS().on)}</span></label>`+
       `<label class="st-sw"><input type="checkbox" id="stXrHl"${S.xrHl?" checked":""}><span class="tr"></span><span>${esc(XRS().hl)}</span></label><p class="st-sub">${esc(XRS().sub)}</p></div>`+
     (WEB?"":`<div class="st-sec"><h3>${T.setMemo}</h3><button class="btn" id="stCopy" type="button">${T.memoCopy}</button><p class="st-sub">${esc(T.setMemoSub)}</p></div>`)+
-    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button><button class="btn" id="stGuideMore" type="button">${OB().more}</button></div></div>`+
+    `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button></div></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
     (SHOW_SEND?`<div class="st-sec"><h3>${WEB?HLP().send:HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${WEB?`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`:SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
@@ -4163,7 +4138,7 @@ addEventListener("online",()=>{if(trOn()&&trqLoad().length)trFlush();});
 addEventListener("error",e=>{try{const at=String(e.filename||"").split("/").pop()+":"+e.lineno,k="js:"+at;
   if(!TRK.err.has(k)){TRK.err.add(k);tr("js_error",{msg:String(e.message||"").slice(0,80),at});}}catch(_){}});
 // 지금 보고 있는 화면 이름 — 이탈 지점·후원 직전 화면에 쓴다
-function trScreen(){{const g=document.getElementById("gd"),o=document.getElementById("ob");if(g&&!g.hidden)return "guide";if(o&&!o.hidden)return "onboard";}if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
+function trScreen(){{const w=document.getElementById("wi");if(w&&!w.hidden)return "guide";}if(TRK.pop)return "popup:"+TRK.pop.kind;const sp=$("sp");if(sp&&!sp.hidden)return "search";
   return VIEW==="set"?"settings":VIEW==="memo"?"memo":"read";}
 function trMark(){const s=trScreen();if(s!==TRK.scr){if(TRK.scr!=="settings")TRK.prev=TRK.scr;TRK.scr=s;}trSeg();}
 
@@ -4311,9 +4286,7 @@ function trSwitchBind(){const e=$("stStats");if(!e)return;e.onchange=()=>{
   else{tr("stats_off",{});trFlush(true);TRK.q=[];lsS("bp_stats","off");try{localStorage.removeItem("bp_trq");}catch(e){}}};}
 
 // ---- 처음 안내(온보딩)와 사용법 안내 ----
-// 처음 연 사람에게 세 장짜리 안내를 한 번 보여 준다(bp_ob). 자세한 안내는 guide/index.html —
-// 앱판은 web/guide, 웹판은 tools/webassets/guide 를 make_web.py 가 같은 자리에 넣는다. 메뉴 언어마다 guide/{언어}.html (tools/build_guide.py).
-// 자동 시험(navigator.webdriver)에서는 띄우지 않는다. ?ob=1 이면 늘 띄운다(화면 확인용).
+// 사용법 글(설정 제목·단추·? 단추 이름)에 쓰는 말. 안내 자체는 아래 소개 이미지 5장(wi).
 const OBT={
  ko:{s:[["언어를 넘어","원어와 번역본을 함께 읽으며 말씀의 다양한 표현을 발견하세요."],["단어를 연결하다","낱말을 한 번 누르면 다른 언어에서 대응하는 낱말이 강조됩니다."],["말씀을 더 깊이","같은 낱말을 한 번 더 누르면 원어·라틴어 사전, 지도, 인물, 도감이 열립니다."]],next:"다음",start:"시작하기",skip:"건너뛰기",more:"사용법 자세히 보기",help:"사용법",open:"사용법 안내 열기",again:"처음 안내 다시 보기",close:"닫기"},
  en:{s:[["Beyond one language","Read the original languages and translations side by side, and see how each one says it."],["Words, connected","Tap a word once and the matching words in the other languages light up."],["Go deeper","Tap the same word again to open the Hebrew, Greek and Latin dictionaries, maps, people and the illustrated glossary."]],next:"Next",start:"Get started",skip:"Skip",more:"Full guide",help:"How to use",open:"Open the guide",again:"Show the welcome tour again",close:"Close"},
@@ -4326,22 +4299,7 @@ const OBT={
  it:{s:[["Oltre una lingua","Leggi le lingue originali e le traduzioni affiancate e scopri come lo dice ciascuna."],["Parole collegate","Tocca una parola una volta e si illuminano le parole corrispondenti nelle altre lingue."],["Più a fondo","Tocca di nuovo la stessa parola per aprire i dizionari di ebraico, greco e latino, le mappe, i personaggi e il glossario illustrato."]],next:"Avanti",start:"Inizia",skip:"Salta",more:"Guida completa",help:"Come si usa",open:"Apri la guida",again:"Rivedi la presentazione",close:"Chiudi"},
  id:{s:[["Melampaui satu bahasa","Baca bahasa asli dan terjemahan berdampingan, dan lihat bagaimana masing-masing mengatakannya."],["Kata yang terhubung","Ketuk sebuah kata sekali, dan kata-kata padanannya dalam bahasa lain menyala."],["Lebih dalam","Ketuk kata yang sama sekali lagi untuk membuka kamus Ibrani, Yunani, dan Latin, peta, tokoh, dan glosarium bergambar."]],next:"Lanjut",start:"Mulai",skip:"Lewati",more:"Panduan lengkap",help:"Cara pakai",open:"Buka panduan",again:"Lihat lagi pengenalan",close:"Tutup"}};
 const OB=()=>OBT[UL]||OBT.en;
-const OBK=["parallel","tap1b","dict2"];   // 안내 그림: guide/img/{언어}-{app|web}-{열쇠}.webp (tools/build_help.py)
-let obI=0;
-function obDev(){return WEB?"web":"app";}
-function obDraw(){const o=OB(),[t,d]=o.s[obI];
-  $("obImg").src=`guide/img/${UL}-${obDev()}-${OBK[obI]}.webp`;$("obImg").alt=t;
-  $("obN").textContent=`0${obI+1} / 0${o.s.length}`;$("obT").textContent=t;$("obD").textContent=d;
-  $("obNext").textContent=obI===o.s.length-1?o.start:o.next+" →";$("obMore").textContent=o.more;$("obSkip").textContent=o.skip;
-  const dots=$("obDots");dots.innerHTML="";o.s.forEach((x,i)=>{const b=document.createElement("button");b.type="button";
-    b.setAttribute("aria-label",`${i+1}`);if(i===obI)b.setAttribute("aria-current","true");b.onclick=()=>{obI=i;obDraw();};dots.appendChild(b);});}
-// 뒤로 가기(안드로이드 뒤로 단추·브라우저 뒤로)로 안내를 닫을 수 있게 기록을 하나 쌓는다
-function obShow(){obI=0;obDraw();$("ob").hidden=false;try{history.pushState({bpov:"ob"},"");}catch(e){}try{trMark();}catch(e){}setTimeout(()=>$("obNext").focus(),50);}
-function obEnd(how,keep){if($("ob").hidden)return;$("ob").hidden=true;if(!keep&&history.state&&history.state.bpov==="ob")history.back();lsS("bp_ob","1");try{tr("onboard",{action:how,step:obI+1});trMark();}catch(e){}}
-$("obNext").onclick=()=>{if(obI<OB().s.length-1){obI++;obDraw();}else obEnd("done");};
-$("obSkip").onclick=()=>obEnd("skip");
-$("obMore").onclick=()=>{obEnd("more",true);gdOpen("more",true);};
-// ---- 웹 첫 화면 소개 (이미지 5장) ----
+// ---- 첫 화면 소개 (이미지 5장, 앱·웹 같음) ----
 // 처음 들어오면 띄우고(한 번의 방문에 한 번), '다시 보지 않기'를 누르면 다시 띄우지 않는다(bp_wi_hide).
 // ? 단추·설정의 '사용법 안내 열기'로는 언제든 다시 연다. 이미지는 웹페이지판에만 있다(intro/).
 const WIT={ko:{t:"사용법 안내",hide:"다시 보지 않기",ok:"닫기",prev:"이전",next:"다음",done:"시작하기"},
@@ -4385,27 +4343,11 @@ addEventListener("keydown",e=>{if($("wi").hidden)return;
   else if(e.key==="ArrowRight"){wiGo(wiI+1,true);e.preventDefault();}else if(e.key==="ArrowLeft"){wiGo(wiI-1,true);e.preventDefault();}},true);
 addEventListener("resize",()=>{if(!$("wi").hidden)wiGo(wiI);});
 addEventListener("popstate",()=>{if(!$("wi").hidden&&!(history.state&&history.state.bpov==="wi")){$("wi").hidden=true;try{trMark();}catch(e){}}});
-// 사용법은 소개 이미지 5장을 연다(앱·웹 같음). '자세한 사용법'(카드 안내)만 예전 안내 창으로.
-function gdOpen(from,swap){if(from!=="more")return wiOpen(from,swap);const f=$("gdF");f.title=OB().help;$("gdX").setAttribute("aria-label",OB().close);
-  const want=`guide/${UL}.html?inapp=1`;if(!f.src||!f.src.endsWith(want))f.src=want;
-  $("gd").hidden=false;try{if(swap&&history.state&&history.state.bpov)history.replaceState({bpov:"gd"},"");else history.pushState({bpov:"gd"},"");}catch(e){}
-  try{tr("guide_open",{from});trMark();}catch(e){}setTimeout(()=>$("gdX").focus(),50);}
-function gdClose(){if($("gd").hidden)return false;$("gd").hidden=true;if(history.state&&history.state.bpov==="gd")history.back();try{trMark();}catch(e){}return true;}
-$("gdX").onclick=gdClose;
-addEventListener("message",e=>{if(e.data==="bp-guide-close")gdClose();});   // 안내 마지막 장의 '시작하기'
-addEventListener("popstate",()=>{const st=history.state&&history.state.bpov;
-  if(!$("gd").hidden&&st!=="gd"){$("gd").hidden=true;try{trMark();}catch(e){}}
-  if(!$("ob").hidden&&st!=="ob")obEnd("back",true);});
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("ob").hidden){obEnd("skip");e.stopImmediatePropagation();}
-  else if(gdClose())e.stopImmediatePropagation();},true);
-// 안내 창 안(iframe)에서 Esc 를 눌러도 닫히게
-$("gdF").addEventListener("load",()=>{try{$("gdF").contentWindow.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gdF").contentDocument.querySelector(".lightbox.open"))gdClose();});}catch(e){}});
+// 사용법은 언제나 소개 이미지 5장(앱·웹 같음)
+function gdOpen(from,swap){return wiOpen(from,swap);}
 {const h=$("webHelp");if(h){h.setAttribute("aria-label",OB().help);h.title=OB().help;h.onclick=()=>gdOpen("button");}}
 // 설정 안의 단추(설정을 그릴 때마다 새로 생기므로 위임)
-document.addEventListener("click",e=>{const b=e.target.closest("#stGuide,#stGuideMore,#stObAgain");if(!b)return;
-  if(b.id==="stGuide")gdOpen("settings");
-  else if(b.id==="stGuideMore")gdOpen("more");
-  else if(WEB){setView("read");obShow();}else{setView("read");setTimeout(obShow,400);}});   // 설정을 닫으며 생기는 뒤로 가기가 끝난 뒤에 띄운다
+document.addEventListener("click",e=>{if(e.target.closest("#stGuide"))gdOpen("settings");});
 // 처음 열면 사용법 안내(이미지 5장)를 바로 띄운다. ?ob=1 이면 늘, ?ob=0 이면 안 띄운다.
 // 웹은 소개 이미지: '다시 보지 않기'를 누를 때까지 방문마다(탭을 새로 열 때마다) 한 번 띄운다.
 function obBoot(){const q=new URLSearchParams(location.search).get("ob");

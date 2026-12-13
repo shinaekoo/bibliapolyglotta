@@ -26,7 +26,6 @@ ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
 ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
 ap.add_argument('--ad-foot-slot', default='', help='바닥글(말씀 옆) 애드센스 광고 단위 번호 — --ad-client 와 함께')
-ap.add_argument('--ad-guide-slot', default='', help='사용법 안내 페이지(직접 열었을 때만) 애드센스 광고 단위 번호 — --ad-client 와 함께')
 ap.add_argument('--ver', default='', help="판 표시(BPVER). 'auto' 면 web-날짜-커밋 (예: web-2026-12-13-2258617)")
 a = ap.parse_args()
 GFONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,9 +35,7 @@ OUT = os.path.abspath(a.out)
 if os.path.exists(OUT): shutil.rmtree(OUT)
 # 시험용으로 만든 web/_*.html 은 싣지 않는다
 # 웹페이지판은 앱에 넣은 글꼴(web/fonts, 약 9MB) 대신 Google Fonts 를 쓴다 — 필요한 글자 조각만 받아 첫 화면이 가볍다
-# 사용법 안내도 앱판(web/guide)은 빼고 웹판 안내(tools/webassets/guide)를 같은 자리(guide/)에 넣는다
-shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*', 'fonts', 'guide'))
-shutil.copytree(os.path.join(HERE, 'webassets', 'guide'), os.path.join(OUT, 'guide'))
+shutil.copytree(W, OUT, ignore=shutil.ignore_patterns('_*', 'fonts'))
 # 소개 이미지(web/intro/{언어}/1~5.webp)는 앱·웹이 함께 쓰므로 web/ 을 복사할 때 따라간다
 
 p = os.path.join(OUT, 'index.html')
@@ -105,28 +102,6 @@ if a.ad_client and a.ad_foot_slot:
     s = s.replace('<div id="adfoot"></div>', ad)
     print('바닥글 광고:', c, sl)
 
-# 사용법 안내 광고: 안내 페이지 주소로 직접 들어왔을 때만 카드 아래에 한 칸.
-# 사이트 안의 안내 창(?inapp=1, iframe)으로 열릴 때는 팝업 위의 광고가 되므로 띄우지 않는다(애드센스 정책).
-if a.ad_client and a.ad_guide_slot:
-    assert re.fullmatch(r'\d+', a.ad_guide_slot), '광고 단위 번호는 숫자'
-    c, sl = html.escape(a.ad_client), html.escape(a.ad_guide_slot)
-    gad = ('<div id="adguide" hidden style="flex:0 0 auto;justify-content:center;margin-top:10px;padding:12px 0 calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(0,0,0,.08)">'
-           f'<ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="{c}" data-ad-slot="{sl}"></ins></div>'
-           '<script>(function(){if(/[?&]inapp=1/.test(location.search)||window.top!==window)return;'
-           'var d=document.getElementById("adguide");d.hidden=false;d.style.display="flex";'
-           f'var g=document.createElement("script");g.async=true;g.crossOrigin="anonymous";g.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={c}";'
-           'document.head.appendChild(g);(window.adsbygoogle=window.adsbygoogle||[]).push({});'
-           'try{dispatchEvent(new Event("resize"));}catch(e){}})();</script>')
-    n = 0
-    for f in sorted(os.listdir(os.path.join(OUT, 'guide'))):
-        if not f.endswith('.html') or f == 'index.html':
-            continue
-        gp = os.path.join(OUT, 'guide', f)
-        gs = open(gp, encoding='utf-8').read()
-        assert gs.count('</body>') == 1
-        open(gp, 'w', encoding='utf-8').write(gs.replace('</body>', gad + '</body>'))
-        n += 1
-    print('사용법 안내 광고:', n, '개 언어', sl)
 
 # 공유 미리보기·탭 아이콘 — 웹페이지판에만 넣는다(앱에는 쓸모없어 tools/webassets 에 둔다).
 # 카톡 등에 링크를 보내면 Connect Bible Beta 로고가 뜬다.
