@@ -23,9 +23,9 @@ Connect Bible 앱은 이름·이메일 같은 개인정보를 스스로 수집�
   - 채우지 않는 것: 묵상·하이라이트·읽은 기록, 기기 고유 식별자, 사용 통계 번호, 이메일 등 사람을 알 수 있는 정보.
   - 낱말 신고 창에 적은 설명은 기기의 클립보드에 복사될 뿐이며, 사용자가 폼에 붙여 넣어야 전달됩니다. 낱말 신고 목록은 이 기기에만 쌓입니다.
   - 폼에서 **제출**을 눌러야만 전달됩니다. 회신을 원할 때만 이메일을 적을 수 있으며(선택), 회신에만 씁니다.
-  - 제출된 응답은 운영자(Branch & Fruits)의 Google 스프레드시트에 저장되어 오류를 고치는 데만 쓰이고, 처리와 개선 기록에 필요한 기간이 지나면 지웁니다. 회신용 이메일은 회신이 끝나면 지웁니다.
+  - 제출된 응답은 운영자(Branch & Fruits)의 Google 스프레드시트에 저장되어 오류를 고치는 데만 쓰이고, 접수 후 1년이 지나면 지웁니다. 회신용 이메일도 접수 후 1년 안에, 회신이 끝나면 그보다 먼저 지웁니다.
   - 폼은 Google LLC(Google Forms)가 운영하며 [Google 개인정보처리방침](https://policies.google.com/privacy)이 함께 적용됩니다. Google 계정에 로그인한 상태라면 Google 설정에 따라 작성 중인 응답이 그 계정에 임시 저장될 수 있습니다.
-- **의견 보내기 (메일).** '의견 보내기'를 누르면 기기의 메일 앱이 support@branchandfruits.com 앞으로 열립니다. 제목과 앱 판 번호·운영체제만 미리 채워지며, 사용자가 보낼 때만 전달됩니다. 받은 메일(보낸 주소 포함)은 답장과 앱 개선에만 씁니다.
+- **의견 보내기 (메일).** '의견 보내기'를 누르면 기기의 메일 앱이 support@branchandfruits.com 앞으로 열립니다. 제목과 앱 판 번호·운영체제만 미리 채워지며, 사용자가 보낼 때만 전달됩니다. 받은 메일(보낸 주소 포함)은 답장과 앱 개선에만 쓰고, 받은 뒤 1년이 지나면 지웁니다.
 - **후원·제작사 소개.** 해당 단추는 외부 웹페이지를 브라우저로 열 뿐이며, 앱이 결제 정보를 받거나 처리하지 않습니다.
 - **권한.** 인터넷 권한만 사용합니다(외부 링크, 사용 통계용).
 
@@ -52,9 +52,9 @@ The Connect Bible app does not itself collect personal data such as your name or
   - Never filled in: your notes, highlights or reading history, device identifiers, the usage-statistics ID, your email or anything else that identifies you.
   - A description typed in the word-report sheet is only copied to your device's clipboard; it reaches us only if you paste it into the form. The list of word reports stays on your device.
   - Nothing is sent until you tap **Submit** in the form. You may give an email address only if you want a reply (optional); it is used only to reply.
-  - Submitted responses are stored in the operator's (Branch & Fruits) Google Sheets, used only to fix errors, and deleted once no longer needed for handling and the improvement record. Reply email addresses are deleted once the reply is done.
+  - Submitted responses are stored in the operator's (Branch & Fruits) Google Sheets, used only to fix errors, and deleted one year after they are received. Reply email addresses are deleted within that year, or sooner once the reply is done.
   - The form is run by Google LLC (Google Forms), and the [Google Privacy Policy](https://policies.google.com/privacy) also applies. If you are signed in to a Google Account, Google may keep a draft of your answers in that account, depending on Google's settings.
-- **Feedback (email).** 'Send feedback' opens your mail app addressed to support@branchandfruits.com. Only the subject, app version and operating system are pre-filled, and nothing is sent unless you send it. Emails we receive (including the sender's address) are used only to reply and to improve the app.
+- **Feedback (email).** 'Send feedback' opens your mail app addressed to support@branchandfruits.com. Only the subject, app version and operating system are pre-filled, and nothing is sent unless you send it. Emails we receive (including the sender's address) are used only to reply and to improve the app, and deleted one year after they are received.
 - **Support and About the maker.** These buttons only open an external web page in your browser; the app never receives or handles payment details.
 - **Permissions.** Internet access only (for external links and usage statistics).
 
