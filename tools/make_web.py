@@ -26,6 +26,7 @@ ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
 ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
 ap.add_argument('--ad-foot-slot', default='', help='바닥글(말씀 옆) 애드센스 광고 단위 번호 — --ad-client 와 함께')
+ap.add_argument('--ver', default='', help="판 표시(BPVER). 'auto' 면 web-날짜-커밋 (예: web-2026-12-13-2258617)")
 a = ap.parse_args()
 GFONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+TC:wght@400;600&family=Noto+Serif+JP:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">'''
@@ -43,6 +44,23 @@ s = open(p, encoding='utf-8').read()
 old = '<html lang="ko" data-ed="app">'
 assert s.count(old) == 1, '판 표시(data-ed)를 찾지 못했다'
 s = s.replace(old, '<html lang="ko" data-ed="web">')
+
+# 판 표시: 신고 폼의 앱 버전 칸과 통계에 쓰인다. 어느 배포에서 온 신고인지 알 수 있게 날짜와 커밋을 새긴다.
+if a.ver:
+    ver = a.ver
+    if ver == 'auto':
+        import datetime, subprocess
+        sha = (os.environ.get('WORKERS_CI_COMMIT_SHA') or os.environ.get('CF_PAGES_COMMIT_SHA') or '').strip()
+        if not sha:
+            try:
+                sha = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=R, capture_output=True, text=True).stdout.strip()
+            except Exception:
+                sha = ''
+        day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')   # 한국 날짜
+        ver = 'web-' + day + ('-' + sha[:7] if sha else '')
+    if '__BPVER__' in s:
+        s = s.replace('__BPVER__', ver)
+    print('판 표시:', ver)
 FONT_LOCAL = '<link rel="stylesheet" href="fonts/fonts.css">'
 assert s.count(FONT_LOCAL) == 1, '글꼴 링크를 찾지 못했다'
 s = s.replace(FONT_LOCAL, GFONTS)

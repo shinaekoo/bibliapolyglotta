@@ -532,4 +532,5 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
   신고 순간의 값으로 바꾸고(UTF-8 인코딩), 값이 없으면 그 칸을 뺀다. 비운 종류는 GENERAL → FALLBACK 순으로 연다.
 - 신고하는 곳: 설정 '오류·버그 신고'(BUG_기기), 낱말 ⚑(본문 오자 → BIBLE_TEXT, 낱말풀이 → DICTIONARY, 나머지 → WORD_ALIGNMENT),
   팝업 아래 '이 내용 오류 신고'(사전 → DICTIONARY, 인물·지명·도감 → ENCYCLOPEDIA, 책 정보 → GENERAL), 관주 칸 아래(CROSS_REFERENCE).
+- 앱 버전 칸: 안드로이드는 1.0.빌드번호, iOS 는 같은 번호에 -ios, 웹사이트는 web-배포날짜-커밋(make_web.py --ver auto).
 - '의견 보내기'는 support@branchandfruits.com 으로 메일. 메모·기록·기기 식별자·이메일은 보내지 않는다.
