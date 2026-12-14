@@ -3,14 +3,18 @@
 //   - __BPVER__ 를 'web-날짜-커밋'(make_web.py --ver auto)으로 채워 신고에 어느 배포에서 왔는지 적히게 하고,
 //   - tools/make_web.py 로 <html data-ed="web"> 판(후원 단추·설정 단추·광고 칸)을 만든다.
 // web/ 를 그대로 올리면 앱판이 올라가므로 반드시 이 빌드를 거친다.
+//   - --seo: 장·절 주소(/ko/john/3/16)용 자료 seo/·sitemap.xml·robots.txt 를 만들고, worker/index.js 가
+//     정적 파일에 없는 그 주소를 받아 제목·설명·본문을 넣은 페이지로 그려 보낸다(tools/make_seo.py).
 // name 은 Cloudflare 대시보드의 Worker 이름과 같아야 한다.
 {
   "name": "connectbible",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "build": {
-    "command": "python3 tools/make_web.py dist-web --ver auto --ad-client ca-pub-5839747360242362 --ad-slot 8809891634 --ad-foot-slot 5076716099"
+    "command": "python3 tools/make_web.py dist-web --seo --ver auto --ad-client ca-pub-5839747360242362 --ad-slot 8809891634 --ad-foot-slot 5076716099"
   },
   "assets": {
-    "directory": "./dist-web"
+    "directory": "./dist-web",
+    "binding": "ASSETS"
   }
 }

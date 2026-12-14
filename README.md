@@ -530,3 +530,17 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
   팝업 아래 '이 내용 오류 신고'(사전 → DICTIONARY, 인물·지명·도감 → ENCYCLOPEDIA, 책 정보 → GENERAL), 관주 칸 아래(CROSS_REFERENCE).
 - 앱 버전 칸: 안드로이드는 1.0.빌드번호, iOS 는 같은 번호에 -ios, 웹사이트는 web-배포날짜-커밋(make_web.py --ver auto).
 - '의견 보내기'는 support@branchandfruits.com 으로 메일. 메모·기록·기기 식별자·이메일은 보내지 않는다.
+
+## 장·절 주소와 검색 엔진 (connectbible.app)
+
+- 주소: `/ko/` (성경 목록) · `/ko/john` (장 목록) · `/ko/john/3` (장) · `/ko/john/3/16` (절).
+  언어는 ko·en·de·fr·es·pt·it·zh·ja (본문이 있는 화면 언어). 책 이름은 영어 이름을 줄인 것(`1-samuel`, `song-of-songs`).
+- `tools/make_seo.py`(make_web.py `--seo`)가 장마다 자료를 만든다 — `seo/base/{책}/{장}.json`(KJV·원어·라틴어·낱말 대응·
+  같은 원어가 쓰인 구절, 언어 공통)과 `seo/{언어}/{책}/{장}.json`(그 언어 본문과 대응 낱말), `seo/{언어}/index.json`(글 틀·책 이름).
+  사이트맵(`sitemap.xml` → 언어별 `sitemap-{언어}.xml`, 약 29만 주소)과 `robots.txt` 도 함께.
+- `worker/index.js`(Cloudflare Worker)가 정적 파일에 없는 그 주소를 받아 앱의 index.html 에 제목·설명·canonical·hreflang·
+  BreadcrumbList·`<base href="/">` 와 미리 그린 본문(`<!--SEO-->` 자리)을 넣어 보낸다. 앱은 `window.BP_DEEP` 을 보고 그 장·절로 열리고,
+  다른 장으로 옮기면 주소도 따라 바꾼다(처음 들어온 주소는 그대로). 장·절 주소로 들어오면 소개 이미지 창은 띄우지 않는다.
+- 배포 전 확인: `python3 tools/make_web.py /tmp/site --seo` 후 `node tools/dev_site.mjs /tmp/site 8788`.
+- 로고를 누르면 첫 페이지(사용법 이미지 + 성경 목록, 책을 누르면 장 번호)가 열린다. `/ko/` 로 들어와도 이 첫 페이지.
+

@@ -26,6 +26,7 @@ ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
 ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
 ap.add_argument('--ad-foot-slot', default='', help='바닥글(말씀 옆) 애드센스 광고 단위 번호 — --ad-client 와 함께')
+ap.add_argument('--seo', action='store_true', help='장·절 주소용 자료(seo/)·사이트맵·robots 를 만들고 <base href="/"> 를 넣는다 (connectbible.app 배포용)')
 ap.add_argument('--ver', default='', help="판 표시(BPVER). 'auto' 면 web-날짜-커밋 (예: web-2026-12-13-2258617)")
 a = ap.parse_args()
 GFONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +121,13 @@ META = (f'<meta name="description" content="{html.escape(DESC)}">'
 assert s.count('</head>') == 1, '</head> 를 찾지 못했다'
 s = s.replace('</head>', META + '</head>', 1)
 
+# connectbible.app: 앱이 /ko/john/3 같은 주소로 바꿔 달아도 data/·intro/ 를 뿌리에서 찾게
+if a.seo:
+    s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="/">', 1)
 open(p, 'w', encoding='utf-8').write(s)
+if a.seo:
+    import make_seo
+    make_seo.main(OUT)
 n = sum(len(f) for _, _, f in os.walk(OUT))
 mb = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f) / 1e6
 print(f'{OUT}: 파일 {n}개, {mb:.0f}MB')
