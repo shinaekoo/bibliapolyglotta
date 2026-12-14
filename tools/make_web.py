@@ -110,8 +110,7 @@ for f in ('og.png', 'favicon.png', 'apple-touch-icon.png'):
     shutil.copy(os.path.join(HERE, 'webassets', f), os.path.join(OUT, f))
 SITE = 'https://connectbible.app/'
 DESC = '헬라어·히브리어 원어와 라틴어 성경을 함께 보는 12개 언어 성경 — 낱말 단위로 맞대어 읽기, 인물·지도·사전'
-META = ('<meta name="naver-site-verification" content="984e03037343a1cd720799fba7f6f715a5c6b29b">'   # 네이버 서치어드바이저 소유 확인
-        f'<meta name="description" content="{html.escape(DESC)}">'
+META = (f'<meta name="description" content="{html.escape(DESC)}">'
         '<meta property="og:type" content="website"><meta property="og:site_name" content="Connect Bible">'
         '<meta property="og:title" content="Connect Bible Beta">'
         f'<meta property="og:description" content="{html.escape(DESC)}">'
