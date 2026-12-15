@@ -20,6 +20,26 @@ VULG = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22
         58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]
 
 FIX = [
+    # 사사기 6:32 — Baal 이 원어 '여룹바알'(יְרֻבַּעַל)에도 걸려 있어 한국어 '바알'을 누르면 기드온 창이 떴다.
+    # Baal 은 '바알'(הַבַּעַל)에만. 한국어도 '여룹바알이라'·'바알의'에 잘못 걸려 있었고 '바알이'는 비어 있었다.
+    # 'his altar' 의 his 는 바알이라 '바알의 단'의 '바알의'에 건다.
+    dict(ref=(6, 6, 32), lang='or', en='Baal', words=['הַבַּעַל']),
+    dict(ref=(6, 6, 32), lang='or', en='Jerubbaal', words=['יְרֻבַּעַל']),
+    dict(ref=(6, 6, 32), lang='or', en='he#1', words=['וַיִּקְרָא']),
+    dict(ref=(6, 6, 32), lang='or', en='him#1', words=['לוֹ']),
+    dict(ref=(6, 6, 32), lang='or', en='that', words=['הַהוּא']),
+    dict(ref=(6, 6, 32), lang='or', en='against', words=['בּוֹ']),
+    dict(ref=(6, 6, 32), lang='or', en='him#2', words=['בּוֹ']),
+    dict(ref=(6, 6, 32), lang='or', en='he#2', words=['נָתַץ']),
+    dict(ref=(6, 6, 32), lang='or', en='hath', words=['נָתַץ']),
+    dict(ref=(6, 6, 32), lang='ko', en='Baal', words=['바알이']),
+    dict(ref=(6, 6, 32), lang='ko', en='Jerubbaal', words=['여룹바알이라']),
+    dict(ref=(6, 6, 32), lang='ko', en='his', words=['바알의']),
+    dict(ref=(6, 6, 32), lang='ko', en='him#1', words=['기드온을']),
+    dict(ref=(6, 6, 32), lang='ko', en='he#2', words=['그가']),
+    dict(ref=(6, 6, 32), lang='ko', en='that', words=['그']),
+    dict(ref=(6, 6, 32), lang='ko', en='against', words=['더불어']),
+    dict(ref=(6, 6, 32), lang='ko', en='him#2', words=['더불어']),
     # 창세기 5:24 — '동행하더니'에 연결이 없었다. walked with 두 낱말이 이 한 낱말에 들어 있다.
     dict(ref=(0, 5, 24), lang='ko', en='walked', words=['동행하더니']),
     dict(ref=(0, 5, 24), lang='ko', en='with', words=['동행하더니']),
