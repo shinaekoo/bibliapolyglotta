@@ -3519,13 +3519,11 @@ async function drawAlignPv(){
 }
 // ---- 설정 안의 사용법 안내와 보내기 단추 ----
 // 안내문은 한국어·영어만 두고, 다른 메뉴 언어에서는 영어로 보여 준다.
-// 후원 주소가 정해지면 DONATE 한 줄만 채우면 단추가 살아난다.
 // 베타 배포(2026-12): 신고·의견·후원·제작사 칸을 켠다.
 //   SHOW_SEND   오류·버그 신고 · 의견 보내기 · 후원하기 · 제작사 소개 단추
 //   SHOW_REPORT 낱말 신고 깃발과 설정의 '오류 신고 모음' (기기에만 쌓인다)
 //   REPORT_FORM 신고·의견을 받는 구글 폼 주소. 단추를 누르면 신고 내용을 클립보드에 복사한 뒤
 //               폼을 연다(폼에 붙여 넣기). 비어 있으면 깃허브 이슈로 보낸다.
-//   DONATE      후원 주소 (비어 있으면 '준비 중'이라고만 알린다)
 //   MAKER       제작사 이름과 소개 페이지
 //   BETA        머리줄의 Beta 딱지와 설정의 베타 안내
 const SHOW_SEND=true, SHOW_REPORT=true, BETA=true;
@@ -3580,11 +3578,10 @@ function cbOpen(kind,d){d=d||{};
   try{tr("report_form",{type:kind,feature:d.feature||""});}catch(e){}return true;}
 // 지금 기기에 맞는 버그 신고 종류
 const cbBug=()=>({ios:"BUG_IOS",android:"BUG_ANDROID",web:"BUG_WEB"})[formPlat()];
-const DONATE="https://www.paypal.com/ncp/payment/A3HBG27P7BLS6";
 // 앱판에서는 그 자리에 웹사이트로 가는 단추를 둔다(SITE). 후원이라는 말은 앱에 쓰지 않는다.
 const SITE="https://connectbible.app";
-// 후원 단추는 웹페이지판(WEB)에만 둔다 — 구글 플레이는 앱 안에서 외부 결제(페이팔)로
-// 이끄는 것을 막는다(비과세 기부 단체만 예외).
+// 페이팔 후원 단추는 없앴다. 구글 플레이는 앱 안에서 외부 결제로 이끄는 것을 막고
+// (비과세 기부 단체만 예외), 앱의 '웹사이트' 단추가 가는 웹에 후원이 있어도 그 길이 된다.
 const MAKER={name:"Branch & Fruits",url:"https://branchandfruits.com"};
 {const b=document.getElementById("betaTag");if(b)b.hidden=!BETA;}   // 딱지는 상수를 선언한 뒤에 켜고 끈다
 const REPO="https://github.com/shinaekoo/bibliapolyglotta";
@@ -3748,7 +3745,7 @@ function drawSettings(){
     `<div class="st-sec st-guide"><h3>${OB().help}</h3><div class="st-row st-send"><button class="btn" id="stGuide" type="button">${OB().open}</button></div></div>`+
     `<details class="st-sec" id="stHelp"><summary><b>${HLP().t}</b></summary><div class="st-help">${HLP().body}</div></details>`+
     (SHOW_REPORT?`<div class="st-sec"><h3>${RT().setT}</h3><p class="st-sub" id="stRpSub">${esc(RT().setSub(RPT.length))}</p><div class="st-row st-send"><button class="btn" id="stRpCopy" type="button">${esc(RT().copy)}</button><button class="btn" id="stRpGh" type="button">${esc(RT().gh)}</button><button class="btn" id="stRpWipe" type="button">${esc(RT().wipe)}</button></div></div>`:"")+
-    (SHOW_SEND?`<div class="st-sec"><h3>${WEB?HLP().send:HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${WEB?`<button class="btn" id="stGive" type="button">${esc(HLP().give)}</button>`:SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
+    (SHOW_SEND?`<div class="st-sec"><h3>${HLP().sendApp}</h3>${BETA?`<p class="st-beta">${esc(HLP().beta)}</p>`:""}<div class="st-row st-send"><button class="btn" id="stBug" type="button">${esc(HLP().bug)}</button><button class="btn" id="stIdea" type="button">${esc(HLP().idea)}</button>${!WEB&&SITE?`<button class="btn" id="stSite" type="button">${esc(HLP().site)}</button>`:""}<button class="btn" id="stMaker" type="button">${esc(HLP().maker)}</button></div></div>`:"")+
     `<details class="st-sec"><summary><b>${T.setAbout}</b></summary><p class="st-about">${document.querySelector(".foot").innerHTML}</p><p class="st-about">${document.querySelector(".foot-f").innerHTML}</p>${trSwitchHTML()}</details>`;
   $("stLang").onchange=e=>{try{localStorage.setItem("bp_lang",e.target.value)}catch(_){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
   const hlPick=v=>{S.hlf=v;save();layout();
@@ -3797,7 +3794,6 @@ function drawSettings(){
   $("stIdea").onclick=()=>{trTap("feedback_tap",{kind:"idea"});sendReport("idea");};
   $("stMaker").onclick=()=>{trTap("about_tap");open(MAKER.url,"_blank","noopener");};
   if($("stSite"))$("stSite").onclick=()=>{trTap("site_tap");open(SITE,"_blank","noopener");};
-  if($("stGive"))$("stGive").onclick=()=>{trTap("donate_tap");if(DONATE)open(DONATE,"_blank","noopener");else toast(HLP().giveOff);};
   }
 }
 $("table").addEventListener("click",e=>{
