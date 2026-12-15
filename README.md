@@ -511,6 +511,21 @@ traditional·disputed. 화면에서 '어림'·'전승'·'견해 갈림'으로 �
 - 카드 안내(예전 '사용법 자세히 보기')는 뺐다. 사용법은 소개 이미지 5장 하나다.
 - 스토어 스크린샷(`tools/build_store.py`)은 `tools/build_guide.py` 의 장면을 쓴다.
 
+## 자료 따로 받기 (앱)
+
+앱은 자료(`web/data/*.json`)를 품고 나가지만, 낱말 연결·뜻풀이 같은 자료를 고치면 앱을 다시 올리지 않아도
+사용자에게 간다. 빌드 때 `tools/make_manifest.py` 가 파일마다 해시를 적은 `data/manifest.json` 을 만든다
+(앱: build.yml·ios.yml 이 `web/` 에, 웹페이지판: make_web.py 가 출력 폴더에). 앱은 켠 뒤 8초쯤 지나
+https://connectbible.app/data/manifest.json 을 받아 자기 것과 견주고(여섯 시간에 한 번, 데이터 절약 모드면 건너뜀),
+해시가 다른 파일만 받아 IndexedDB 에 둔다. 받은 것은 **다음에 켤 때부터** 쓴다. 다 받아야 바꿔 끼우고,
+실패하면 앱 안의 것을 그대로 쓴다. 앱을 새로 깔면(앱 안 목록의 지문이 바뀌면) 예전에 받은 것은 버린다.
+
+- 받는 것은 JSON 자료뿐이다. 화면·기능(index.html)은 앱 업데이트로만 바뀐다.
+- 자료의 짜임새를 바꿔 옛 앱이 읽지 못하게 되면 `web/index.html` 의 `DATA_FMT` 를 올린다.
+  옛 앱은 형식 번호가 다른 목록을 보면 받지 않는다.
+- 앱(다른 출처)이 `connectbible.app/data/` 를 읽을 수 있게 make_web.py 가 `_headers` 에
+  `Access-Control-Allow-Origin: *` 를 적는다.
+
 ## 광고(웹페이지판)
 
 애드센스 게시자 번호는 `wrangler.jsonc` 의 빌드 명령에 있다(`--ad-client`). 확인 코드와 ads.txt 가 들어간다.

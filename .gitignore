@@ -13,3 +13,6 @@ site/
 web/_*.html
 dist-web/
 tools/guide/shots/
+
+# 자료 목록은 빌드 때 만든다 (tools/make_manifest.py)
+web/data/manifest.json

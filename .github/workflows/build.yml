@@ -39,6 +39,10 @@ jobs:
           sed -i "s/__BPVER__/$V/" web/index.html
           grep -q "__BPVER__" web/index.html && echo "::warning::BPVER 를 못 새겼습니다" || true
 
+      - name: Data manifest
+        # 앱 안의 자료 목록 — 앱이 connectbible.app 의 것과 견주어 고친 자료만 받는다 (tools/make_manifest.py)
+        run: python3 tools/make_manifest.py web
+
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

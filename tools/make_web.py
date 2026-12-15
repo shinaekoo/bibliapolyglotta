@@ -128,6 +128,11 @@ open(p, 'w', encoding='utf-8').write(s)
 if a.seo:
     import make_seo
     make_seo.main(OUT)
+# 앱이 고친 자료만 받아 가도록 자료 목록을 두고, 앱(다른 출처)에서 data/ 를 읽을 수 있게 연다.
+# _headers 는 Cloudflare 가 정적 파일에 붙이는 머리글이다(worker 가 만든 응답에는 붙지 않는다).
+import make_manifest
+make_manifest.main(OUT)
+open(os.path.join(OUT, '_headers'), 'w').write('/data/*\n  Access-Control-Allow-Origin: *\n')
 n = sum(len(f) for _, _, f in os.walk(OUT))
 mb = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f) / 1e6
 print(f'{OUT}: 파일 {n}개, {mb:.0f}MB')

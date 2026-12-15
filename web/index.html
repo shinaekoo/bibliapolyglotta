@@ -1091,6 +1091,73 @@ const save=()=>{try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e)
 // 앱이 네트워크를 쓰지 않으므로, 보내는 일은 사용자의 브라우저가 한다.
 // BPVER 은 빌드할 때 .github/workflows/build.yml 이 갈아 넣는다.
 const BPVER=(()=>{const v="__BPVER__";return v.indexOf("__")===0?"dev":v;})();
+// ---- 자료 따로 받기 (앱판) ----
+// 앱은 자료(data/*.json)를 품고 나가지만, 고친 자료는 앱을 다시 올리지 않고 받는다.
+// 앱 안의 data/manifest.json(빌드 때 tools/make_manifest.py 가 만든다)과 connectbible.app 의 것을
+// 견주어 해시가 다른 파일만 받아 기기(IndexedDB)에 둔다. 받은 것은 다음에 켤 때부터 쓴다 —
+// 한창 보는 중에 자료가 섞이지 않게. 다 받아야 바꿔 끼우고, 하나라도 실패하면 앱 안의 것을 그대로 쓴다.
+// DATA_FMT: 자료의 짜임새를 바꿔 옛 앱이 새 자료를 못 읽게 되면 올린다(옛 앱은 새 자료를 받지 않는다).
+// 받는 것은 JSON 자료뿐이다. 앱 코드(index.html)는 바꾸지 않는다.
+const DATA_FMT=1, DATA_REMOTE="https://connectbible.app/data/";
+const DU={on:!WEB&&!!window.indexedDB,db:null,base:null,idx:null,ready:null};
+const duReq=q=>new Promise(res=>{q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined);});
+const duStore=m=>DU.db.transaction("f",m).objectStore("f");
+const duGet=k=>{try{return duReq(duStore("readonly").get(k));}catch(e){return Promise.resolve(undefined);}};
+const duPut=(k,v)=>{try{return duReq(duStore("readwrite").put(v,k));}catch(e){return Promise.resolve(undefined);}};
+const duDel=k=>{try{return duReq(duStore("readwrite").delete(k));}catch(e){return Promise.resolve(undefined);}};
+const _fetch=window.fetch.bind(window);
+if(DU.on){
+  DU.ready=(async()=>{
+    try{
+      const base=await _fetch("data/manifest.json").then(r=>r.ok?r.json():null).catch(()=>null);
+      if(!base||!base.files)return;                                       // 목록 없이 빌드한 앱(개발판) — 하지 않는다
+      const db=await new Promise(res=>{try{const r=indexedDB.open("cb_data",1);
+        r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}});
+      if(!db)return;
+      DU.db=db;DU.base=base;
+      const idx=await duGet("__idx");
+      // 앱을 새로 깔면(base.id 가 바뀌면) 예전에 받은 것은 버린다 — 새 앱 안의 자료가 더 새것이다
+      if(idx&&idx.base===base.id&&idx.fmt===DATA_FMT&&idx.files)DU.idx=idx;
+    }catch(e){}
+  })();
+  window.fetch=function(u,o){
+    if(typeof u!=="string"||u.indexOf("data/")!==0)return _fetch(u,o);
+    const n=u.slice(5).split("?")[0];
+    return DU.ready.then(async()=>{
+      const h=DU.idx&&DU.idx.files[n];
+      if(h){const t=await duGet("f:"+n+":"+h);
+        if(typeof t==="string")return new Response(t,{status:200,headers:{"Content-Type":"application/json"}});}
+      return _fetch(u,o);});
+  };
+}
+// connectbible.app 의 목록을 보고 바뀐 파일을 받는다. 여섯 시간에 한 번, 데이터 절약 모드면 하지 않는다.
+async function duCheck(){
+  if(!DU.on)return;await DU.ready;if(!DU.db||!DU.base)return;
+  if(navigator.connection&&navigator.connection.saveData)return;
+  let last=0;try{last=+localStorage.getItem("bp_du_t")||0;}catch(e){}
+  if(Date.now()-last<6*3600e3)return;
+  const m=await _fetch(DATA_REMOTE+"manifest.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!m||!m.files)return;
+  try{localStorage.setItem("bp_du_t",String(Date.now()));}catch(e){}
+  if(m.fmt!==DATA_FMT)return;                                            // 이 앱이 못 읽는 새 짜임새
+  const want={};for(const n in m.files)if(DU.base.files[n]&&DU.base.files[n]!==m.files[n])want[n]=m.files[n];
+  const have=(await duGet("__have"))||{};                                 // 기기에 받아 둔 것 {이름: 해시}
+  for(const n in want){
+    if(have[n]===want[n])continue;
+    const t=await _fetch(DATA_REMOTE+n+"?h="+want[n],{cache:"no-store"}).then(r=>r.ok?r.text():null).catch(()=>null);
+    if(!t)return;                                                         // 다음에 이어서 받는다
+    try{JSON.parse(t);}catch(e){return;}
+    await duPut("f:"+n+":"+want[n],t);have[n]=want[n];await duPut("__have",have);
+  }
+  // 새로 받은 것과 지금 보고 있는 것만 남기고 지운다
+  const cur=(DU.idx&&DU.idx.files)||{};
+  const keep=new Set([...Object.entries(want),...Object.entries(cur)].map(([n,h])=>"f:"+n+":"+h));
+  let keys=[];try{keys=(await duReq(duStore("readonly").getAllKeys()))||[];}catch(e){}
+  for(const k of keys)if(String(k).indexOf("f:")===0&&!keep.has(k))await duDel(k);
+  for(const n of Object.keys(have))if(want[n]!==have[n])delete have[n];
+  await duPut("__have",have);
+  await duPut("__idx",{base:DU.base.id,fmt:DATA_FMT,files:want,id:m.id});
+}
 const RKEY="bp_reports", RCAP=300;
 let RPT=[];try{RPT=JSON.parse(localStorage.getItem(RKEY)||"[]")||[];}catch(e){RPT=[];}
 if(!Array.isArray(RPT))RPT=[];
@@ -4431,6 +4498,7 @@ const DEEP=window.BP_DEEP||null;
 if(DEEP&&DEEP.b!=null){S.b=DEEP.b;S.c=DEEP.c||1;if(CN[DEEP.l]&&TXL.has(DEEP.l)&&!S.show[DEEP.l])S.show[DEEP.l]=true;save();}
 function deepAfter(){if(!DEEP)return;if(DEEP.v)setTimeout(()=>toVerse("v"+DEEP.v),80);if(DEEP.home)hmOpen("url");}
 renderCols();syncBar();render().then(()=>{trBoot();deepAfter();if(!DEEP)obBoot();},()=>{trBoot();if(!DEEP)obBoot();});
+setTimeout(()=>{duCheck().catch(()=>{});},8000);   // 자료 새 판 확인 — 첫 화면을 다 그린 뒤에
 })();
 </script>
 </body></html>
