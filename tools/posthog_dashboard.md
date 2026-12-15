@@ -66,3 +66,23 @@ FROM events WHERE event = 'screen_time' AND properties.type = 'popup'
   AND timestamp > now() - INTERVAL 30 DAY
 GROUP BY screen, id HAVING views >= 5 ORDER BY views DESC LIMIT 50
 ```
+
+## 6. 하루 이용자 수 (앱·웹 나눠서)
+
+```sql
+SELECT toDate(timestamp) AS day, properties.platform AS platform,
+       count(DISTINCT distinct_id) AS users, count() AS opens
+FROM events WHERE event = 'app_open' AND timestamp > now() - INTERVAL 30 DAY
+GROUP BY day, platform ORDER BY day DESC, users DESC
+```
+
+## 7. 많이 읽은 장 (최근 7일, 30초 넘게 본 것만)
+
+```sql
+SELECT properties.ref AS chapter, count() AS views,
+       count(DISTINCT distinct_id) AS readers,
+       round(median(toFloat(properties.visible_s))) AS median_s
+FROM events WHERE event = 'chapter_view' AND properties.over_30s
+  AND timestamp > now() - INTERVAL 7 DAY
+GROUP BY chapter ORDER BY views DESC LIMIT 30
+```
