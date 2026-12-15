@@ -144,6 +144,8 @@ html[data-ed="web"]{--tabh:0px}
 .cf-ci{flex:0 0 auto;line-height:0}
 /* 바닥글 광고 — make_web.py --ad-foot-slot 을 줄 때만 채워진다. 비면 자리도 없다 */
 #adfoot{flex:0 0 auto;line-height:0}#adfoot:empty{display:none}
+/* 구글이 채울 광고가 없다고 답한 자리(unfilled)는 빈 상자로 남기지 않고 접는다 */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}#adfoot:has(ins[data-ad-status="unfilled"]),[data-ed="web"].has-ad #adbar:has(ins[data-ad-status="unfilled"]){display:none}
 @media (max-width:720px){.cf-row:has(#adfoot:not(:empty)){flex-wrap:wrap}#adfoot{flex-basis:100%;display:flex;justify-content:center}}
 .cofoot img{width:64px;height:auto;opacity:.85}
 .cf-v{margin:0;font-size:12px;line-height:1.65;color:var(--muted);opacity:.75}
