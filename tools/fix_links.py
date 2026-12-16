@@ -233,6 +233,13 @@ FIX = [
     dict(ref=(45, 9, 20), lang='la', en='Jews#1', words=['Judæis']),
     dict(ref=(45, 9, 20), lang='la', en='Jew', words=['Judæus']),
     dict(ref=(45, 9, 20), lang='la', en='a#1', words=[]),
+    # 창세기 14:5 — Ashteroth 가 '아스드롯'이 아니라 '제십사년에'에 걸려 있어 아스드롯 가르나임이 반쪽만 이어졌다.
+    # 라틴어는 한 낱말(Astarothcarnaim)이라 두 영어 낱말 모두에 건다. 수스 족속도 끊겨 있었다.
+    dict(ref=(0, 14, 5), lang='ko', en='Ashteroth', words=['아스드롯']),
+    dict(ref=(0, 14, 5), lang='ko', en='fourteenth', words=['제십사년에']),
+    dict(ref=(0, 14, 5), lang='ko', en='year', words=['제십사년에']),
+    dict(ref=(0, 14, 5), lang='ko', en='Zuzims', words=['수스', '족속을#2']),
+    dict(ref=(0, 14, 5), lang='la', en='Ashteroth', words=['Astarothcarnaim']),
     # 비하히롯 — 한국어 '비하히롯'이 Pi–hahiroth 에 걸려 있지 않아 지명 밑줄·창이 없었다(출 14:9, 민 33:7·8).
     # 출 14:9·민 33:7 은 Pi–hahiroth 가 '바알스본'에 걸려 있었다. 민 33:8 은 개역한글이 '하히롯'으로 옮겼다.
     # 민 33:7·8 의 '발행하여'(떠나다)와 '진 쳤고'(진을 치다)도 원어·한국어 모두 서로 뒤바뀌어 있었다.
