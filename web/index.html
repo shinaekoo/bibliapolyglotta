@@ -155,7 +155,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}#adfoot:has(in
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cofoot img{filter:invert(1) hue-rotate(180deg)}}
 [data-theme="dark"] .cofoot img{filter:invert(1) hue-rotate(180deg)}
 </style>
-</head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(window.BP_DEEP&&window.BP_DEEP.l)||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
+</head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const OK=["en","de","fr","ko","zh","ja","es","pt","it","id"],pick=x=>{x=(x||"").toLowerCase().slice(0,2);x=x==="in"?"id":x;return OK.includes(x)?x:null;};const bot=/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent||"");const sys=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]).map(pick).find(Boolean);const d=window.BP_DEEP&&window.BP_DEEP.l;const c=pick(q)||pick(sv)||(bot?pick(d):null)||sys||pick(d);if(c)l=c;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
 <div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
 <script src="report_links.js"></script>
 <script>
@@ -1083,6 +1083,13 @@ if("or" in S.show){const v=S.show.or;delete S.show.or;if(S.show.he==null)S.show.
 // 열 순서(우선순위): 원어 · 라틴어 · 영어 · 메뉴 언어, 그다음 나머지
 const DEFORDER=()=>{const o=["or","la","en"];const u=window.BP_LANG||"ko";if(!o.includes(u))o.push(u);for(const k of ALL)if(!o.includes(k))o.push(k);return o;};
 S.order=(Array.isArray(S.order)?S.order.filter((k,i,a)=>ALL.includes(k)&&a.indexOf(k)===i):[]);for(const k of DEFORDER())if(!S.order.includes(k))S.order.push(k);
+// 화면 언어가 바뀌면(설정에서 바꾸거나, 기기 언어가 바뀌어 '자동'이 다른 언어를 고르면) 본문 열도 따라간다:
+// 예전 화면 언어의 열은 닫고 새 화면 언어의 열을 열어, 원어 · 라틴어 · 영어 다음 자리에 둔다.
+// 그 밖에 사용자가 열고 닫거나 옮긴 열은 그대로 둔다. 처음 온 사람은 위 기본값(DEFSHOW·DEFORDER)이 이미 그렇다.
+(()=>{const u=window.BP_LANG||"ko",p=S.ul;
+  if(p&&p!==u){if(ALL.includes(p)&&!["or","la","en"].includes(p))S.show[p]=false;
+    if(ALL.includes(u)){S.show[u]=true;S.order=S.order.filter(k=>k!==u);const at=Math.max(...["or","la","en"].map(k=>S.order.indexOf(k)))+1;S.order.splice(at,0,u);}}
+  if(S.ul!==u){S.ul=u;try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e){}}})();
 Object.defineProperty(S.show,"or",{get(){return S.b<39?this.he!==false:this.gr!==false},set(x){if(S.b<39)this.he=!!x;else this.gr=!!x},enumerable:false,configurable:true});
 const save=()=>{try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e){}};
 
@@ -4499,7 +4506,7 @@ function obBoot(){const q=new URLSearchParams(location.search).get("ob");
   if(q==="1"||(!navigator.webdriver&&!lsG("bp_ob")&&q!=="0")){lsS("bp_ob","1");gdOpen("first");}}
 // ---- 장·절 주소(/ko/john/3/16): worker 가 window.BP_DEEP 을 넣어 준다 ----
 const DEEP=window.BP_DEEP||null;
-if(DEEP&&DEEP.b!=null){S.b=DEEP.b;S.c=DEEP.c||1;if(CN[DEEP.l]&&TXL.has(DEEP.l)&&!S.show[DEEP.l])S.show[DEEP.l]=true;save();}
+if(DEEP&&DEEP.b!=null){S.b=DEEP.b;S.c=DEEP.c||1;save();}   // 열기는 화면 언어(UL)의 열만 — 주소의 언어 열을 따로 열지 않는다
 function deepAfter(){if(!DEEP)return;if(DEEP.v)setTimeout(()=>toVerse("v"+DEEP.v),80);if(DEEP.home)hmOpen("url");}
 renderCols();syncBar();render().then(()=>{trBoot();deepAfter();if(!DEEP)obBoot();},()=>{trBoot();if(!DEEP)obBoot();});
 setTimeout(()=>{duCheck().catch(()=>{});},8000);   // 자료 새 판 확인 — 첫 화면을 다 그린 뒤에
