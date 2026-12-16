@@ -155,7 +155,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}#adfoot:has(in
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cofoot img{filter:invert(1) hue-rotate(180deg)}}
 [data-theme="dark"] .cofoot img{filter:invert(1) hue-rotate(180deg)}
 </style>
-</head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=((window.BP_DEEP&&window.BP_DEEP.l)||q||sv||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
+</head><body><script>(()=>{let l="ko";try{let sv=null;try{sv=localStorage.getItem("bp_lang")}catch(_){}if(sv==="auto")sv=null;const q=new URLSearchParams(location.search).get("lang");const c=(q||sv||(window.BP_DEEP&&window.BP_DEEP.l)||(navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().slice(0,2);const c2=c==="in"?"id":c;if(["en","de","fr","ko","zh","ja","es","pt","it","id"].includes(c2))l=c2;}catch(e){}window.BP_LANG=l;document.documentElement.lang=l;})();</script>
 <div id="launch" hidden aria-hidden="true" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#fbf7ee;transition:opacity .35s ease"><img src="logo.png" alt="" style="width:min(62vw,300px);height:auto"></div>
 <script src="report_links.js"></script>
 <script>
@@ -4443,7 +4443,11 @@ const SEOL=["ko","en","de","fr","es","pt","it","zh","ja"];
 let urlFirst=true;
 function urlSync(){const first=urlFirst;urlFirst=false;
   if(!WEB||!document.querySelector('base[href="/"]'))return;
-  const D=window.BP_DEEP;if(first)return;                       // 처음 들어온 주소(절 주소 포함)는 그대로 둔다
+  // 처음 들어온 주소(절 주소 포함)는 그대로 둔다. 다만 사용자가 고른 화면 언어가 주소의 언어와
+  // 다르면(/ko/… 로 들어왔는데 영어를 골라 둔 사람) 주소의 언어만 고른 언어로 바꾼다.
+  const D=window.BP_DEEP;if(first&&!(D&&D.l!==UL))return;
+  if(first){const p=`/${SEOL.includes(UL)?UL:"en"}${location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/,"")}`;
+    if(location.pathname!==p){try{history.replaceState(history.state,"",p+location.search);}catch(e){}}return;}
   if(D&&!D.gone&&(D.b!==S.b||D.c!==S.c)){D.gone=true;const a=$("seo");if(a)a.remove();}
   const p=`/${SEOL.includes(UL)?UL:"en"}/${SLUGS[S.b]}/${S.c}`;
   if(location.pathname!==p){try{history.replaceState(history.state,"",p+location.search);}catch(e){}}
