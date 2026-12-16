@@ -189,6 +189,16 @@ FIX = [
     dict(ref=(49, 4, 15), lang='ko', en='Philippians', words=['빌립보']),   # 빌립보
     dict(ref=(50, 4, 16), lang='la', en='Laodicea', words=['Laodicensium#2']),   # 라오디게아
     dict(ref=(57, 9, 3), lang='ko', en='Holiest', words=['지성소라']),   # 지성소
+    # 라틴어 지명 꼴을 그 지명에 가장 많이 걸린 꼴의 앞부분으로 다시 찾아 더 건 자리 ('ægyptiam' 같은 형용사 꼴).
+    dict(ref=(0, 16, 1), lang='la', en='Egyptian', words=['ægyptiam']),   # 애굽
+    dict(ref=(0, 16, 3), lang='la', en='Egyptian', words=['ægyptiam']),   # 애굽
+    dict(ref=(0, 21, 9), lang='la', en='Egyptian', words=['Ægyptiæ']),   # 애굽
+    dict(ref=(0, 25, 12), lang='la', en='Egyptian', words=['Ægyptia']),   # 애굽
+    dict(ref=(1, 7, 11), lang='la', en='Egypt', words=['ægyptiacas']),   # 애굽
+    dict(ref=(1, 10, 14), lang='la', en='Egypt#2', words=['Ægyptiorum']),   # 애굽
+    dict(ref=(9, 18, 2), lang='la', en='Gittite', words=['Geth']),   # 가드
+    dict(ref=(9, 23, 37), lang='la', en='Ammonite', words=['Ammoni']),   # 암몬
+    dict(ref=(12, 12, 3), lang='la', en='Gibeathite', words=['Gabaathites']),   # 기브아
     # 비하히롯 — 한국어 '비하히롯'이 Pi–hahiroth 에 걸려 있지 않아 지명 밑줄·창이 없었다(출 14:9, 민 33:7·8).
     # 출 14:9·민 33:7 은 Pi–hahiroth 가 '바알스본'에 걸려 있었다. 민 33:8 은 개역한글이 '하히롯'으로 옮겼다.
     # 민 33:7·8 의 '발행하여'(떠나다)와 '진 쳤고'(진을 치다)도 원어·한국어 모두 서로 뒤바뀌어 있었다.
