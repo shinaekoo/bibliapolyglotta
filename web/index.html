@@ -1083,13 +1083,6 @@ if("or" in S.show){const v=S.show.or;delete S.show.or;if(S.show.he==null)S.show.
 // 열 순서(우선순위): 원어 · 라틴어 · 영어 · 메뉴 언어, 그다음 나머지
 const DEFORDER=()=>{const o=["or","la","en"];const u=window.BP_LANG||"ko";if(!o.includes(u))o.push(u);for(const k of ALL)if(!o.includes(k))o.push(k);return o;};
 S.order=(Array.isArray(S.order)?S.order.filter((k,i,a)=>ALL.includes(k)&&a.indexOf(k)===i):[]);for(const k of DEFORDER())if(!S.order.includes(k))S.order.push(k);
-// 화면 언어가 바뀌면(설정에서 바꾸거나, 기기 언어가 바뀌어 '자동'이 다른 언어를 고르면) 본문 열도 따라간다:
-// 예전 화면 언어의 열은 닫고 새 화면 언어의 열을 열어, 원어 · 라틴어 · 영어 다음 자리에 둔다.
-// 그 밖에 사용자가 열고 닫거나 옮긴 열은 그대로 둔다. 처음 온 사람은 위 기본값(DEFSHOW·DEFORDER)이 이미 그렇다.
-(()=>{const u=window.BP_LANG||"ko",p=S.ul;
-  if(p&&p!==u){if(ALL.includes(p)&&!["or","la","en"].includes(p))S.show[p]=false;
-    if(ALL.includes(u)){S.show[u]=true;S.order=S.order.filter(k=>k!==u);const at=Math.max(...["or","la","en"].map(k=>S.order.indexOf(k)))+1;S.order.splice(at,0,u);}}
-  if(S.ul!==u){S.ul=u;try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e){}}})();
 Object.defineProperty(S.show,"or",{get(){return S.b<39?this.he!==false:this.gr!==false},set(x){if(S.b<39)this.he=!!x;else this.gr=!!x},enumerable:false,configurable:true});
 const save=()=>{try{localStorage.setItem("tribiblia",JSON.stringify(S))}catch(e){}};
 
@@ -1248,7 +1241,7 @@ ko:{hlPv0:"나는 ",hlPv:"포도나무요",ccH:n=>`이 단어가 쓰인 곳 · $
   lxhint:"라틴어·원어 단어를 길게 누르거나 두 번 누르면 낱말 풀이가 나옵니다",hint:"단어를 누르면 다른 언어의 대응 단어가 표시됩니다 · 인물 이름(보라색 점선)은 한 번 더 누르면 인물 정보가 나옵니다",ot:"구약",nt:"신약",
   chOpt:(n,ps)=>n+(ps?"편":"장"),vOpt:n=>n+"절",chTitle:(n,ps)=>n+(ps?"편":"장"),bref:(b,n,ps)=>`${b} ${n}${ps?"편":"장"}`,
   heading:"표제",showHide:"보이기/숨기기",subLA:"라틴어",subKO:"한국어",subHE:"히브리어",setColsSub:"HE는 구약 히브리어, GR은 신약 헬라어 원문입니다. 위쪽 도구의 원어 버튼은 보고 있는 책에 맞춰 바뀝니다.",subGR:"헬라어",
-  loadFail:"본문을 불러오지 못했습니다. 연결을 확인하고 다시 열어 주세요.",miss:n=>`이 장은 ${n}에 없습니다 (장 구분이 다름).`,
+  loadFail:"본문을 불러오지 못했습니다. 연결을 확인하고 다시 열어 주세요.",partFail:n=>`${n} 본문을 불러오지 못했습니다. 나머지 본문은 그대로 읽을 수 있습니다.`,miss:n=>`이 장은 ${n}에 없습니다 (장 구분이 다름).`,
   nmLA:"라틴어",nmDE:"독일어",hdCtl:n=>`${n} 표제`,hdLess:n=>`${n} 표제 줄이기`,hdMore:n=>`${n} 표제 늘리기`,
   danNote:"불가타에만 있는 절은 이 장의 KJV 절 뒤에 ᴸ 표시로 따로 보여 줍니다 — 다니엘 3장의 아사랴의 기도와 세 젊은이의 노래, 에스더 10장의 추가분.",
   noCols:"위에서 볼 번역본을 하나 이상 고르세요.",noAlign:"이 줄은 단어 대응 정보가 없습니다.",shiftOff:"표제 줄을 바꿔서 이 시편의 단어 대응을 쓸 수 없습니다.",noMatch:"대응하는 단어를 찾지 못했습니다.",
@@ -1261,7 +1254,7 @@ en:{hlPv0:"I am the ",hlPv:"vine",ccH:n=>`Where this word occurs · ${n.toLocale
   lxhint:"Press and hold or double-tap a Latin, Hebrew or Greek word for details",hint:"Tap a word to highlight its matches in other languages · tap a person’s name (purple dots) again for who they are",ot:"Old Testament",nt:"New Testament",
   chOpt:(n,ps)=>(ps?"Ps. ":"Ch. ")+n,vOpt:n=>"Verse "+n,chTitle:(n,ps)=>(ps?"Psalm ":"Chapter ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"title",showHide:"show/hide",subLA:"Latin",subKO:"Korean",subHE:"Hebrew",setColsSub:"HE is the Hebrew Old Testament and GR the Greek New Testament. The original-language button in the toolbar follows the book you are reading.",subGR:"Greek",
-  loadFail:"Could not load the text. Check your connection and try again.",miss:n=>`This chapter is missing in ${n} (different chapter division).`,
+  loadFail:"Could not load the text. Check your connection and try again.",partFail:n=>`Could not load ${n}. The other texts are still available.`,miss:n=>`This chapter is missing in ${n} (different chapter division).`,
   nmLA:"Latin",nmDE:"German",hdCtl:n=>`${n} title`,hdLess:n=>`${n} title: one line fewer`,hdMore:n=>`${n} title: one line more`,
   danNote:"Verses the Vulgate alone has follow this chapter's KJV verses, marked ᴸ — the Prayer of Azariah and the Song of the Three in Daniel 3, the additions in Esther 10.",
   noCols:"Choose at least one translation above.",noAlign:"No word matches for this line.",shiftOff:"Word matches are off for this psalm because its title rows were changed.",noMatch:"No matching words found.",
@@ -1274,7 +1267,7 @@ de:{hlPv0:"Ich bin der ",hlPv:"Weinstock",setHl:"Markierungsart",hlLine:"Unterst
   lxhint:"Lateinisches, hebräisches oder griechisches Wort lange drücken oder doppelt tippen für Details",hint:"Tippe auf ein Wort, um Entsprechungen in anderen Sprachen zu sehen · Namen von Personen (lila Punkte) erneut antippen für Infos zur Person",ot:"Altes Testament",nt:"Neues Testament",
   chOpt:(n,ps)=>(ps?"Ps. ":"Kap. ")+n,vOpt:n=>"Vers "+n,chTitle:(n,ps)=>(ps?"Psalm ":"Kapitel ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"Überschrift",showHide:"ein-/ausblenden",subLA:"Latein",subKO:"Koreanisch",subHE:"Hebräisch",setColsSub:"HE ist das hebräische Alte Testament, GR das griechische Neue Testament. Die Urtext-Taste in der Werkzeugleiste richtet sich nach dem gelesenen Buch.",subGR:"Griechisch",
-  loadFail:"Der Text konnte nicht geladen werden. Bitte Verbindung prüfen und erneut versuchen.",miss:n=>`Dieses Kapitel fehlt in ${n} (andere Kapiteleinteilung).`,
+  loadFail:"Der Text konnte nicht geladen werden. Bitte Verbindung prüfen und erneut versuchen.",partFail:n=>`${n} konnte nicht geladen werden. Die übrigen Texte sind verfügbar.`,miss:n=>`Dieses Kapitel fehlt in ${n} (andere Kapiteleinteilung).`,
   nmLA:"Latein",nmDE:"Deutsch",hdCtl:n=>`Überschrift ${n}`,hdLess:n=>`Überschrift ${n}: eine Zeile weniger`,hdMore:n=>`Überschrift ${n}: eine Zeile mehr`,
   danNote:"Verse, die nur die Vulgata hat, folgen den KJV-Versen dieses Kapitels und sind mit ᴸ gekennzeichnet — das Gebet Asarjas und der Gesang der drei jungen Männer in Daniel 3, die Zusätze in Ester 10.",
   noCols:"Wähle oben mindestens eine Übersetzung.",noAlign:"Für diese Zeile gibt es keine Wortzuordnung.",shiftOff:"Die Wortzuordnung ist aus, weil die Überschriftzeilen dieses Psalms geändert wurden.",noMatch:"Keine Entsprechung gefunden.",
@@ -1287,7 +1280,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"Appui long ou double appui sur un mot latin, hébreu ou grec pour le détail",hint:"Touchez un mot pour voir ses équivalents dans les autres langues · touchez de nouveau un nom de personne (pointillés violets) pour sa fiche",ot:"Ancien Testament",nt:"Nouveau Testament",
   chOpt:(n,ps)=>(ps?"Ps. ":"Ch. ")+n,vOpt:n=>"Verset "+n,chTitle:(n,ps)=>(ps?"Psaume ":"Chapitre ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"titre",showHide:"afficher/masquer",subLA:"Latin",subKO:"Coréen",subHE:"Hébreu",setColsSub:"HE est l’Ancien Testament hébreu, GR le Nouveau Testament grec. Le bouton de langue originale de la barre suit le livre affiché.",subGR:"Grec",
-  loadFail:"Impossible de charger le texte. Vérifiez la connexion et réessayez.",miss:n=>`Ce chapitre est absent de ${n} (découpage différent).`,
+  loadFail:"Impossible de charger le texte. Vérifiez la connexion et réessayez.",partFail:n=>`Impossible de charger ${n}. Les autres textes restent disponibles.`,miss:n=>`Ce chapitre est absent de ${n} (découpage différent).`,
   nmLA:"latin",nmDE:"allemand",hdCtl:n=>`Titre ${n}`,hdLess:n=>`Titre ${n} : une ligne de moins`,hdMore:n=>`Titre ${n} : une ligne de plus`,
   danNote:"Les versets propres à la Vulgate suivent les versets de la KJV de ce chapitre, marqués ᴸ — la prière d'Azarias et le cantique des trois jeunes gens en Daniel 3, les additions en Esther 10.",
   noCols:"Choisissez au moins une traduction ci-dessus.",noAlign:"Pas de correspondances pour cette ligne.",shiftOff:"Correspondances désactivées : les lignes de titre de ce psaume ont été modifiées.",noMatch:"Aucun mot correspondant.",
@@ -1299,7 +1292,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"长按或连点拉丁文、希伯来文或希腊文单词可查看详解",hint:"点一个词，其他语言里对应的词会亮起 · 再点一次人名（紫色虚线）可看人物资料",ot:"旧约",nt:"新约",
   chOpt:(n,ps)=>`第${n}${ps?"篇":"章"}`,vOpt:n=>`第${n}节`,chTitle:(n,ps)=>`第${n}${ps?"篇":"章"}`,bref:(b,n,ps)=>`${b} 第${n}${ps?"篇":"章"}`,
   heading:"标题",showHide:"显示/隐藏",subLA:"拉丁文",subKO:"韩文",subHE:"希伯来文",setColsSub:"HE 是希伯来文旧约，GR 是希腊文新约。工具栏上的原文按钮会随所读的书卷切换。",subGR:"希腊文",
-  loadFail:"无法载入经文。请检查网络后再试。",miss:n=>`${n} 没有这一章（分章不同）。`,
+  loadFail:"无法载入经文。请检查网络后再试。",partFail:n=>`无法载入${n}，其他经文仍可阅读。`,miss:n=>`${n} 没有这一章（分章不同）。`,
   nmLA:"拉丁文",nmDE:"德文",hdCtl:n=>`${n} 标题`,hdLess:n=>`${n} 标题：少一行`,hdMore:n=>`${n} 标题：多一行`,
   danNote:"只有武加大译本有的经节排在本章 KJV 经节之后，以 ᴸ 标记 — 但以理书 3 章的亚撒利雅祷告与三少年之歌、以斯帖记 10 章的增补部分。",
   noCols:"请在上方至少选一个译本。",noAlign:"这一行没有单词对应资料。",shiftOff:"这篇诗篇的标题行已更改，因此关闭了单词对应。",noMatch:"没有找到对应的词。",
@@ -1311,7 +1304,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"ラテン語・ヘブライ語・ギリシア語の単語を長押しかダブルタップすると語の解説が出ます",hint:"単語を押すと他の言語の対応する語が光ります · 人名（紫の点線）をもう一度押すと人物の情報",ot:"旧約",nt:"新約",
   chOpt:(n,ps)=>n+(ps?"篇":"章"),vOpt:n=>n+"節",chTitle:(n,ps)=>"第"+n+(ps?"篇":"章"),bref:(b,n,ps)=>`${b} ${n}${ps?"篇":"章"}`,
   heading:"表題",showHide:"表示/非表示",subLA:"ラテン語",subKO:"韓国語",subHE:"ヘブライ語",setColsSub:"HE は旧約のヘブライ語、GR は新約のギリシア語原文です。ツールバーの原語ボタンは読んでいる書に合わせて変わります。",subGR:"ギリシア語",
-  loadFail:"本文を読み込めませんでした。接続を確かめてもう一度開いてください。",miss:n=>`${n}にはこの章がありません（章の分け方の違い）。`,
+  loadFail:"本文を読み込めませんでした。接続を確かめてもう一度開いてください。",partFail:n=>`${n}を読み込めませんでした。ほかの本文はそのまま読めます。`,miss:n=>`${n}にはこの章がありません（章の分け方の違い）。`,
   nmLA:"ラテン語",nmDE:"ドイツ語",hdCtl:n=>`${n}の表題`,hdLess:n=>`${n}の表題を1行減らす`,hdMore:n=>`${n}の表題を1行増やす`,
   danNote:"ウルガタにしかない節は、この章の KJV の節の後に ᴸ を付けて並べています — ダニエル書3章のアザリヤの祈りと三人の若者の歌、エステル記10章の付加部分。",
   noCols:"上で読む訳を一つ以上選んでください。",noAlign:"この行には単語の対応情報がありません。",shiftOff:"この詩篇は表題の行を変えたため、単語の対応を止めています。",noMatch:"対応する語が見つかりません。",
@@ -1323,7 +1316,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"Mantén pulsada o toca dos veces una palabra latina, hebrea o griega para ver su estudio",hint:"Toca una palabra para resaltar sus equivalentes en otros idiomas · toca otra vez un nombre de persona (puntos morados) para saber quién es",ot:"Antiguo Testamento",nt:"Nuevo Testamento",
   chOpt:(n,ps)=>(ps?"Sal. ":"Cap. ")+n,vOpt:n=>"Versículo "+n,chTitle:(n,ps)=>(ps?"Salmo ":"Capítulo ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"título",showHide:"mostrar/ocultar",subLA:"latín",subKO:"coreano",subHE:"hebreo",setColsSub:"HE es el Antiguo Testamento hebreo y GR el Nuevo Testamento griego. El botón del idioma original en la barra sigue el libro que estás leyendo.",subGR:"griego",
-  loadFail:"No se pudo cargar el texto. Revisa la conexión e inténtalo de nuevo.",miss:n=>`Este capítulo falta en ${n} (otra división de capítulos).`,
+  loadFail:"No se pudo cargar el texto. Revisa la conexión e inténtalo de nuevo.",partFail:n=>`No se pudo cargar ${n}. Los demás textos siguen disponibles.`,miss:n=>`Este capítulo falta en ${n} (otra división de capítulos).`,
   nmLA:"latín",nmDE:"alemán",hdCtl:n=>`título ${n}`,hdLess:n=>`título ${n}: una línea menos`,hdMore:n=>`título ${n}: una línea más`,
   danNote:"Los versículos que solo tiene la Vulgata siguen a los versículos de la KJV de este capítulo, marcados con ᴸ: la Oración de Azarías y el Cántico de los tres jóvenes en Daniel 3, las adiciones en Ester 10.",
   noCols:"Elige al menos una traducción arriba.",noAlign:"No hay correspondencias de palabras en esta línea.",shiftOff:"Las correspondencias están desactivadas en este salmo porque se cambiaron sus filas de título.",noMatch:"No se encontraron palabras correspondientes.",
@@ -1335,7 +1328,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"Mantenha pressionada ou toque duas vezes uma palavra latina, hebraica ou grega para ver o estudo",hint:"Toque numa palavra para destacar as equivalentes nos outros idiomas · toque de novo num nome de pessoa (pontos roxos) para saber quem é",ot:"Antigo Testamento",nt:"Novo Testamento",
   chOpt:(n,ps)=>(ps?"Sl. ":"Cap. ")+n,vOpt:n=>"Versículo "+n,chTitle:(n,ps)=>(ps?"Salmo ":"Capítulo ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"título",showHide:"mostrar/ocultar",subLA:"latim",subKO:"coreano",subHE:"hebraico",setColsSub:"HE é o Antigo Testamento hebraico e GR o Novo Testamento grego. O botão do idioma original na barra acompanha o livro que você está lendo.",subGR:"grego",
-  loadFail:"Não foi possível carregar o texto. Verifique a conexão e tente de novo.",miss:n=>`Este capítulo não existe em ${n} (outra divisão de capítulos).`,
+  loadFail:"Não foi possível carregar o texto. Verifique a conexão e tente de novo.",partFail:n=>`Não foi possível carregar ${n}. Os demais textos continuam disponíveis.`,miss:n=>`Este capítulo não existe em ${n} (outra divisão de capítulos).`,
   nmLA:"latim",nmDE:"alemão",hdCtl:n=>`título ${n}`,hdLess:n=>`título ${n}: uma linha a menos`,hdMore:n=>`título ${n}: uma linha a mais`,
   danNote:"Os versículos que só a Vulgata tem vêm depois dos versículos da KJV deste capítulo, marcados com ᴸ — a Oração de Azarias e o Cântico dos três jovens em Daniel 3, os acréscimos em Ester 10.",
   noCols:"Escolha pelo menos uma tradução acima.",noAlign:"Não há correspondências de palavras nesta linha.",shiftOff:"As correspondências estão desligadas neste salmo porque as linhas de título foram alteradas.",noMatch:"Nenhuma palavra correspondente.",
@@ -1347,7 +1340,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"Tieni premuta o tocca due volte una parola latina, ebraica o greca per lo studio della parola",hint:"Tocca una parola per evidenziare le corrispondenti nelle altre lingue · tocca di nuovo il nome di una persona (puntini viola) per sapere chi è",ot:"Antico Testamento",nt:"Nuovo Testamento",
   chOpt:(n,ps)=>(ps?"Sal. ":"Cap. ")+n,vOpt:n=>"Versetto "+n,chTitle:(n,ps)=>(ps?"Salmo ":"Capitolo ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"titolo",showHide:"mostra/nascondi",subLA:"latino",subKO:"coreano",subHE:"ebraico",setColsSub:"HE è l’Antico Testamento ebraico e GR il Nuovo Testamento greco. Il pulsante della lingua originale nella barra segue il libro che stai leggendo.",subGR:"greco",
-  loadFail:"Impossibile caricare il testo. Controlla la connessione e riprova.",miss:n=>`Questo capitolo manca in ${n} (diversa divisione dei capitoli).`,
+  loadFail:"Impossibile caricare il testo. Controlla la connessione e riprova.",partFail:n=>`Impossibile caricare ${n}. Gli altri testi restano disponibili.`,miss:n=>`Questo capitolo manca in ${n} (diversa divisione dei capitoli).`,
   nmLA:"latino",nmDE:"tedesco",hdCtl:n=>`titolo ${n}`,hdLess:n=>`titolo ${n}: una riga in meno`,hdMore:n=>`titolo ${n}: una riga in più`,
   danNote:"I versetti che solo la Vulgata ha seguono i versetti della KJV di questo capitolo, contrassegnati con ᴸ: la Preghiera di Azaria e il Cantico dei tre giovani in Daniele 3, le aggiunte in Ester 10.",
   noCols:"Scegli almeno una traduzione qui sopra.",noAlign:"Nessuna corrispondenza di parole in questa riga.",shiftOff:"Le corrispondenze sono disattivate in questo salmo perché le righe del titolo sono state cambiate.",noMatch:"Nessuna parola corrispondente.",
@@ -1359,7 +1352,7 @@ fr:{hlPv0:"Je suis le ",hlPv:"cep",setHl:"Type de surlignage",hlLine:"Souligné"
   lxhint:"Tekan lama atau ketuk dua kali kata Latin, Ibrani, atau Yunani untuk melihat studi katanya",hint:"Ketuk sebuah kata untuk menyorot padanannya dalam bahasa lain · ketuk lagi nama orang (titik ungu) untuk tahu siapa dia",ot:"Perjanjian Lama",nt:"Perjanjian Baru",
   chOpt:(n,ps)=>(ps?"Mzm. ":"Psl. ")+n,vOpt:n=>"Ayat "+n,chTitle:(n,ps)=>(ps?"Mazmur ":"Pasal ")+n,bref:(b,n)=>`${b} ${n}`,
   heading:"judul",showHide:"tampil/sembunyi",subLA:"Latin",subKO:"Korea",subHE:"Ibrani",setColsSub:"HE adalah Perjanjian Lama bahasa Ibrani dan GR Perjanjian Baru bahasa Yunani. Tombol bahasa asli di bilah alat mengikuti kitab yang sedang dibaca.",subGR:"Yunani",
-  loadFail:"Teks tidak dapat dimuat. Periksa koneksi lalu coba lagi.",miss:n=>`Pasal ini tidak ada dalam ${n} (pembagian pasal berbeda).`,
+  loadFail:"Teks tidak dapat dimuat. Periksa koneksi lalu coba lagi.",partFail:n=>`${n} gagal dimuat. Teks lainnya tetap bisa dibaca.`,miss:n=>`Pasal ini tidak ada dalam ${n} (pembagian pasal berbeda).`,
   nmLA:"Latin",nmDE:"Jerman",hdCtl:n=>`judul ${n}`,hdLess:n=>`judul ${n}: kurangi satu baris`,hdMore:n=>`judul ${n}: tambah satu baris`,
   danNote:"Ayat yang hanya ada dalam Vulgata ditempatkan setelah ayat-ayat KJV pasal ini, ditandai ᴸ — Doa Azarya dan Nyanyian Tiga Pemuda dalam Daniel 3, bagian tambahan dalam Ester 10.",
   noCols:"Pilih setidaknya satu terjemahan di atas.",noAlign:"Tidak ada padanan kata untuk baris ini.",shiftOff:"Padanan kata dimatikan untuk mazmur ini karena baris judulnya diubah.",noMatch:"Tidak ditemukan kata yang sepadan.",
@@ -1551,6 +1544,7 @@ function wrapWords(text,lang,v){
 
 let seq=0, AL=null, ROWTX={}, LXC=null;
 const LXBOOKS={};for(let i=0;i<66;i++)LXBOOKS[i]=true; // 낱말 풀이 자료가 있는 책
+let FAIL=new Set();   // 이 장을 그릴 때 받지 못한 언어
 async function render(){
   const my=++seq; const b=B[S.b]; clearHl();renderCols();
   $("book").value=S.b;fillChaps();$("chap").value=S.c;fillVerses(S.b,S.c,1);
@@ -1559,8 +1553,11 @@ async function render(){
   try{
     // 보이는 언어와 기준이 되는 한국어·영어·메뉴 언어만 불러온다
     const need=ALL.filter(k=>S.show[k]||k==="ko"||k==="en"||k===UL);
-    const al=await Promise.all([...need.flatMap(k=>needFiles(k,S.b).map(([p,i])=>load(p,i))),tryLoad("al",S.b)]);
-    AL=al[al.length-1];LXC=AL&&AL.lx&&AL.lx[String(S.c)]||null;if(LXC)loadLXL().catch(()=>{});
+    // 언어마다 따로 받는다 — 한 언어의 파일을 못 받아도 나머지 언어는 그대로 보여 준다
+    const res=await Promise.allSettled(need.map(k=>Promise.all(needFiles(k,S.b).map(([p,i])=>load(p,i)))));
+    FAIL=new Set(need.filter((k,i)=>res[i].status==="rejected"));
+    AL=await tryLoad("al",S.b);LXC=AL&&AL.lx&&AL.lx[String(S.c)]||null;if(LXC)loadLXL().catch(()=>{});
+    if(ALL.filter(k=>S.show[k]).every(k=>FAIL.has(k)))throw new Error("all failed");   // 보이는 언어를 하나도 못 받았으면
   }catch(e){if(my!==seq)return;$("table").innerHTML='<div class="row" style="--n:1"><div></div><div class="cell empty">'+T.loadFail+'</div></div>';return;}
   if(my!==seq)return;
   const cols=ordCols().filter(c=>S.show[c.k]);
@@ -1571,7 +1568,9 @@ async function render(){
   // 공지
   const nb=$("notices");nb.innerHTML="";
   const note=(html,cls)=>{const d=document.createElement("div");d.className="notice"+(cls?" "+cls:"");d.innerHTML=html;nb.appendChild(d);return d;};
-  const miss=cols.filter(c=>c.k!=="la"&&arrOf(c.k,S.b,S.c).length===0).map(c=>c.name);
+  const failed=cols.filter(c=>FAIL.has(c.k)).map(c=>c.name);
+  if(failed.length)note(`<span>${esc(T.partFail(failed.join("·")))}</span>`);
+  const miss=cols.filter(c=>c.k!=="la"&&!FAIL.has(c.k)&&arrOf(c.k,S.b,S.c).length===0).map(c=>c.name);
   if(miss.length)note(`<span>${T.miss(miss.join("·"))}</span>`);
   if(danExtra&&S.show.la)note("<span>"+T.danNote+"</span>");
 
@@ -4197,13 +4196,26 @@ function uuid7(){const b=new Uint8Array(16);crypto.getRandomValues(b);let t=Date
 const trRef=(b,c,v)=>B[b]?`${B[b][3]} ${c}${v!=null?":"+v:""}`:"";
 // 켜 둔 언어 — 보이는 순서 그대로
 const trLangs=()=>ordCols().filter(c=>S.show[c.k]).map(c=>c.k);
+// 기기 종류(mobile·tablet·desktop) — 기기별 사용률과 UX 우선순위를 보려고 센다.
+// 예전에는 화면의 짧은 변이 600px 이상이면 태블릿이라 PC 가 태블릿으로 잡혔다. 이제는 기기 정보로 가른다:
+// iPad(데스크톱 사파리처럼 보이는 iPadOS 포함) → tablet, 휴대폰 표시('Mobile' 등) → mobile,
+// 'Mobile' 없는 안드로이드 → tablet, 손가락만 쓰는 기기는 화면 크기로, 나머지(마우스·트랙패드) → desktop.
+function devKind(){try{
+  const ua=navigator.userAgent||"",mtp=navigator.maxTouchPoints||0,ud=navigator.userAgentData;
+  if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&mtp>1))return "tablet";
+  if(/iPhone|iPod|Android.+Mobile|Windows Phone|IEMobile|BlackBerry/i.test(ua))return "mobile";
+  if(/Android/i.test(ua))return "tablet";
+  if(ud&&ud.mobile===true)return "mobile";
+  const mm=q=>!!(window.matchMedia&&matchMedia(q).matches);
+  if(mm("(pointer:coarse)")&&!mm("(any-pointer:fine)"))return Math.min(screen.width,screen.height)>=600?"tablet":"mobile";
+  return "desktop";}catch(e){return "unknown";}}
 function trCfg(){const on=trLangs();return {primary_lang:on[0]||"",langs_on:[...on].sort().join("+"),lang_order:on.join(">"),
   font_level:FSPT[fsLv()],align:!!S.align,hl_style:S.hlf?"fill":"line"};}
 // 모든 이벤트에 붙는 항목 ('공통 항목' 탭)
 function trCommon(){const d=new Date();
   return Object.assign({distinct_id:TRK.id,$session_id:TRK.sid,$process_person_profile:false,$lib:"connect-bible",
     ui_lang:UL,platform:location.host==="appassets.androidplatform.net"?"android":location.protocol==="cbapp:"?"ios":WEB?"site":"web",app_version:BPVER,
-    device:Math.min(innerWidth,innerHeight)>=600?"tablet":"mobile",local_hour:d.getHours(),weekday:d.getDay()},trCfg());}
+    device:devKind(),local_hour:d.getHours(),weekday:d.getDay()},trCfg());}
 function trId(){if(TRK.id)return;TRK.id=lsG("bp_anon")||(()=>{const v=uuid7();lsS("bp_anon",v);return v;})();trSession();}
 function tr(ev,p){if(!trOn())return;trId();
   TRK.q.push({event:ev,uuid:uuid7(),timestamp:new Date().toISOString(),properties:Object.assign(trCommon(),p||{})});

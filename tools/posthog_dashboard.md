@@ -86,3 +86,15 @@ FROM events WHERE event = 'chapter_view' AND properties.over_30s
   AND timestamp > now() - INTERVAL 7 DAY
 GROUP BY chapter ORDER BY views DESC LIMIT 30
 ```
+
+## 8. 기기별 이용자 (휴대폰·태블릿·PC)
+
+`app_open` 의 `device` 는 mobile·tablet·desktop 이다 (web/index.html 의 devKind). 2026-12-16 전까지는 화면의 짧은
+변이 600px 이상이면 tablet 이라 PC 도 tablet 으로 잡혔다 — 그 전 자료의 tablet 은 PC 가 섞인 값이다.
+
+```sql
+SELECT toDate(timestamp) AS day, properties.platform AS platform, properties.device AS device,
+       count(DISTINCT distinct_id) AS users
+FROM events WHERE event = 'app_open' AND timestamp > now() - INTERVAL 30 DAY
+GROUP BY day, platform, device ORDER BY day DESC, users DESC
+```
