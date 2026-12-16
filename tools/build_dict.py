@@ -82,7 +82,19 @@ for src, d in DICT.items():
         if m: px[m.group(1)].append(k)
     PREFIX[src] = px
 CODE = {'easton': 'EAS', 'smith': 'SMI', 'hastings': 'HAS', 'schaff': 'SCH'}
-def clean(t): return re.sub(r'\s+', ' ', t or '').strip()
+# 원자료(NEUU 데이터셋)의 구절 번호 오류를 바로잡는다.
+# - Hastings: 앞 구절에 이어지는 절 번호 ', 9'가 ', Gal 1:9'로 바뀌어 있다 ('Ex 14:2, Gal 1:9' -> 'Ex 14:2, 9').
+#   'Deut 4:4, Gal 1:9 the English version reads "soul"' 처럼 앞 책의 9절이어야 말이 된다.
+# - 하나하나 고친 것: (고칠 글, 바른 글). 앞뒤 글까지 적어 한 곳에만 맞게 한다.
+GAL9_RE = re.compile(r'(\d+\s*:\s*\d+), Gal 1:9\b')
+TEXT_FIX = [
+    ('Egypt. (Exodus 14:2,9; Numbers 35:7,8)', 'Egypt. (Exodus 14:2,9; Numbers 33:7,8)'),   # Smith, 비하히롯
+]
+def clean(t):
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    t = GAL9_RE.sub(r'\1, 9', t)
+    for a, b in TEXT_FIX: t = t.replace(a, b)
+    return t
 def near(a, b):
     """the same entry text, give or take an editor's touch"""
     if a == b: return True
