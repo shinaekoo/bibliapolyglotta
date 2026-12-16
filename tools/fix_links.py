@@ -199,6 +199,40 @@ FIX = [
     dict(ref=(9, 18, 2), lang='la', en='Gittite', words=['Geth']),   # 가드
     dict(ref=(9, 23, 37), lang='la', en='Ammonite', words=['Ammoni']),   # 암몬
     dict(ref=(12, 12, 3), lang='la', en='Gibeathite', words=['Gabaathites']),   # 기브아
+    # 신약의 헬라인·로마인·유대인(Ἕλλην·Ῥωμαῖος·Ἰουδαῖος) — 원어·영어·라틴어·한국어 가운데 어느 한쪽이 끊긴 자리.
+    # KJV 가 Ἕλλην 을 Gentile(s) 로 옮긴 곳(요 7:35, 롬 2:9, 고전 10:32)은 원어 연결부터 빠져 있었다.
+    # 고전 1:23 은 원어 Ἕλλησιν 자리를 개역한글·불가타가 '이방인'·gentibus 로 옮겼다(사본 차이) — 그 자리에 건다.
+    # 행 13:42·18:17·23:30, 롬 16:27(서신 끝 맺음말), 행 28:29 처럼 KJV 에만 있는 말은 그대로 둔다.
+    dict(ref=(42, 7, 35), lang='or', en='Gentiles#2', words=['Ἕλληνας']),
+    dict(ref=(42, 7, 35), lang='or', en='Gentiles#1', words=['Ἑλλήνων']),
+    dict(ref=(42, 7, 35), lang='ko', en='Gentiles#1', words=['헬라인']),
+    dict(ref=(42, 7, 35), lang='ko', en='Gentiles#2', words=['헬라인을']),
+    dict(ref=(42, 7, 35), lang='la', en='Gentiles#1', words=['gentium']),
+    dict(ref=(42, 7, 35), lang='la', en='Gentiles#2', words=['gentes']),
+    dict(ref=(42, 9, 22), lang='ko', en='Jews#1', words=['저희를']),
+    dict(ref=(42, 9, 22), lang='ko', en='Jews#2', words=['유대인들이']),
+    dict(ref=(43, 10, 28), lang='or', en='Jew', words=['Ἰουδαίῳ']),
+    dict(ref=(43, 10, 28), lang='ko', en='Jew', words=['유대인으로서']),
+    dict(ref=(43, 10, 28), lang='la', en='Jew', words=['Judæo']),
+    dict(ref=(43, 14, 1), lang='ko', en='Jews#2', words=['유대와']),
+    dict(ref=(43, 14, 1), lang='ko', en='Greeks', words=['헬라의']),
+    dict(ref=(43, 16, 1), lang='or', en='Jewess', words=['Ἰουδαίας']),
+    dict(ref=(43, 16, 1), lang='ko', en='Jewess', words=['유대', '여자요']),
+    dict(ref=(43, 16, 1), lang='la', en='Jewess', words=['Judææ']),
+    dict(ref=(43, 16, 3), lang='ko', en='Greek', words=['헬라인인']),
+    dict(ref=(43, 16, 20), lang='ko', en='Jews', words=['유대인인데']),
+    dict(ref=(44, 2, 9), lang='or', en='Gentile', words=['Ἕλληνος']),
+    dict(ref=(44, 2, 9), lang='ko', en='Gentile', words=['헬라인에게며']),
+    dict(ref=(44, 2, 9), lang='la', en='Gentile', words=['Græci']),
+    dict(ref=(45, 1, 23), lang='ko', en='Greeks', words=['이방인에게는']),
+    dict(ref=(45, 1, 23), lang='la', en='Greeks', words=['gentibus']),
+    dict(ref=(45, 10, 32), lang='or', en='Gentiles', words=['Ἕλλησιν']),
+    dict(ref=(45, 10, 32), lang='ko', en='Gentiles', words=['헬라인에게나']),
+    dict(ref=(45, 10, 32), lang='la', en='Gentiles', words=['gentibus']),
+    # 고전 9:20 — 라틴어 Judæis 가 'a Jew'에, Judæus 는 아무 데도 걸려 있지 않았다.
+    dict(ref=(45, 9, 20), lang='la', en='Jews#1', words=['Judæis']),
+    dict(ref=(45, 9, 20), lang='la', en='Jew', words=['Judæus']),
+    dict(ref=(45, 9, 20), lang='la', en='a#1', words=[]),
     # 비하히롯 — 한국어 '비하히롯'이 Pi–hahiroth 에 걸려 있지 않아 지명 밑줄·창이 없었다(출 14:9, 민 33:7·8).
     # 출 14:9·민 33:7 은 Pi–hahiroth 가 '바알스본'에 걸려 있었다. 민 33:8 은 개역한글이 '하히롯'으로 옮겼다.
     # 민 33:7·8 의 '발행하여'(떠나다)와 '진 쳤고'(진을 치다)도 원어·한국어 모두 서로 뒤바뀌어 있었다.
