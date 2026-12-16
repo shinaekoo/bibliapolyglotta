@@ -20,6 +20,34 @@ VULG = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22
         58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]
 
 FIX = [
+    # 비하히롯 — 한국어 '비하히롯'이 Pi–hahiroth 에 걸려 있지 않아 지명 밑줄·창이 없었다(출 14:9, 민 33:7·8).
+    # 출 14:9·민 33:7 은 Pi–hahiroth 가 '바알스본'에 걸려 있었다. 민 33:8 은 개역한글이 '하히롯'으로 옮겼다.
+    # 민 33:7·8 의 '발행하여'(떠나다)와 '진 쳤고'(진을 치다)도 원어·한국어 모두 서로 뒤바뀌어 있었다.
+    dict(ref=(3, 33, 7), lang='or', en='Pi–hahiroth', words=['פִּי', 'הַחִירֹת']),
+    dict(ref=(3, 33, 7), lang='or', en='removed', words=['וַיִּסְעוּ']),
+    dict(ref=(3, 33, 7), lang='or', en='they#1', words=['וַיִּסְעוּ']),
+    dict(ref=(3, 33, 7), lang='or', en='And', words=['וַיִּסְעוּ']),
+    dict(ref=(3, 33, 7), lang='or', en='pitched', words=['וַיַּחֲנוּ']),
+    dict(ref=(3, 33, 7), lang='or', en='they#2', words=['וַיַּחֲנוּ']),
+    dict(ref=(3, 33, 7), lang='or', en='and#2', words=['וַיַּחֲנוּ']),
+    dict(ref=(3, 33, 7), lang='or', en='unto', words=['עַל#1']),
+    dict(ref=(3, 33, 7), lang='or', en='before#1', words=['עַל#2', 'פְּנֵי']),
+    dict(ref=(3, 33, 7), lang='or', en='is', words=[]),
+    dict(ref=(3, 33, 7), lang='or', en='before#2', words=['לִפְנֵי']),
+    dict(ref=(3, 33, 7), lang='ko', en='Pi–hahiroth', words=['비하히롯으로']),
+    dict(ref=(3, 33, 7), lang='ko', en='Baal–zephon', words=['바알스본']),
+    dict(ref=(3, 33, 7), lang='ko', en='removed', words=['발행하여']),
+    dict(ref=(3, 33, 7), lang='ko', en='pitched', words=['진', '쳤고']),
+    dict(ref=(3, 33, 7), lang='ko', en='before#1', words=['앞']),
+    dict(ref=(3, 33, 7), lang='ko', en='before#2', words=['앞에']),
+    dict(ref=(3, 33, 8), lang='or', en='departed', words=['וַיִּסְעוּ']),
+    dict(ref=(3, 33, 8), lang='or', en='And', words=['וַיִּסְעוּ']),
+    dict(ref=(3, 33, 8), lang='or', en='pitched', words=['וַיַּחֲנוּ']),
+    dict(ref=(3, 33, 8), lang='ko', en='Pi–hahiroth', words=['하히롯']),
+    dict(ref=(3, 33, 8), lang='ko', en='departed', words=['발행하여']),
+    dict(ref=(3, 33, 8), lang='ko', en='pitched', words=['진', '쳤고']),
+    dict(ref=(1, 14, 9), lang='ko', en='Pi–hahiroth', words=['비하히롯']),
+    dict(ref=(1, 14, 9), lang='ko', en='Baal–zephon', words=['바알스본']),
     # 사사기 6:32 — Baal 이 원어 '여룹바알'(יְרֻבַּעַל)에도 걸려 있어 한국어 '바알'을 누르면 기드온 창이 떴다.
     # Baal 은 '바알'(הַבַּעַל)에만. 한국어도 '여룹바알이라'·'바알의'에 잘못 걸려 있었고 '바알이'는 비어 있었다.
     # 'his altar' 의 his 는 바알이라 '바알의 단'의 '바알의'에 건다.
