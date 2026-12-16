@@ -4090,7 +4090,7 @@ function toVerse(a){
 $("go").onclick=jump;
 ["book","chap","verse"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();jump();}}));
 ["prev2","cprev"].forEach(i=>$(i).onclick=()=>step(-1));["next2","cnext"].forEach(i=>$(i).onclick=()=>step(1));
-function setBar(c){S.barc=!!c;$("bar").classList.toggle("collapsed",S.barc);$("bref").hidden=!S.barc;const t=$("btog");t.textContent=S.barc?"⌄":"⌃";t.title=S.barc?T.tbShow:T.tbHide;t.setAttribute("aria-expanded",S.barc?"false":"true");save();syncBar();if(S.barc)closePanel();}
+function setBar(c){S.barc=!!c;$("bar").classList.toggle("collapsed",S.barc);$("bref").hidden=true;/* 접어도 아래 제목 줄에 책·장이 있으므로 머리 줄에는 다시 쓰지 않는다(좁은 화면에서 단추와 겹쳤다) */const t=$("btog");t.textContent=S.barc?"⌄":"⌃";t.title=S.barc?T.tbShow:T.tbHide;t.setAttribute("aria-expanded",S.barc?"false":"true");save();syncBar();if(S.barc)closePanel();}
 $("btog").onclick=()=>setBar(!S.barc);
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(VIEW!=="read")return setView("read");if(!$("lxp").hidden)return closeLx();if(!$("sp").hidden)return closePanel();return clearHl();}
