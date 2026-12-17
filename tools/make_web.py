@@ -118,6 +118,16 @@ META = (f'<meta name="description" content="{html.escape(DESC)}">'
         '<meta property="og:image:height" content="630">'
         f'<meta property="og:url" content="{SITE}"><meta name="twitter:card" content="summary_large_image">'
         '<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">')
+# 첫 화면(/)의 표준 주소와 언어별 주소 — 서치 콘솔이 '/?lang=en' 따위를 표준 없는 중복으로 보았다.
+# 절 주소(/ko/john/3/16)는 worker 가 이것을 지우고 그 페이지의 것을 넣는다.
+SEO_LANGS = ['ko', 'en', 'de', 'fr', 'es', 'pt', 'it', 'zh', 'ja']
+HREFL = {'zh': 'zh-Hans'}
+if a.seo:
+    META += (f'<link rel="canonical" href="{SITE}">'
+             + ''.join(f'<link rel="alternate" hreflang="{HREFL.get(x, x)}" href="{SITE}{x}/">' for x in SEO_LANGS)
+             + f'<link rel="alternate" hreflang="x-default" href="{SITE}">')
+# 이용약관·개인정보처리방침: 사이트는 .html 을 뗀 주소로 보내므로(리디렉션) 처음부터 그 주소로 건다
+s = s.replace('href="legal/privacy.html${at}"', 'href="/legal/privacy${at}"').replace('href="legal/terms.html${at}"', 'href="/legal/terms${at}"')
 assert s.count('</head>') == 1, '</head> 를 찾지 못했다'
 s = s.replace('</head>', META + '</head>', 1)
 
@@ -125,6 +135,14 @@ s = s.replace('</head>', META + '</head>', 1)
 if a.seo:
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="/">', 1)
 open(p, 'w', encoding='utf-8').write(s)
+# 이용약관·개인정보처리방침의 표준 주소(.html 을 뗀 것)와 서로 가는 링크
+for n in ('privacy', 'terms'):
+    f = os.path.join(OUT, 'legal', n + '.html')
+    if os.path.exists(f):
+        t = open(f, encoding='utf-8').read()
+        t = t.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><link rel="canonical" href="{SITE}legal/{n}">', 1)
+        t = t.replace('href="privacy.html"', 'href="/legal/privacy"').replace('href="terms.html"', 'href="/legal/terms"')
+        open(f, 'w', encoding='utf-8').write(t)
 if a.seo:
     import make_seo
     make_seo.main(OUT)

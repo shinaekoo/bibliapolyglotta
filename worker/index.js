@@ -34,6 +34,7 @@ export default {
     // 주소 모양 하나로: /ko/ 는 끝 / 를 붙이고, 나머지는 뗀다
     if (!slug && !tail) return Response.redirect(`${url.origin}/${l}/`, 301);
     if (slug && tail) return Response.redirect(`${url.origin}${url.pathname.replace(/\/+$/, "")}`, 301);
+    if (cs === "0" || vs === "0" || /^0\d/.test(cs || "") || /^0\d/.test(vs || "")) return notFound(await (await env.ASSETS.fetch(new Request(url.origin + "/"))).text());   // 0장·0절·01장 같은 주소는 없다
     const cache = typeof caches !== "undefined" ? caches.default : null;
     const key = new Request(url.origin + url.pathname);
     if (cache) { const hit = await cache.match(key); if (hit) return hit; }
@@ -47,7 +48,8 @@ async function render(env, origin, l, slug, c, v) {
   const idx = await json(env, origin, `/seo/${l}/index.json`);
   const home = await asset(env, origin, "/");
   if (!idx || !home) return new Response("Not found", { status: 404 });
-  let page = await home.text();
+  // 첫 화면(/)용 표준 주소·언어별 주소는 지우고 이 페이지의 것을 넣는다
+  let page = (await home.text()).replace(/<link rel="canonical"[^>]*>/g, "").replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
   const bi = slug ? idx.books.findIndex(x => x[0] === slug) : -1;
   if (slug && bi < 0) return notFound(page);
   const bk = bi >= 0 ? idx.books[bi] : null;
@@ -120,6 +122,7 @@ async function render(env, origin, l, slug, c, v) {
 }
 
 function notFound(page) {
+  page = page.replace(/<link rel="canonical"[^>]*>/g, "").replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
   return new Response(page.replace(/<meta charset="utf-8">/, m => m + '<base href="/"><meta name="robots" content="noindex">'),
     { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
 }
