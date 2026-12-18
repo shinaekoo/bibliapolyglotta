@@ -11,6 +11,9 @@
   play-tablet  1200×1920   구글 플레이 7·10인치 태블릿
   ios-phone    1290×2796   App Store 6.9/6.7인치 iPhone
   ios-ipad     2048×2732   App Store 13/12.9인치 iPad
+  fold-1x1     1840×1840   구글 플레이 폴더블 — 펼친 화면 1:1
+  fold-4x3     1920×1440   구글 플레이 폴더블 — 펼친 화면 4:3(가로)
+  fold-cover   1080×1728   구글 플레이 폴더블 — 접은 바깥 화면 10:16(세로)
 장면은 tools/build_guide.py 의 것을 그대로 쓴다(누를 곳 표시는 그리지 않는다).
 """
 import argparse, os, shutil, sys
@@ -21,7 +24,12 @@ OUT = os.path.join(R, 'store')
 sys.path.insert(0, HERE)
 
 SIZES = {'play-phone': ((360, 640), 3), 'play-tablet': ((800, 1280), 1.5),
-         'ios-phone': ((430, 932), 3), 'ios-ipad': ((1024, 1366), 2)}
+         'ios-phone': ((430, 932), 3), 'ios-ipad': ((1024, 1366), 2),
+         # 구글 플레이 폴더블: 펼친 화면 1:1, 펼친 화면 4:3(가로), 접은 바깥 화면 10:16(세로) — 하나씩 골라 올린다
+         'fold-1x1': ((920, 920), 2), 'fold-4x3': ((960, 720), 2), 'fold-cover': ((360, 576), 3)}
+# 폴더블 한 장씩: (장면, 파일 이름) — 펼친 1:1 은 여덟 언어, 펼친 4:3 은 창세기 네 언어, 접은 화면은 요 3:16 낱말 잇기
+FOLD = {'fold-1x1': ('03', '1-unfolded-1x1.png'), 'fold-4x3': ('01', '2-unfolded-4x3.png'),
+        'fold-cover': ('04b', '3-cover-10x16.png')}
 # 스토어에 보일 순서
 SCENES = ['04b', '05b', '03', '07b', '08b', '09b', '10a', '01']
 LANGS = ['ko', 'en']
@@ -68,10 +76,11 @@ def shots(only, langs):
         for kind in only:
             (w, h), dsf = SIZES[kind]
             for lang in langs:
-                d = os.path.join(OUT, 'screenshots', kind, lang)
+                fold = FOLD.get(kind)          # 폴더블은 크기마다 한 장만, play-foldable/ 에 모은다
+                d = os.path.join(OUT, 'screenshots', 'play-foldable' if fold else kind, lang)
                 os.makedirs(d, exist_ok=True)
                 sc = bg.scenes(False, lang)
-                for n, key in enumerate(SCENES, 1):
+                for n, key in enumerate([fold[0]] if fold else SCENES, 1):
                     ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dsf, is_mobile=True, has_touch=True)
                     pg = ctx.new_page()
                     pg.goto(f'http://127.0.0.1:{port}/index.html?lang={lang}&ob=0')
@@ -79,7 +88,7 @@ def shots(only, langs):
                     sc[key](pg)
                     pg.add_style_tag(content='#rpChip{display:none!important}')   # 신고 단추는 가린다
                     pg.wait_for_timeout(700)
-                    pg.screenshot(path=os.path.join(d, f'{n:02d}-{key}.png'))
+                    pg.screenshot(path=os.path.join(d, fold[1] if fold else f'{n:02d}-{key}.png'))
                     ctx.close()
                 print(kind, lang, '끝', flush=True)
         b.close()

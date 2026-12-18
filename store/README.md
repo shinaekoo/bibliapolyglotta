@@ -7,6 +7,7 @@
 | `play-icon-512.png` | 플레이 › 앱 아이콘 (512×512) |
 | `play-feature-ko.png` · `-en.png` | 플레이 › 그래픽 이미지 (1024×500) |
 | `screenshots/play-phone/{ko,en}/` | 플레이 › 휴대전화 스크린샷 (1080×1920, 8장) |
+| `screenshots/play-foldable/{ko,en}/` | 플레이 › 폴더블 스크린샷 — 펼친 1:1(1840×1840)·펼친 4:3(1920×1440)·접은 바깥 화면 10:16(1080×1728) 한 장씩 |
 | `screenshots/play-tablet/{ko,en}/` | 플레이 › 7인치·10인치 태블릿 스크린샷 (1200×1920) |
 | `ios-icon-1024.png` | 앱 아이콘(앱에 이미 들어 있음 — `ios/…/AppIcon.appiconset`) |
 | `screenshots/ios-phone/{ko,en}/` | App Store › iPhone 6.9″ (1290×2796) |
