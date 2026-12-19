@@ -16,6 +16,8 @@
 #home .hm-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
 #home .hm-strip button{flex:0 0 auto;width:min(46vw,200px);aspect-ratio:2/3;border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:#f6f4ee;cursor:pointer;scroll-snap-align:start}
 #home .hm-strip img{display:block;width:100%;height:100%;object-fit:cover}
+/* 첫 페이지 사용법과 성경 목록 사이 광고 한 칸 — 웹페이지판에서 광고 번호를 주었을 때만 채운다(tools/make_web.py --ad-home-slot) */
+#adhome{display:flex;justify-content:center;margin:20px 0 4px;min-height:100px;overflow:hidden}#adhome:empty,#adhome:has(ins[data-ad-status="unfilled"]){display:none}
 #home .hm-bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
 #home .hm-bk button{text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-family:var(--f-ui);font-size:14px;cursor:pointer}
 #home .hm-bk button[aria-expanded="true"]{border-color:var(--ink);font-weight:600}
@@ -1010,7 +1012,7 @@ html[data-ed="web"].scrolled .row.hd .cell span{display:none}
 </div>
 <div class="lxp" id="lxp" hidden role="dialog" aria-label="라틴어 낱말 풀이"></div>
 <div class="sp" id="sp" hidden role="dialog" aria-label="검색 결과"></div>
-<div id="home" hidden role="dialog" aria-modal="true"><div class="hm-in"><div class="hm-top"><span class="hm-logo" role="img" aria-label="Connect Bible"></span><button class="hm-x" id="hmX" type="button">×</button></div><h2 id="hmGuideH"></h2><div class="hm-strip" id="hmStrip"></div><h2 id="hmBooksH"></h2><h3 id="hmOT"></h3><div class="hm-bk" id="hmOTL"></div><h3 id="hmNT"></h3><div class="hm-bk" id="hmNTL"></div></div></div>
+<div id="home" hidden role="dialog" aria-modal="true"><div class="hm-in"><div class="hm-top"><span class="hm-logo" role="img" aria-label="Connect Bible"></span><button class="hm-x" id="hmX" type="button">×</button></div><h2 id="hmGuideH"></h2><div class="hm-strip" id="hmStrip"></div><div id="adhome"></div><h2 id="hmBooksH"></h2><h3 id="hmOT"></h3><div class="hm-bk" id="hmOTL"></div><h3 id="hmNT"></h3><div class="hm-bk" id="hmNTL"></div></div></div>
 <div id="wi" hidden role="dialog" aria-modal="true"><div class="wi-box"><button class="wi-x" id="wiX" type="button">×</button><div class="wi-deck" id="wiDeck"></div><div class="wi-ctl"><button type="button" id="wiPrev">‹</button><div class="wi-dots" id="wiDots"></div><button type="button" id="wiNext">›</button></div><div class="wi-foot"><button type="button" class="wi-hide" id="wiHide"></button><button type="button" class="wi-ok" id="wiOk"></button></div></div></div>
 <div id="appDlg" hidden role="dialog" aria-modal="true"><div class="ad-card"><button class="ad-x" type="button" aria-label="닫기">×</button><div id="appDlgBody"></div></div></div>
 <section class="st mm" id="st" aria-hidden="true">
@@ -4482,7 +4484,13 @@ function hmDraw(){const t=HMT[UL]||HMT.en,L=WIL();
   $("hmStrip").innerHTML=WIA[L].map((a,k)=>`<button type="button" data-k="${k}" aria-label="${esc(a)}"><img src="intro/${L}/${k+1}.webp" alt="" loading="lazy" width="900" height="1350"></button>`).join("");
   const fill=(id,a,b)=>{$(id).innerHTML="";for(let i=a;i<b;i++){const x=document.createElement("button");x.type="button";x.dataset.b=i;x.textContent=bookName(i);x.setAttribute("aria-expanded","false");$(id).appendChild(x);}};
   fill("hmOTL",0,39);fill("hmNTL",39,66);}
-function hmOpen(from){hmDraw();$("home").hidden=false;$("home").scrollTop=0;
+// 첫 페이지 광고: 광고 칸(ins)을 처음부터 두면, 다른 광고의 push 가 문서 순서대로 이 칸을 먼저 집어 가
+// 숨은 첫 페이지에서 너비 0 으로 실패한다. 그래서 번호만 적어 두고(data-slot) 첫 페이지를 처음 열 때 칸을 만들어 채운다.
+function hmAd(){const d=$("adhome");if(!d||!d.dataset.slot||d.childElementCount)return;
+  const i=document.createElement("ins");i.className="adsbygoogle";i.style.cssText="display:inline-block;width:320px;height:100px";
+  i.dataset.adClient=d.dataset.client;i.dataset.adSlot=d.dataset.slot;d.appendChild(i);
+  try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}}
+function hmOpen(from){hmDraw();$("home").hidden=false;$("home").scrollTop=0;hmAd();
   try{history.pushState({bpov:"home"},"");}catch(e){}try{tr("home_open",{from:from||"logo"});trMark();}catch(e){}}
 function hmClose(){if($("home").hidden)return false;$("home").hidden=true;if(history.state&&history.state.bpov==="home")history.back();try{trMark();}catch(e){}return true;}
 $("hmX").onclick=hmClose;

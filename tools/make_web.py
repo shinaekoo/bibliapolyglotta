@@ -12,6 +12,7 @@ usage:
   python3 tools/make_web.py [출력폴더] [--ad-client ca-pub-… --ad-slot 1234567890]
   python3 tools/make_web.py [출력폴더] [--ad-file 광고.html]   # 카카오 애드핏 등 다른 광고의 붙여넣기 코드
   python3 tools/make_web.py [출력폴더] --ad-client ca-pub-… --ad-foot-slot 2345678901   # 바닥글(말씀 옆) 광고
+  python3 tools/make_web.py [출력폴더] --ad-client ca-pub-… --ad-home-slot 3456789012   # 첫 페이지(사용법과 성경 목록 사이) 광고
   출력폴더를 주지 않으면 dist-web/
 """
 import argparse, html, os, re, shutil
@@ -26,6 +27,7 @@ ap.add_argument('--ad-client', default='')
 ap.add_argument('--ad-slot', default='')
 ap.add_argument('--ad-file', default='', help='광고 회사가 준 붙여넣기 코드(html) 파일')
 ap.add_argument('--ad-foot-slot', default='', help='바닥글(말씀 옆) 애드센스 광고 단위 번호 — --ad-client 와 함께')
+ap.add_argument('--ad-home-slot', default='', help='첫 페이지(사용법과 성경 목록 사이) 애드센스 광고 단위 번호 — --ad-client 와 함께')
 ap.add_argument('--seo', action='store_true', help='장·절 주소용 자료(seo/)·사이트맵·robots 를 만들고 <base href="/"> 를 넣는다 (connectbible.app 배포용)')
 ap.add_argument('--ver', default='', help="판 표시(BPVER). 'auto' 면 web-날짜-커밋 (예: web-2026-12-13-2258617)")
 a = ap.parse_args()
@@ -102,6 +104,14 @@ if a.ad_client and a.ad_foot_slot:
     assert s.count('<div id="adfoot"></div>') == 1
     s = s.replace('<div id="adfoot"></div>', ad)
     print('바닥글 광고:', c, sl)
+if a.ad_client and a.ad_home_slot:
+    # 첫 페이지는 처음에 숨어 있어 번호만 적어 둔다 — index.html 의 hmAd() 가 첫 페이지를 열 때 광고 칸을 만들어 채운다
+    assert re.fullmatch(r'\d+', a.ad_home_slot), '광고 단위 번호는 숫자'
+    c, sl = html.escape(a.ad_client), html.escape(a.ad_home_slot)
+    ad = f'<div id="adhome" data-client="{c}" data-slot="{sl}"></div>'
+    assert s.count('<div id="adhome"></div>') == 1
+    s = s.replace('<div id="adhome"></div>', ad)
+    print('첫 페이지 광고:', c, sl)
 
 
 # 공유 미리보기·탭 아이콘 — 웹페이지판에만 넣는다(앱에는 쓸모없어 tools/webassets 에 둔다).
