@@ -11,7 +11,7 @@
   "compatibility_date": "2026-12-01",
   "main": "worker/index.js",
   "build": {
-    "command": "python3 tools/make_web.py dist-web --seo --ver auto --ad-client ca-pub-5839747360242362 --ad-slot 8809891634 --ad-foot-slot 5076716099"
+    "command": "python3 tools/make_web.py dist-web --seo --ver auto --ad-client ca-pub-5839747360242362 --ad-slot 8809891634 --ad-foot-slot 5076716099 --ad-home-slot 866874007"
   },
   "assets": {
     "directory": "./dist-web",
