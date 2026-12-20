@@ -25,6 +25,33 @@ async function asset(env, origin, path) {
 }
 async function json(env, origin, path) { const r = await asset(env, origin, path); return r ? r.json() : null; }
 
+// 무료 플랜은 요청 하나에 CPU 10ms 까지다. 60만 자 가까운 index.html 을 요청마다 읽고 통째로
+// 정규식을 여러 번 돌리면 그것만으로 5ms 넘게 들어, 크롤러가 구절 페이지를 훑을 때 한도를 넘었다.
+// 그래서 첫 화면 HTML 은 한 Worker 안에서 한 번만 읽어 앞머리(<title> 까지, 약 1.7만 자)와 나머지로 나눠 두고,
+// 요청마다 앞머리에만 정규식을 쓴다. 언어별 index.json 도 한 번만 읽는다. 배포하면 Worker 가 새로 떠서 같이 새로워진다.
+let TPL = null;
+const IDX = new Map();
+async function template(env, origin) {
+  if (TPL) return TPL;
+  const home = await asset(env, origin, "/");
+  if (!home) return null;
+  const page = await home.text();
+  // 나누는 자리는 <title> 뒤 — 이 파일은 <title> 이 </head> 보다 뒤(본문 첫 스크립트 다음)에 있다
+  const t = page.indexOf("</title>"), i = t >= 0 ? t + 8 : page.indexOf("</head>");
+  if (i < 0) return null;
+  const head = page.slice(0, i).replace(/<link rel="canonical"[^>]*>/g, "").replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
+  let rest = page.slice(i), j = rest.indexOf("<!--SEO-->"), skip = 10;
+  if (j < 0) { j = rest.indexOf("</main>"); skip = 0; }
+  if (j < 0) { j = rest.length; skip = 0; }
+  return (TPL = { head, before: rest.slice(0, j), mark: rest.slice(j, j + skip), after: rest.slice(j + skip) });
+}
+async function langIndex(env, origin, l) {
+  if (IDX.has(l)) return IDX.get(l);
+  const x = await json(env, origin, `/seo/${l}/index.json`);
+  if (x) IDX.set(l, x);
+  return x;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -45,11 +72,10 @@ export default {
 };
 
 async function render(env, origin, l, slug, c, v) {
-  const idx = await json(env, origin, `/seo/${l}/index.json`);
-  const home = await asset(env, origin, "/");
-  if (!idx || !home) return new Response("Not found", { status: 404 });
-  // 첫 화면(/)용 표준 주소·언어별 주소는 지우고 이 페이지의 것을 넣는다
-  let page = (await home.text()).replace(/<link rel="canonical"[^>]*>/g, "").replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
+  const [idx, tpl] = await Promise.all([langIndex(env, origin, l), template(env, origin)]);
+  if (!idx || !tpl) return new Response("Not found", { status: 404 });
+  // 첫 화면(/)용 표준 주소·언어별 주소는 template() 에서 지웠다. 없는 페이지 안내(notFound)에는 온 페이지를 그대로 넘긴다
+  const page = tpl.head + tpl.before + tpl.mark + tpl.after;
   const bi = slug ? idx.books.findIndex(x => x[0] === slug) : -1;
   if (slug && bi < 0) return notFound(page);
   const bk = bi >= 0 ? idx.books[bi] : null;
@@ -103,22 +129,22 @@ async function render(env, origin, l, slug, c, v) {
     + `<link rel="alternate" hreflang="x-default" href="${SITE}${path.replace(/^\/[a-z]{2}\//, "/en/")}">`;
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: crumbs.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) };
-  const head = (page.includes("<base ") ? "" : `<base href="/">`) + `<link rel="canonical" href="${canon}">${alts}`
+  const head = (tpl.head.includes("<base ") ? "" : `<base href="/">`) + `<link rel="canonical" href="${canon}">${alts}`
     + `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`
     + `<script>window.BP_DEEP=${JSON.stringify(deep)};</script>`;
-  page = page.replace(/<html lang="[^"]*"/, `<html lang="${l}"`)
+  let hd = tpl.head.replace(/<html lang="[^"]*"/, `<html lang="${l}"`)
     .replace(/<meta charset="utf-8">/, m => m + head)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canon}">`);
-  if (!/<meta name="description"/.test(page)) page = page.replace(/<\/title>/, `</title><meta name="description" content="${esc(desc)}">`);
+  if (!/<meta name="description"/.test(hd)) hd = hd.replace(/<\/title>/, `</title><meta name="description" content="${esc(desc)}">`);
   // ---- 본문 ----
   const bc = crumbs.map(([name, u], i) => i === crumbs.length - 1 ? `<span>${esc(name)}</span>` : `<a href="${u}">${esc(name)}</a>`).join(" › ");
   const art = `<article class="seo" id="seo" lang="${l}"><nav class="seo-bc">${bc}</nav><h1>${esc(h1)}</h1>${body}</article>`;
-  page = page.includes("<!--SEO-->") ? page.replace("<!--SEO-->", art) : page.replace("</main>", art + "</main>");
-  return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  // <!--SEO--> 자리(없으면 </main> 앞)에 글을 넣는다 — template() 에서 이미 그 자리로 나눠 두었다
+  return new Response(hd + tpl.before + art + tpl.after, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
 
 function notFound(page) {
