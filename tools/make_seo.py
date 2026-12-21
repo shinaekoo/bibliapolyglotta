@@ -10,7 +10,7 @@ Cloudflare 정적 파일 수 제한(2만 개) 때문이다.
   * 그 언어 번역 · KJV · 원어(히브리어/헬라어) · 라틴어 불가타를 한 절씩 나란히
   * 낱말 대응: 그 언어 낱말 ↔ 원어 낱말(사전형·음역·Strong·뜻) ↔ 영어(또는 라틴어) 낱말
   * 같은 원어가 쓰인 다른 구절(드문 낱말 두 개까지, 그 언어 주소로 이어짐)
-그리고 sitemap.xml(언어별 sitemap-{언어}.xml 묶음)과 robots.txt.
+그리고 sitemap.xml(언어별 sitemap-{언어}.xml 묶음 — 장·책·언어 첫 페이지만, 절 주소는 빼고)과 robots.txt.
 
 usage: python3 tools/make_seo.py 출력폴더(dist-web)
 """
@@ -259,7 +259,9 @@ def main(out):
                         kept += 1
                         if kept >= MAXK: break
                     lw[l]['w'].append(row)
-                for l in LANGS: sm[l].append(f'/{l}/{SLUG[b]}/{c}/{v}')
+                # 절 주소는 사이트맵에 넣지 않는다 — 9개 언어 합쳐 29만 개를 올렸더니 새 도메인이라 구글이 330개쯤만
+                # 둘러보고 대부분 '크롤링됨 - 색인 안 됨'으로 뺐다. 절 페이지는 그 장 페이지 내용과 거의 겹친다.
+                # 사이트맵은 장·책·언어 첫 페이지(약 1만 1천 개)만 — 절 페이지는 장 페이지의 절 제목 링크로 찾아간다.
             dump(os.path.join(S, 'base', SLUG[b], f'{c}.json'), base); nfile += 1
             for l in lw:
                 dump(os.path.join(S, l, SLUG[b], f'{c}.json'), lw[l]); nfile += 1
