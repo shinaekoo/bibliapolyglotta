@@ -240,6 +240,16 @@ FIX = [
     dict(ref=(0, 14, 5), lang='ko', en='year', words=['제십사년에']),
     dict(ref=(0, 14, 5), lang='ko', en='Zuzims', words=['수스', '족속을#2']),
     dict(ref=(0, 14, 5), lang='la', en='Ashteroth', words=['Astarothcarnaim']),
+    # 미가 6:8 — '공의를'(מִשְׁפָּט)이 justly 가 아니라 doth 에, '겸손히'는 아무 데도 걸려 있지 않았다.
+    dict(ref=(32, 6, 8), lang='or', en='justly', words=['מִשְׁפָּט']),
+    dict(ref=(32, 6, 8), lang='or', en='doth', words=[]),
+    dict(ref=(32, 6, 8), lang='ko', en='justly', words=['공의를']),
+    dict(ref=(32, 6, 8), lang='ko', en='doth', words=[]),
+    dict(ref=(32, 6, 8), lang='ko', en='humbly', words=['겸손히']),
+    dict(ref=(32, 6, 8), lang='ko', en='walk', words=['행하는']),
+    dict(ref=(32, 6, 8), lang='ko', en='He', words=['주께서']),
+    dict(ref=(32, 6, 8), lang='ko', en='O', words=[]),
+    dict(ref=(32, 6, 8), lang='ko', en='what#1', words=['무엇임을']),
     # 비하히롯 — 한국어 '비하히롯'이 Pi–hahiroth 에 걸려 있지 않아 지명 밑줄·창이 없었다(출 14:9, 민 33:7·8).
     # 출 14:9·민 33:7 은 Pi–hahiroth 가 '바알스본'에 걸려 있었다. 민 33:8 은 개역한글이 '하히롯'으로 옮겼다.
     # 민 33:7·8 의 '발행하여'(떠나다)와 '진 쳤고'(진을 치다)도 원어·한국어 모두 서로 뒤바뀌어 있었다.
